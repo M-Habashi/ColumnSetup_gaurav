@@ -7,6 +7,8 @@ function R = run_paper_benchmark(target, diag)
 % is imposed by mixing the plant outputs, y = (1-delta) y0 + delta yd, so the
 % true NCF margin of lambda*C*[(1-delta)H0 + delta Hd] is known at every update.
 % Estimator and adaptive law: paper_osi, the equations of Section 3.1 with Table 2.
+% Without diag, the current Section 3.1 formulation is run and saved: median-3
+% reference, c_n in [0.1,1] that also weights the power branch, mu = 0.32.
 % Metrics (t >= 5 s):
 %   err   mean |b_est - b_true|                     estimation accuracy
 %   rough 1000*median|b(n) - 2b(n-1) + b(n-2)|      estimate smoothness
@@ -14,7 +16,8 @@ function R = run_paper_benchmark(target, diag)
 %   unsafe percent of time with b_true < target - 0.02 (active cases)
 
 if nargin < 1, target = 0.4; end
-if nargin < 2, diag = struct(); end
+saveRun = nargin < 2;
+if saveRun, diag = struct('c_ref', true, 'c_gate', true, 'c_paper', true, 'up_gain', 0.32, 'd_mode', 'c'); end
 here = fileparts(mfilename('fullpath'));
 main = fileparts(here);
 
@@ -50,7 +53,7 @@ end
 R.target = target;
 R.table = struct2table(rmfield(R.cases, {'t', 'dc', 'dm', 'tc', 'delta', 'b_est', 'b_true', 'lambda'}));
 disp(R.table)
-if isempty(fieldnames(diag)), save(fullfile(here, sprintf('paper_benchmark_target_%03d.mat', round(100*target))), 'R'), end
+if saveRun, save(fullfile(here, sprintf('paper_benchmark_target_%03d.mat', round(100*target))), 'R'), end
 end
 
 function c = simulate(c, band, dur, dt, C, H0, Hd, L0f, Ldf, target, diag)

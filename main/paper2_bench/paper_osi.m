@@ -1,5 +1,6 @@
 function [b, st] = paper_osi(u, y, st)
-%PAPER_OSI NCF OSI and adaptive factor exactly as written in Paper 2 Section 3.1.
+%PAPER_OSI NCF OSI and adaptive factor of Paper 2 Section 3.1 (defaults: the first draft).
+%   Current text: c_ref, c_gate, c_paper, up_gain 0.32, d_mode 'c' (see run_paper_benchmark).
 %   st = paper_osi('init', L0fun, prm)   L0fun(f_hz) returns the initial loop C*H0
 %   [b, st] = paper_osi(u_blk, y_blk, st) consumes one update block (Delta t)
 %   and returns b_OSI; st.lambda holds lambda_{n+1}.
