@@ -1,0 +1,795 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section 3.1 edits, step by step</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<style>
+  :root {
+    --bg: #0b0b0c; --panel: #111113; --line: rgba(255,255,255,0.10); --line2: rgba(255,255,255,0.16);
+    --text: #e6e6e9; --muted: #8d8d95; --faint: #5a5a62;
+    --blue: #007CA8; --copper: #AC6420; --green: #39BF5E; --red: #901500;
+    --sans: "IBM Plex Sans", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --mono: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font: 15px/1.6 var(--sans); }
+  .app { display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; height: 100vh; }
+
+  header { display: flex; align-items: center; justify-content: space-between; gap: 24px;
+           padding: 14px 24px; border-bottom: 1px solid var(--line); }
+  header h1 { margin: 0; font-size: 15px; font-weight: 600; letter-spacing: 0.01em; }
+  header h1 span { color: var(--muted); font-weight: 400; }
+  nav.chapters { display: flex; gap: 2px; }
+  nav.chapters button { background: none; border: 1px solid transparent; color: var(--muted); font: 13px var(--sans);
+                        padding: 5px 12px; border-radius: 3px; cursor: pointer; }
+  nav.chapters button:hover { color: var(--text); border-color: var(--line); }
+  nav.chapters button.on { color: var(--text); border-color: var(--line2); background: #161619; }
+
+  .chain { display: flex; flex-wrap: wrap; align-items: center; row-gap: 6px; padding: 10px 24px; border-bottom: 1px solid var(--line); }
+  .chain .node { white-space: nowrap; }
+  .chain .node { font-size: 12.5px; color: var(--faint); padding: 4px 10px; border: 1px solid var(--line);
+                 border-radius: 3px; transition: color .35s, border-color .35s, background .35s; }
+  .chain .node b { font-weight: 600; font-family: "Cambria Math", "Times New Roman", serif; font-size: 14px; font-style: italic; }
+  .chain .node.seen { color: var(--muted); }
+  .chain .node.on { color: var(--text); border-color: var(--copper); background: rgba(172,100,32,0.12); }
+  .chain .arr { color: var(--faint); padding: 0 8px; font-size: 13px; }
+
+  main { display: grid; grid-template-columns: minmax(0, 1fr) 420px; min-height: 0; }
+  .stage { position: relative; min-height: 0; border-right: 1px solid var(--line); }
+  .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .stage canvas.swap { animation: fadein .45s ease-out; }
+  @keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+
+  aside { overflow-y: auto; padding: 26px 28px 30px; }
+  aside .inner.swap { animation: slidein .4s ease-out; }
+  @keyframes slidein { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  aside h2 { margin: 0 0 4px; font-size: 21px; font-weight: 600; line-height: 1.3; }
+  aside .where { margin: 0 0 18px; color: var(--muted); font-size: 13px; }
+  aside h3 { margin: 18px 0 4px; font-size: 13px; font-weight: 600; color: var(--copper); }
+  aside p { margin: 0 0 8px; }
+  .eq { margin: 18px 0 6px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 3px; background: var(--panel);
+        overflow-x: auto; }
+  .eq .katex-display { margin: 4px 0; }
+  .code { margin-top: 16px; padding: 10px 12px; border-left: 2px solid var(--blue); background: var(--panel);
+          font: 12.5px/1.55 var(--mono); color: #b9bcc4; white-space: pre-wrap; }
+  .note { margin-top: 12px; color: var(--muted); font-size: 13.5px; }
+  .next { margin-top: 20px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13.5px; }
+  .next b { color: var(--text); font-weight: 500; }
+
+  footer { display: flex; align-items: center; gap: 14px; padding: 12px 24px; border-top: 1px solid var(--line); }
+  footer button.ctl { background: #151518; color: var(--text); border: 1px solid var(--line2); border-radius: 3px;
+                      font: 13.5px var(--sans); padding: 7px 16px; cursor: pointer; }
+  footer button.ctl:hover { border-color: rgba(255,255,255,0.3); }
+  footer button.ctl:disabled { opacity: .35; cursor: default; }
+  footer button.primary { border-color: var(--copper); }
+  .steps { display: flex; gap: 4px; flex: 1; }
+  .steps button { flex: 1; height: 6px; padding: 0; border: 0; border-radius: 1px; background: #26262b; cursor: pointer; }
+  .steps button.done { background: #4a4a52; }
+  .steps button.on { background: var(--copper); }
+  .count { color: var(--muted); font-size: 13px; min-width: 64px; text-align: right; font-variant-numeric: tabular-nums; }
+  .hint { color: var(--faint); font-size: 12.5px; }
+
+  @media (max-width: 1050px) {
+    main { grid-template-columns: 1fr; grid-template-rows: 56vh auto; }
+    .stage { border-right: 0; border-bottom: 1px solid var(--line); }
+    .app { height: auto; min-height: 100vh; }
+    .hint { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1>Section 3.1 <span>three edits, step by step</span></h1>
+    <nav class="chapters" id="chapters"></nav>
+  </header>
+  <div class="chain" id="chain"></div>
+  <main>
+    <section class="stage" id="stage"><canvas id="cv"></canvas></section>
+    <aside><div class="inner" id="panel"></div></aside>
+  </main>
+  <footer>
+    <button class="ctl" id="back">&larr; Back</button>
+    <button class="ctl" id="replay">Replay</button>
+    <button class="ctl primary" id="next">Next &rarr;</button>
+    <div class="steps" id="steps"></div>
+    <span class="count" id="count"></span>
+    <span class="hint">keys: &larr; &rarr; and R</span>
+  </footer>
+</div>
+
+<script>
+/* ======================================================================
+   Math and data. The loop, the grid and the update rules mirror
+   main/control_and_HS/OSI/sol_osi.m and gpt5_6_4_auth.m. The loop L0 is
+   synthetic (K e^{-jwT} / (jw (1+jw/a))), chosen only for illustration.
+   ====================================================================== */
+const TAU = Math.PI * 2;
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, s) => a + (b - a) * s;
+const eo = x => { x = clamp(x); return 1 - Math.pow(1 - x, 3); };
+const eio = x => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const seg = (t, a, b) => eo((t - a) / (b - a));
+const segio = (t, a, b) => eio((t - a) / (b - a));
+const lin = (t, a, b) => clamp((t - a) / (b - a));
+function rng(seed) { let s = seed >>> 0; return () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s);
+  t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const gauss = r => Math.sqrt(-2 * Math.log(r() + 1e-12)) * Math.cos(TAU * r());
+
+const cx = (re, im = 0) => ({ re, im });
+const cmul = (a, b) => cx(a.re * b.re - a.im * b.im, a.re * b.im + a.im * b.re);
+const cdiv = (a, b) => { const d = b.re * b.re + b.im * b.im; return cx((a.re * b.re + a.im * b.im) / d, (a.im * b.re - a.re * b.im) / d); };
+const cabs = a => Math.hypot(a.re, a.im);
+const carg = a => Math.atan2(a.im, a.re);
+const cs = (a, s) => cx(a.re * s, a.im * s);
+const cexp = a => cs(cx(Math.cos(a.im), Math.sin(a.im)), Math.exp(a.re));
+const clog = a => cx(Math.log(cabs(a)), carg(a));
+const polar = (m, ang) => cx(m * Math.cos(ang), m * Math.sin(ang));
+
+const FREQ = Array.from({ length: 50 }, (_, i) => 2 + 2 * i);          // 0.5 s window -> 2 Hz bins, 2-100 Hz
+function L0f(f) { const w = TAU * f, K = 15, a = 100, T = 0.005;
+  return cdiv(cs(cx(Math.cos(-w * T), Math.sin(-w * T)), K), cx(-w * w / a, w)); }
+const L0 = FREQ.map(L0f);
+const chordal = L => Math.hypot(L.re + 1, L.im) / (Math.sqrt(1 + L.re * L.re + L.im * L.im) * Math.SQRT2);
+function marginOf(s) { let b = 1, k = 0; L0.forEach((L, i) => { const d = chordal(cs(L, s)); if (d < b) { b = d; k = i; } }); return { b, k }; }
+const qmod = (i, g) => (cabs(cx(1 + L0[i].re, L0[i].im)) / cabs(cx(1 + g * L0[i].re, g * L0[i].im))) ** 2;
+const GRID = Array.from({ length: 25 }, (_, i) => Math.pow(10, Math.log10(0.5) + i * Math.log10(12) / 24)); // 0.5 ... 6
+function pickG(i, q) { let b = 1, bl = 1e9; for (const g of GRID) { const l = Math.abs(Math.log(q) - Math.log(qmod(i, g))); if (l < bl) { bl = l; b = g; } } return b; }
+const B_REF = 0.55;
+
+/* scene data ---------------------------------------------------------- */
+const D = {};
+(function build() {
+  // Edit 1: raw output spectra of successive 0.5 s windows (updated every 0.125 s)
+  const base = f => 0.9 / Math.pow(1 + (f / 14) ** 2, 1.1) + 0.004;
+  D.base = FREQ.map(base);
+  D.spec = {};
+  for (let k = 4; k <= 12; k++) {
+    const r = rng(100 + k), glob = Math.exp(0.18 * gauss(r));
+    D.spec[k] = FREQ.map((f, i) => D.base[i] * glob * Math.exp(0.42 * gauss(r)) *
+      (k === 8 ? 1 + 2.4 * Math.exp(-(((f - 30) / 13) ** 2)) : 1));
+  }
+  D.snap = [D.spec[4], D.spec[8], D.spec[12]];
+  D.med = FREQ.map((_, i) => D.snap.map(s => s[i]).sort((a, b) => a - b)[1]);
+  D.mean = FREQ.map((_, i) => (D.snap[0][i] + D.snap[1][i] + D.snap[2][i]) / 3);
+  D.showI = FREQ.reduce((b, _, i) => D.snap[1][i] / D.med[i] > D.snap[1][b] / D.med[b] ? i : b, 0);
+
+  // Edit 2: per-frequency fit of g from the output-power ratio
+  const sig = f => f <= 30 ? 0.04 : Math.min(0.35, 0.04 + (f - 30) * 0.02);
+  const fit = gt => { const r = rng(7); const q = FREQ.map((f, i) => qmod(i, gt) * Math.exp(sig(f) * gauss(r)));
+    return { q, g: q.map((v, i) => pickG(i, v)) }; };
+  D.dam = fit(2.4); D.ini = fit(1);
+  D.upow = FREQ.map(f => f <= 30 ? 1 : Math.max(Math.pow(10, -3.2 * (f - 30) / 20), 2e-4));
+
+  // complex-plane sample at 4 Hz
+  D.priorL = L0f(4);
+  D.hatL = cmul(D.priorL, polar(1.15, 12 * Math.PI / 180));
+  const rc = rng(31); D.cloud = Array.from({ length: 18 }, () => cx(0.12 * gauss(rc), 0.12 * gauss(rc)));
+
+  // real part vs magnitude: noise of size 1 in a random direction
+  const N = 24, rs = rng(5), order = Array.from({ length: N }, (_, k) => k);
+  for (let k = N - 1; k > 0; k--) { const j = Math.floor(rs() * (k + 1)); [order[k], order[j]] = [order[j], order[k]]; }
+  D.rsamp = order.map(k => { const th = TAU * (k + 0.5) / N; return cx(1 + Math.cos(th), Math.sin(th)); });
+
+  // weighted average across frequency (degraded specimen)
+  const rw = rng(4);
+  D.reR = FREQ.map(f => f <= 30 ? 2.4 + 0.1 * gauss(rw) : 1 + 1.0 * gauss(rw));
+  const wid = FREQ.map(f => f <= 30 ? 0.9 : Math.max(0.9 * Math.exp(-(f - 30) / 4), 0.02));
+  D.W = FREQ.map((f, i) => wid[i] ** 2 * cabs(L0[i]) ** 2);
+  const wmax = Math.max(...D.W); D.Wn = D.W.map(w => w / wmax);
+  D.plain = D.reR.reduce((a, b) => a + b, 0) / D.reR.length;
+  D.rho = D.reR.reduce((a, v, i) => a + v * D.W[i], 0) / D.W.reduce((a, b) => a + b, 0);
+
+  // margin: lambda that restores b = b_ref with g~ = 2.4
+  let lo = 0.3, hi = 2.4; for (let it = 0; it < 50; it++) { const m = (lo + hi) / 2; if (marginOf(m).b > B_REF) lo = m; else hi = m; }
+  D.sStar = lo; D.lamStar = lo / 2.4;
+
+  // toy regulator simulation: noisy, lagging margin estimate
+  const sim = mu => { const r = rng(9), dt = 0.125, a = 1 - Math.exp(-dt / 0.5); let lam = 1, best = marginOf(1).b; const buf = [], out = [];
+    for (let n = 0; n <= 160; n++) { const t = n * dt, g = t < 2 ? 1 : 2.4, bt = marginOf(lam * g).b; buf.push(bt);
+      best += a * (buf[Math.max(0, buf.length - 5)] - best); const e = best + 0.03 * gauss(r) - B_REF, kap = 0.625;
+      out.push({ t, lam, bt }); lam = clamp(Math.exp(Math.log(lam) + (e < 0 ? kap * e : mu * kap * e)), 0.2, 1); }
+    return out; };
+  D.simSlow = sim(0.32); D.simEq = sim(1);
+  const stats = s => { const w = s.filter(p => p.t > 6); return { below: w.filter(p => p.bt < B_REF).length / w.length,
+    lam: w.reduce((a, p) => a + p.lam, 0) / w.length }; };
+  D.stSlow = stats(D.simSlow); D.stEq = stats(D.simEq);
+})();
+
+/* ======================================================================
+   Drawing helpers
+   ====================================================================== */
+const C = { text: '#e6e6e9', muted: '#8d8d95', faint: '#5a5a62', grid: 'rgba(255,255,255,0.06)', axis: 'rgba(255,255,255,0.26)',
+  blue: '#007CA8', blueL: '#3ea6cc', copper: '#AC6420', copperL: '#d38a45', green: '#39BF5E', red: '#901500', redL: '#d4523a',
+  prior: '#cfcfd4', panel: '#111113' };
+const SANS = '"IBM Plex Sans","Segoe UI",Roboto,Arial,sans-serif';
+const MATH = '"Cambria Math","Times New Roman",serif';
+let ctx, W = 800, H = 500;
+
+function alpha(a, fn) { if (a <= 0.001) return; ctx.save(); ctx.globalAlpha *= clamp(a); fn(); ctx.restore(); }
+function txt(s, x, y, o = {}) { ctx.save(); ctx.globalAlpha *= (o.a ?? 1); ctx.fillStyle = o.c || C.text;
+  ctx.font = `${o.it ? 'italic ' : ''}${o.w || 400} ${o.s || 13}px ${o.m ? MATH : SANS}`;
+  ctx.textAlign = o.al || 'left'; ctx.textBaseline = o.bl || 'middle'; ctx.fillText(s, x, y); ctx.restore(); }
+function ln(x1, y1, x2, y2, c, w = 1, dash) { ctx.save(); ctx.strokeStyle = c; ctx.lineWidth = w; ctx.lineCap = 'round';
+  if (dash) ctx.setLineDash(dash); ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); ctx.restore(); }
+function poly(pts, c, w = 2, prog = 1, dash) { if (prog <= 0 || pts.length < 2) return; const n = pts.length - 1, end = clamp(prog) * n, k = Math.floor(end);
+  ctx.save(); ctx.strokeStyle = c; ctx.lineWidth = w; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; if (dash) ctx.setLineDash(dash);
+  ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i <= Math.min(k, n); i++) ctx.lineTo(pts[i][0], pts[i][1]);
+  if (k < n) { const f = end - k; ctx.lineTo(lerp(pts[k][0], pts[k + 1][0], f), lerp(pts[k][1], pts[k + 1][1], f)); }
+  ctx.stroke(); ctx.restore(); }
+function dot(x, y, r, c, a = 1) { ctx.save(); ctx.globalAlpha *= a; ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill(); ctx.restore(); }
+function ring(x, y, r, c, w = 1.5, a = 1) { ctx.save(); ctx.globalAlpha *= a; ctx.strokeStyle = c; ctx.lineWidth = w; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.stroke(); ctx.restore(); }
+function arrow(x1, y1, x2, y2, c, w = 1.6, prog = 1, dash) { if (prog <= 0) return; const x = lerp(x1, x2, prog), y = lerp(y1, y2, prog);
+  ln(x1, y1, x, y, c, w, dash); const ang = Math.atan2(y - y1, x - x1), h = 7 + w;
+  ctx.save(); ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - h * Math.cos(ang - 0.38), y - h * Math.sin(ang - 0.38));
+  ctx.lineTo(x - h * Math.cos(ang + 0.38), y - h * Math.sin(ang + 0.38)); ctx.closePath(); ctx.fill(); ctx.restore(); }
+function box(x, y, w, h, o = {}) { ctx.save(); ctx.globalAlpha *= (o.a ?? 1); ctx.beginPath(); ctx.roundRect(x, y, w, h, o.r ?? 3);
+  if (o.f) { ctx.fillStyle = o.f; ctx.fill(); } if (o.s) { ctx.strokeStyle = o.s; ctx.lineWidth = o.lw || 1; if (o.dash) ctx.setLineDash(o.dash); ctx.stroke(); } ctx.restore(); }
+function tag(s, x, y, c, o = {}) { ctx.save(); ctx.font = `${o.w || 500} ${o.s || 12.5}px ${SANS}`; const w = ctx.measureText(s).width + 16, h = (o.s || 12.5) + 11;
+  const bx = o.al === 'right' ? x - w : o.al === 'center' ? x - w / 2 : x; ctx.restore();
+  box(bx, y - h / 2, w, h, { f: '#141417', s: c, a: o.a ?? 1 }); txt(s, bx + 8, y + 0.5, { c: o.tc || C.text, s: o.s || 12.5, w: o.w || 500, a: o.a ?? 1 }); }
+
+function plot(x, y, w, h, xr, yr, o = {}) {
+  const fx = v => o.xlog ? Math.log10(v) : v, fy = v => o.ylog ? Math.log10(v) : v;
+  return { x, y, w, h, xr, yr, X: v => x + (fx(v) - fx(xr[0])) / (fx(xr[1]) - fx(xr[0])) * w,
+    Y: v => y + h - (fy(Math.max(v, o.ylog ? 1e-9 : -1e9)) - fy(yr[0])) / (fy(yr[1]) - fy(yr[0])) * h };
+}
+function axes(p, o = {}) { alpha(o.a ?? 1, () => {
+  (o.yt || []).forEach(v => { ln(p.x, p.Y(v), p.x + p.w, p.Y(v), C.grid); txt(o.yf ? o.yf(v) : String(v), p.x - 8, p.Y(v), { c: C.muted, s: 11, al: 'right' }); });
+  (o.xt || []).forEach(v => { ln(p.X(v), p.y, p.X(v), p.y + p.h, C.grid); txt(o.xf ? o.xf(v) : String(v), p.X(v), p.y + p.h + 13, { c: C.muted, s: 11, al: 'center' }); });
+  ln(p.x, p.y + p.h, p.x + p.w, p.y + p.h, C.axis); ln(p.x, p.y, p.x, p.y + p.h, C.axis);
+  if (o.xl) txt(o.xl, p.x + p.w, p.y + p.h + 30, { c: C.muted, s: 12, al: 'right' });
+  if (o.yl) txt(o.yl, p.x, p.y - 14, { c: C.muted, s: 12 });
+}); }
+function clip(p, fn) { ctx.save(); ctx.beginPath(); ctx.rect(p.x, p.y - 2, p.w + 2, p.h + 4); ctx.clip(); fn(); ctx.restore(); }
+const curve = (p, ys, xs = FREQ) => ys.map((v, i) => [p.X(xs[i]), p.Y(v)]);
+
+/* complex-plane view with equal scaling */
+function plane(x, y, w, h, rr, ir) { const s = Math.min(w / (rr[1] - rr[0]), h / (ir[1] - ir[0]));
+  const ox = x + (w - s * (rr[1] - rr[0])) / 2 - rr[0] * s, oy = y + (h - s * (ir[1] - ir[0])) / 2 + ir[1] * s;
+  return { s, ox, oy, rr, ir, P: z => [ox + z.re * s, oy - z.im * s], X: v => ox + v * s, Y: v => oy - v * s, x0: ox + rr[0] * s, x1: ox + rr[1] * s, y0: oy - ir[1] * s, y1: oy - ir[0] * s }; }
+function planeMix(a, b, k, box) { const s = lerp(a.s, b.s, k), ox = lerp(a.ox, b.ox, k), oy = lerp(a.oy, b.oy, k);
+  return { s, ox, oy, P: z => [ox + z.re * s, oy - z.im * s], X: v => ox + v * s, Y: v => oy - v * s, x0: box[0], x1: box[1], y0: box[2], y1: box[3] }; }
+function planeAxes(v, a = 1, ticks = []) { alpha(a, () => {
+  ln(v.x0, v.Y(0), v.x1, v.Y(0), C.axis); ln(v.X(0), v.y0, v.X(0), v.y1, C.axis);
+  txt('Re', v.x1 - 4, v.Y(0) - 12, { c: C.muted, s: 11, al: 'right' }); txt('Im', v.X(0) + 8, v.y0 + 8, { c: C.muted, s: 11 });
+  ticks.forEach(k => { ln(v.X(k), v.Y(0) - 4, v.X(k), v.Y(0) + 4, C.axis); txt(String(k), v.X(k), v.Y(0) + 15, { c: C.muted, s: 11, al: 'center' }); });
+}); }
+
+/* ======================================================================
+   Scenes
+   ====================================================================== */
+const S = [];
+
+/* 0 ------------------------------------------------------------------ */
+S.push({ chapter: 0, node: -1, dur: 9,
+  title: 'The big picture', where: 'Where the three edits sit',
+  why: 'The estimator watches the experiment and decides how strongly the outer controller may act. It reads only two signals: the reference u going into the outer controller loop and the measured displacement y coming out.',
+  how: ['From u and y it estimates the stability margin b. When b falls below its target, it reduces the adaptive factor λ that scales the controller output. Each edit explains one link of this chain.'],
+  eq: 'L = \\lambda\\, C\\, H',
+  code: 'main/control_and_HS/OSI/sol_osi.m        estimator (margin b)\nmain/control_and_HS/OSI/gpt5_6_4_auth.m  adaptive factor λ',
+  next: 'Edit 1. The estimator needs to know how loud the output was at the start.',
+  draw(t) {
+    const y0 = H * 0.27, xU = W * 0.05, xS = W * 0.19, xC = W * 0.37, xH = W * 0.62, xY = W * 0.95, bw = W * 0.15, hw = W * 0.2, bh = 58;
+    const yF = H * 0.45, xF = W * 0.84, ex0 = W * 0.13, ex1 = W * 0.9, ey0 = H * 0.6, ey1 = H * 0.92, xT1 = W * 0.1, xT2 = W * 0.92;
+    const a1 = seg(t, 0, .6), a2 = seg(t, .4, 1), a3 = seg(t, .8, 1.4), a4 = seg(t, 1.2, 1.9), a5 = seg(t, 2.1, 3), a6 = seg(t, 3.2, 3.9);
+    // forward path
+    alpha(a1, () => { txt('u', xU, y0 - 16, { m: 1, it: 1, s: 18 }); txt('reference', xU, y0 + 18, { c: C.muted, s: 11 }); });
+    arrow(xU + 14, y0, xS - 15, y0, C.text, 1.4, a1);
+    alpha(a1, () => { ring(xS, y0, 14, C.text, 1.4); txt('+', xS - 24, y0 - 12, { c: C.muted, s: 12 }); txt('−', xS + 6, y0 + 24, { c: C.muted, s: 13 }); });
+    arrow(xS + 14, y0, xC - bw / 2, y0, C.text, 1.4, a2);
+    alpha(a2, () => { box(xC - bw / 2, y0 - bh / 2, bw, bh, { f: C.panel, s: C.copper, lw: 1.4 });
+      txt('λ · C(s)', xC, y0 - 7, { m: 1, it: 1, s: 17, al: 'center' }); txt('outer controller', xC, y0 + 15, { c: C.muted, s: 11, al: 'center' }); });
+    arrow(xC + bw / 2, y0, xH - hw / 2, y0, C.text, 1.4, a3);
+    alpha(a3, () => { txt('v', (xC + bw / 2 + xH - hw / 2) / 2, y0 - 13, { m: 1, it: 1, s: 15, al: 'center' });
+      box(xH - hw / 2, y0 - bh / 2, hw, bh, { f: C.panel, s: 'rgba(255,255,255,0.3)' });
+      txt('H(s)', xH, y0 - 7, { m: 1, it: 1, s: 17, al: 'center' }); txt('transfer system + specimen', xH, y0 + 15, { c: C.muted, s: 11, al: 'center' }); });
+    arrow(xH + hw / 2, y0, xY, y0, C.text, 1.4, a4);
+    alpha(a4, () => { txt('y', xY - 4, y0 - 16, { m: 1, it: 1, s: 18, al: 'right' }); txt('measured', xY - 4, y0 + 18, { c: C.muted, s: 11, al: 'right' }); });
+    poly([[xF, y0], [xF, yF], [xS, yF], [xS, y0 + 15]], C.text, 1.4, a4);
+    // estimator
+    alpha(a5, () => { box(ex0, ey0, ex1 - ex0, ey1 - ey0, { f: '#0f0f11', s: 'rgba(255,255,255,0.22)' });
+      txt('stability estimator', ex0 + 12, ey0 + 15, { c: C.muted, s: 12 }); });
+    poly([[xT1, y0], [xT1, (ey0 + ey1) / 2], [ex0, (ey0 + ey1) / 2]], C.blueL, 1.2, a5, [4, 4]);
+    poly([[xT2, y0], [xT2, (ey0 + ey1) / 2], [ex1, (ey0 + ey1) / 2]], C.blueL, 1.2, a5, [4, 4]);
+    alpha(a5, () => { dot(xT1, y0, 3, C.blueL); dot(xT2, y0, 3, C.blueL); });
+    const subs = [['① reference power', 'Edit 1'], ['② check the growth', 'Edit 2'], ['③ adapt λ', 'Edit 3']];
+    const sw = (ex1 - ex0) * 0.26, sy = ey0 + (ey1 - ey0) * 0.36, shh = (ey1 - ey0) * 0.5;
+    const sx = [ex0 + (ex1 - ex0) * 0.05, ex0 + (ex1 - ex0) * 0.37, ex0 + (ex1 - ex0) * 0.69];
+    subs.forEach((s, i) => { const a = seg(t, 4.2 + i * 0.7, 4.9 + i * 0.7); alpha(a, () => {
+      box(sx[i], sy, sw, shh, { f: C.panel, s: i === 2 ? C.copper : 'rgba(255,255,255,0.18)' });
+      txt(s[0], sx[i] + sw / 2, sy + shh * 0.4, { s: 13, w: 500, al: 'center' }); txt(s[1], sx[i] + sw / 2, sy + shh * 0.72, { c: C.muted, s: 11, al: 'center' }); });
+      if (i < 2) arrow(sx[i] + sw + 3, sy + shh / 2, sx[i + 1] - 3, sy + shh / 2, C.muted, 1.2, seg(t, 4.7 + i * 0.7, 5.2 + i * 0.7)); });
+    // lambda back to the controller
+    const lx = sx[2] + sw / 2, ly = ey0 - 18;
+    poly([[lx, sy], [lx, ly], [xC, ly], [xC, y0 + bh / 2 + 9]], C.copperL, 1.8, seg(t, 6.6, 7.6), [6, 4]);
+    alpha(seg(t, 7.4, 7.8), () => { arrow(xC, y0 + bh / 2 + 18, xC, y0 + bh / 2 + 2, C.copperL, 1.8); txt('λ', xC + 10, ly - 12, { m: 1, it: 1, s: 17, c: C.copperL }); });
+    // moving signal pulses
+    if (t > 2) { const path = [[xU + 14, y0], [xS, y0], [xC, y0], [xH, y0], [xF, y0], [xF, yF], [xS, yF], [xS, y0]];
+      const lens = []; let L = 0; for (let i = 1; i < path.length; i++) { const d = Math.hypot(path[i][0] - path[i - 1][0], path[i][1] - path[i - 1][1]); lens.push(d); L += d; }
+      for (let k = 0; k < 6; k++) { let d = ((t * 120 + k * L / 6) % L); for (let i = 0; i < lens.length; i++) { if (d <= lens[i]) {
+        const f = d / lens[i]; dot(lerp(path[i][0], path[i + 1][0], f), lerp(path[i][1], path[i + 1][1], f), 2.6, C.blueL, seg(t, 2, 2.6) * 0.9); break; } d -= lens[i]; } } }
+  } });
+
+/* 1 ------------------------------------------------------------------ */
+const specPlot = (wfrac = 0.9) => plot(70, 40, W * wfrac - 90, H * 0.52, [0, 100], [0.003, 4], { ylog: 1 });
+const specAxes = p => axes(p, { xt: [0, 20, 40, 60, 80, 100], yt: [0.01, 0.1, 1], yf: v => String(v), xl: 'frequency (Hz)', yl: 'output power  p_yy (log scale)' });
+S.push({ chapter: 1, node: 0, dur: 10,
+  title: 'One window jumps around', where: 'Edit 1 · the reference spectrum',
+  why: 'Later the estimator asks one question: is the output louder now than it was at the start? To answer it, it needs a trustworthy picture of the initial output power. However, the spectrum of a single 0.5 s window changes a lot from one window to the next.',
+  how: ['Therefore three windows of the initial state are stored, at 0.5, 1.0 and 1.5 s, while λ = 1. These windows do not overlap, so they are three independent looks at the same specimen.',
+        'Watch the second window: it happens to be loud between about 20 and 40 Hz. A reference frozen from that window alone would make every later comparison wrong.'],
+  eq: 'p_{yy,n}(\\omega) = \\big|Y_n(j\\omega)\\big|^2',
+  code: 'sol_osi.m:181-184\nif state.q_ref_count < 3 && mod(step_count, reference_stride) == 0\n    state.q_ref_samples(:, q_ref_count) = py;   % raw window, every 0.5 s',
+  next: 'Three noisy looks. How do we turn them into one reference?',
+  draw(t) {
+    const p = specPlot(); specAxes(p);
+    const te = 1.5 * lin(t, 0.6, 7.6), k = Math.floor(te / 0.125 + 1e-9);
+    const snapCol = [C.blueL, C.redL, C.prior], caps = [4, 8, 12];
+    clip(p, () => {
+      poly(curve(p, D.base), 'rgba(255,255,255,0.35)', 1.2, 1, [3, 5]);
+      caps.forEach((kc, j) => { if (k >= kc) { const tc = 0.6 + 7 * kc * 0.125 / 1.5, fl = 1 - lin(t, tc, tc + 0.7);
+        poly(curve(p, D.snap[j]), snapCol[j], 1.4 + 2 * fl, 1); } });
+      if (k >= 4 && te < 1.5) poly(curve(p, D.spec[Math.min(k, 12)]), C.text, 1.6, 1);
+    });
+    ln(p.X(30), p.y - 14, p.X(30) + 18, p.y - 14, 'rgba(255,255,255,0.5)', 1.2, [3, 4]); txt('long-run level', p.X(30) + 24, p.y - 14, { c: C.muted, s: 11.5 });
+    caps.forEach((kc, j) => { if (k >= kc) { const x = p.X(30) + 120 + j * 112; ln(x, p.y - 14, x + 18, p.y - 14, snapCol[j], 2);
+      txt(['window 1', 'window 2', 'window 3'][j], x + 24, p.y - 14, { c: snapCol[j], s: 11.5, a: seg(te, kc * 0.125, kc * 0.125 + 0.15) }); } });
+    // timeline
+    const ty = H * 0.8, tx0 = 70, tx1 = W * 0.9 - 20, TX = v => lerp(tx0, tx1, v / 1.5);
+    ln(tx0, ty, tx1, ty, C.axis); [0, 0.5, 1, 1.5].forEach(v => { ln(TX(v), ty - 4, TX(v), ty + 4, C.axis); txt(v.toFixed(1) + ' s', TX(v), ty + 18, { c: C.muted, s: 11, al: 'center' }); });
+    for (let v = 0; v <= 1.5001; v += 0.125) ln(TX(v), ty - 2, TX(v), ty + 2, C.faint);
+    txt('experiment time (λ = 1). A new spectrum every 0.125 s, each from the last 0.5 s', tx0, ty - 44, { c: C.muted, s: 12 });
+    caps.forEach((kc, j) => { if (k >= kc) box(TX(kc * 0.125 - 0.5), ty - 28, TX(0.5) - TX(0), 16, { s: snapCol[j], lw: 1.5, f: 'rgba(255,255,255,0.03)' }); });
+    if (te > 0) box(TX(Math.max(0, te - 0.5)), ty - 26, TX(te) - TX(Math.max(0, te - 0.5)), 12, { f: 'rgba(0,124,168,0.35)' });
+    ln(TX(te), ty - 34, TX(te), ty + 6, C.copperL, 1.5);
+    if (te < 0.5) txt('filling the first 0.5 s window', p.X(50), p.Y(0.1), { c: C.muted, s: 13, al: 'center' });
+    alpha(seg(t, 8, 8.6), () => { const xi = 14; tag('a reference taken from this window alone would sit about 3× too high here', p.X(36), p.Y(D.snap[1][xi]) - 28, C.redL, { s: 12 }); });
+  } });
+
+/* 2 ------------------------------------------------------------------ */
+S.push({ chapter: 1, node: 0, dur: 9,
+  title: 'Keep the middle value', where: 'Edit 1 · the reference spectrum',
+  why: 'One of the three windows can be unusually loud or quiet. An average would be pulled toward it.',
+  how: ['At each frequency, the three values are sorted and the middle one is kept. This is the median.',
+        'Example: 1.0, 1.1 and 3.0 give a median of 1.1, while the mean is 1.7. One odd window cannot move the reference.'],
+  eq: 'p_{yy,0}(\\omega)=\\operatorname{med}\\big\\{p_{yy,n_1}(\\omega),\\,p_{yy,n_2}(\\omega),\\,p_{yy,n_3}(\\omega)\\big\\}',
+  code: 'sol_osi.m:185\nstate.q_ref = median(state.q_ref_samples, 2);   % per frequency bin',
+  next: 'What is this reference used for? It lets the estimator infer an amplification ĝ.',
+  draw(t) {
+    const p = specPlot(0.72); specAxes(p);
+    const snapCol = [C.blueL, C.redL, C.prior];
+    const idx = Math.min(49, Math.floor(lin(t, 1.2, 6.2) * 50)), sweeping = t >= 1.2;
+    clip(p, () => {
+      D.snap.forEach((s, j) => poly(curve(p, s), snapCol[j], 1.2, 1));
+      if (sweeping) { const n = idx + 1;
+        poly(curve(p, D.mean).slice(0, n), C.muted, 1.8, 1, [5, 4]);
+        poly(curve(p, D.med).slice(0, n), C.copperL, 3, 1); }
+    });
+    if (sweeping) { const iS = t < 6.3 ? idx : D.showI; ln(p.X(FREQ[iS]), p.y, p.X(FREQ[iS]), p.y + p.h, C.copperL, 1, [2, 3]); }
+    // side panel: the three values at the scanner frequency, relative to the lowest
+    const px = W * 0.76, pw = Math.min(W * 0.2, 190), i = sweeping && t < 6.3 ? idx : D.showI;
+    alpha(seg(t, 0.4, 1), () => {
+      txt(`at ${FREQ[i]} Hz, sorted`, px, p.y - 14, { c: C.muted, s: 12 });
+      const vals = D.snap.map((s, j) => ({ v: s[i], j })).sort((a, b) => a.v - b.v), top = Math.max(3.2, vals[2].v / vals[0].v * 1.1);
+      const by = p.y + p.h, bh = p.h * 0.85, bw = pw / 5;
+      ln(px, by, px + pw, by, C.axis);
+      vals.forEach((o, r) => { const rel = o.v / vals[0].v, x = px + bw * (0.6 + r * 1.5), h = bh * rel / top;
+        box(x, by - h, bw, h, { f: snapCol[o.j], a: r === 1 ? 1 : 0.55, r: 1 });
+        if (r === 1) box(x - 3, by - h - 3, bw + 6, h + 6, { s: C.copperL, lw: 2 });
+        txt(rel.toFixed(1), x + bw / 2, by - h - 14, { c: r === 1 ? C.copperL : C.text, s: 12.5, w: r === 1 ? 600 : 400, al: 'center' });
+        txt(['low', 'middle', 'high'][r], x + bw / 2, by + 13, { c: r === 1 ? C.copperL : C.muted, s: 11.5, al: 'center' }); });
+      txt('middle → kept', px, by + 34, { c: C.copperL, s: 12.5, w: 500 });
+    });
+    // legend
+    alpha(seg(t, 2, 2.6), () => { ln(p.x + 10, p.y + p.h + 48, p.x + 34, p.y + p.h + 48, C.copperL, 3); txt('median (kept as reference)', p.x + 42, p.y + p.h + 48, { s: 12 });
+      ln(p.x + 250, p.y + p.h + 48, p.x + 274, p.y + p.h + 48, C.muted, 1.8, [5, 4]); txt('mean (pulled up by the loud window)', p.x + 282, p.y + p.h + 48, { s: 12, c: C.muted }); });
+    alpha(seg(t, 6.6, 7.2), () => {
+      const bx = p.x + 10, by = H * 0.86; box(bx, by - 18, Math.min(520, W * 0.66), 36, { f: C.panel, s: 'rgba(255,255,255,0.14)' });
+      txt('example at one frequency:   1.0,  1.1,  3.0', bx + 12, by, { s: 13 });
+      txt('→  median 1.1   (mean 1.7)', bx + 300, by, { s: 13, c: C.copperL, w: 500 });
+    });
+  } });
+
+/* 3 ------------------------------------------------------------------ */
+const qPlot = (y, h, wfrac = 0.92) => plot(70, y, W * wfrac - 90, h, [1.8, 110], [0.03, 6], { xlog: 1, ylog: 1 });
+const gPlot = (y, h, wfrac = 0.92) => plot(70, y, W * wfrac - 90, h, [1.8, 110], [0.42, 8], { xlog: 1, ylog: 1 });
+const XT = [2, 5, 10, 20, 50, 100];
+const FAM = [0.5, 0.7, 1, 1.5, 2.4, 4, 6];
+function family(p, a, hi) { FAM.forEach(g => { const c = g === hi ? C.copperL : g === 1 ? 'rgba(255,255,255,0.55)' : 'rgba(255,255,255,0.16)';
+  alpha(a, () => clip(p, () => poly(curve(p, FREQ.map((_, i) => qmod(i, g))), c, g === 1 ? 1.6 : 1.2, 1, g === 1 ? [5, 4] : null))); }); }
+S.push({ chapter: 1, node: 1, dur: 11,
+  title: 'What the reference is for: ĝ', where: 'Edit 1 → Edit 2 · output-power branch',
+  why: 'With the reference in hand, the present output power can be divided by it. A ratio of one everywhere means nothing changed.',
+  how: ['If the loop had grown by a factor g, a model predicts how this ratio should look across frequency. Each grey curve is that prediction for one value of g.',
+        'At each frequency, the estimator keeps the g whose curve passes closest to the measured ratio. That choice is ĝ(ω), the amplification inferred from output power. Here the specimen is degraded, and ĝ ≈ 2.4 wherever the test excites the loop.'],
+  eq: 'q(\\omega;g)=\\left|\\frac{1+L_0(j\\omega)}{1+\\lambda\\, g\\, L_0(j\\omega)}\\right|^2,\\qquad \\hat g_n(\\omega)=\\text{best-matching } g',
+  code: 'sol_osi.m:219-243\nqobs = state.Syy ./ state.q_ref;                 % present / reference\nqmod = abs((1+L0)./(1+a_now*rho_grid(k)*L0)).^2;\nrho_best = rho_values(kbest);                    % = ĝ(ω), grid 0.5 ... 6',
+  note: 'The code also normalizes both ratios by their median level before matching. That detail does not change the picture.',
+  next: 'Look at the right half of the lower plot. Why does ĝ jump between 0.5 and 6 there?',
+  draw(t) {
+    const p = qPlot(36, H * 0.4), p2 = gPlot(H * 0.56, H * 0.3);
+    axes(p, { xt: [], yt: [0.1, 0.3, 1, 3], yl: 'output power ÷ reference' });
+    axes(p2, { xt: XT, yt: [0.5, 1, 2, 4], xl: 'frequency (Hz, log scale)', yl: 'ĝ(ω), the g that matches best', a: seg(t, 2.6, 3.2) });
+    const idx = Math.min(49, Math.floor(lin(t, 3.2, 8) * 50)), scanning = t > 3.2 && t < 8.2;
+    family(p, seg(t, 0, 1.4), null);
+    if (t > 3.2) { const gh = scanning ? D.dam.g[idx] : 2.4; clip(p, () => poly(curve(p, FREQ.map((_, i) => qmod(i, gh))), C.copperL, 2, 1)); }
+    alpha(seg(t, 0.6, 1.4), () => { [[1, 'g = 1  no change', -8], [0.5, 'g = 0.5', -8], [2.4, 'g = 2.4', 0], [6, 'g = 6', 0]].forEach(([g, l, dy]) =>
+      txt(l, p.X(2) + 8, p.Y(qmod(0, g)) + dy, { c: g === 2.4 ? C.copperL : C.muted, s: 11 })); });
+    D.dam.q.forEach((q, i) => dot(p.X(FREQ[i]), p.Y(q), 3, C.blueL, seg(t, 1.6 + i * 0.02, 2.0 + i * 0.02)));
+    alpha(seg(t, 1.8, 2.4), () => txt('measured ratio', p.X(4), p.Y(4), { c: C.blueL, s: 12 }));
+    if (scanning) { ln(p.X(FREQ[idx]), p.y, p.X(FREQ[idx]), p2.y + p2.h, C.copperL, 1, [2, 3]); ring(p.X(FREQ[idx]), p.Y(D.dam.q[idx]), 7, C.copperL, 1.5); }
+    D.dam.g.forEach((g, i) => { if (t > 3.2 && i <= idx) { const weak = FREQ[i] > 32; dot(p2.X(FREQ[i]), p2.Y(g), 3.4, weak && t > 8.2 ? C.muted : C.blueL); } });
+    alpha(seg(t, 8.4, 9), () => {
+      ln(p2.X(2), p2.Y(2.4), p2.X(30), p2.Y(2.4), C.green, 1.4, [4, 3]);
+      tag('clear signature: ĝ ≈ 2.4', p2.X(2.2), p2.Y(5.2), C.green, { s: 12 });
+      tag('?  all curves bunch near 1 here', p.X(105), p.Y(3.2), C.muted, { s: 12, al: 'right' });
+      box(p.X(32), p.y, p.X(100) - p.X(32), p.h, { f: 'rgba(255,255,255,0.025)' });
+    });
+  } });
+
+/* 4 ------------------------------------------------------------------ */
+S.push({ chapter: 2, node: 1, dur: 10,
+  title: 'One rise in power, two explanations', where: 'Edit 2 · why a check is needed',
+  why: 'Now the specimen is unchanged. Where the test excites the loop strongly, the measured ratio sits on the g = 1 curve and ĝ ≈ 1, as it should.',
+  how: ['Where the excitation is weak, all the model curves lie close to one. A little sensor noise is then enough to select a large ĝ, here up to 6, although nothing has changed.',
+        'So a large ĝ can mean that the loop really grew, or only that noise moved the ratio. Output power alone cannot tell these apart. An independent check is needed, and it can only come from the frequencies that are excited.'],
+  eq: '\\hat g_n(\\omega) > 1 \\quad\\Rightarrow\\quad \\text{loop grew?}\\quad\\text{or noise?}',
+  code: 'sol_osi.m:241-243   rho_best per bin (power branch)\nsol_osi.m:204       confidence = activity*gamma2.*leverage   (excited or not)',
+  next: 'The check: compare the measured loop L̂ with the expected loop, one frequency at a time.',
+  draw(t) {
+    const wf = 0.7, pu = plot(70, 34, W * wf - 90, H * 0.17, [1.8, 110], [1e-4, 2], { xlog: 1, ylog: 1 });
+    const p = qPlot(H * 0.31, H * 0.26, wf), p2 = gPlot(H * 0.66, H * 0.22, wf);
+    axes(pu, { xt: [], yt: [1e-3, 1], yf: v => v === 1 ? '1' : '10⁻³', yl: 'input power |U|²' });
+    alpha(1, () => { const pts = curve(pu, D.upow); ctx.save(); ctx.beginPath(); ctx.moveTo(pu.X(2), pu.y + pu.h); pts.forEach(q => ctx.lineTo(q[0], q[1]));
+      ctx.lineTo(pu.X(100), pu.y + pu.h); ctx.closePath(); ctx.globalAlpha = 0.35 * seg(t, 0, 1); ctx.fillStyle = C.blue; ctx.fill(); ctx.restore();
+      poly(pts, C.blueL, 1.6, seg(t, 0, 1.2)); });
+    alpha(seg(t, 0.8, 1.3), () => { txt('excited', pu.X(8), pu.Y(0.12), { c: C.text, s: 12, al: 'center' }); txt('weak', pu.X(62), pu.Y(0.12), { c: C.muted, s: 12, al: 'center' }); });
+    axes(p, { xt: [], yt: [0.1, 1], yl: 'output power ÷ reference', a: seg(t, 1.2, 1.8) });
+    family(p, seg(t, 1.2, 2.2) * 0.9, null);
+    D.ini.q.forEach((q, i) => dot(p.X(FREQ[i]), p.Y(q), 3, C.blueL, seg(t, 2 + i * 0.015, 2.4 + i * 0.015)));
+    axes(p2, { xt: XT, yt: [0.5, 1, 2, 6], xl: 'frequency (Hz, log scale)', yl: 'ĝ(ω)', a: seg(t, 2.8, 3.3) });
+    const idx = Math.min(49, Math.floor(lin(t, 3.2, 6.2) * 50));
+    if (t > 3.2 && t < 6.4) ln(p.X(FREQ[idx]), p.y, p.X(FREQ[idx]), p2.y + p2.h, C.copperL, 1, [2, 3]);
+    D.ini.g.forEach((g, i) => { if (t > 3.2 && i <= idx) { const falseHigh = g > 1.75; dot(p2.X(FREQ[i]), p2.Y(g), falseHigh ? 4 : 3.2, falseHigh ? C.redL : (FREQ[i] > 32 ? C.muted : C.blueL));
+      if (falseHigh && t > 6.4) ring(p2.X(FREQ[i]), p2.Y(g), 8, C.redL, 1.2, seg(t, 6.4, 7)); } });
+    alpha(seg(t, 6.4, 7), () => txt('false amplification', p2.X(60), p2.Y(6) - 16, { c: C.redL, s: 12, w: 500, al: 'center' }));
+    // two explanations
+    const hx = W * 0.73, hw = W * 0.24, hy = Math.max(40, H * 0.5 - 110);
+    alpha(seg(t, 7, 7.6), () => { txt('ĝ is large here. Why?', hx, hy, { s: 14, w: 600 }); });
+    alpha(seg(t, 7.5, 8.1), () => { box(hx, hy + 22, hw, 50, { f: C.panel, s: C.green }); txt('the loop really grew', hx + 12, hy + 40, { s: 13 }); txt('→ λ should drop', hx + 12, hy + 58, { c: C.muted, s: 12 }); });
+    alpha(seg(t, 8, 8.6), () => { box(hx, hy + 84, hw, 50, { f: C.panel, s: C.redL }); txt('noise moved the ratio', hx + 12, hy + 102, { s: 13 }); txt('→ λ must not drop', hx + 12, hy + 120, { c: C.muted, s: 12 }); });
+    alpha(seg(t, 8.8, 9.4), () => { txt('output power alone', hx, hy + 160, { c: C.muted, s: 13 }); txt('cannot tell them apart', hx, hy + 179, { c: C.muted, s: 13 }); });
+  } });
+
+/* 5 ------------------------------------------------------------------ */
+S.push({ chapter: 2, node: 2, dur: 13,
+  title: 'Measured loop ÷ expected loop', where: 'Edit 2 · the comparison at one frequency',
+  why: 'At the excited frequencies the loop is measured directly from u and y. Call it L̂. If the specimen is unchanged, L̂ should equal the loop we expect, λL₀ (the initial loop L₀ scaled by the present λ).',
+  how: ['Both are complex numbers: an arrow with a length (gain) and a direction (phase). Dividing L̂ by λL₀ turns the expected arrow into the number 1 on the real axis. The result r says how many times larger the measured loop is.',
+        'An unchanged specimen gives points near 1. A degraded specimen gives points near 2.4, the growth observed in Section 2.4.'],
+  eq: 'r_n(\\omega)=\\frac{\\hat L_n(j\\omega)}{\\lambda_n L_0(j\\omega)}',
+  code: 'sol_osi.m:205-210   That = Syu./Suu;  Lhat = Tuse./(1-Tuse)   (L̂ from u and y)\nsol_osi.m:245       Lmodel = a_now*cfg.L0;                   (λL₀)',
+  note: 'The code first blends T̂ with the expected T where the identification is weak, then converts T to L. Where the test is excited, L̂ is the measured loop.',
+  next: 'Noise scatters r in every direction. Which single number summarizes it fairly: the real part or the length?',
+  draw(t) {
+    const vB = plane(40, 30, W - 80, H - 90, [-1.0, 3.1], [-1.45, 1.25]), vA = plane(40, 30, W - 80, H - 90, [-0.9, 0.9], [-0.85, 0.35]);
+    const sB = segio(t, 3, 5.5), v = planeMix(vA, vB, sB, [40, W - 40, 30, H - 50]);
+    planeAxes(v, 1, t > 5.5 ? [1, 2, 3] : []);
+    const m = cexp(cs(clog(cdiv(cx(1), D.priorL)), sB)), T = z => v.P(cmul(z, m));
+    // rotating old frame
+    if (t > 2.8 && t < 6) alpha(1 - lin(t, 5.4, 6), () => { [cx(1.4, 0), cx(0, 1.4)].forEach(d => { const a = T(cs(d, -1)), b = T(d); ln(a[0], a[1], b[0], b[1], 'rgba(255,255,255,0.12)', 1, [3, 4]); }); });
+    const o = T(cx(0)), pr = T(D.priorL), hl = T(D.hatL), aArr = seg(t, 0.3, 1.2), aHat = seg(t, 1.2, 2.1) * (1 - lin(t, 6, 6.8));
+    arrow(o[0], o[1], pr[0], pr[1], C.prior, 2, aArr, [6, 4]);
+    arrow(o[0], o[1], hl[0], hl[1], C.blueL, 2.2, aHat);
+    alpha(aArr * (1 - lin(t, 2.9, 3.3)), () => txt('λL₀  expected', pr[0] - 10, pr[1] + 14, { c: C.prior, s: 13, al: 'right' }));
+    alpha(aHat * (1 - lin(t, 2.9, 3.3)), () => txt('L̂  measured', hl[0] + 10, hl[1] + 4, { c: C.blueL, s: 13 }));
+    alpha(seg(t, 2.8, 3.3) * (1 - lin(t, 5.6, 6.2)), () => tag('divide everything by λL₀', v.X(1.2), v.Y(1.05), C.copperL, { s: 13 }));
+    alpha(seg(t, 5.5, 6), () => { txt('λL₀ ÷ λL₀ = 1', pr[0] + 4, pr[1] + 30, { c: C.prior, s: 12, al: 'center' }); });
+    alpha(seg(t, 5.5, 6) * (1 - lin(t, 6, 6.8)), () => txt('r = L̂ ÷ λL₀', hl[0] + 10, hl[1] - 12, { c: C.blueL, s: 13 }));
+    // clouds
+    const mv = segio(t, 9.6, 11.4), ctr = lerp(1, 2.4, mv);
+    if (mv > 0) D.cloud.forEach(d => { const q = v.P(cx(1 + d.re, d.im)); dot(q[0], q[1], 3.5, C.blueL, 0.3 * mv); });
+    D.cloud.forEach((d, k) => { const a = seg(t, 6.2 + k * 0.12, 6.6 + k * 0.12); const z = cx(ctr + d.re * lerp(1, 1.35, mv), d.im * lerp(1, 1.35, mv));
+      const q = v.P(z); dot(q[0], q[1], 4, mv > 0.5 ? C.redL : C.blueL, a * 0.9); });
+    alpha(seg(t, 8.3, 8.9) * (1 - lin(t, 9.4, 9.8)), () => tag('unchanged specimen:  r ≈ 1', v.X(0.3), v.Y(0.75), C.blueL, { s: 13 }));
+    alpha(seg(t, 11.4, 12), () => { tag('degraded specimen:  r ≈ 2.4', v.X(1.6), v.Y(0.75), C.redL, { s: 13 });
+      txt('the loop grew 2.4 times (Section 2.4)', v.X(1.6), v.Y(0.75) + 28, { c: C.muted, s: 12 }); });
+  } });
+
+/* 6 ------------------------------------------------------------------ */
+S.push({ chapter: 2, node: 2, dur: 19,
+  title: 'Why the real part, not the length', where: 'Edit 2 · your question',
+  why: 'Noise pushes each r in a random direction. We need a summary that stays at 1 when nothing changed. Here every point is 1 plus noise of size 1 pointing in a random direction.',
+  how: ['The real part is the shadow of r on the real axis (blue). Noise to the left and noise to the right cancel, so the average shadow stays at 1.',
+        'The length |r| swings r onto the axis like a compass (red). A point off the axis always lands further out than its shadow. Some points still land inside 1, but on average the length creeps up to 4/π ≈ 1.27. That would falsely approve half of the amplification.',
+        'The price comes at the end. If degradation also turns the loop by 30°, Re r reads 2.08 instead of 2.4. That is still above 1.5, so the decision does not change.'],
+  eq: '\\operatorname{Re}\\{r\\} \\;\\text{(shadow)}\\qquad\\text{vs.}\\qquad |r|=\\sqrt{\\operatorname{Re}^2+\\operatorname{Im}^2}\\;\\text{(length)}',
+  code: 'sol_osi.m:246\nrho_drive = real(sum(weights.*conj(Lmodel).*Lhat)) / sum(weights.*abs(Lmodel).^2);\n%          ^^^^ real part, not abs',
+  note: 'The 4/π value holds for noise of fixed size 1 with a uniformly random direction. Larger noise makes the length bias larger.',
+  next: 'Each frequency gives its own Re r. How are they combined into one number ρ?',
+  draw(t) {
+    const v = plane(70, 24, W - 150, H * 0.58, [-0.3, 2.85], [-1.4, 1.4]);
+    const rail1 = H * 0.74, rail2 = H * 0.86, fade2 = 1 - lin(t, 13, 13.6);
+    planeAxes(v, 1, [1, 2]);
+    alpha(seg(t, 0.2, 1) * fade2, () => { ring(v.X(1), v.Y(0), v.s, 'rgba(255,255,255,0.14)', 1); dot(v.X(1), v.Y(0), 3, C.prior);
+      txt('1 + noise of size 1,', v.X(2) + 14, v.Y(0.75), { c: C.muted, s: 12 }); txt('in any direction', v.X(2) + 14, v.Y(0.75) + 16, { c: C.muted, s: 12 }); });
+    // rails
+    [[rail1, 'average shadow  Re r', C.blueL], [rail2, 'average length  |r|', C.redL]].forEach(([y, lab, c]) => alpha(seg(t, 0.6, 1.2) * fade2, () => {
+      ln(v.X(-0.3), y, v.X(2.85), y, C.axis); [0, 1, 2].forEach(k => { ln(v.X(k), y - 4, v.X(k), y + 4, C.axis); txt(String(k), v.X(k), y + 15, { c: C.muted, s: 11, al: 'center' }); });
+      txt(lab, v.X(-0.3), y - 14, { c, s: 12 }); }));
+    let sRe = 0, sAb = 0, n = 0;
+    D.rsamp.forEach((z, k) => { const tk = 1.5 + 0.42 * k; if (t < tk) return; const a = seg(t, tk, tk + 0.2) * fade2, pr = seg(t, tk + 0.1, tk + 0.45);
+      const latest = t < tk + 0.9 ? 1 : 0.07, q = v.P(z), m = cabs(z), th = Math.atan2(z.im, z.re);
+      dot(q[0], q[1], 3.6, C.text, a * (latest > 0.5 ? 1 : 0.55));
+      alpha(a * latest, () => { ln(q[0], q[1], q[0], lerp(q[1], rail1, pr), C.blueL, 1.2, [2, 3]);
+        ctx.save(); ctx.strokeStyle = C.redL; ctx.lineWidth = 1.2; ctx.setLineDash([2, 3]); ctx.beginPath(); ctx.arc(v.X(0), v.Y(0), m * v.s, -th, -th + th * pr, th < 0); ctx.stroke(); ctx.restore();
+        if (pr > 0.99) ln(v.X(m), v.Y(0), v.X(m), rail2, C.redL, 1, [2, 3]); });
+      alpha(fade2, () => { ln(v.X(z.re), rail1 - 5, v.X(z.re), rail1 + 5, C.blueL, 1.4, null); if (pr > 0.99) ln(v.X(m), rail2 - 5, v.X(m), rail2 + 5, C.redL, 1.4); });
+      if (pr > 0.99) { sRe += z.re; sAb += m; n++; } });
+    if (n) alpha(fade2, () => { const mr = sRe / n, ma = sAb / n;
+      [[rail1, mr, C.blueL], [rail2, ma, C.redL]].forEach(([y, val, c]) => { ctx.save(); ctx.fillStyle = c; ctx.beginPath(); const x = v.X(val);
+        ctx.moveTo(x, y - 11); ctx.lineTo(x + 7, y - 4); ctx.lineTo(x - 7, y - 4); ctx.closePath(); ctx.fill(); ctx.restore();
+        txt(val.toFixed(2), v.X(2.85) + 8, y, { c, s: 14, w: 600 }); });
+      if (n === D.rsamp.length) alpha(seg(t, 12, 12.5), () => {
+        txt('→ c = 0, correct', v.X(2.85) + 54, rail1, { c: C.blueL, s: 12.5 });
+        txt('→ c = 0.54, false approval', v.X(2.85) + 54, rail2, { c: C.redL, s: 12.5 }); }); });
+    // phase-shift example
+    const a2 = seg(t, 13.8, 14.4); if (a2 > 0) { const z = polar(2.4, Math.PI / 6), q = v.P(z), pr = seg(t, 14.8, 16), th = Math.PI / 6;
+      alpha(a2, () => { ln(v.X(1.5), v.y0 + 10, v.X(1.5), v.Y(0), C.green, 1.2, [4, 3]); txt('full acceptance from 1.5', v.X(1.5) - 6, v.Y(0) - 12, { c: C.green, s: 12, al: 'right' });
+        arrow(v.X(0), v.Y(0), q[0], q[1], C.redL, 2); const mid = v.P(polar(1.1, th)); txt('degraded and turned 30°:  r = 2.4∠30°', mid[0] - 8, mid[1] - 16, { c: C.text, s: 13, al: 'right' }); });
+      alpha(pr, () => { ln(q[0], q[1], q[0], v.Y(0), C.blueL, 1.4, [3, 3]);
+        ctx.save(); ctx.strokeStyle = C.redL; ctx.lineWidth = 1.4; ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.arc(v.X(0), v.Y(0), 2.4 * v.s, -th, -th + th * pr, false); ctx.stroke(); ctx.restore(); });
+      alpha(seg(t, 16, 16.6), () => { dot(q[0], v.Y(0), 4, C.blueL); dot(v.X(2.4), v.Y(0), 4, C.redL);
+        txt('Re r = 2.08', q[0], v.Y(0) + 34, { c: C.blueL, s: 13, w: 600, al: 'center' }); txt('|r| = 2.40', v.X(2.4) + 8, v.Y(0) + 52, { c: C.redL, s: 13, w: 600, al: 'center' });
+        tag('reads low, but still above 1.5  →  c = 1, same decision', v.X(-0.25), rail1, C.green, { s: 12.5 }); }); }
+  } });
+
+/* 7 ------------------------------------------------------------------ */
+S.push({ chapter: 2, node: 2, dur: 10,
+  title: 'Combine the frequencies, trust the clear ones', where: 'Edit 2 · from r(ω) to one number ρ',
+  why: 'Each frequency gives its own Re r. Some are measured cleanly. Others, where the excitation is weak, are mostly noise.',
+  how: ['So the estimator takes a weighted average. The weight W is large where the identification is trusted (strong input, high coherence, through w_id) and where the expected loop is large. Weakly excited frequencies get almost no weight, so their wild values do not matter.',
+        'The plain average would read ' + D.plain.toFixed(2) + ', diluted by noise and below the 1.5 needed for full acceptance. The weighted average gives ρ ≈ ' + D.rho.toFixed(2) + '.'],
+  eq: '\\rho_n=\\frac{\\sum_{\\omega} W_n(\\omega)\\,\\operatorname{Re}\\{r_n(\\omega)\\}}{\\sum_{\\omega} W_n(\\omega)},\\qquad W_n(\\omega)=w_{\\mathrm{id},n}^{2}(\\omega)\\,\\big|\\lambda_nL_0(j\\omega)\\big|^{2}',
+  code: 'sol_osi.m:204       confidence = activity*gamma2.*leverage;   (w_id)\nsol_osi.m:244-247   weights = confidence.^2;\n                    rho_drive = real(sum(weights.*conj(Lmodel).*Lhat)) / sum(weights.*abs(Lmodel).^2);',
+  note: 'This is the same number as the code: conj(λL₀)·L̂ = |λL₀|²·r, so the |λL₀|² factor moves into the weight. Because |λL₀|² falls with frequency, the low excited frequencies carry most of the weight.',
+  next: 'ρ says whether the loop really grew. Next, ρ decides how much of ĝ to believe.',
+  draw(t) {
+    const wf = 0.8, p = plot(70, 34, W * wf - 90, H * 0.5, [1.8, 110], [-1.5, 4.6], { xlog: 1 }), ps = plot(70, H * 0.66, W * wf - 90, H * 0.16, [1.8, 110], [0, 1], { xlog: 1 });
+    axes(p, { xt: [], yt: [-1, 0, 1, 2, 3, 4], yl: 'Re r(ω) at each frequency (degraded specimen)' });
+    axes(ps, { xt: XT, yt: [0, 1], xl: 'frequency (Hz, log scale)', yl: 'weight W (normalized)', a: seg(t, 2, 2.6) });
+    ln(p.x, p.Y(1), p.x + p.w, p.Y(1), 'rgba(255,255,255,0.35)', 1, [4, 4]); txt('1 = no change', p.x + 6, p.Y(1) + 10, { c: C.muted, s: 11 });
+    const bw = 6, fadeW = seg(t, 3.6, 4.8);
+    D.reR.forEach((r, i) => { const g = seg(t, 0.2 + i * 0.03, 0.8 + i * 0.03), x = p.X(FREQ[i]);
+      const a = lerp(0.9, 0.1 + 0.9 * Math.pow(D.Wn[i], 0.3), fadeW), y0 = p.Y(0), y1 = p.Y(r * g);
+      box(x - bw / 2, Math.min(y0, y1), bw, Math.abs(y1 - y0), { f: FREQ[i] <= 30 ? C.blueL : C.muted, a, r: 1 });
+      const wg = seg(t, 2.2 + i * 0.02, 2.8 + i * 0.02); box(x - bw / 2, ps.Y(D.Wn[i] * wg), bw, ps.Y(0) - ps.Y(D.Wn[i] * wg), { f: C.copper, r: 1 }); });
+    const sp = seg(t, 5, 6), sr = seg(t, 6.6, 7.6);
+    alpha(sp, () => { ln(p.x, p.Y(D.plain), p.x + p.w * sp, p.Y(D.plain), C.muted, 1.8, [6, 4]); });
+    alpha(sr, () => { ln(p.x, p.Y(D.rho), p.x + p.w * sr, p.Y(D.rho), C.green, 2.4); });
+    const rx = W * wf + 4;
+    alpha(sp, () => { txt('plain average', rx, p.Y(D.plain) + 12, { c: C.muted, s: 12 }); txt(D.plain.toFixed(2), rx, p.Y(D.plain) + 30, { c: C.muted, s: 15, w: 600 }); });
+    alpha(sr, () => { txt('weighted  ρ', rx, p.Y(D.rho) - 28, { c: C.green, s: 12 }); txt(D.rho.toFixed(2), rx, p.Y(D.rho) - 10, { c: C.green, s: 15, w: 600 }); });
+    alpha(seg(t, 4.6, 5.2), () => tag('weak excitation: almost no weight', p.X(105), p.Y(4.2), C.muted, { s: 12, al: 'right' }));
+    alpha(seg(t, 2.6, 3.2), () => txt('largest where the loop is large and well identified', ps.X(4), ps.Y(0.75), { c: C.copperL, s: 12 }));
+  } });
+
+/* 8 ------------------------------------------------------------------ */
+const ST8 = [{ rho: 1, A: 1, lab: 'not confirmed, test running' }, { rho: 1.25, A: 1, lab: 'half confirmed' },
+  { rho: 1.5, A: 1, lab: 'fully confirmed from here' }, { rho: 2.4, A: 1, lab: 'degraded specimen (Section 2.4)' }, { rho: 1, A: 0, lab: 'test quiet' }];
+S.push({ chapter: 2, node: 3, dur: 14,
+  title: 'From ρ to how much of ĝ is believed', where: 'Edit 2 · the decision',
+  why: 'ρ says whether the measured loop really grew. It now decides how much of the power-based ĝ to accept.',
+  how: ['The share c rises in a straight line from 0 at ρ = 1 to 1 at ρ = 1.5. A growth of 50% is already unmistakable, so beyond it everything is accepted.',
+        'The accepted amplification keeps only the share s of the excess above one. Without confirmation, 10% is still kept while the test is running (A = 1), and nothing while it is quiet (A = 0). Example with ĝ = 3: s = 1 gives 3, s = 0.1 gives 1.2.'],
+  eq: 'c_n=2(\\rho_n-1),\\quad c_n\\in[0,1]\\\\[6pt] s_n=c_n+\\epsilon\\,A_n(1-c_n),\\quad \\epsilon=0.1\\\\[6pt] \\tilde g_n(\\omega)=1+s_n\\big(\\hat g_n(\\omega)-1\\big)',
+  code: 'sol_osi.m:259-265\ncoherent_weight = min(max(2*(rho_drive-1), 0), 1);            % c\nshape_weight = coherent_weight + effective_fit_floor*activity*(1-coherent_weight);  % s\nrho_target = 1 + shape_weight*(rho_best-1);                    % g~',
+  note: 'In the code the 0.1 floor (fit_floor) can rise to about 0.38 when the output power is far above the reference (level_fit_gain = 0.28).',
+  next: 'g̃ is only a target. How quickly does the estimator follow it?',
+  draw(t) {
+    const ph = Math.min(4, Math.floor(t / 2.6)), fr = segio(t - ph * 2.6, 0, 1.0), prev = ST8[Math.max(0, ph - 1)], cur = ST8[ph];
+    const rho = ph === 0 ? 1 : lerp(prev.rho, cur.rho, fr), A = fr > 0.5 ? cur.A : prev.A;
+    const c = clamp(2 * (rho - 1)), s = c + 0.1 * A * (1 - c), gt = 1 + s * (3 - 1);
+    const p = plot(70, 50, W * 0.44, H * 0.5, [0.8, 2.6], [0, 1.1]);
+    axes(p, { xt: [1, 1.5, 2, 2.4], yt: [0, 0.5, 1], xl: 'ρ', yl: 'share believed  c' });
+    poly([[p.X(0.8), p.Y(0)], [p.X(1), p.Y(0)], [p.X(1.5), p.Y(1)], [p.X(2.6), p.Y(1)]], C.green, 2.4, seg(t, 0, 1.2));
+    alpha(seg(t, 0.8, 1.2), () => { ln(p.X(rho), p.Y(0), p.X(rho), p.Y(c), C.copperL, 1, [3, 3]); ln(p.x, p.Y(c), p.X(rho), p.Y(c), C.copperL, 1, [3, 3]);
+      dot(p.X(rho), p.Y(c), 6, C.copperL); txt(`ρ = ${rho.toFixed(2)}`, p.X(rho), p.Y(0) - 14, { c: C.copperL, s: 12, al: 'center' });
+      txt(`c = ${c.toFixed(2)}`, p.x + 6, p.Y(c) - 11, { c: C.copperL, s: 12 }); });
+    alpha(seg(t, 0.8, 1.2), () => { txt('2(ρ − 1)', p.X(1.28) + 10, p.Y(0.5), { c: C.green, s: 13, m: 1, it: 1 }); });
+    // state label + activity chip
+    tag(cur.lab, p.x, H * 0.72, C.copperL, { s: 13, a: seg(t - ph * 2.6, 0.3, 0.8) });
+    tag(A ? 'A = 1  test running' : 'A = 0  test quiet', p.x, H * 0.81, A ? C.blueL : C.muted, { s: 12.5 });
+    // excess bar
+    const bx = W * 0.64, bw = W * 0.12, b = plot(bx, 50, bw, H * 0.62, [0, 1], [0.8, 3.3]);
+    ln(bx - 8, b.Y(1), bx + bw + 8, b.Y(1), 'rgba(255,255,255,0.35)', 1, [4, 4]); txt('1', bx - 14, b.Y(1), { c: C.muted, s: 11, al: 'right' });
+    txt('3', bx - 14, b.Y(3), { c: C.muted, s: 11, al: 'right' });
+    box(bx, b.Y(3), bw, b.Y(1) - b.Y(3), { s: 'rgba(255,255,255,0.45)', dash: [4, 3], lw: 1.2 });
+    box(bx, b.Y(gt), bw, b.Y(1) - b.Y(gt), { f: C.green, a: 0.85 });
+    txt('ĝ = 3 (power alone)', bx + bw + 12, b.Y(3), { c: C.muted, s: 12 });
+    txt(`g̃ = ${gt.toFixed(2)}`, bx + bw + 12, b.Y(gt) + (gt > 2.85 ? 18 : 0), { c: C.green, s: 15, w: 600 });
+    txt('excess above 1', bx + bw / 2, b.Y(0.8) + 16, { c: C.muted, s: 11, al: 'center' });
+    txt(`s = ${c.toFixed(2)} + 0.1·${A}·(1 − ${c.toFixed(2)}) = ${s.toFixed(2)}`, bx - 10, b.Y(0.8) + 40, { c: C.text, s: 13 });
+  } });
+
+/* 9 ------------------------------------------------------------------ */
+const memTrace = (gtar, A) => { const al = 1 - Math.exp(-0.125 / 1.0); let lg = 0; return gtar.map((g, n) => { const out = Math.exp(lg); lg += A[n] * al * (Math.log(g) - lg); return out; }); };
+const TT = Array.from({ length: 65 }, (_, n) => n * 0.125);
+const LANES = [
+  { lab: 'short burst, not confirmed', gh: TT.map(t => t >= 2 && t < 2.25 ? 3 : 1), s: 0.1 },
+  { lab: 'sustained rise, not confirmed', gh: TT.map(t => t >= 2 ? 3 : 1), s: 0.1 },
+  { lab: 'sustained rise, confirmed (ρ ≥ 1.5)', gh: TT.map(t => t >= 2 ? 3 : 1), s: 1 }];
+LANES.forEach(L => { L.tar = L.gh.map(g => 1 + L.s * (g - 1)); L.mem = memTrace(L.tar, TT.map(() => 1)); });
+S.push({ chapter: 2, node: 4, dur: 10,
+  title: 'A target, then a memory', where: 'Edit 2 · how g̃ is applied',
+  why: 'g̃ is a target. The estimator does not jump to it. It moves toward it with a memory of about 1 s, and only while the test is running.',
+  how: ['A short unconfirmed burst barely moves the memory and then fades. A sustained unconfirmed rise settles at only 1.2. A confirmed rise is followed to the full value of 3, within a few seconds.',
+        'So unconfirmed evidence can nudge the estimate, but cannot by itself drive a large reduction of λ.'],
+  eq: '\\ln g_{n+1}=\\ln g_n+\\alpha\\,A_n\\big(\\ln\\tilde g_n-\\ln g_n\\big),\\qquad \\alpha=1-e^{-0.125/1.0}',
+  code: 'sol_osi.m:266-268\ndlog_rho = log(rho_target) - state.log_rho;\nstate.log_rho = state.log_rho + activity*residual_alpha*dlog_rho;   % residual_s = 1.0 s',
+  note: 'Forgetting after a repair uses a separate rule (sol_osi.m:276-277, 0.4 s, only while the output power is below the reference).',
+  next: 'Edit 3. The remembered amplification enlarges the expected loop. What does that do to the margin b?',
+  draw(t) {
+    const tc = 8 * lin(t, 0.6, 8.6), lh = (H - 70) / 3;
+    LANES.forEach((L, j) => { const p = plot(90, 30 + j * lh, W - 150, lh - 52, [0, 8], [0.85, 3.25]);
+      alpha(seg(t, j * 0.25, 0.6 + j * 0.25), () => { axes(p, { xt: j === 2 ? [0, 2, 4, 6, 8] : [], yt: [1, 2, 3], xl: j === 2 ? 'time (s)' : '' });
+        txt(L.lab, p.x + 8, p.y - 4, { s: 13, w: 500 }); });
+      const n = Math.min(64, Math.floor(tc / 0.125)), pts = a => a.slice(0, n + 1).map((v, i) => [p.X(TT[i]), p.Y(v)]);
+      if (n > 0) { poly(pts(L.gh), 'rgba(255,255,255,0.3)', 1.2, 1, [2, 3]); poly(pts(L.tar), C.green, 1.4, 1, [5, 4]); poly(pts(L.mem), C.green, 2.6, 1);
+        dot(p.X(TT[n]), p.Y(L.mem[n]), 4, C.green); }
+      if (tc >= 7.9) { const fin = L.mem[64], pk = Math.max(...L.mem);
+        alpha(seg(t, 8.6, 9.2), () => txt(j === 0 ? `peak ${pk.toFixed(2)}, then fades` : `settles near ${L.tar[64].toFixed(1)}  (now ${fin.toFixed(2)})`, p.X(8) - 4, p.Y(j === 0 ? 1.6 : 2.2), { c: C.green, s: 12.5, w: 500, al: 'right' })); } });
+    alpha(seg(t, 0.4, 1), () => { const y = H - 20; ln(90, y, 112, y, 'rgba(255,255,255,0.3)', 1.2, [2, 3]); txt('ĝ from power', 118, y, { c: C.muted, s: 12 });
+      ln(230, y, 252, y, C.green, 1.4, [5, 4]); txt('target g̃', 258, y, { c: C.muted, s: 12 });
+      ln(340, y, 362, y, C.green, 2.6); txt('memory (what the estimator uses)', 368, y, { c: C.muted, s: 12 }); });
+  } });
+
+/* 10 ----------------------------------------------------------------- */
+S.push({ chapter: 3, node: 5, dur: 11,
+  title: 'From amplification to margin', where: 'Edit 3 · what λ responds to',
+  why: 'The remembered amplification enlarges the expected loop. A larger loop passes closer to the critical point −1, so the margin b shrinks.',
+  how: ['The estimator compares b with the target b_ref = 0.55. The margin error e = b − b_ref is negative when the margin is short and positive when there is spare margin.',
+        'Reducing λ shrinks the loop again until b returns to the target. A margin below the target is a warning, not an instability.'],
+  eq: 'e_n=b_n-b_{\\mathrm{ref}}',
+  code: 'sol_osi.m:281-308        b from the loop with accepted amplification (and from L̂ where visible)\ngpt5_6_4_auth.m:30-31    b_ref = target + guard*(1+residual_weight);  e_raw = b - b_ref;',
+  note: 'The margin shown is the chordal distance from the loop to −1, minimized over 2-100 Hz. Its largest value is 1/√2 ≈ 0.71. The loop is a synthetic example.',
+  next: 'How fast should λ move in each direction?',
+  draw(t) {
+    const gg = lerp(1, 2.4, segio(t, 3, 5.5)), lam = lerp(1, D.lamStar, segio(t, 6.6, 9.4)), s = gg * lam, mg = marginOf(s);
+    const v = plane(40, 30, W * 0.68 - 40, H - 80, [-2.1, 0.7], [-2.0, 0.5]), pv = { x: 40, y: 30, w: W * 0.68 - 40, h: H - 80 };
+    planeAxes(v, 1, [-1]);
+    const pts = L0.map(L => v.P(cs(L, s)));
+    alpha(seg(t, 3, 3.5), () => clip(pv, () => poly(L0.map(L => v.P(L)), 'rgba(255,255,255,0.35)', 1.2, 1, [4, 4])));
+    alpha(seg(t, 3.2, 3.7), () => { const q = v.P(L0[12]); txt('initial loop', q[0] + 8, q[1], { c: C.muted, s: 11.5 }); });
+    clip(pv, () => poly(pts, C.text, 2.2, seg(t, 0.2, 1.6)));
+    alpha(seg(t, 0.2, 0.8), () => { const c = v.P(cx(-1)); ln(c[0] - 7, c[1] - 7, c[0] + 7, c[1] + 7, C.redL, 2.4); ln(c[0] - 7, c[1] + 7, c[0] + 7, c[1] - 7, C.redL, 2.4);
+      txt('−1  critical point', c[0] - 12, c[1] - 16, { c: C.redL, s: 12, al: 'right' });
+      txt('loop  λ g L₀', pts[6][0] + 12, pts[6][1] + 4, { c: C.text, s: 13 }); });
+    alpha(seg(t, 1.4, 2), () => { const q = pts[mg.k], c = v.P(cx(-1)); ln(q[0], q[1], c[0], c[1], C.copperL, 1.6, [4, 3]); dot(q[0], q[1], 4, C.copperL);
+      txt('closest approach', (q[0] + c[0]) / 2 + 8, (q[1] + c[1]) / 2 + 12, { c: C.copperL, s: 12 }); });
+    alpha(seg(t, 3, 3.5) * (1 - lin(t, 6, 6.4)), () => tag('accepted amplification grows: g 1 → 2.4', v.x0 + 10, v.y1 - 10, C.redL, { s: 12.5 }));
+    alpha(seg(t, 6.6, 7.1), () => tag(`λ reduced: 1 → ${D.lamStar.toFixed(2)}`, v.x0 + 10, v.y1 - 10, C.copperL, { s: 12.5 }));
+    // gauge
+    const gx = W * 0.76, gw = 26, g = plot(gx, 50, gw, H * 0.62, [0, 1], [0.35, 0.65]);
+    box(gx, g.y, gw, g.h, { s: 'rgba(255,255,255,0.2)' });
+    box(gx + 1, g.Y(B_REF), gw - 2, g.Y(0.35) - g.Y(B_REF) - 1, { f: 'rgba(144,21,0,0.28)' });
+    [0.4, 0.5, 0.6].forEach(k => txt(k.toFixed(1), gx - 8, g.Y(k), { c: C.muted, s: 11, al: 'right' }));
+    ln(gx - 4, g.Y(B_REF), gx + gw + 4, g.Y(B_REF), C.text, 1.4, [4, 3]); txt('b_ref = 0.55', gx + gw + 10, g.Y(B_REF), { c: C.text, s: 12 });
+    const by = g.Y(clamp(mg.b, 0.35, 0.65)), e = mg.b - B_REF, ec = e < -0.004 ? C.redL : C.green;
+    alpha(seg(t, 1.6, 2.2), () => { ctx.save(); ctx.fillStyle = C.copperL; ctx.beginPath(); ctx.moveTo(gx + gw + 2, by); ctx.lineTo(gx + gw + 12, by - 6); ctx.lineTo(gx + gw + 12, by + 6); ctx.closePath(); ctx.fill(); ctx.restore();
+      ln(gx, by, gx + gw, by, C.copperL, 2.4);
+      txt(`b = ${mg.b.toFixed(3)}`, gx + gw + 16, by + (Math.abs(by - g.Y(B_REF)) < 18 ? 18 : 0), { c: C.copperL, s: 13, w: 600 });
+      txt('margin b', gx, g.y - 16, { c: C.muted, s: 12 });
+      txt(`e = ${e >= 0 ? '+' : '−'}${Math.abs(e).toFixed(3)}`, gx - 4, g.y + g.h + 26, { c: ec, s: 15, w: 600 });
+      txt(e < -0.004 ? 'margin too small' : 'margin enough', gx - 4, g.y + g.h + 46, { c: ec, s: 12 }); });
+  } });
+
+/* 11 ----------------------------------------------------------------- */
+S.push({ chapter: 3, node: 6, dur: 8,
+  title: 'Two speeds for λ', where: 'Edit 3 · the update rule',
+  why: 'A short margin is a safety problem, so λ must fall quickly. Spare margin is only a chance to track better, so λ can rise slowly.',
+  how: ['λ is multiplied by a factor at every update. Below the target it uses the full rate κ. Above the target it uses the slower rate μκ with μ = 0.32.',
+        'With κ ≈ 0.625, an error of −0.1 cuts λ by about 6% per update. An error of +0.1 raises it by only about 2%.'],
+  eq: '\\lambda_{n+1}=\\begin{cases}\\lambda_n\\,e^{\\kappa e_n}, & e_n<0\\;\\text{(margin too small)}\\\\[2pt] \\lambda_n\\,e^{\\mu\\kappa e_n}, & e_n\\ge 0\\;\\text{(spare margin)}\\end{cases}\\qquad \\lambda_{n+1}\\in[\\lambda_{\\min},1]',
+  code: 'gpt5_6_4_auth.m:35-38\ne = min(e_margin,0) + recovery_weight*max(e_margin,0);   % two speeds\nlog_a = log(a0) + rate*dt_update*e;                       % rate*dt = 5*sqrt(a)*0.125',
+  note: 'Code and manuscript differ here: the code uses μ = 2·b_ref² (≈ 0.65 for b_ref = 0.57), a small deadband, a rate that scales with √λ, and a step limit of 0.05 per update. μ = 0.32 is the manuscript value.',
+  next: 'Why is the slow recovery worth the lost tracking?',
+  draw(t) {
+    const kap = 0.625, dn = Math.exp(-kap * 0.1), up = Math.exp(0.32 * kap * 0.1), N = 10;
+    [[0, 'margin too small:  e = −0.1', 1, dn, C.redL, `× ${dn.toFixed(3)}  (−${((1 - dn) * 100).toFixed(0)}% per update)`],
+     [1, 'spare margin:  e = +0.1', 0.5, up, C.green, `× ${up.toFixed(3)}  (+${((up - 1) * 100).toFixed(0)}% per update)`]].forEach(([j, lab, l0, f, c, fl]) => {
+      const x0 = 70 + j * (W - 60) / 2, pw = (W - 60) / 2 - 90, p = plot(x0, 70, pw, H * 0.6, [-0.5, N - 0.5], [0, 1.05]);
+      alpha(seg(t, j * 0.3, 0.6 + j * 0.3), () => { axes(p, { yt: [0, 0.5, 1], xt: [0, 3, 6, 9], xl: 'update n', yl: 'λ' }); txt(lab, x0, 30, { s: 15, w: 600, c }); txt(fl, x0, 50, { s: 13, c: C.muted }); });
+      const bw = p.w / N * 0.6;
+      for (let n = 0; n < N; n++) { const a = seg(t, 0.8 + n * 0.45, 1.1 + n * 0.45); if (a <= 0) continue; const val = l0 * Math.pow(f, n);
+        box(p.X(n) - bw / 2, p.Y(val), bw, p.Y(0) - p.Y(val), { f: c, a: 0.8 * a, r: 1 });
+        if (n === N - 1 || n === 0) txt(val.toFixed(2), p.X(n), p.Y(val) - 12, { c: C.text, s: 12, al: 'center', a }); }
+    });
+    alpha(seg(t, 5.8, 6.4), () => tag(`after 9 updates (1.1 s):  λ falls by ${((1 - dn ** 9) * 100).toFixed(0)}%, but rises by only ${((up ** 9 - 1) * 100).toFixed(0)}%`, 70, H - 34, C.copperL, { s: 13 }));
+  } });
+
+/* 12 ----------------------------------------------------------------- */
+S.push({ chapter: 3, node: 6, dur: 11,
+  title: 'Why the slow recovery is safer', where: 'Edit 3 · an illustration',
+  why: 'The margin estimate is noisy and lags the truth by a few updates. Every reading above the target invites λ to rise.',
+  how: ['With equal speeds (grey), λ chases every noisy reading. It hovers around the value where the true margin equals the target, so the true margin spends about ' + Math.round(D.stEq.below * 100) + '% of the time below it.',
+        'With the slow recovery (copper), upward readings move λ only a little. λ settles slightly lower, and the true margin stays above the target ' + Math.round((1 - D.stSlow.below) * 100) + '% of the time. The cost is a smaller λ, ' + D.stSlow.lam.toFixed(2) + ' instead of ' + D.stEq.lam.toFixed(2) + ', so tracking is slightly less aggressive.'],
+  eq: '\\mu=0.32\\;\\;\\text{(slow recovery)}\\qquad\\text{vs.}\\qquad \\mu=1\\;\\;\\text{(equal speeds)}',
+  code: 'Toy simulation in this page: synthetic loop, damage ×2.4 at t = 2 s,\nmargin estimate = true margin delayed 0.5 s, smoothed 0.5 s, plus noise σ = 0.03.\nSame noise sequence for both runs. Statistics after t = 6 s.',
+  next: 'That completes the three edits. Use Back to revisit any step.',
+  draw(t) {
+    const tc = 20 * lin(t, 0.6, 9), n = Math.min(160, Math.floor(tc / 0.125));
+    const p1 = plot(80, 40, W - 290, H * 0.36, [0, 20], [0.3, 1.05]), p2 = plot(80, H * 0.52, W - 290, H * 0.36, [0, 20], [0.42, 0.6]);
+    axes(p1, { yt: [0.4, 0.6, 0.8, 1], xt: [], yl: 'adaptive factor λ' });
+    axes(p2, { yt: [0.45, 0.5, 0.55, 0.6], xt: [0, 5, 10, 15, 20], xl: 'time (s)', yl: 'true margin b' });
+    box(p2.x, p2.Y(B_REF), p2.w, p2.Y(0.42) - p2.Y(B_REF), { f: 'rgba(144,21,0,0.12)', r: 0 });
+    ln(p2.x, p2.Y(B_REF), p2.x + p2.w, p2.Y(B_REF), C.text, 1.2, [4, 3]); txt('target 0.55', p2.x + p2.w + 6, p2.Y(B_REF), { c: C.text, s: 11.5 });
+    txt('below target', p2.x + p2.w + 6, p2.Y(0.47), { c: C.redL, s: 11.5 });
+    alpha(seg(t, 0.4, 0.9), () => { ln(p1.X(2), p1.y, p1.X(2), p2.y + p2.h, 'rgba(255,255,255,0.25)', 1, [2, 3]); txt('damage ×2.4', p1.X(2) + 5, p1.y + p1.h - 10, { c: C.muted, s: 11.5 }); });
+    const tr = (s, p, key) => s.slice(0, n + 1).map(q => [p.X(q.t), p.Y(q[key])]);
+    clip(p1, () => { poly(tr(D.simEq, p1, 'lam'), C.muted, 1.6, 1, [5, 3]); poly(tr(D.simSlow, p1, 'lam'), C.copperL, 2.4); });
+    clip(p2, () => { poly(tr(D.simEq, p2, 'bt'), C.muted, 1.6, 1, [5, 3]); poly(tr(D.simSlow, p2, 'bt'), C.copperL, 2.4);
+      D.simEq.slice(0, n + 1).forEach(q => { if (q.t > 2.5 && q.bt < B_REF) dot(p2.X(q.t), p2.Y(q.bt), 1.4, C.redL, 0.9); }); });
+    const rx = W - 190;
+    alpha(seg(t, 0.4, 1), () => { ln(rx, 50, rx + 24, 50, C.copperL, 2.4); txt('slow recovery  μ = 0.32', rx + 30, 50, { s: 12 });
+      ln(rx, 72, rx + 24, 72, C.muted, 1.6, [5, 3]); txt('equal speeds  μ = 1', rx + 30, 72, { s: 12, c: C.muted }); });
+    alpha(seg(t, 9.2, 9.8), () => { const y = 108;
+      txt('time below target', rx, y, { c: C.muted, s: 12 });
+      txt(`${Math.round(D.stSlow.below * 100)}%`, rx, y + 22, { c: C.copperL, s: 18, w: 600 }); txt(`${Math.round(D.stEq.below * 100)}%`, rx + 80, y + 22, { c: C.muted, s: 18, w: 600 });
+      txt('average λ', rx, y + 58, { c: C.muted, s: 12 });
+      txt(D.stSlow.lam.toFixed(2), rx, y + 80, { c: C.copperL, s: 18, w: 600 }); txt(D.stEq.lam.toFixed(2), rx + 80, y + 80, { c: C.muted, s: 18, w: 600 }); });
+  } });
+
+/* ======================================================================
+   Shell: navigation, panel, chain, render loop
+   ====================================================================== */
+const CHAPTERS = ['Overview', 'Edit 1 · reference', 'Edit 2 · check', 'Edit 3 · adaptive factor'];
+const NODES = [['p₀', 'reference'], ['ĝ', 'from power'], ['ρ', 'check'], ['c, s', 'share believed'], ['g̃', 'memory'], ['b', 'margin'], ['λ', 'adaptive factor']];
+const cv = document.getElementById('cv'), stage = document.getElementById('stage'), panel = document.getElementById('panel');
+ctx = cv.getContext('2d');
+let step = 0, t0 = performance.now(), maxSeen = 0;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+document.getElementById('chapters').innerHTML = CHAPTERS.map((c, i) => `<button data-c="${i}">${c}</button>`).join('');
+document.getElementById('chain').innerHTML = NODES.map((n, i) => `${i ? '<span class="arr">→</span>' : ''}<span class="node" data-n="${i}"><b>${n[0]}</b> ${n[1]}</span>`).join('');
+document.getElementById('steps').innerHTML = S.map((_, i) => `<button data-s="${i}" title="Step ${i + 1}"></button>`).join('');
+
+function tex(s, display) { const el = document.createElement('div'); if (window.katex) katex.render(s, el, { displayMode: display, throwOnError: false }); else el.textContent = s; return el.innerHTML; }
+function renderPanel() { const s = S[step];
+  panel.innerHTML = `<h2>${s.title}</h2><p class="where">${s.where}</p><h3>Why</h3><p>${s.why}</p><h3>How</h3>${s.how.map(h => `<p>${h}</p>`).join('')}
+    <div class="eq">${tex(s.eq, true)}</div><div class="code">${s.code.replace(/</g, '&lt;')}</div>${s.note ? `<p class="note">${s.note}</p>` : ''}
+    <p class="next"><b>Next:</b> ${s.next}</p>`;
+  panel.classList.remove('swap'); void panel.offsetWidth; panel.classList.add('swap'); }
+function go(i) { step = clamp(i, 0, S.length - 1); maxSeen = Math.max(maxSeen, step); t0 = performance.now();
+  cv.classList.remove('swap'); void cv.offsetWidth; cv.classList.add('swap'); renderPanel();
+  document.querySelectorAll('#chapters button').forEach(b => b.classList.toggle('on', +b.dataset.c === S[step].chapter));
+  document.querySelectorAll('#steps button').forEach((b, k) => { b.classList.toggle('on', k === step); b.classList.toggle('done', k !== step && k <= maxSeen); });
+  const seen = new Set(S.slice(0, maxSeen + 1).map(s => s.node));
+  document.querySelectorAll('.chain .node').forEach(n => { const k = +n.dataset.n; n.classList.toggle('on', k === S[step].node || S[step].node === -1);
+    n.classList.toggle('seen', seen.has(k)); });
+  document.getElementById('back').disabled = step === 0; document.getElementById('next').disabled = step === S.length - 1;
+  document.getElementById('count').textContent = `${step + 1} / ${S.length}`;
+  history.replaceState(null, '', '#' + (step + 1)); }
+document.getElementById('back').onclick = () => go(step - 1);
+document.getElementById('next').onclick = () => go(step + 1);
+document.getElementById('replay').onclick = () => go(step);
+document.getElementById('chapters').onclick = e => { const c = e.target.closest('button'); if (c) go(S.findIndex(s => s.chapter === +c.dataset.c)); };
+document.getElementById('steps').onclick = e => { const b = e.target.closest('button'); if (b) go(+b.dataset.s); };
+addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'PageDown') go(step + 1); else if (e.key === 'ArrowLeft' || e.key === 'PageUp') go(step - 1);
+  else if (e.key === 'r' || e.key === 'R') go(step); });
+
+function resize() { const r = stage.getBoundingClientRect(), dpr = devicePixelRatio || 1; W = r.width; H = r.height;
+  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+new ResizeObserver(resize).observe(stage); resize();
+let freezeT = null;   // set from the console to inspect one frame
+function frame(now) { const t = freezeT ?? (reduce ? 999 : (now - t0) / 1000); ctx.clearRect(0, 0, W, H); S[step].draw(t); requestAnimationFrame(frame); }
+addEventListener('load', () => renderPanel());
+go(Math.max(0, (parseInt(location.hash.slice(1)) || 1) - 1));
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
