@@ -1,0 +1,239 @@
+<article class="report-article" id="article-2" data-article="article-2" hidden>
+  <div class="report-intro">
+    <header class="intro">
+      <div class="intro-copy">
+        <h1 class="article-title">Which code details matter, and what they leave open</h1>
+        <p>The two largest code-derived changes are the actual three-snapshot power reference and the arithmetic confirmation gate. Their effects interact. A third change trades one gap for another. No tested three-change combination closes the safety, idle and roughness gaps together.</p>
+        <div class="status-line"><strong>SOURCE</strong><span>paper_code_bridge_findings.txt and paper_code_bridge_equations.tex, 2026-10-01. These supersede the earlier rho-recovery recommendation.</span></div>
+      </div>
+      <aside class="intro-aside verdict">
+        <strong>Read with the bad cases</strong>
+        <p>The code itself is 32.17 % unsafe in Case 7 on seed 7021 and unsafe 98.75 % of the 60–70 s idle interval in Case 7. Means across seeds hide both.</p>
+      </aside>
+    </header>
+  </div>
+
+  <div class="report-layout">
+    <aside class="toc-rail">
+      <nav class="toc-nav" aria-label="Findings sections">
+        <h2 class="rail-title">Findings and method</h2>
+        <div class="nav">
+          <a class="is-active" href="#findings-original"><span class="nav-index">01</span><span>Original seeds</span></a>
+          <a href="#findings-reference"><span class="nav-index">02</span><span>Reference timing</span></a>
+          <a href="#findings-gate"><span class="nav-index">03</span><span>Arithmetic gate</span></a>
+          <a href="#findings-third"><span class="nav-index">04</span><span>Third-change tradeoffs</span></a>
+          <a href="#findings-unseen"><span class="nav-index">05</span><span>Unseen seeds</span></a>
+          <a href="#findings-extra"><span class="nav-index">06</span><span>Four and five changes</span></a>
+          <a href="#findings-design"><span class="nav-index">07</span><span>Study design</span></a>
+          <a href="#findings-benchmark"><span class="nav-index">08</span><span>Benchmark and parameters</span></a>
+        </div>
+      </nav>
+    </aside>
+
+    <main>
+      <section id="findings-original">
+        <div class="section-heading">
+          <h2>Original seeds 11, 12, 21, 22</h2>
+          <p>U5–U8 are the individual unsafe percentages of the active cases. Rows marked with an ellipsis each start from reference + gate, not from the row above. J is kept for comparison but is not used to rank safety.</p>
+        </div>
+        <div class="table-shell">
+          <table class="wide-table">
+            <thead>
+              <tr><th scope="col">Method</th><th scope="col" class="number">Err W</th><th scope="col" class="number">Err N</th><th scope="col" class="number">U5</th><th scope="col" class="number">U6</th><th scope="col" class="number">U7</th><th scope="col" class="number">U8</th><th scope="col" class="number">Rough</th><th scope="col" class="number">J</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Code</th><td class="number">.0134</td><td class="number">.0230</td><td class="number">1.6</td><td class="number">0.0</td><td class="number">2.8</td><td class="number">3.9</td><td class="number">3.15</td><td class="number">.0203</td></tr>
+              <tr><th scope="row">Paper</th><td class="number">.0165</td><td class="number">.0739</td><td class="number">3.4</td><td class="number">0.0</td><td class="number state-stop">34.8</td><td class="number state-stop">25.1</td><td class="number">11.37</td><td class="number">.0610</td></tr>
+              <tr><th scope="row">Reference only</th><td class="number">.0330</td><td class="number">.0996</td><td class="number">3.7</td><td class="number">0.0</td><td class="number">7.7</td><td class="number">2.7</td><td class="number">14.61</td><td class="number">.0698</td></tr>
+              <tr><th scope="row">Reference + gate</th><td class="number">.0155</td><td class="number">.0265</td><td class="number">3.7</td><td class="number">0.0</td><td class="number">8.2</td><td class="number">2.2</td><td class="number">10.83</td><td class="number">.0245</td></tr>
+              <tr><th scope="row">… + code upward gain</th><td class="number">.0152</td><td class="number">.0263</td><td class="number">1.5</td><td class="number">0.0</td><td class="number">3.6</td><td class="number">1.0</td><td class="number">10.73</td><td class="number">.0223</td></tr>
+              <tr><th scope="row">… + code guard</th><td class="number">.0155</td><td class="number">.0274</td><td class="number">1.2</td><td class="number">0.0</td><td class="number">5.4</td><td class="number">1.5</td><td class="number">10.84</td><td class="number">.0235</td></tr>
+              <tr><th scope="row">… + activity factor</th><td class="number">.0155</td><td class="number">.0268</td><td class="number">3.7</td><td class="number">0.0</td><td class="number">8.2</td><td class="number">2.7</td><td class="number">10.83</td><td class="number">.0248</td></tr>
+              <tr><th scope="row">… + smoothing</th><td class="number">.0135</td><td class="number">.0266</td><td class="number">3.5</td><td class="number">0.0</td><td class="number">7.9</td><td class="number">3.4</td><td class="number">3.54</td><td class="number">.0237</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Rough is the wideband roughness. In fixed-λ narrowband Case 3 during 45–75 s, reference + gate estimates 0.30844 against a true 0.34385. The code estimates 0.35724. The new estimate is conservative on this seed, which is not a uniform accuracy improvement.</p>
+      </section>
+
+      <section id="findings-reference">
+        <div class="section-heading">
+          <h2>Change 1: reference timing</h2>
+          <p>The code takes the median of three raw output-power snapshots. The snapshots are window powers, not their recursive averages.</p>
+        </div>
+        <div class="math-block is-key" role="math" aria-label="p yy zero of omega equals the median over j of p yy at omega and t j, with t1, t2, t3 equal to 0.5, 1.0 and 1.5 seconds">
+          <math display="block">
+            <msub><mi>p</mi><mrow><mi>y</mi><mi>y</mi><mo>,</mo><mn>0</mn></mrow></msub><mo>(</mo><mi>ω</mi><mo>)</mo><mo>=</mo>
+            <munder><mo movablelimits="false">median</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn></mrow></munder>
+            <msub><mi>p</mi><mrow><mi>y</mi><mi>y</mi></mrow></msub><mo>(</mo><mi>ω</mi><mo>,</mo><msub><mi>t</mi><mi>j</mi></msub><mo>)</mo><mo>,</mo><mspace width="1em"></mspace>
+            <mo>(</mo><msub><mi>t</mi><mn>1</mn></msub><mo>,</mo><msub><mi>t</mi><mn>2</mn></msub><mo>,</mo><msub><mi>t</mi><mn>3</mn></msub><mo>)</mo><mo>=</mo><mo>(</mo><mn>0.5</mn><mo>,</mo><mn>1.0</mn><mo>,</mo><mn>1.5</mn><mo>)</mo><mtext>&#8202;s</mtext>
+          </math>
+        </div>
+        <p class="equation-caption">Proposed replacement for the reference construction in Section 3.1.2. Code-derived candidate, not a manuscript edit.</p>
+        <p>The older med3 switch sampled at 0.875, 1.375 and 1.875 s because it counted from the first full estimator window. That is a different operation. The paper's running-average reference is different again. Reference timing alone was the best single safety change, but its error and roughness are the worst in the original-seed table.</p>
+      </section>
+
+      <section id="findings-gate">
+        <div class="section-heading">
+          <h2>Change 2: arithmetic confirmation gate</h2>
+          <p>The code forms ρ<sub>target</sub> = 1 + shape_weight (ρ<sub>best</sub> − 1) and only then takes the logarithm. The existing paper_osi gate blended log g, so it was not an exact port.</p>
+        </div>
+        <div class="math-block" role="math" aria-label="rho n equals the real part of the weighted sum of conjugate lambda n L0 times L hat n, divided by the larger of the weighted sum of squared magnitude of lambda n L0 and epsilon">
+          <math display="block">
+            <msub><mi>ρ</mi><mi>n</mi></msub><mo>=</mo>
+            <mfrac>
+              <mrow><mo>Re</mo><munder><mo>∑</mo><mrow><mi>ω</mi><mo>∈</mo><mi>Ω</mi></mrow></munder><msubsup><mi>w</mi><mrow><mi>id</mi><mo>,</mo><mi>n</mi></mrow><mn>2</mn></msubsup><mover><mrow><msub><mi>λ</mi><mi>n</mi></msub><msub><mi>L</mi><mn>0</mn></msub></mrow><mo>‾</mo></mover><msub><mover><mi>L</mi><mo>^</mo></mover><mi>n</mi></msub></mrow>
+              <mrow><mo>max</mo><mo>{</mo><munder><mo>∑</mo><mrow><mi>ω</mi><mo>∈</mo><mi>Ω</mi></mrow></munder><msubsup><mi>w</mi><mrow><mi>id</mi><mo>,</mo><mi>n</mi></mrow><mn>2</mn></msubsup><msup><mrow><mo>|</mo><msub><mi>λ</mi><mi>n</mi></msub><msub><mi>L</mi><mn>0</mn></msub><mo>|</mo></mrow><mn>2</mn></msup><mo>,</mo><mi>ε</mi><mo>}</mo></mrow>
+            </mfrac>
+            <mo>,</mo><mspace width="1em"></mspace>
+            <msub><mi>c</mi><mi>n</mi></msub><mo>=</mo><msub><mo>clip</mo><mrow><mo>[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>]</mo></mrow></msub><mo>(</mo><mn>2</mn><mo>(</mo><msub><mi>ρ</mi><mi>n</mi></msub><mo>−</mo><mn>1</mn><mo>)</mo><mo>)</mo>
+          </math>
+        </div>
+        <div class="math-block is-key" role="math" aria-label="g tilde n of omega equals 1 plus the quantity c n plus 0.1 A n times 1 minus c n, times g hat n of omega minus 1">
+          <math display="block">
+            <msub><mover><mi>g</mi><mo>~</mo></mover><mi>n</mi></msub><mo>(</mo><mi>ω</mi><mo>)</mo><mo>=</mo><mn>1</mn><mo>+</mo>
+            <mo>[</mo><msub><mi>c</mi><mi>n</mi></msub><mo>+</mo><mn>0.1</mn><msub><mi>A</mi><mi>n</mi></msub><mo>(</mo><mn>1</mn><mo>−</mo><msub><mi>c</mi><mi>n</mi></msub><mo>)</mo><mo>]</mo>
+            <mo>(</mo><msub><mover><mi>g</mi><mo>^</mo></mover><mi>n</mi></msub><mo>(</mo><mi>ω</mi><mo>)</mo><mo>−</mo><mn>1</mn><mo>)</mo>
+          </math>
+        </div>
+        <p class="equation-caption">log g̃<sub>n</sub> replaces log ĝ<sub>n</sub> in the accumulation equation. The constants 2 (coherent ramp slope) and 0.1 (basic fit floor) are copied from sol_osi, not tuned.</p>
+        <p>ρ uses the identified loop available in the selected implementation. The existing output-power recovery condition stays. Rho-based recovery is not part of this change. The code's extra level-dependent allowance is a separate switch in the study.</p>
+      </section>
+
+      <section id="findings-third">
+        <div class="section-heading">
+          <h2>Change 3: four candidates, four different tradeoffs</h2>
+          <p>Each candidate is added to reference + gate. None of them closes every gap.</p>
+        </div>
+        <div class="table-shell">
+          <table class="wide-table">
+            <thead><tr><th scope="col">Third change</th><th scope="col">What it copies</th><th scope="col">What it buys</th><th scope="col">What it leaves</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Code upward gain</th><td>Positive margin errors scaled by 2b<sub>tar</sub><sup>2</sup> = 0.32 at target 0.4. Negative errors keep full gain.</td><td>Lowest worst-case unsafe on original seeds, U5–U8 = 1.5, 0.0, 3.6, 1.0.</td><td>Roughness stays near 10.7. Seed 7021 Case 7 is 33.04 % unsafe.</td></tr>
+              <tr><th scope="row">Code guard</th><td>Residual-weighted λ guard.</td><td>Lowest unseen Case 7 mean among the three-change candidates, 8.9 %.</td><td>U7 = 5.4 on original seeds. Seed 7021 Case 7 is still 23.80 % unsafe.</td></tr>
+              <tr><th scope="row">Activity factor</th><td>α<sub>g</sub> = A<sub>n</sub>η<sub>g</sub> in the accumulation update.</td><td>Needed to match the code's memory with zero input.</td><td>No continuous-drive safety gain. Does not fix drive-idle-drive.</td></tr>
+              <tr><th scope="row">Smoothing</th><td>Output filter with τ<sub>b</sub> = 0.25 s.</td><td>Roughness falls from 10.83 to 3.54.</td><td>Unsafe time barely moves, U7 = 7.9 against 8.2.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="math-block" role="math" aria-label="lambda n plus 1 equals lambda n times exp of kappa times the sum of min of e n and 0 and 2 b tar squared times max of e n and 0, clipped to lambda min and 1, with e n equal to b OSI n minus b tar">
+          <math display="block">
+            <msub><mi>λ</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mo>clip</mo><mrow><mo>[</mo><msub><mi>λ</mi><mi>min</mi></msub><mo>,</mo><mn>1</mn><mo>]</mo></mrow></msub>
+            <mo>{</mo><msub><mi>λ</mi><mi>n</mi></msub><mo>exp</mo><mo>[</mo><mi>κ</mi><mo>(</mo><mo>min</mo><mo>(</mo><msub><mi>e</mi><mi>n</mi></msub><mo>,</mo><mn>0</mn><mo>)</mo><mo>+</mo><mn>2</mn><msubsup><mi>b</mi><mi>tar</mi><mn>2</mn></msubsup><mo>max</mo><mo>(</mo><msub><mi>e</mi><mi>n</mi></msub><mo>,</mo><mn>0</mn><mo>)</mo><mo>)</mo><mo>]</mo><mo>}</mo>
+            <mo>,</mo><mspace width="1em"></mspace><msub><mi>e</mi><mi>n</mi></msub><mo>=</mo><msub><mi>b</mi><mrow><mi>OSI</mi><mo>,</mo><mi>n</mi></mrow></msub><mo>−</mo><msub><mi>b</mi><mi>tar</mi></msub>
+          </math>
+        </div>
+        <p class="equation-caption">Code upward gain for the adaptive factor λ, Section 3.1.4. Without a guard, b<sub>ref</sub> = b<sub>tar</sub>.</p>
+        <div class="math-block" role="math" aria-label="log g hat s n equals 1 minus A n eta g times log g hat s n minus 1, plus A n eta g times log g tilde n">
+          <math display="block">
+            <mo>log</mo><msub><mover><mi>g</mi><mo>^</mo></mover><mrow><mi mathvariant="normal">s</mi><mo>,</mo><mi>n</mi></mrow></msub><mo>=</mo><mo>(</mo><mn>1</mn><mo>−</mo><msub><mi>A</mi><mi>n</mi></msub><msub><mi>η</mi><mi>g</mi></msub><mo>)</mo><mo>log</mo><msub><mover><mi>g</mi><mo>^</mo></mover><mrow><mi mathvariant="normal">s</mi><mo>,</mo><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>A</mi><mi>n</mi></msub><msub><mi>η</mi><mi>g</mi></msub><mo>log</mo><msub><mover><mi>g</mi><mo>~</mo></mover><mi>n</mi></msub>
+          </math>
+        </div>
+        <p class="equation-caption">Activity multiplier, applied only to accumulation updates. Recovery still runs when median(q<sub>obs</sub>) &lt; 1, including in idle.</p>
+        <div class="math-block" role="math" aria-label="b bar n equals b bar n minus 1 plus 1 minus exp of minus delta t over tau b, times b OSI n minus b bar n minus 1, with tau b equal to 0.25 seconds">
+          <math display="block">
+            <msub><mover><mi>b</mi><mo>‾</mo></mover><mi>n</mi></msub><mo>=</mo><msub><mover><mi>b</mi><mo>‾</mo></mover><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><mo>(</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>Δ</mi><mi>t</mi><mo>/</mo><msub><mi>τ</mi><mi>b</mi></msub></mrow></msup><mo>)</mo><mo>(</mo><msub><mi>b</mi><mrow><mi>OSI</mi><mo>,</mo><mi>n</mi></mrow></msub><mo>−</mo><msub><mover><mi>b</mi><mo>‾</mo></mover><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>)</mo>
+            <mo>,</mo><mspace width="1em"></mspace><msub><mi>τ</mi><mi>b</mi></msub><mo>=</mo><mn>0.25</mn><mtext>&#8202;s</mtext>
+          </math>
+        </div>
+        <p class="equation-caption">Output smoothing, Section 3.1.3. b̄<sub>n</sub> feeds the λ law. Combining activity, upward gain and smoothing with changes 1 and 2 is five changes.</p>
+        <p>Slow power averaging is an experimental alternative, not a current code detail. The actual sol_osi uses memory_s = 0.25 for all three spectra.</p>
+      </section>
+
+      <section id="findings-unseen">
+        <div class="section-heading">
+          <h2>Unseen seed offsets 7000, 8000, 9000</h2>
+          <p>The shortlist was fixed before these 24 new cases were run. Source constants stayed fixed. The table gives means across the three offsets, so read it next to the per-seed rows below.</p>
+        </div>
+        <div class="table-shell">
+          <table class="wide-table">
+            <thead>
+              <tr><th scope="col">Method</th><th scope="col" class="number">Mean err</th><th scope="col" class="number">U5</th><th scope="col" class="number">U6</th><th scope="col" class="number">U7</th><th scope="col" class="number">U8</th><th scope="col" class="number">Rough</th><th scope="col" class="number">J</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Code</th><td class="number">.0236</td><td class="number">1.3</td><td class="number">0.5</td><td class="number">11.6</td><td class="number">0.3</td><td class="number">3.19</td><td class="number">.0271</td></tr>
+              <tr><th scope="row">Paper</th><td class="number">.0385</td><td class="number">2.1</td><td class="number">2.9</td><td class="number state-stop">31.9</td><td class="number state-stop">22.4</td><td class="number">11.19</td><td class="number">.0533</td></tr>
+              <tr><th scope="row">Reference + gate</th><td class="number">.0310</td><td class="number">2.8</td><td class="number">2.8</td><td class="number">12.3</td><td class="number">1.7</td><td class="number">11.16</td><td class="number">.0359</td></tr>
+              <tr><th scope="row">… + upward gain</th><td class="number">.0307</td><td class="number">1.2</td><td class="number">0.5</td><td class="number">12.1</td><td class="number">0.1</td><td class="number">11.13</td><td class="number">.0342</td></tr>
+              <tr><th scope="row">… + code guard</th><td class="number">.0303</td><td class="number">0.9</td><td class="number">0.0</td><td class="number">8.9</td><td class="number">1.7</td><td class="number">11.09</td><td class="number">.0332</td></tr>
+              <tr><th scope="row">… + activity</th><td class="number">.0309</td><td class="number">2.8</td><td class="number">2.8</td><td class="number">12.3</td><td class="number">1.7</td><td class="number">11.16</td><td class="number">.0358</td></tr>
+              <tr><th scope="row">… + smoothing</th><td class="number">.0301</td><td class="number">3.3</td><td class="number">3.0</td><td class="number">12.4</td><td class="number">1.7</td><td class="number">3.50</td><td class="number">.0352</td></tr>
+              <tr><th scope="row">Rho recovery + slow average</th><td class="number">.0281</td><td class="number">2.0</td><td class="number">2.6</td><td class="number">8.6</td><td class="number">0.0</td><td class="number">11.31</td><td class="number">.0314</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note is-warning bad-seed">
+          <h3>Case 7, seed 7021</h3>
+          <p>Code 32.17 % unsafe. Reference + gate + upward gain 33.04 %. Reference + gate + guard 23.80 %. Rho recovery + slow average 13.04 %. The code benchmark is not uniformly near 2 % unsafe on unseen seeds.</p>
+          <p>The slower-power alternative keeps the old idle defect. Its good safety numbers are not dismissed on J alone.</p>
+          <button type="button" class="chip" data-jump="0" disabled>Open code, seed 7021, Case 7 in the viewer</button>
+        </div>
+      </section>
+
+      <section id="findings-extra">
+        <div class="section-heading">
+          <h2>Four and five changes are diagnostics</h2>
+          <p>These runs are labelled as diagnostics. They are not the three-change answer. Original seeds.</p>
+        </div>
+        <div class="table-shell">
+          <table>
+            <thead><tr><th scope="col">Diagnostic</th><th scope="col" class="number">Mean err</th><th scope="col" class="number">U5</th><th scope="col" class="number">U6</th><th scope="col" class="number">U7</th><th scope="col" class="number">U8</th><th scope="col" class="number">Rough</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Ref + gate + activity + upward gain (4)</th><td class="number">.0209</td><td class="number">1.5</td><td class="number">0.0</td><td class="number">3.6</td><td class="number">1.0</td><td class="number">10.73</td></tr>
+              <tr><th scope="row">… + output smoothing (5)</th><td class="number">.0196</td><td class="number">1.7</td><td class="number">0.0</td><td class="number">3.7</td><td class="number">1.1</td><td class="number">3.55</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Neither diagnostic fixes the closed-loop drive-idle-drive failure. See the idle evidence article.</p>
+      </section>
+
+      <section id="findings-design">
+        <div class="section-heading">
+          <h2>Study design</h2>
+          <p>A two-branch sequential study, not an exhaustive global search.</p>
+        </div>
+        <ol class="step-list">
+          <li><span>Screen 22 atomic code-detail switches one at a time on original seeds 11, 12, 21, 22. No source constants were tuned.</span></li>
+          <li><span>Reference timing was the best single safety change. Add every other detail to it, giving 21 pairs.</span></li>
+          <li><span>Keep the lowest worst-unsafe pair (reference + upward gain) and the lowest-error pair (reference + gate). Test 39 distinct triples.</span></li>
+          <li><span>Rank by worst unsafe among Cases 5–8, then mean error, then roughness. The error-best branch stops a conservative bias being counted as success.</span></li>
+          <li><span>Fix the shortlist, then run seed offsets 7000, 8000 and 9000 with source constants unchanged.</span></li>
+          <li><span>Run four- and five-change combinations and the all-port replay afterwards, as labelled diagnostics.</span></li>
+        </ol>
+        <p>Faithfulness check: all 22 source ports together reproduce the code's per-case unsafe percentages exactly on the original and all three new seed sets. The largest difference in mean error over a seed set is 0.0000084. Defaults reproduce the saved as-written baseline exactly, and all switches default off.</p>
+      </section>
+
+      <section id="findings-benchmark">
+        <div class="section-heading">
+          <h2>Benchmark definition and parameters</h2>
+          <p>The true margin is the chordal distance of the actually driven loop from −1, minimized over a frequency grid. It is the benchmark's simulation reference, not a certificate for the experiment.</p>
+        </div>
+        <div class="math-block is-key" role="math" aria-label="Chordal margin: b n equals the minimum over the frequency grid of the magnitude of 1 plus L n, divided by the square root of 2 times 1 plus the squared magnitude of L n, with L n equal to lambda n C times the damage-weighted mix of H0 and Hd">
+          <math display="block">
+            <msub><mi>b</mi><mi>n</mi></msub><mo>=</mo><munder><mo movablelimits="false">min</mo><mrow><mi>ω</mi><mo>∈</mo><msub><mi>Ω</mi><mi>g</mi></msub></mrow></munder>
+            <mfrac><mrow><mo>|</mo><mn>1</mn><mo>+</mo><msub><mi>L</mi><mi>n</mi></msub><mo>|</mo></mrow><msqrt><mn>2</mn><mo>(</mo><mn>1</mn><mo>+</mo><msup><mrow><mo>|</mo><msub><mi>L</mi><mi>n</mi></msub><mo>|</mo></mrow><mn>2</mn></msup><mo>)</mo></msqrt></mfrac>
+            <mo>,</mo><mspace width="1em"></mspace>
+            <msub><mi>L</mi><mi>n</mi></msub><mo>=</mo><msub><mi>λ</mi><mi>n</mi></msub><mi>C</mi><mo>[</mo><mo>(</mo><mn>1</mn><mo>−</mo><msub><mi>δ</mi><mi>n</mi></msub><mo>)</mo><msub><mi>H</mi><mn>0</mn></msub><mo>+</mo><msub><mi>δ</mi><mi>n</mi></msub><msub><mi>H</mi><mi mathvariant="normal">d</mi></msub><mo>]</mo>
+          </math>
+        </div>
+        <p class="equation-caption">Ω<sub>g</sub> spans 2–80 Hz in 0.25 Hz steps without 58–62 Hz. H<sub>0</sub> is the initial identified plant and H<sub>d</sub> the damaged one.</p>
+        <div class="table-shell">
+          <table>
+            <thead><tr><th scope="col">Item</th><th scope="col">Value</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Cases</th><td>λ fixed (1–4) or active (5–8) × wideband 2–80 Hz or narrowband 2–10 Hz × sudden or gradual damage</td></tr>
+              <tr><th scope="row">Damage δ</th><td>Sudden: δ = 1 for 40 ≤ t &lt; 80 s. Gradual: ramp 20–50 s, hold until 70 s, return to 0 at 100 s.</td></tr>
+              <tr><th scope="row">Seeds</th><td>offset + 11, 12, 21, 22. Fixed and active cases with the same band and history share signals.</td></tr>
+              <tr><th scope="row">Drive-idle-drive</th><td>u = 0 for 55–70 s while damage remains</td></tr>
+              <tr><th scope="row">Scoring</th><td>t ≥ 5 s. Unsafe threshold b<sub>tar</sub> − 0.02 = 0.38.</td></tr>
+              <tr><th scope="row">Estimator</th><td class="mono">Δt = 0.125 s, T<sub>w</sub> = 0.5 s, η<sub>s</sub> = η<sub>q</sub> = 0.39, η<sub>g</sub> = 0.12, r<sub>g</sub> = 0.73, g<sub>th</sub> = 1.75</td></tr>
+              <tr><th scope="row">Adaptive factor</th><td class="mono">κ = 0.625, b<sub>tar</sub> = 0.4, λ<sub>min</sub> = 0.2</td></tr>
+              <tr><th scope="row">Copied gate constants</th><td class="mono">ramp slope 2, fit floor 0.1</td></tr>
+              <tr><th scope="row">Smoothing</th><td class="mono">τ<sub>b</sub> = 0.25 s</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+</article>

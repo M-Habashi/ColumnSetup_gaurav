@@ -22,6 +22,27 @@ if ischar(u)
     if ~isfield(st, 'recovery'), st.recovery = 'median'; end   % diagnosis switches
     if ~isfield(st, 'eta_q'), st.eta_q = st.eta_s; end
     if ~isfield(st, 'gfit'), st.gfit = 'bin'; end
+    if ~isfield(st, 'gate'), st.gate = false; end
+    if ~isfield(st, 'both'), st.both = false; end
+    if ~isfield(st, 'med3'), st.med3 = false; end
+    if ~isfield(st, 'smooth'), st.smooth = false; end
+    if ~isfield(st, 'guard'), st.guard = 0; end
+    if ~isfield(st, 'drive'), st.drive = false; end       % replace power branch by drive ratio
+    if ~isfield(st, 'drive_avg'), st.drive_avg = false; end
+    if ~isfield(st, 'quiet_fit'), st.quiet_fit = false; end
+    if ~isfield(st, 'drive_floor'), st.drive_floor = false; end
+    if ~isfield(st, 'deadband'), st.deadband = 0; end
+    if ~isfield(st, 'up_gain'), st.up_gain = 1; end        % relative upward lambda gain
+    % Atomic ports from sol_osi / gpt5_6_4_auth, all off by default.
+    flags = {'c_norm','c_gate','c_level','c_prior','c_den','c_idmed', ...
+        'c_powmed','c_ref','c_activity','c_kick','c_cap','c_guard', ...
+        'c_deadband','c_up','c_rate','c_step'};
+    for j = 1:numel(flags)
+        if ~isfield(st,flags{j}), st.(flags{j}) = false; end
+    end
+    st.rho_drive = 1; st.ratio_prev = 0;
+    st.bsm = [];
+    st.snap = zeros(numel(st.f), 3);
     st.pyyq = [];
     b = st;
     return
@@ -56,45 +77,161 @@ bid = chordal(Ls);
 A = rms(st.ub) > st.eta_A*st.sigma_u;
 lraw = st.puu/max(st.puu);
 wid = A*g2.*lraw./(lraw + st.l_floor);
+if st.c_prior || st.c_den
+    Tu = T;
+    if st.c_prior
+        Lp = st.lambda*st.L0;
+        Tu = wid.*T + (1-wid).*Lp./(1+Lp);
+    end
+    den = 1-Tu;
+    if st.c_den
+        small = abs(den)<0.02;
+        den(small) = 0.02*exp(1i*angle(den(small)+eps));
+    end
+    L = Tu./den;
+    Ls = complex(movmedian(real(L),3),movmedian(imag(L),3));
+    bid = chordal(Ls);
+end
+if st.c_idmed, bid = movmedian(chordal(L),3); end
+drive_ratio = 1;
+if st.c_gate || st.c_kick
+    w2 = wid.^2; Lm = st.lambda*st.L0;
+    rho_code = max(real(sum(w2.*conj(Lm).*L))/max(sum(w2.*abs(Lm).^2),eps),eps);
+end
+if st.drive || st.drive_avg || st.drive_floor || strcmp(st.recovery, 'drive')
+    Lm = st.lambda*st.L0; w2 = wid.^2;
+    rho = real(sum(w2.*conj(Lm).*L))/max(sum(w2.*abs(Lm).^2), eps);
+    rho = min(max(rho, st.G(1)), st.G(end));
+end
 
 % output-power inference (reference: first t_ref seconds at lambda = 1)
+if st.drive || st.drive_avg
+    if st.n*st.dt > st.t_ref
+        if st.drive
+            st.lgs(:) = log(rho);
+        else
+            st.lgs = (1 - st.eta_g)*st.lgs + st.eta_g*log(rho);
+        end
+    end
+else
 if isempty(st.pyyq), st.pyyq = pyy; else, st.pyyq = (1 - st.eta_q)*st.pyyq + st.eta_q*pyy; end
 if st.n*st.dt <= st.t_ref
     st.nref = st.nref + 1;
-    st.pyy0 = st.pyy0 + (st.pyyq - st.pyy0)/st.nref;
+    if st.c_ref                                                     % code snapshots at t=0.5,1.0,1.5 s
+        step = st.n + st.N/st.nb - 1;
+        if mod(step,4)==0 && step<=12, st.snap(:,step/4) = pyy; end
+        st.pyy0 = median(st.snap,2);
+    elseif st.med3
+        if mod(st.nref, 4) == 0 && st.nref <= 12, st.snap(:, st.nref/4) = pyy; end
+        st.pyy0 = median(st.snap, 2);
+    else
+        st.pyy0 = st.pyy0 + (st.pyyq - st.pyy0)/st.nref;
+    end
 else
     qobs = st.pyyq./st.pyy0;
+    reference_ratio = median(qobs);
+    if st.c_norm, qobs = qobs/max(reference_ratio^0.5,eps); end
+    if st.c_kick
+        raw_kick = max(rho_code/st.rho_drive-1,0);
+        kick = min(min(raw_kick,st.ratio_prev),0.95);
+        st.ratio_prev = raw_kick;
+        drive_ratio = 1+0.8*A*kick;
+        st.rho_drive = st.rho_drive+(1-exp(-st.dt/2))*(rho_code-st.rho_drive);
+    end
     switch st.recovery
         case 'median', rec = median(qobs) < 1;
         case 'none', rec = false;
+        case 'drive', rec = rho <= 1;
     end
-    if rec
+    if rec && ~st.both
         st.lgs = st.r_g*st.lgs;                                     % recovery
     else
         qmod = abs((1 + st.L0)./(1 + st.lambda*st.L0.*st.G)).^2;
+        if st.c_norm, qmod = qmod./max(median(qmod,1).^0.5,eps); end
         if strcmp(st.gfit, 'joint')                                  % one g for all bins
             [~, i] = min(sum(abs(log(qobs) - log(qmod)), 1));
             i = repmat(i, size(qobs));
         else
             [~, i] = min(abs(log(qobs) - log(qmod)), [], 2);
         end
-        st.lgs = (1 - st.eta_g)*st.lgs + st.eta_g*log(st.G(i)');
+        lg = log(st.G(i)');
+        if st.c_gate || st.c_level
+            c = 1;
+            if st.c_gate, c = min(max(2*(rho_code-1),0),1)+0.1*A*(1-min(max(2*(rho_code-1),0),1)); end
+            if st.c_level && st.c_gate
+                % Same extra level-dependent fit allowance as the code.
+                coherent = 0;
+                if st.c_gate, coherent = min(max(2*(rho_code-1),0),1); end
+                c = c+0.28*max(1-4/max(reference_ratio,eps),0)*A*(1-coherent);
+            end
+            lg = log(1+c*(exp(lg)-1));
+        end
+        if st.quiet_fit, lg(wid >= 0.5) = 0; end
+        if st.gate                                                    % drive-ratio gate
+            w2 = wid.^2; Lm = st.lambda*st.L0;
+            rho = real(sum(w2.*conj(Lm).*L))/max(sum(w2.*abs(Lm).^2), eps);
+            c = min(max(2*(rho - 1), 0), 1);
+            lg = (c + 0.1*(1 - c))*lg;
+        end
+        eg = st.eta_g;
+        if st.c_activity, eg = A*eg; end
+        st.lgs = (1 - eg)*st.lgs + eg*lg;
+        if rec && st.both, st.lgs = st.r_g*st.lgs; end             % code order: accumulate, then recover
     end
 end
+end
+if st.drive_floor && st.n*st.dt > st.t_ref
+    st.lgs = max(st.lgs, log(rho));
+end
 gs = exp(st.lgs);
+gs = gs*drive_ratio;
 bpow = chordal(st.lambda*gs.*st.L0);
+if st.c_powmed, bpow = movmedian(bpow,3); end
 d = min(max((gs - 1)/(st.g_th - 1), 0), 1);
 wpow = (1 - wid).*d;
 
 % prior and per-frequency fusion
 b0 = chordal(st.lambda*st.L0);
+if st.c_cap
+    bid = min(bid,1/sqrt(2)); bpow = min(bpow,1/sqrt(2)); b0 = min(b0,1/sqrt(2));
+end
 w0 = (1 - wid).*(1 - d);
 beta = wid.*bid + wpow.*bpow + w0.*b0;
 bs = sort(beta);
+[~, order] = sort(beta);
+st.residual_weight = wpow(order(2));
+st.activity = A;
+st.g_memory = exp(st.lgs);
 b = bs(2);
+if st.smooth                                                        % output smoothing, tau = 0.25 s
+    if isempty(st.bsm), st.bsm = b; end
+    st.bsm = st.bsm + (1 - exp(-st.dt/0.25))*(b - st.bsm); b = st.bsm;
+end
 
-% adaptive factor
-st.lambda = min(max(st.lambda*exp(st.kappa*(b - st.b_tar)), st.lambda_min), 1);
+% adaptive factor: each code detail is independently switchable.
+if st.c_guard || st.c_deadband || st.c_up || st.c_rate || st.c_step
+    a0 = st.lambda;
+    b_ref = st.b_tar+st.guard;
+    if st.c_guard, b_ref = st.b_tar+0.02*(1+st.residual_weight); end
+    e = b-b_ref;
+    db = st.deadband;
+    if st.c_deadband, db = 0.008*(1+st.residual_weight); end
+    e = sign(e)*max(abs(e)-db,0);
+    up = st.up_gain;
+    if st.c_up, up = 2*b_ref^2; end
+    gain = st.kappa;
+    if st.c_rate, gain = gain*sqrt(a0); end
+    a_free = min(max(a0*exp(gain*(min(e,0)+up*max(e,0))),st.lambda_min),1);
+    st.lambda = a_free;
+    if st.c_step, st.lambda = a0+min(max(a_free-a0,-0.05),0.05); end
+elseif st.deadband == 0 && st.up_gain == 1
+    st.lambda = min(max(st.lambda*exp(st.kappa*(b - st.b_tar - st.guard)), st.lambda_min), 1);
+else
+    e = b - st.b_tar - st.guard;
+    e = sign(e)*max(abs(e) - st.deadband, 0);
+    e = min(e, 0) + st.up_gain*max(e, 0);
+    st.lambda = min(max(st.lambda*exp(st.kappa*e), st.lambda_min), 1);
+end
 end
 
 function c = chordal(L)

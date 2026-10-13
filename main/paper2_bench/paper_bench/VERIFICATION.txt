@@ -1,0 +1,31 @@
+Paper benchmark viewer -- 2026-10-01
+
+Built with Claude CLI: claude -p --model claude-opus-5-5 --effort high.
+Claude read its installed frontend-design skill. Full brief: ../paper_bench_brief.txt.
+Component report: four HTML articles, separate JS/CSS, vendored Plotly GL2D.
+
+Data: 12 methods x 5 scenarios x 8 cases = 480 complete case histories.
+Every history includes its own true margin, estimated margin, lambda and damage.
+All 480 compressed displacement files contain 30,720 samples at 256 Hz.
+Original seeds, offsets 7000/8000/9000, and excitation-off 55--70 s are included.
+../verify_paper_bench_data.py recomputed every metric from the histories.
+Maximum metric difference: 2.84e-14. 55 stored study rows also matched.
+
+Browser checks: all eight overview curves match the exported arrays; comparison
+curves use the corresponding method's own truth. Case selector, keyboard slider,
+scenario/method controls, article drawer, section links, table filters, legend
+toggle, zoom/reset and lazy gzip displacement loading were exercised.
+Desktop and 390 px mobile layouts inspected; no horizontal page overflow.
+Print CSS checked. No JavaScript errors observed during interaction checks.
+Case 7 seed 7021 reproduces code unsafe time 32.1739%; real idle and controlled
+memory tests are presented separately. Matching code is not a safety certificate.
+
+Parent fixes after review: suppress self-comparison duplicates; update time-window
+button state; retain contrast for cached Plotly colors in print.
+Structural validator and uncodixify passed for all five HTML files.
+
+Open: http://localhost:8010/paper_bench/
+Restart from the containing paper2_bench folder if the server has stopped:
+python -m http.server 8010 --bind 127.0.0.1
+To regenerate exports, run export_paper_bench through the MATLAB MCP.
+No manuscript edits or commits were made.

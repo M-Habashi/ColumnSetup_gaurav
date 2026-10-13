@@ -1,0 +1,142 @@
+<article class="report-article" id="article-1" data-article="article-1">
+  <div class="report-intro">
+    <header class="intro viewer-intro">
+      <div class="intro-copy">
+        <h1 class="viewer-title">Eight cases, estimated against true margin</h1>
+        <p class="viewer-lede">Paper 2 OSI benchmark. Every panel is one case, scored from t = 5 s. The tape under each panel marks time where that method's true margin is below 0.38.</p>
+        <div class="data-status">
+          <p id="benchStatus" role="status" data-kind="busy">Loading data/manifest.json</p>
+          <button type="button" class="chip" id="benchRetry" hidden>Reload page</button>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <div class="report-layout is-instrument">
+    <aside class="toc-rail">
+      <nav class="toc-nav" aria-label="Viewer sections">
+        <h2 class="rail-title">Eight-case viewer</h2>
+        <div class="nav">
+          <a class="is-active" href="#viewer-matrix"><span class="nav-index">01</span><span>All eight cases</span></a>
+          <a href="#viewer-detail"><span class="nav-index">02</span><span>Case detail</span></a>
+          <a href="#viewer-traces"><span class="nav-index">03</span><span>Displacement traces</span></a>
+        </div>
+      </nav>
+    </aside>
+
+    <main>
+      <div class="bench-bar" aria-label="Benchmark selection">
+        <fieldset class="scenario-set" disabled>
+          <legend>Scenario</legend>
+          <div class="segmented" id="scenarioOptions"></div>
+        </fieldset>
+        <div class="method-set">
+          <label class="field-label" for="methodSelect">Method</label>
+          <select id="methodSelect" class="field" disabled></select>
+          <div class="chip-row" id="methodShortcuts" aria-label="Method shortcuts"></div>
+        </div>
+      </div>
+
+      <section id="viewer-matrix" class="viewer-section">
+        <div class="section-heading compact">
+          <h2>All eight cases</h2>
+          <p id="matrixCaption">Select a method and scenario. Click a panel or a case button to inspect it.</p>
+        </div>
+
+        <ul class="plot-key" aria-label="Plot key">
+          <li><svg viewBox="0 0 28 10" aria-hidden="true"><line class="key-estimate" x1="0" y1="5" x2="28" y2="5"></line></svg>OSI estimate b̂</li>
+          <li><svg viewBox="0 0 28 10" aria-hidden="true"><line class="key-true" x1="0" y1="5" x2="28" y2="5"></line></svg>True margin b of this method's loop</li>
+          <li><svg viewBox="0 0 28 10" aria-hidden="true"><line class="key-target" x1="0" y1="5" x2="28" y2="5"></line></svg>Target b<sub>tar</sub> = 0.40</li>
+          <li><svg viewBox="0 0 28 10" aria-hidden="true"><line class="key-threshold" x1="0" y1="5" x2="28" y2="5"></line></svg>Unsafe threshold 0.38</li>
+          <li><svg viewBox="0 0 28 10" aria-hidden="true"><rect class="key-tape" x="0" y="6" width="28" height="4"></rect></svg>Unsafe interval, b &lt; 0.38</li>
+          <li><svg viewBox="0 0 28 10" aria-hidden="true"><rect class="key-damage" x="0" y="0" width="28" height="10"></rect></svg>Damage δ &gt; 0 (darker at δ = 1)</li>
+          <li class="key-idle-item"><svg viewBox="0 0 28 10" aria-hidden="true"><rect class="key-idle" x="0.5" y="0.5" width="27" height="9"></rect></svg>Excitation off, drive-idle-drive only</li>
+        </ul>
+
+        <div class="case-strip" id="caseStrip" aria-label="Select a case"></div>
+
+        <div class="plot-shell matrix-shell">
+          <p class="matrix-empty" id="matrixEmpty" hidden></p>
+          <div class="plotly-host matrix-host" id="matrixPlot" role="img" aria-label="Eight-case margin matrix"></div>
+        </div>
+        <p class="plot-note">Percent unsafe and err are the exact runner metrics for each case. They are not averaged across cases. Cases 1–4 hold λ fixed at 1, so their true margin is the same for every method.</p>
+
+        <div class="jump-row" id="jumpRow" role="group" aria-label="Open a known failure in the case detail">
+          <span class="jump-label">Known failures</span>
+        </div>
+      </section>
+
+      <section id="viewer-detail" class="viewer-section">
+        <div class="section-heading compact">
+          <h2 id="detailTitle">Case detail</h2>
+          <p id="detailCaption">Margin, signed estimation error, adaptive factor λ and damage δ on one time axis.</p>
+        </div>
+
+        <div class="plot-workbench detail-workbench">
+          <div class="plot-main">
+            <div class="plot-shell">
+              <div class="plotly-host detail-host" id="detailPlot" role="img" aria-label="Case detail plot"></div>
+            </div>
+            <p class="plot-note">Solid tape: primary method below 0.38. Outlined tape above it: comparison method below 0.38. Click a legend entry to hide it, double-click to isolate. Drag to zoom on any panel. All four panels share the time axis.</p>
+          </div>
+
+          <aside class="plot-controls" aria-label="Case detail controls">
+            <label class="field-label" for="caseSelect">Case</label>
+            <select id="caseSelect" class="field" disabled></select>
+
+            <label class="control-label" for="caseSlider"><span>Step through cases</span><span class="control-value" id="caseValue">Case 1</span></label>
+            <input class="condition-slider" id="caseSlider" type="range" min="1" max="8" step="1" value="1" disabled>
+            <div class="slider-range"><span>1</span><span>8</span></div>
+
+            <label class="field-label" for="compareSelect">Compare with</label>
+            <select id="compareSelect" class="field" disabled></select>
+
+            <div class="window-controls" id="windowControls" role="group" aria-label="Time window">
+              <span class="field-label">Time window</span>
+              <button type="button" class="chip" data-window="full" aria-pressed="true">Full record</button>
+              <button type="button" class="chip" data-window="damage" aria-pressed="false">Damage</button>
+              <button type="button" class="chip" data-window="idle" aria-pressed="false" disabled>Idle window</button>
+              <button type="button" class="chip is-reset" data-window="reset">Reset zoom</button>
+            </div>
+
+            <div class="download-list">
+              <span class="field-label">Download</span>
+              <button type="button" class="link-button" id="caseJsonButton">This case, JSON</button>
+              <a id="runJsonLink" href="data/manifest.json">Whole run, JSON</a>
+              <a id="compareJsonLink" href="data/manifest.json" hidden>Comparison run, JSON</a>
+              <a id="signalLink" href="data/manifest.json" hidden download>256 Hz traces, json.gz</a>
+            </div>
+          </aside>
+        </div>
+
+        <div class="table-shell metric-table">
+          <table>
+            <caption>Runner metrics for this case, scored for t ≥ 5 s</caption>
+            <thead>
+              <tr><th scope="col">Method</th><th scope="col" class="number">err</th><th scope="col" class="number">rough</th><th scope="col" class="number">travel</th><th scope="col" class="number">unsafe %</th></tr>
+            </thead>
+            <tbody id="metricBody"></tbody>
+          </table>
+        </div>
+        <p class="plot-note" id="metricNote"></p>
+        <dl class="metric-defs">
+          <div><dt>err</dt><dd>mean |b̂ − b| over t ≥ 5 s where b̂ exists</dd></div>
+          <div><dt>rough</dt><dd>1000 × median |b̂<sub>n</sub> − 2b̂<sub>n−1</sub> + b̂<sub>n−2</sub>|, update interval 0.125 s</dd></div>
+          <div><dt>travel</dt><dd>sum |λ<sub>n</sub> − λ<sub>n−1</sub>|</dd></div>
+          <div><dt>unsafe %</dt><dd>percent of scored updates with true b &lt; 0.38</dd></div>
+        </dl>
+      </section>
+
+      <section id="viewer-traces" class="viewer-section">
+        <details class="trace-details" id="traceDetails">
+          <summary>Displacement traces at 256 Hz for the selected case and primary method</summary>
+          <p class="plot-note" id="signalStatus" role="status">Opening this panel downloads one compressed signal file.</p>
+          <div class="plot-shell">
+            <div class="plotly-host signal-host" id="signalPlot" role="img" aria-label="Command and measured displacement against time"></div>
+          </div>
+          <p class="plot-note">dc is the controller command and dm the measured displacement, both in mm. The time window follows the case detail buttons.</p>
+        </details>
+      </section>
+    </main>
+  </div>
+</article>

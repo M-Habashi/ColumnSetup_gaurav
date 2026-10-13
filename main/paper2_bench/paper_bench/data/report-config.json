@@ -1,0 +1,80 @@
+{
+  "brand": "Paper 2",
+  "title": "Paper benchmark viewer",
+  "accent": "#C2A56A",
+  "articles": [
+    {
+      "id": "article-1",
+      "label": "Eight-case viewer",
+      "summary": "True and estimated margin for all eight cases, per seed, per method, with case detail and traces.",
+      "component": "components/article-viewer.html"
+    },
+    {
+      "id": "article-2",
+      "label": "Findings and method",
+      "summary": "What each code-derived change copies, the study design and the tradeoffs that remain.",
+      "component": "components/article-findings.html"
+    },
+    {
+      "id": "article-3",
+      "label": "Idle evidence",
+      "summary": "Controlled one-second memory test, kept apart from the closed-loop drive-idle-drive run.",
+      "component": "components/article-idle.html"
+    },
+    {
+      "id": "article-4",
+      "label": "Study tables and data",
+      "summary": "Filterable 22-single, 21-pair and 39-triple study, per-seed metrics, downloads and sources.",
+      "component": "components/article-data.html"
+    }
+  ],
+  "viewer": {
+    "defaultScenario": "original",
+    "defaultMethod": "ref-gate-up",
+    "fallbackMethod": "paper",
+    "defaultCompare": "code",
+    "shortcuts": ["code", "paper", "ref-gate-up"],
+    "idleWindow": [55, 70],
+    "methodGroups": [
+      { "label": "Baselines", "ids": ["code", "paper"] },
+      { "label": "One code-derived change", "ids": ["reference"] },
+      { "label": "Two changes", "ids": ["ref-gate"] },
+      { "label": "Three changes", "ids": ["ref-gate-up", "ref-gate-guard", "ref-gate-activity", "ref-gate-smooth"] },
+      { "label": "Older alternatives", "ids": ["old-rho", "slow-rho"] },
+      { "label": "Diagnostics, four and five changes", "ids": ["four", "five"] }
+    ],
+    "shortNames": {
+      "code": "Code",
+      "paper": "Paper",
+      "reference": "Ref",
+      "ref-gate": "Ref+gate",
+      "ref-gate-up": "Ref+gate+up",
+      "ref-gate-guard": "Ref+gate+guard",
+      "ref-gate-activity": "Ref+gate+activity",
+      "ref-gate-smooth": "Ref+gate+smooth",
+      "old-rho": "Old rho",
+      "slow-rho": "Rho+slow avg",
+      "four": "Four changes",
+      "five": "Five changes"
+    },
+    "studyNames": {
+      "code": ["Code as is"],
+      "paper": ["Paper as written"],
+      "reference": ["Actual three reference snapshots"],
+      "ref-gate": ["Actual three reference snapshots + Arithmetic confirmation gate"],
+      "ref-gate-up": ["Actual three reference snapshots + Arithmetic confirmation gate + Code upward lambda gain", "Actual three reference snapshots + Arithmetic confirmation gate + c_up"],
+      "ref-gate-guard": ["Actual three reference snapshots + Arithmetic confirmation gate + Residual-weighted lambda guard", "Actual three reference snapshots + Arithmetic confirmation gate + c_guard"],
+      "ref-gate-activity": ["Actual three reference snapshots + Arithmetic confirmation gate + Activity-weighted accumulation", "Actual three reference snapshots + Arithmetic confirmation gate + c_activity"],
+      "ref-gate-smooth": ["Actual three reference snapshots + Arithmetic confirmation gate + Output smoothing", "Actual three reference snapshots + Arithmetic confirmation gate + smooth"],
+      "old-rho": ["Previous rho-recovery recommendation"],
+      "slow-rho": ["Rho recovery + slow power average"],
+      "four": ["Reference + gate + activity + upward gain (4)"],
+      "five": ["Reference + gate + activity + upward gain + smoothing (5)"]
+    },
+    "jumps": [
+      { "label": "Code, seed 7021, Case 7", "scenario": "seed-7000", "method": "code", "case": 7, "window": "damage" },
+      { "label": "Code, drive-idle-drive, Case 7", "scenario": "idle", "method": "code", "case": 7, "window": "idle" },
+      { "label": "Paper, original, Case 7", "scenario": "original", "method": "paper", "case": 7, "window": "damage" }
+    ]
+  }
+}

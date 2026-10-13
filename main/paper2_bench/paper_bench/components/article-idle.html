@@ -1,0 +1,83 @@
+<article class="report-article" id="article-3" data-article="article-3" hidden>
+  <div class="report-intro">
+    <header class="intro">
+      <div class="intro-copy">
+        <h1 class="article-title">Idle memory: two tests, two different answers</h1>
+        <p>A controlled state test shows whether the accumulated gain survives eight updates with zero input. The closed-loop drive-idle-drive run shows what the loop does when excitation stops while damage remains. Matching the code passes the first in part and fails the second.</p>
+      </div>
+      <aside class="intro-aside verdict">
+        <strong>Manuscript consequence</strong>
+        <p>Matching this implementation does not establish the unconditional idle-memory claim. The claim needs qualification or a separate method change.</p>
+      </aside>
+    </header>
+  </div>
+
+  <div class="report-layout">
+    <aside class="toc-rail">
+      <nav class="toc-nav" aria-label="Idle evidence sections">
+        <h2 class="rail-title">Idle evidence</h2>
+        <div class="nav">
+          <a class="is-active" href="#idle-controlled"><span class="nav-index">A</span><span>Controlled memory test</span></a>
+          <a href="#idle-closed"><span class="nav-index">B</span><span>Drive-idle-drive</span></a>
+          <a href="#idle-meaning"><span class="nav-index">C</span><span>What it means</span></a>
+        </div>
+      </nav>
+    </aside>
+
+    <main>
+      <section id="idle-controlled">
+        <div class="section-heading">
+          <h2>A. Controlled memory test</h2>
+          <p>The estimator state remembers g = 2. Input is zero for eight updates, one second. Output-power evidence is held above its reference, then the test is repeated with it below. The table gives the percent of the initial log-gain that remains.</p>
+        </div>
+        <div class="table-shell">
+          <table>
+            <thead>
+              <tr><th scope="col">Method</th><th scope="col" class="number">Evidence above reference, % left</th><th scope="col" class="number">Evidence below reference, % left</th></tr>
+            </thead>
+            <tbody id="idleMemoryBody"><tr><td colspan="3">Loading data/idle-memory.json</td></tr></tbody>
+          </table>
+        </div>
+        <p>The activity factor is the port that keeps 100 % with evidence above the reference. It is a separate, necessary change, not part of the gate. This is a state test. It does not show that power evidence survives real idle transitions.</p>
+      </section>
+
+      <section id="idle-closed">
+        <div class="section-heading">
+          <h2>B. Closed-loop drive-idle-drive</h2>
+          <p>Same eight cases, plants and noise. The input u is set to zero for 55–70 s while damage remains. U5–U8 use the usual t ≥ 5 s scoring. The last column is Case 7 unsafe time during 60–70 s only.</p>
+        </div>
+        <div class="table-shell">
+          <table class="wide-table">
+            <thead>
+              <tr><th scope="col">Method</th><th scope="col" class="number">U5</th><th scope="col" class="number">U6</th><th scope="col" class="number">U7</th><th scope="col" class="number">U8</th><th scope="col" class="number">Case 7, 60–70 s</th></tr>
+            </thead>
+            <tbody id="idleLoopBody"><tr><td colspan="6">Loading data/study-summary.csv</td></tr></tbody>
+          </table>
+        </div>
+        <p class="plot-note" id="idleLoopStatus"></p>
+        <div class="note is-warning">
+          <h3>The code fails this test too</h3>
+          <p>Code active-case unsafe percentages are 13.9, 11.4, 12.4 and 13.8. In Case 7 during 60–70 s it is unsafe 98.75 % of the time. Reference + gate + activity is unsafe 100 % of that interval. The code's power-based forgetting stays active in idle.</p>
+          <button type="button" class="chip" data-jump="1" disabled>Open code, drive-idle-drive, Case 7 in the viewer</button>
+        </div>
+      </section>
+
+      <section id="idle-meaning">
+        <div class="section-heading">
+          <h2>C. What the two tests support</h2>
+        </div>
+        <div class="table-shell">
+          <table class="wide-table">
+            <thead><tr><th scope="col">Evidence</th><th scope="col">Supports</th><th scope="col">Does not support</th></tr></thead>
+            <tbody>
+              <tr><td>Controlled test, evidence above reference</td><td>Activity weighting stops excitation loss alone from decaying the memory.</td><td>Memory retention in a real idle transition.</td></tr>
+              <tr><td>Controlled test, evidence below reference</td><td>Existing recovery still runs in idle and removes about 92 % of the log-gain.</td><td>That this recovery is wrong. It is the code's behavior.</td></tr>
+              <tr><td>Drive-idle-drive</td><td>Every method in table B, including the code, spends most of the 60–70 s window of Case 7 below 0.38.</td><td>An unconditional idle-memory claim for any tested method.</td></tr>
+              <tr><td>Four and five changes</td><td>Five changes reach mean err .0196 and roughness 3.55 with continuous drive on original seeds.</td><td>A fix for drive-idle-drive.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+</article>

@@ -1,0 +1,38 @@
+% SUPERSEDED: do not adopt this rho-based recovery. At zero excitation it
+% erases remembered amplification regardless of output-power evidence.
+% Retained only as a record of the earlier study. See paper_code_bridge_study.
+% The manuscript and builder were not edited.
+% Section 3.1.2: replace median(q_obs)<1 by drive-ratio recovery.
+% All frequency-dependent terms in each sum are evaluated at omega in Omega.
+\[
+\rho_n =
+\frac{\operatorname{Re}\sum_{\omega\in\Omega}
+ w_{\mathrm{id},n}^{2}(\omega)
+ \overline{\lambda_n L_0(j\omega)}\,\hat L_n(j\omega)}
+ {\max\!\left\{\sum_{\omega\in\Omega}
+ w_{\mathrm{id},n}^{2}(\omega)|\lambda_n L_0(j\omega)|^{2},
+ \epsilon\right\}} .
+\]
+\[
+\log\hat g_{\mathrm{s},n}(\omega)=
+\begin{cases}
+ r_g\log\hat g_{\mathrm{s},n-1}(\omega), & \rho_n\leq 1,\\
+ (1-\eta_g)\log\hat g_{\mathrm{s},n-1}(\omega)
+ +\eta_g\log\hat g_n(\omega), & \rho_n>1.
+\end{cases}
+\]
+% Retain the existing per-bin definition of g_hat_n and reference period.
+% Use raw identified L_hat, before the frequency median filter.
+% Code clips rho to [0.5,6]; this does not change the condition rho<=1.
+% epsilon is machine precision, not a fitted parameter.
+
+% Section 3.1.4: replace the adaptive-factor update by a guarded target.
+\[
+\lambda_{n+1}=\operatorname{clip}_{[\lambda_{\min},1]}
+ \!\left(\lambda_n\exp\!\left[
+ \kappa\left(b_{\mathrm{OSI},n}-b_{\mathrm{tar}}-h\right)
+ \right]\right),\qquad h=0.02 .
+\]
+% Retained values: eta_g=0.12, r_g=0.73, kappa=0.625,
+% b_tar=0.4, lambda_min=0.2. eta_s=eta_q=0.39 and g_th=1.75.
+% Full unchanged parameter list: paper_simple_findings.txt.

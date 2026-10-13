@@ -1,0 +1,50 @@
+% Code-derived candidates, not manuscript edits. Idle safety is NOT established.
+% 1. Section 3.1.2: replace the reference construction.
+\[
+p_{yy,0}(\omega)=\operatorname{median}_{j=1,2,3}
+ p_{yy}(\omega,t_j),\qquad (t_1,t_2,t_3)=(0.5,1.0,1.5)\ \mathrm{s}.
+\]
+% Raw window powers, not their recursive averages.
+
+% 2. Section 3.1.2: code's basic arithmetic confirmation gate.
+% rho uses the identified loop available in the selected implementation.
+\[
+\rho_n=\frac{\operatorname{Re}\sum_{\omega\in\Omega}
+ w_{\mathrm{id},n}^2\overline{\lambda_nL_0}\hat L_n}
+ {\max\{\sum_{\omega\in\Omega}w_{\mathrm{id},n}^2|\lambda_nL_0|^2,\epsilon\}},
+\qquad c_n=\operatorname{clip}_{[0,1]}\bigl(2(\rho_n-1)\bigr).
+\]
+\[
+\widetilde g_n(\omega)=1+
+ \bigl[c_n+0.1A_n(1-c_n)\bigr]\bigl(\hat g_n(\omega)-1\bigr).
+\]
+% Replace log(g_hat_n) in the accumulation equation by log(g_tilde_n).
+% The constants 2 and 0.1 are copied from sol_osi, not tuned here.
+% Keep the existing output-power recovery condition, not rho-based recovery.
+
+% 3a. Separate activity multiplier, required to match idle accumulation.
+% For accumulation updates (i.e., when the paper's recovery condition is false):
+\[
+\log\hat g_{\mathrm{s},n}=(1-A_n\eta_g)\log\hat g_{\mathrm{s},n-1}
+ +A_n\eta_g\log\widetilde g_n.
+\]
+% Existing recovery still operates if median(q_obs)<1, including in idle.
+% This prevents excitation loss alone causing decay but does not prove idle safety.
+
+% 3b. Alternative third change, Section 3.1.4: code upward lambda gain.
+% Without a guard, b_ref=b_tar and 2*b_tar^2=0.32 for target 0.4.
+\[
+\lambda_{n+1}=\operatorname{clip}_{[\lambda_{\min},1]}
+\left\{\lambda_n\exp\left[\kappa\left(
+\min(e_n,0)+2b_{\mathrm{tar}}^2\max(e_n,0)\right)\right]\right\},
+\qquad e_n=b_{\mathrm{OSI},n}-b_{\mathrm{tar}}.
+\]
+
+% 3c. Alternative third change, Section 3.1.3: code output smoothing.
+\[
+\bar b_n=\bar b_{n-1}+\bigl(1-e^{-\Delta t/\tau_b}\bigr)
+ (b_{\mathrm{OSI},n}-\bar b_{n-1}),\qquad \tau_b=0.25\ \mathrm{s}.
+\]
+% Use bar b_n in the lambda law. Combining 3a+3b+3c with 1+2 is FIVE changes.
+% Unchanged benchmark values: Delta t=0.125 s, Tw=0.5 s, eta_s=eta_q=0.39,
+% eta_g=0.12, r_g=0.73, g_th=1.75, kappa=0.625, b_tar=0.4, lambda_min=0.2.

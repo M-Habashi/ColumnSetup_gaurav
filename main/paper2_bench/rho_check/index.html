@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>With ρ vs without ρ</title>
+<style>
+  :root {
+    --bg: #09090b; --panel: #111113; --line: rgba(255,255,255,0.1); --text: #e7e5e4; --dim: #8a8784;
+    --with: #39BF5E; --without: #AC6420; --truth: #e7e5e4; --risk: #901500;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.45 system-ui, "Segoe UI", sans-serif; }
+  main { max-width: 1080px; margin: 0 auto; padding: 28px 24px 48px; }
+  h1 { font-size: 22px; font-weight: 600; margin: 0 0 6px; }
+  h2 { font-size: 16px; font-weight: 600; margin: 0 0 4px; }
+  p { margin: 0; }
+  .answer { color: var(--dim); margin-bottom: 18px; max-width: 70ch; }
+  .answer b { color: var(--text); font-weight: 600; }
+  .bar { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-bottom: 22px; }
+  .key { display: flex; align-items: center; gap: 7px; color: var(--dim); font-size: 14px; }
+  .key i { display: inline-block; width: 18px; height: 3px; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; margin-left: auto; }
+  .seg button { background: none; border: 0; color: var(--dim); padding: 5px 11px; font: inherit; font-size: 13px; cursor: pointer; }
+  .seg button + button { border-left: 1px solid var(--line); }
+  .seg button.on { background: rgba(255,255,255,0.08); color: var(--text); }
+  section { margin-bottom: 30px; }
+  .sub { color: var(--dim); font-size: 14px; margin-bottom: 10px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .card { border: 1px solid var(--line); border-radius: 4px; background: var(--panel); padding: 12px 12px 6px; }
+  .card h3 { font-size: 14px; font-weight: 600; margin: 0 0 2px; }
+  .card .sub { margin-bottom: 4px; }
+  svg { display: block; width: 100%; height: auto; }
+  svg text { fill: var(--dim); font: 11px system-ui, sans-serif; }
+  .cases { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 12px; }
+  .cases button { background: none; border: 1px solid var(--line); border-radius: 4px; color: var(--dim); padding: 6px 10px; font: inherit; font-size: 13px; cursor: pointer; text-align: left; }
+  .cases button b { color: var(--text); font-weight: 600; margin-right: 4px; }
+  .cases button.on { border-color: var(--text); color: var(--text); }
+  .stats { display: flex; gap: 24px; flex-wrap: wrap; font-size: 14px; color: var(--dim); margin: 6px 0 2px; }
+  .stats b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .clickable { cursor: pointer; }
+  @media (max-width: 760px) { .two { grid-template-columns: 1fr; } .seg { margin-left: 0; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Does ρ help?</h1>
+  <p class="answer"><b>Yes.</b> Without ρ, the estimated margin reads too low while the specimen is intact. With ρ, it is right. Once the specimen is damaged, both agree.</p>
+
+  <div class="bar">
+    <span class="key"><i style="background:var(--with)"></i>with ρ</span>
+    <span class="key"><i style="background:var(--without)"></i>without ρ</span>
+    <span class="key"><i style="background:var(--truth)"></i>true margin</span>
+    <span class="key"><i style="background:rgba(255,255,255,0.18);height:12px"></i>damaged</span>
+    <span class="key"><i style="border-top:2px dashed #c9604f;height:0"></i>unsafe below 0.38</span>
+    <div class="seg" id="seeds"></div>
+  </div>
+
+  <section>
+    <h2>Average error, all eight cases</h2>
+    <p class="sub">Estimated minus true margin. Below zero means the estimate is too low. Click a bar to open that case.</p>
+    <div class="two">
+      <div class="card"><h3>Specimen intact</h3><svg id="barIntact"></svg></div>
+      <div class="card"><h3>Specimen damaged</h3><svg id="barDamaged"></svg></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>One case over time</h2>
+    <div class="cases" id="cases"></div>
+    <div class="stats" id="stats"></div>
+    <div class="card"><h3>Margin</h3><svg id="margin"></svg></div>
+    <div class="card" style="margin-top:12px"><h3>Adaptive factor λ</h3><p class="sub" id="lamNote"></p><svg id="lambda"></svg></div>
+  </section>
+</main>
+
+<script src="data.js"></script>
+<script>
+const D = window.RHO, NS = "http://www.w3.org/2000/svg";
+const C = { with: "#39BF5E", without: "#AC6420", truth: "#e7e5e4", risk: "#901500", grid: "rgba(255,255,255,0.07)" };
+const state = { seed: "original", caseId: 7 };
+const label = c => `${c.band === "Wideband" ? "wide" : "narrow"}, ${c.history.toLowerCase()}, λ ${c.adaptive ? "adapting" : "fixed"}`;
+
+function el(tag, attrs, parent) {
+  const n = document.createElementNS(NS, tag);
+  for (const k in attrs) n.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(n);
+  return n;
+}
+function text(parent, x, y, s, anchor = "start", fill) {
+  const t = el("text", { x, y, "text-anchor": anchor }, parent);
+  if (fill) t.style.fill = fill;
+  t.textContent = s;
+  return t;
+}
+function reset(svg, w, h) { svg.innerHTML = ""; svg.setAttribute("viewBox", `0 0 ${w} ${h}`); return svg; }
+
+function bars(svg, key) {
+  const W = 480, H = 230, L = 44, R = 8, T = 12, B = 46;
+  reset(svg, W, H);
+  const cases = D[state.seed].cases, lo = -0.3, hi = 0.05;
+  const y = v => T + (hi - v) / (hi - lo) * (H - T - B);
+  for (const v of [0.05, 0, -0.1, -0.2, -0.3]) {
+    el("line", { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: v === 0 ? "rgba(255,255,255,0.35)" : C.grid }, svg);
+    text(svg, L - 6, y(v) + 4, v.toFixed(2), "end");
+  }
+  const slot = (W - L - R) / 8;
+  cases.forEach((c, i) => {
+    const x0 = L + i * slot, g = el("g", { class: "clickable" }, svg);
+    if (c.id === state.caseId) el("rect", { x: x0 + 2, y: T, width: slot - 4, height: H - T - B, fill: "rgba(255,255,255,0.05)" }, g);
+    [["w", C.with], ["n", C.without]].forEach(([m, col], j) => {
+      const v = c[m][key] ?? 0, bw = slot * 0.3, x = x0 + slot * 0.18 + j * (bw + 2);
+      el("rect", { x, y: Math.min(y(v), y(0)), width: bw, height: Math.max(Math.abs(y(v) - y(0)), 1), fill: col }, g);
+      el("title", {}, g).textContent = `Case ${c.id}: with ρ ${c.w[key]}, without ρ ${c.n[key]}`;
+    });
+    text(g, x0 + slot / 2, H - B + 16, String(c.id), "middle", "#e7e5e4");
+    text(g, x0 + slot / 2, H - B + 30, c.band === "Wideband" ? "wide" : "narrow", "middle");
+    el("rect", { x: x0, y: 0, width: slot, height: H, fill: "transparent" }, g);
+    g.addEventListener("click", () => { state.caseId = c.id; draw(); });
+  });
+  text(svg, L + (W - L - R) / 4, H - 4, "λ fixed", "middle");
+  text(svg, L + 3 * (W - L - R) / 4, H - 4, "λ adapting", "middle");
+  el("line", { x1: L + (W - L - R) / 2, x2: L + (W - L - R) / 2, y1: T, y2: H - 8, stroke: C.grid }, svg);
+}
+
+function series(svg, c, picks, lo, hi, ticks, guides) {
+  const W = 1000, H = 230, L = 40, R = 10, T = 8, B = 24;
+  reset(svg, W, H);
+  const t = c.t, tmax = 120;
+  const x = v => L + v / tmax * (W - L - R), y = v => T + (hi - v) / (hi - lo) * (H - T - B);
+  for (let i = 0; i < t.length - 1;) {
+    const d = Math.round((c.d[i] || 0) * 10) / 10;
+    let j = i + 1;
+    while (j < t.length - 1 && Math.round((c.d[j] || 0) * 10) / 10 === d) j++;
+    const x0 = Math.round(x(t[i])), x1 = Math.round(x(t[j]));
+    if (d > 0) el("rect", { x: x0, y: T, width: x1 - x0, height: H - T - B, fill: `rgba(255,255,255,${0.16 * d})`, "shape-rendering": "crispEdges" }, svg);
+    i = j;
+  }
+  for (const v of ticks) { el("line", { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: C.grid }, svg); text(svg, L - 6, y(v) + 4, String(v), "end"); }
+  for (let s = 0; s <= tmax; s += 20) text(svg, x(s), H - 6, s + (s === tmax ? " s" : ""), s === tmax ? "end" : "middle");
+  for (const g of guides) {
+    el("line", { x1: L, x2: W - R, y1: y(g.v), y2: y(g.v), stroke: g.color, "stroke-dasharray": "5 4", "stroke-width": 1.2 }, svg);
+  }
+  for (const p of picks) {
+    let d = "", pen = false;
+    p.v.forEach((v, i) => {
+      if (v == null) { pen = false; return; }
+      d += (pen ? "L" : "M") + x(t[i]).toFixed(1) + " " + y(Math.max(lo, Math.min(hi, v))).toFixed(1);
+      pen = true;
+    });
+    el("path", { d, fill: "none", stroke: p.color, "stroke-width": p.width || 1.6, "stroke-linejoin": "round" }, svg);
+  }
+}
+
+function avg(c, m, a, b) {
+  const v = [];
+  for (let i = a; i < b; i++) if (c.t[i] >= 5 && c[m].b[i] != null) v.push(c[m].b[i] - c[m].bt[i]);
+  return v.reduce((s, x) => s + x, 0) / v.length;
+}
+
+function draw() {
+  document.querySelectorAll("#seeds button").forEach(b => b.classList.toggle("on", b.dataset.id === state.seed));
+  bars(document.getElementById("barIntact"), "before");
+  bars(document.getElementById("barDamaged"), "after");
+  const c = D[state.seed].cases.find(k => k.id === state.caseId);
+  const box = document.getElementById("cases");
+  box.innerHTML = "";
+  D[state.seed].cases.forEach(k => {
+    const b = document.createElement("button");
+    b.innerHTML = `<b>${k.id}</b>${label(k)}`;
+    b.classList.toggle("on", k.id === state.caseId);
+    b.onclick = () => { state.caseId = k.id; draw(); };
+    box.appendChild(b);
+  });
+  const first = c.d.findIndex(v => v > 0.05), last = c.d.length - 1 - [...c.d].reverse().findIndex(v => v > 0.05);
+  const f = v => (v >= 0 ? "+" : "") + v.toFixed(3);
+  document.getElementById("stats").innerHTML =
+    `<span>Error before damage: <b style="color:${C.with}">${f(avg(c, "w", 0, first))}</b> vs <b style="color:${C.without}">${f(avg(c, "n", 0, first))}</b></span>` +
+    `<span>after repair: <b style="color:${C.with}">${f(avg(c, "w", last + 1, c.t.length))}</b> vs <b style="color:${C.without}">${f(avg(c, "n", last + 1, c.t.length))}</b></span>`;
+  series(document.getElementById("margin"), c, [
+    { v: c.w.bt, color: C.truth, width: 2.2 },
+    { v: c.n.b, color: C.without },
+    { v: c.w.b, color: C.with }
+  ], 0.1, 0.75, [0.2, 0.4, 0.6], [{ v: 0.38, color: C.risk, label: "unsafe below 0.38" }]);
+  document.getElementById("lamNote").textContent = c.adaptive
+    ? "Lower λ means a weaker controller. Lowering it without damage costs tracking accuracy."
+    : "λ is held at 1 in cases 1–4, so only the estimate differs.";
+  series(document.getElementById("lambda"), c, [
+    { v: c.n.l, color: C.without },
+    { v: c.w.l, color: C.with }
+  ], 0.4, 1.05, [0.4, 0.6, 0.8, 1], []);
+}
+
+const seeds = document.getElementById("seeds");
+for (const id in D) {
+  const b = document.createElement("button");
+  b.dataset.id = id;
+  b.textContent = id === "original" ? "Seeds: original" : D[id].label;
+  b.onclick = () => { state.seed = id; draw(); };
+  seeds.appendChild(b);
+}
+draw();
+</script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<article class="report-article" id="article-4" data-article="article-4" hidden>
+  <div class="report-intro">
+    <header class="intro">
+      <div class="intro-copy">
+        <h1 class="article-title">Study tables and data</h1>
+        <p>The complete study is here as exported: 22 single switches, 21 pairs, 39 triples, the unseen-seed, idle and extended diagnostics. Time histories exist only for the 12-method shortlist. The Viewer column marks those rows and opens them in the eight-case viewer.</p>
+      </div>
+    </header>
+  </div>
+
+  <div class="report-layout is-instrument">
+    <aside class="toc-rail">
+      <nav class="toc-nav" aria-label="Data sections">
+        <h2 class="rail-title">Study tables and data</h2>
+        <div class="nav">
+          <a class="is-active" href="#data-downloads"><span class="nav-index">01</span><span>Downloads</span></a>
+          <a href="#data-study"><span class="nav-index">02</span><span>Study summary</span></a>
+          <a href="#data-seeds"><span class="nav-index">03</span><span>Per-seed metrics</span></a>
+          <a href="#data-runs"><span class="nav-index">04</span><span>Run files</span></a>
+          <a href="#data-sources"><span class="nav-index">05</span><span>Sources and notes</span></a>
+        </div>
+      </nav>
+    </aside>
+
+    <main>
+      <section id="data-downloads">
+        <div class="section-heading">
+          <h2>Downloads</h2>
+          <p>All files are local to this folder. Nothing is fetched from a server-side service.</p>
+        </div>
+        <ul class="download-grid">
+          <li><a href="data/study-summary.csv" download>study-summary.csv</a><span>Aggregate metrics for every study stage</span></li>
+          <li><a href="data/seed-metrics.csv" download>seed-metrics.csv</a><span>Every seed offset, every stage, Case 5–8 unsafe time</span></li>
+          <li><a href="data/idle-memory.json" download>idle-memory.json</a><span>Controlled one-second idle memory check</span></li>
+          <li><a href="data/manifest.json" download>manifest.json</a><span>Scenarios, methods, cases, sources and notes</span></li>
+        </ul>
+      </section>
+
+      <section id="data-study">
+        <div class="section-heading">
+          <h2>Study summary</h2>
+          <p>Unsafe columns are percentages for t ≥ 5 s. Unseen and extended rows aggregate several seed offsets, and the per-seed table below gives each one. Idle rows use the original seeds. Sort by a column to find the worst row. J is shown but is not a safety ranking.</p>
+        </div>
+        <div class="table-tools">
+          <div class="tool"><label class="field-label" for="studyStage">Stage</label><select id="studyStage" class="field" disabled></select></div>
+          <div class="tool"><label class="field-label" for="studyFilter">Method contains</label><input id="studyFilter" class="field" type="search" placeholder="gate, guard, smoothing" disabled></div>
+          <label class="check"><input id="studyShortlist" type="checkbox" disabled><span>Viewer shortlist only</span></label>
+        </div>
+        <p class="plot-note" id="studyStatus" role="status">Loading data/study-summary.csv</p>
+        <div class="table-shell study-shell">
+          <table class="wide-table study-table">
+            <thead id="studyHead"></thead>
+            <tbody id="studyBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="data-seeds">
+        <div class="section-heading">
+          <h2>Per-seed metrics</h2>
+          <p>One row per stage, method and seed offset. Use this table, not the means, to check Case 7 on offset 7000.</p>
+        </div>
+        <div class="table-tools">
+          <div class="tool"><label class="field-label" for="seedStage">Stage</label><select id="seedStage" class="field" disabled></select></div>
+          <div class="tool"><label class="field-label" for="seedOffset">Seed offset</label><select id="seedOffset" class="field" disabled></select></div>
+          <div class="tool"><label class="field-label" for="seedFilter">Method contains</label><input id="seedFilter" class="field" type="search" placeholder="Code as is" disabled></div>
+          <label class="check"><input id="seedShortlist" type="checkbox" disabled><span>Viewer shortlist only</span></label>
+        </div>
+        <p class="plot-note" id="seedStatus" role="status">Loading data/seed-metrics.csv</p>
+        <div class="table-shell study-shell">
+          <table class="wide-table study-table">
+            <thead id="seedHead"></thead>
+            <tbody id="seedBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="data-runs">
+        <div class="section-heading">
+          <h2>Run files</h2>
+          <p>One JSON per scenario and method with all eight cases at 8 Hz. A combination that was not run returns a missing-file error.</p>
+        </div>
+        <div class="table-shell">
+          <table class="wide-table run-index">
+            <thead id="runIndexHead"></thead>
+            <tbody id="runIndexBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="data-sources">
+        <div class="section-heading">
+          <h2>Sources and notes</h2>
+          <p>Listed by the export manifest. The study scripts and MATLAB results stay in the parent folder and are not served here.</p>
+        </div>
+        <h3 class="list-title">Sources</h3>
+        <ul class="plain-list" id="sourceList"><li>Loading data/manifest.json</li></ul>
+        <h3 class="list-title">Notes</h3>
+        <ul class="plain-list" id="noteList"><li>Loading data/manifest.json</li></ul>
+      </section>
+    </main>
+  </div>
+</article>

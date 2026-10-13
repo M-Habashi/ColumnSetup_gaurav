@@ -67,7 +67,15 @@ v = 0.05*randn(N, 1);
 prm = struct('fs', 1/dt, 'dt', 0.125, 'Tw', 0.5, 'band', [2 80], 'eta_s', 0.39, ...
     'eta_A', 4.54, 'sigma_u', 0.0575/4.54, 'l_floor', 1e-3, 'eta_g', 0.12, 'r_g', 0.73, ...
     'g_th', 1.75, 'b_tar', target, 'kappa', 0.625, 'lambda_min', 0.2, 't_ref', 1.5);
-for fn = fieldnames(diag)', prm.(fn{1}) = diag.(fn{1}); end
+if isfield(diag, 'code')
+    addpath(fullfile(fileparts(fileparts(mfilename('fullpath'))), 'control_and_HS', 'OSI'))
+    scfg = sol_osi('config', dt, C*H0, struct()); sst = sol_osi('state', scfg);
+    aprm = gpt5_6_4_auth('params', struct('target', target, 'dt_update', 0.125)); ast = gpt5_6_4_auth('state', aprm);
+elseif isfield(diag, 'sol')
+    scfg = sol_osi_ablate('config', dt, C*H0, diag.sol); sst = sol_osi_ablate('state', scfg);
+else
+    for fn = fieldnames(diag)', prm.(fn{1}) = diag.(fn{1}); end
+end
 ost = paper_osi('init', @(f) squeeze(freqresp(C*H0, 2*pi*f)), prm);
 
 [Ac, Bc, Cc, Dc] = ssdata(ss(C));
@@ -88,7 +96,14 @@ for i = 1:N
     xd = Ad*xd + Bd*dc(i);
     if mod(i, nb) == 0
         n = i/nb;
-        [b, ost] = paper_osi(u(i-nb+1:i), dm(i-nb+1:i), ost);
+        if isfield(diag, 'code')                                    % code in main/ as is
+            sst.a_cmd = a; [b, sst, oi] = sol_osi(u(i-nb+1:i), dm(i-nb+1:i), scfg, sst);
+            if c.adaptive, [ost.lambda, ast] = gpt5_6_4_auth(b, oi.full_margin, oi.residual_weight, ast, aprm); end
+        elseif isfield(diag, 'sol')                                 % code estimator (diagnosis)
+            sst.a_cmd = 1; [b, sst] = sol_osi_ablate(u(i-nb+1:i), dm(i-nb+1:i), scfg, sst);
+        else
+            [b, ost] = paper_osi(u(i-nb+1:i), dm(i-nb+1:i), ost);
+        end
         if ~c.adaptive, ost.lambda = 1; end
         La = a*((1 - delta(i))*L0f + delta(i)*Ldf);
         tc(n) = t(i); bE(n) = b; lam(n) = a;
