@@ -33,6 +33,8 @@ if ischar(u)
     if ~isfield(st, 'drive_floor'), st.drive_floor = false; end
     if ~isfield(st, 'deadband'), st.deadband = 0; end
     if ~isfield(st, 'up_gain'), st.up_gain = 1; end        % relative upward lambda gain
+    if ~isfield(st, 'c_paper'), st.c_paper = false; end    % v109: c_n = (rho-1)/(rho_th-1) in [0.1,1]
+    if ~isfield(st, 'd_mode'), st.d_mode = 'ramp'; end     % 'ramp' (d_n), 'one' (no d_n), 'c' (d_n = c_n)
     % Atomic ports from sol_osi / gpt5_6_4_auth, all off by default.
     flags = {'c_norm','c_gate','c_level','c_prior','c_den','c_idmed', ...
         'c_powmed','c_ref','c_activity','c_kick','c_cap','c_guard', ...
@@ -97,6 +99,7 @@ drive_ratio = 1;
 if st.c_gate || st.c_kick
     w2 = wid.^2; Lm = st.lambda*st.L0;
     rho_code = max(real(sum(w2.*conj(Lm).*L))/max(sum(w2.*abs(Lm).^2),eps),eps);
+    st.cn = min(max(2*(rho_code-1),0.1),1);
 end
 if st.drive || st.drive_avg || st.drive_floor || strcmp(st.recovery, 'drive')
     Lm = st.lambda*st.L0; w2 = wid.^2;
@@ -158,6 +161,7 @@ else
         if st.c_gate || st.c_level
             c = 1;
             if st.c_gate, c = min(max(2*(rho_code-1),0),1)+0.1*A*(1-min(max(2*(rho_code-1),0),1)); end
+            if st.c_paper, c = st.cn; end
             if st.c_level && st.c_gate
                 % Same extra level-dependent fit allowance as the code.
                 coherent = 0;
@@ -188,6 +192,10 @@ gs = gs*drive_ratio;
 bpow = chordal(st.lambda*gs.*st.L0);
 if st.c_powmed, bpow = movmedian(bpow,3); end
 d = min(max((gs - 1)/(st.g_th - 1), 0), 1);
+switch st.d_mode
+    case 'one', d = ones(size(gs));
+    case 'c', d = st.cn*ones(size(gs));
+end
 wpow = (1 - wid).*d;
 
 % prior and per-frequency fusion
