@@ -20,23 +20,32 @@ C = pid(pv.P, pv.I, pv.D, 1/pv.derivative_filter_N, dt, 'IFormula', 'ForwardEule
 f = logspace(0, 2, 600)';
 L = [squeeze(freqresp(C*c2d(E0.H_dc_dm, dt, 'zoh'), 2*pi*f)), squeeze(freqresp(C*c2d(Ed.H_dc_dm, dt, 'zoh'), 2*pi*f))];
 T = L./(1 + L);
-kap = abs(1 + L)./sqrt(2*(1 + abs(L).^2));
-st = {'-', '--'}; col = {'k', red}; nm = {'Initial, k_0', 'Damaged, 0.75k_0'};
+chord = @(l) abs(1 + l)./sqrt(2*(1 + abs(l).^2));
+kap = chord(L);
+X = {E0.H_dc_dm_xfunc, Ed.H_dc_dm_xfunc}; fm = cell(1, 2); Lm = cell(1, 2);   % measured points (>= 1 Hz)
+for j = 1:2, k = X{j}.freq_hz >= 1; fm{j} = X{j}.freq_hz(k); Lm{j} = squeeze(freqresp(C, 2*pi*fm{j})).*X{j}.points(k); end
+st = {'-', '--'}; col = {'k', red}; mk = {'o', 's'}; nm = {'Initial, k_0', 'Damaged, 0.75k_0'};
 
 fig = newFig(3.5, 4.2);
 tl = tiledlayout(fig, 3, 1, 'TileSpacing', 'compact', 'Padding', 'compact');
 ax = nexttile(tl); hold on
+for j = 1:2, plot(fm{j}, 20*log10(abs(Lm{j})), mk{j}, 'Color', col{j}, 'MarkerSize', 1.5, 'HandleVisibility', 'off'); end
 for j = 1:2, semilogx(f, 20*log10(abs(L(:, j))), st{j}, 'Color', col{j}, 'LineWidth', 1); end
 set(ax, 'XScale', 'log', 'XTickLabel', []); ylabel('|L| (dB)'); grid on
 legend(nm, 'Location', 'southwest', 'Box', 'off')
 ax = nexttile(tl); hold on
-for j = 1:2, semilogx(f, unwrap(angle(L(:, j)))*180/pi, st{j}, 'Color', col{j}, 'LineWidth', 1); end
+for j = 1:2
+    ph = unwrap(angle(L(:, j)))*180/pi; phm = angle(Lm{j})*180/pi;
+    phm = phm + 360*round((interp1(f, ph, fm{j}) - phm)/360);
+    plot(fm{j}, phm, mk{j}, 'Color', col{j}, 'MarkerSize', 1.5); semilogx(f, ph, st{j}, 'Color', col{j}, 'LineWidth', 1);
+end
 set(ax, 'XScale', 'log', 'XTickLabel', []); ylabel('\angleL (deg)'); grid on
 ax = nexttile(tl); hold on
-for j = 1:2, semilogx(f, kap(:, j), st{j}, 'Color', col{j}, 'LineWidth', 1); end
-yline(0.4, ':', 'Color', gray, 'LineWidth', 1)
+for j = 1:2, plot(fm{j}, chord(Lm{j}), mk{j}, 'Color', col{j}, 'MarkerSize', 1.5, 'HandleVisibility', 'off'); semilogx(f, kap(:, j), st{j}, 'Color', col{j}, 'LineWidth', 1, 'HandleVisibility', 'off'); end
+yline(0.4, ':', 'Color', gray, 'LineWidth', 1, 'HandleVisibility', 'off')
 set(ax, 'XScale', 'log'); ylim([0.2 0.8]); ylabel('Chordal distance'); xlabel('Frequency (Hz)'); grid on
-for j = 1:2, [m, i] = min(kap(:, j)); plot(f(i), m, 'o', 'Color', col{j}, 'MarkerSize', 4); end
+[m, i] = min(kap); plot(f(i), m, 'o', 'MarkerFaceColor', blue, 'MarkerEdgeColor', 'w', 'MarkerSize', 5)
+legend('NCF margin', 'Location', 'southwest', 'Box', 'off')
 print(fig, fullfile(out, 'fig_open_loop.svg'), '-dsvg'); print(fig, fullfile(tempdir, 'fig_open_loop.png'), '-dpng', '-r150'); close(fig)
 
 fig = newFig(3.5, 3.0);

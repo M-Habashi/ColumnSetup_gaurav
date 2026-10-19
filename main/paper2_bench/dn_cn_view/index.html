@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>d_n vs c_n comparison</title>
+<style>
+  body { margin: 0; background: #0a0a0a; color: #e4e4e7; font: 16px/1.5 system-ui, sans-serif; }
+  main { max-width: 1100px; margin: 0 auto; padding: 16px; }
+  h1 { font-size: 20px; margin: 8px 0 4px; }
+  h2 { font-size: 17px; margin: 24px 0 8px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 16px; }
+  p, li { color: #a1a1aa; }
+  img { width: 100%; height: auto; display: block; background: #fff; border-radius: 4px; }
+  .scroll { overflow-x: auto; }
+  .scroll img { min-width: 760px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { border-bottom: 1px solid rgba(255,255,255,0.1); padding: 6px 8px; text-align: right; }
+  th:first-child, td:first-child { text-align: left; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Detection weight d_n vs confirmation c_n</h1>
+  <p>Red: v109 with d_n. Green: c_n replaces d_n. Black: true margin. Dashed: target 0.4. Scroll sideways on a phone.</p>
+
+  <h2>Fixed adaptive factor, cases 1 to 4</h2>
+  <div class="scroll"><img src="dn_cn_fixed.png" alt="Cases 1 to 4, margin estimates with d_n and with c_n"></div>
+
+  <h2>Active adaptive factor, cases 5 to 8</h2>
+  <div class="scroll"><img src="dn_cn_adaptive.png" alt="Cases 5 to 8, margins and adaptive factor with d_n and with c_n"></div>
+
+  <h2>Mean error over 8 cases, five scenarios</h2>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Version</th><th>Original</th><th>+7000</th><th>+8000</th><th>+9000</th><th>Idle</th><th>Average</th></tr></thead>
+    <tbody>
+      <tr><td>v109: c_n and d_n</td><td>0.0208</td><td>0.0259</td><td>0.0293</td><td>0.0355</td><td>0.0475</td><td>0.0318</td></tr>
+      <tr><td>No d_n</td><td>0.0212</td><td>0.0260</td><td>0.0314</td><td>0.0392</td><td>0.0477</td><td>0.0331</td></tr>
+      <tr><td>c_n replaces d_n</td><td>0.0208</td><td>0.0264</td><td>0.0280</td><td>0.0326</td><td>0.0484</td><td>0.0312</td></tr>
+      <tr><td>No c_n (d_n only)</td><td>0.0657</td><td>0.0378</td><td>0.0992</td><td>0.1025</td><td>0.0874</td><td>0.0785</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Unsafe time is nearly the same for all versions that keep c_n.</p>
+</main>
+</body>
+</html>
