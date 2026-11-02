@@ -5,6 +5,7 @@ so the page saves automatically without any file picker.
 Run: python review_server.py   (or double-click open_review.cmd)
 """
 import datetime
+import gzip
 import hashlib
 import io
 import json
@@ -23,6 +24,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)  # writing/, which holds the review page
 COMMENTS = os.path.join(HERE, "comments")
+HIGHLIGHTS = os.path.join(COMMENTS, "highlights.json")  # the author's own marks, carried across versions
 VERSIONS = os.path.join(HERE, "manuscript2_journal_versions.js")
 DRAFT = os.path.join(HERE, "manuscript2_journal_draft.json")
 WRITE_LOCK = threading.RLock()
@@ -168,6 +170,8 @@ class Handler(SimpleHTTPRequestHandler):
     def do_GET(self):
         if self.path == "/api/ping":
             return self.send_json({"ok": True})
+        if self.path == "/api/highlights":
+            return self.send_json(json.load(open(HIGHLIGHTS, encoding="utf-8")) if os.path.exists(HIGHLIGHTS) else {"highlights": []})
         if self.path == "/api/draft":
             with WRITE_LOCK:
                 versions, _ = read_versions()
@@ -179,7 +183,19 @@ class Handler(SimpleHTTPRequestHandler):
                                   200 if job else 404)
         m = ROUTE.match(self.path)
         if not m:
-            return super().do_GET()
+            # Gzip text files: Tailscale Funnel, unlike Cloudflare, does not compress.
+            path = self.translate_path(self.path)
+            if "gzip" not in self.headers.get("Accept-Encoding", "") or not path.endswith((".html", ".js", ".svg", ".json")) \
+                    or not os.path.isfile(path):
+                return super().do_GET()
+            with open(path, "rb") as f:
+                body = gzip.compress(f.read(), 6)
+            self.send_response(200)
+            self.send_header("Content-Type", self.guess_type(path))
+            self.send_header("Content-Encoding", "gzip")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            return self.wfile.write(body)
         path = os.path.join(COMMENTS, f"v{m[1]}.json")
         data = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {"comments": []}
         self.send_json(data)
@@ -196,10 +212,10 @@ class Handler(SimpleHTTPRequestHandler):
             except OSError:
                 return self.send_json({"error": "Could not save to disk. Your paragraph is still open; try again."}, 500)
         m = ROUTE.match(self.path)
-        if not m:
+        if not m and self.path != "/api/highlights":
             return self.send_json({"error": "not found"}, 404)
         os.makedirs(COMMENTS, exist_ok=True)
-        with open(os.path.join(COMMENTS, f"v{m[1]}.json"), "w", encoding="utf-8") as f:
+        with open(os.path.join(COMMENTS, f"v{m[1]}.json") if m else HIGHLIGHTS, "w", encoding="utf-8") as f:
             json.dump(data, f, ensure_ascii=False, indent=2)
         self.send_json({"ok": True})
 

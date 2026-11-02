@@ -3,7 +3,7 @@
 import { initAppShell } from "./app-shell.js?v=20261027-1";
 import { initHysteresisExplorer } from "./hysteresis-explorer.js?v=20261027-3";
 import { initBaseShear } from "./base-shear.js?v=20261027-2";
-import { initGuidedTour } from "./guided-tour.js?v=20261027-3";
+import { initGuidedTour } from "./guided-tour.js?v=20261027-4";
 
 async function fetchJson(path) {
   const response = await fetch(path, { cache: "no-store" });

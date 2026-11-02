@@ -190,5 +190,5 @@ export function initGuidedTour(container) {
   };
 
   launcher.addEventListener("click", startTour);
-  if (!localStorage.getItem(TOUR_SEEN_KEY)) requestAnimationFrame(startTour);
+  if (!localStorage.getItem(TOUR_SEEN_KEY) && !container.closest(".report-article").hidden) requestAnimationFrame(startTour);
 }

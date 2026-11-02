@@ -7,6 +7,7 @@
   --user-del: #74058a;
   --highlight: oklch(0.93 0.09 95);
   --highlight-strong: oklch(0.85 0.14 90);
+  --hl-blue: oklch(0.92 0.06 230);
 }
 .dark {
   --ins: #5cc3e6;
@@ -16,6 +17,7 @@
   --user-del: #d68ae8;
   --highlight: oklch(0.42 0.08 90);
   --highlight-strong: oklch(0.52 0.12 90);
+  --hl-blue: oklch(0.40 0.09 235);
 }
 
 .paper {
@@ -91,10 +93,13 @@
 .paper mark.cmt { background: var(--highlight); color: inherit; cursor: pointer; scroll-margin: 96px; }
 .paper mark.cmt.active { background: var(--highlight-strong); }
 .paper .cmt-box { outline: 2px solid var(--highlight-strong); outline-offset: 2px; }
+/* the author's own highlights, blue */
+.paper mark.hl { background: var(--hl-blue); color: inherit; }
+.paper .hl-box { outline: 2px solid var(--hl-blue); outline-offset: 2px; }
 
 @media print {
   .paper .eq-copy { display: none; }
-  .paper mark.cmt { background: none; }
+  .paper mark.cmt, .paper mark.hl { background: none; }
 }
 
 /* Headings land below the top edge when reached from the sections panel. */

@@ -1,6 +1,6 @@
 // Comments are stored per version. Through review_server.py they live on disk in
 // writing/comments/v<N>.json; opened as a plain file, they fall back to the browser.
-import type { ReviewComment } from "@/lib/anchor"
+import type { Highlight, ReviewComment } from "@/lib/anchor"
 
 const local = (v: number) => `manuscript2_journal:comments:v${v}`
 
@@ -25,6 +25,22 @@ export async function saveComments(v: number, comments: ReviewComment[], disk: b
     method: "PUT",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ page: "manuscript2_journal.html", version: v, saved: new Date().toISOString(), comments }),
+  })
+}
+
+// Highlights are one list for all versions, in writing/.agent/comments/highlights.json.
+export async function loadHighlights(disk: boolean): Promise<Highlight[]> {
+  if (!disk) return JSON.parse(localStorage.getItem("manuscript2_journal:highlights") ?? "[]")
+  const r = await fetch("api/highlights", { cache: "no-store" })
+  return r.ok ? ((await r.json()).highlights ?? []) : []
+}
+
+export async function saveHighlights(highlights: Highlight[], disk: boolean) {
+  if (!disk) return localStorage.setItem("manuscript2_journal:highlights", JSON.stringify(highlights))
+  await fetch("api/highlights", {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ page: "manuscript2_journal.html", saved: new Date().toISOString(), highlights }),
   })
 }
 

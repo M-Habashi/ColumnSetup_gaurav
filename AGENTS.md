@@ -45,12 +45,15 @@
 
 - The writing guides are in `writing/md/`: `paper2.md` (Paper 2 context,
   system, notation, wording), `paper1.md` (Paper 1 findings and vocabulary),
-  and `writing_guide.md` (prose, citation, and review rules).
+  `writing_guide.md` (prose, citation, and review rules), and
+  `dodo-writing-preferences.md` (preferences learned from the author's
+  comments).
 - When a prompt concerns Paper 2, its research question, literature,
   manuscript, equations, figures, tables, results interpretation, citations,
   reviews, or submission, read `writing/md/paper2.md` before acting. Before
-  drafting or reviewing manuscript prose, also read `paper1.md` and
-  `writing_guide.md`.
+  drafting or reviewing manuscript prose, also read `paper1.md`,
+  `writing_guide.md`, and `dodo-writing-preferences.md`. Follow the purpose
+  section of `dodo-writing-preferences.md` and record new preferences there.
 - Do not read them for unrelated MATLAB, Simulink, coding, or general project
   prompts unless the user connects the task to Paper 2.
 - While working on Paper 2, do not change any code under `main/`. Do all

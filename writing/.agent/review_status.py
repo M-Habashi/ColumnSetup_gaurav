@@ -89,7 +89,7 @@ if not saved and not (os.path.exists(DRAFT) and paragraphs(draft["html"]) != par
     print("\nno user edits pending")
 
 print("\ncomments (one file per version):")
-for name in sorted(os.listdir(COMMENTS) if os.path.isdir(COMMENTS) else [], key=lambda n: int(re.sub(r"\D", "", n) or 0)):
+for name in sorted((n for n in os.listdir(COMMENTS) if n != "highlights.json") if os.path.isdir(COMMENTS) else [], key=lambda n: int(re.sub(r"\D", "", n) or 0)):
     with open(os.path.join(COMMENTS, name), encoding="utf-8") as f:
         n = len(json.load(f).get("comments", []))
     print(f"  {name}: {n} comment(s)")

@@ -65,9 +65,14 @@ export function draftFromRange(root: Element, r: Range): ReviewComment | null {
   }
 }
 
+// The author's own highlights: anchored like comments, kept across versions from v onwards.
+export type Highlight = Pick<ReviewComment, "id" | "quote" | "prefix" | "suffix" | "created"> & { v: number }
+
 // Wraps each comment's text in <mark data-comment>; equations and figures,
 // which cannot hold a <mark>, are outlined instead. Returns ids that no longer match.
-export function paintComments(root: Element, comments: ReviewComment[]) {
+// Highlights use the same anchoring with <mark class="hl" data-highlight>.
+export function paintComments(root: Element, comments: Pick<ReviewComment, "id" | "quote" | "prefix" | "suffix">[], kind: "comment" | "highlight" = "comment") {
+  const cls = kind === "comment" ? "cmt" : "hl"
   const orphans = new Set<string>()
   const located = comments
     .map((c) => {
@@ -88,16 +93,16 @@ export function paintComments(root: Element, comments: ReviewComment[]) {
         ? n.parentElement.closest("figure")
         : n.parentElement?.closest("math")
       if (box) {
-        box.classList.add("cmt-box")
-        box.setAttribute("data-comment", c.id)
+        box.classList.add(`${cls}-box`)
+        box.setAttribute(`data-${kind}`, c.id)
         continue
       }
       let t = n
       if (a > 0) t = t.splitText(a)
       if (b - a < t.data.length) t.splitText(b - a)
       const m = document.createElement("mark")
-      m.className = "cmt"
-      m.dataset.comment = c.id
+      m.className = cls
+      m.dataset[kind] = c.id
       t.replaceWith(m)
       m.append(t)
     }

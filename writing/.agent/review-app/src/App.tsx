@@ -7,7 +7,9 @@ import {
   CloudCheckIcon,
   CloudOffIcon,
   CopyIcon,
+  EraserIcon,
   FileTextIcon,
+  HighlighterIcon,
   HistoryIcon,
   ListTreeIcon,
   LoaderIcon,
@@ -50,9 +52,9 @@ import { Textarea } from "@/components/ui/textarea"
 import { Toggle } from "@/components/ui/toggle"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { useTheme } from "@/components/theme-provider"
-import { type ReviewComment, draftFromRange, paintComments } from "@/lib/anchor"
+import { type Highlight, type ReviewComment, draftFromRange, paintComments } from "@/lib/anchor"
 import { compare } from "@/lib/diff"
-import { applySuggestion, deleteVersion, discardSuggestion, fetchVersions, hasDisk, loadComments, pollSuggestion, saveComments, startSuggestion, loadDraft, writeManuscript, type Suggestion, type WorkingDraft } from "@/lib/store"
+import { applySuggestion, deleteVersion, discardSuggestion, fetchVersions, hasDisk, loadComments, loadHighlights, pollSuggestion, saveComments, saveHighlights, startSuggestion, loadDraft, writeManuscript, type Suggestion, type WorkingDraft } from "@/lib/store"
 import { acceptedHtml, lockBlocks } from "@/lib/track"
 import { EDITABLE_BLOCKS, baseWords, insertedRanges, paragraphDocument, updatedParagraph } from "@/lib/paragraph-editor"
 import { cn } from "@/lib/utils"
@@ -129,6 +131,12 @@ export function App() {
   const [disk, setDisk] = useState<boolean | null>(null)
   const [save, setSave] = useState<Save>("local")
   const [comments, setComments] = useState<ReviewComment[]>([])
+  // The author's blue highlights, one list for all versions. Selecting over one offers to remove it.
+  const [highlights, setHighlights] = useState<Highlight[] | null>(null)
+  const [hlHits, setHlHits] = useState<string[]>([])
+  const highlightsRef = useRef(highlights)
+  highlightsRef.current = highlights
+  const savedHighlights = useRef<Highlight[] | null>(null)
   const [loadedFor, setLoadedFor] = useState<number | null>(null)
   const [activeId, setActiveId] = useState<string | null>(null)
   const [editingId, setEditingId] = useState<string | null>(null)
@@ -171,7 +179,7 @@ export function App() {
   const reviewing = !comparing && !editing && loadedFor === version?.v
   const canEdit = disk === true && working !== null && !comparing && selected === -1 && !busy
   const anchorKey = comments.map((c) => c.id).join()
-  const reviewAnchors = reviewing ? anchorKey : ""
+  const reviewAnchors = reviewing ? anchorKey + "|" + (highlights ?? []).map((h) => h.id).join() : ""
   const counts = useMemo(() => versions.map((v) => wordCount(v.html)), [versions])
 
   useEffect(() => {
@@ -207,6 +215,17 @@ export function App() {
     )
     return () => clearTimeout(t)
   }, [comments]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
+    if (disk === null) return
+    if (highlights === null) {
+      void loadHighlights(disk).then((hs) => { savedHighlights.current = hs; setHighlights(hs) })
+      return
+    }
+    if (highlights === savedHighlights.current) return
+    const t = setTimeout(() => void saveHighlights(highlights, disk), 400)
+    return () => clearTimeout(t)
+  }, [disk, highlights])
 
   // Pick up new versions as soon as the content file changes.
   useEffect(() => {
@@ -262,7 +281,10 @@ export function App() {
         return { host, id: eq.id || `eq${k + 1}` }
       })
     )
-    if (reviewing && !suggestHtml) setOrder(paintComments(doc, commentsRef.current).order)
+    if (reviewing && !suggestHtml) {
+      setOrder(paintComments(doc, commentsRef.current).order)
+      paintComments(doc, (highlightsRef.current ?? []).filter((h) => h.v <= version.v), "highlight")
+    }
     if (suggestHtml) doc.querySelector("ins, del")?.scrollIntoView({ block: "center", behavior: "smooth" })
   }, [version, versions, compareWith, reviewing, reviewAnchors, editing, suggestHtml])
 
@@ -456,6 +478,8 @@ export function App() {
     const r = sel.getRangeAt(0)
     const line = Array.from(r.getClientRects()).pop() ?? r.getBoundingClientRect()
     rangeRef.current = r.cloneRange()
+    setHlHits([...new Set(Array.from(docRef.current!.querySelectorAll<HTMLElement>("mark.hl"))
+      .filter((m) => r.intersectsNode(m)).map((m) => m.dataset.highlight!))])
     setAddTop(line.top - paperRef.current!.getBoundingClientRect().top + line.height / 2 - 16)
   }
 
@@ -468,6 +492,17 @@ export function App() {
     setPanel("comments")
     setActiveId(draft.id)
     setEditingId(draft.id)
+  }
+
+  function toggleHighlight() {
+    const draft = rangeRef.current && draftFromRange(docRef.current!, rangeRef.current)
+    getSelection()?.removeAllRanges()
+    setAddTop(null)
+    if (hlHits.length) setHighlights((hs) => (hs ?? []).filter((h) => !hlHits.includes(h.id)))
+    else if (draft) {
+      const { id, quote, prefix, suffix, created } = draft
+      setHighlights((hs) => [...(hs ?? []), { id: "h" + id.slice(1), quote, prefix, suffix, created, v: version!.v }])
+    }
   }
 
   function saveComment(id: string, text: string) {
@@ -700,6 +735,24 @@ export function App() {
                   onClick={addComment}
                 >
                   <MessageSquarePlusIcon />
+                </Button>
+              </Hint>
+            )}
+            {addTop !== null && highlights !== null && (
+              <Hint text={hlHits.length ? "Remove highlight" : "Highlight"}>
+                <Button
+                  variant="outline"
+                  size="icon"
+                  aria-label={hlHits.length ? "Remove highlight" : "Highlight"}
+                  className="absolute right-15 text-[#007CA8]"
+                  style={{ top: addTop }}
+                  onMouseDown={(e) => e.preventDefault()}
+                  onPointerDown={(e) => {
+                    if (e.pointerType !== "mouse") { e.preventDefault(); toggleHighlight() }
+                  }}
+                  onClick={toggleHighlight}
+                >
+                  {hlHits.length ? <EraserIcon /> : <HighlighterIcon />}
                 </Button>
               </Hint>
             )}

@@ -1,0 +1,25 @@
+{
+  "page": "manuscript2_journal.html",
+  "version": 154,
+  "saved": "2026-11-02T16:36:35.002Z",
+  "comments": [
+    {
+      "id": "c1793637287043",
+      "section": "3.1.2Output-power inference branch",
+      "quote": "as",
+      "prefix": "mplifications are averaged recursively, ",
+      "suffix": " the spectra were in Equations (11)–(13)",
+      "text": "I think similar to would be better than as",
+      "created": "2026-11-02T16:34:47.044Z"
+    },
+    {
+      "id": "c1793637363648",
+      "section": "3.1.2Output-power inference branch",
+      "quote": "alone, each update moves the remembered value toward the newest one by only the fraction ηg. An outdated amplification would therefore keep the margin of this branch low after the loop has recovered, and the output power shows when this occurs. ",
+      "prefix": " no longer supports. With Equation (31) ",
+      "suffix": "A median of qobs,n over Ω below one mean",
+      "text": "Lets draft improvement for this should be more technical for example is it correct to call eta a fraction?",
+      "created": "2026-11-02T16:36:03.648Z"
+    }
+  ]
+}
