@@ -41,6 +41,8 @@ Each point: the preference, **Why:** the reason ("inferred" when the author has 
    - v162: do not restate what the previous paragraph already argued. "Here $\kappa_{\mathrm{red}}$ and $\kappa_{\mathrm{rec}}$ are the reduction and recovery gains, and a smaller recovery gain makes recovery slower than reduction." was "a stupid sentence [that] adds no information" → "… are the reduction and recovery gains."
    - v154: remove a clause the author finds unclear rather than patching it: "a small $\eta_g$ that holds a detected amplification also delays it".
    - v152: "a real amplification is accompanied by an increase of $\hat{L}_n$ there, whereas a false one is not." → "… an increase of $\hat{L}_n$ there."
+   - v172: round dimensions to the precision the paper needs. "3.048 m bays" → "3 m bays", "20,121, 20,121 and 18,426 kg" → "20, 20 and 18 t", "1.016 m" → "1 m", "2.118 m" → "2.1 m". Drop explanations the reader does not need, such as "which divides its frequency content by 10" after the time scale factor, and an "Ideally, …" sentence that the closing sentence of the paragraph already states.
+   - v172 draft: state an effect plainly without its visual signature. "The loops are narrow and pass close to the origin, so the specimen regains its stiffness …" → "The specimen regains some stiffness when it returns near its initial position."
 6. **Technical, exact statements.** Name a parameter by what it does in its equation. A recursive average gives the new value the weight η and the remembered value 1 − η. Never call η a "fraction". Replace loose phrases such as "the output power shows when this occurs" with the test that is actually used. When explaining a concept, do not quote parameter values or point to Table 1. The table holds the numbers.
    **Why:** the author said "fraction" "just doesn't make sense", and specific values are not needed to explain the concept.
    - v170: use notation the hybrid simulation community knows. The indicator function $\mathbb{1}(\cdot)$ became a count, $U=100\,N_u/N$ with $N_u$ the number of unsafe updates.
@@ -59,10 +61,17 @@ Each point: the preference, **Why:** the reason ("inferred" when the author has 
 
 ## Figures
 
+- Use "subplot" instead of "panel" when referring to an individual plot within a figure.
+  - Author's general comment, 2026-11-03: "use subplot instead of panel". "The first panel" → "The first subplot".
 - "Black-and-white friendly" means keep the colours and add distinct line styles where two lines would merge in grayscale. Do not lighten or desaturate the colours.
   - v168: λ became a dash-dot line so it separates from the black $b_{\mathrm{NCF}}$, and the command kept its full copper colour.
-- Follow each results figure directly with an observation paragraph. Cover what each panel shows and what its values mean, what the ideal or expected result is, what is observed in each case, and why cases differ. Give results in physical units the reader can picture, such as the unsafe time in seconds, rather than a summary paragraph of percentages.
+- Open each results subsection with the test: what is applied and what is expected of the specimen, for example that the concrete around the anchors is expected to crack. Do not start directly with the result. Place the observation paragraph before its figure. Cover which line represents which signal, what each subplot shows and what its values mean, what is observed in each case, and why cases differ. Do not write "ideally" or state an ideal result.
+  - v173 comments, 2026-11-03: "Starting directly by the result is not recommended", the paragraph "should be before the figure", and "stop ideally". "Ideally, $y$ follows $d$." was removed. Give results in physical units the reader can picture, such as the unsafe time in seconds, rather than a summary paragraph of percentages.
   - v168: the summary "With λ fixed, the estimation error stays at or below 0.032 … at most 9.6% …" was replaced by observation paragraphs for Figures 6 and 7.
+- A test figure shows only the signals its paragraph needs to make the point. (Inferred: a signal that is hard to explain invites reviewer questions.)
+  - v172: the fixed-controller test figure shows only the desired displacement, command and measured displacement. The adaptive test figure drops $b_{\mathrm{OSI}}$ and keeps $\lambda$, and the text drops the $b_{\mathrm{OSI}}$ statistics with it.
+- Every hybrid simulation test of a specimen has a force–displacement hysteresis figure, and the substructuring has a schematic of the reference structure and the numerical and physical substructures.
+  - v172 comments "You must have a figure for hysteresis" and "Figures with the reference and the numerical physical substructuring".
 
 ## Reporting experiments
 
@@ -70,6 +79,10 @@ Each point: the preference, **Why:** the reason ("inferred" when the author has 
   - Section 4 outline, 2026-11-02: removed the test-summary table, the D value of the PID, the phase-lead file names, the discussion of the fem_5k source specimen, the different targets of the two tests, and the low λ tracking discussion.
 - Do not justify routine test settings or identities that the reader does not need. Say "a column specimen in the setup of Section 2.2" without stating whether it is the same specimen. Give the time scale factor without a reason.
   - Section 4 draft, 2026-11-02.
+- Name the two tests by their outer controller: "a fixed outer controller" and "the adaptive outer controller", not "the adaptive factor fixed at one". Write a stopped test in the past: "the planned loading could not be completed".
+  - v172 comment and follow-up.
+- When the author names a mechanism, verify it before writing it. The author suggested pinching for the stiffness regained near the origin, but pinching is a loss of stiffness near the origin. The sentence therefore states the effect without a mechanism name.
+  - v172 follow-up, 2026-11-03.
 - Measure time from the start of the earthquake, both in the text and in the figures. The pre-earthquake part of a record adds nothing.
   - Section 4 outline, 2026-11-02: "the earthquake starts at about 99 s" was dropped. Figures start at the earthquake.
 
