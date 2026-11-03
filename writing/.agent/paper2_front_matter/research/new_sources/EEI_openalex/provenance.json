@@ -1,0 +1,9 @@
+{
+  "requested": "https://api.openalex.org/works/https://doi.org/10.1016/j.engstruct.2009.03.002",
+  "resolved": "https://api.openalex.org/works/https://doi.org/10.1016/j.engstruct.2009.03.002",
+  "status": 200,
+  "content_type": "application/json",
+  "bytes": 14095,
+  "sha256": "bd65bec1eca19b72b4ec2bc612a6c03feb418a15bdc2395135537929d03fe4fe",
+  "accessed": "2026-11-03"
+}

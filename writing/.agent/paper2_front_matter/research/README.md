@@ -1,0 +1,15 @@
+# Paper 2 front-matter research provenance
+
+Research date: 2026-11-03. Research-only assignment. No manuscript, main/, or writing/md file was edited. No children were started. Scite was not called. Its previously recorded monthly quota remains the reason to use existing records and original publisher/repository routes.
+
+Existing complete originals remain at writing/ref_papers/P01_Gomaa_online_stability and P02/P03/P05/P06/P07/P08/P09/P11. Peiris2020.pdf and Maghareh2014.pdf remain in writing/.agent/intro_lit_benchmark/runs/P07/A/sources. The files ending _paged.txt here are fresh extractions from those originals with explicit one-based PDF-page labels. P01_paragraphs.txt numbers direct DOCX body paragraphs starting at 1. These extractions are aids, not substitutes for native equation layout.
+
+New source material is under new_sources. Chen2026/complete_publisher_pdf_text.txt contains all 2101 uniquely numbered lines of the 18-page publisher PDF, obtained with seven overlapping web retrievals and checked for line coverage. web_original_retrieval.txt preserves their unmerged responses. This is complete paginated publisher text, not a saved binary facsimile. Direct requests for Wiley's pdf and pdfdirect routes were HTTP 403. No new binary PDF was acquired.
+
+Calayir2025 and Uemura2025 were checked using publisher-indexed original HTML/PDF body passages. Complete native originals were not downloaded. recent_publisher_excerpts.txt and publisher_scope_and_version_checks.txt preserve available passages and version notes. Their per-source web_original_retrieval.txt files record failed direct opens, not complete originals. Failed HTML downloads are retained as access receipts and must not be mistaken for article bodies. The early folder name Liu2025 was a provisional discovery label, not a verified authorship claim. The verified work is Calayir, Tao, and Mercan (2025).
+
+EEI2009/retrieved.html contains Elsevier's XML metadata response (the response content type is text/xml). Despite the API endpoint name, it contains coredata only and no original method/results body. EEI_openalex/retrieved.json identifies the publisher location with no open PDF location. Publisher-indexed original introduction and abstract are preserved in publisher_scope_and_version_checks.txt. Original formulation and evaluation sections remain unavailable. Do not use the 2009 EEI formula reproduced by later authors as if it had been verified in the 2009 original.
+
+Crossref JSON was obtained for Calayir2025, Peiris2020, and Maghareh2014. Other attempted Crossref responses were not parseable and were not counted as successful metadata or notice checks. Empty relation/update fields are not proof that no editorial notice exists. Existing Scite notices were inspected from saved source records without new calls.
+
+The research report is ../literature_evidence.md. It distinguishes native complete-original reading, paginated web original reading, partial original-body reading, abstract/intro access, and unexamined discovery leads.

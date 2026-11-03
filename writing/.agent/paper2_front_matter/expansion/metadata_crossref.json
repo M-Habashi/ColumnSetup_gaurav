@@ -1,0 +1,854 @@
+{
+  "retrieved_date": "2026-11-03",
+  "source": "Crossref works API",
+  "records": [
+    {
+      "DOI": "10.1002/eqe.2294",
+      "title": [
+        "Adaptive time series compensator for delay compensation of servo‐hydraulic actuator systems for real‐time hybrid simulation"
+      ],
+      "author": [
+        {
+          "given": "Yunbyeong",
+          "family": "Chae",
+          "sequence": "first",
+          "affiliation": [
+            {
+              "name": "ATLSS Engineering Research Center, Department of Civil and Environmental Engineering Lehigh University  Bethlehem PA 18015 USA"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Karim",
+          "family": "Kazemibidokhti",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "ATLSS Engineering Research Center, Department of Civil and Environmental Engineering Lehigh University  Bethlehem PA 18015 USA"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "James M.",
+          "family": "Ricles",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "ATLSS Engineering Research Center, Department of Civil and Environmental Engineering Lehigh University  Bethlehem PA 18015 USA"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        }
+      ],
+      "container-title": [
+        "Earthquake Engineering &amp; Structural Dynamics"
+      ],
+      "volume": "42",
+      "issue": "11",
+      "page": "1697-1715",
+      "article-number": null,
+      "published-online": {
+        "date-parts": [
+          [
+            2013,
+            4,
+            22
+          ]
+        ]
+      },
+      "published-print": {
+        "date-parts": [
+          [
+            2013,
+            9
+          ]
+        ]
+      },
+      "published": {
+        "date-parts": [
+          [
+            2013,
+            4,
+            22
+          ]
+        ]
+      },
+      "URL": "https://doi.org/10.1002/eqe.2294",
+      "link": [
+        {
+          "URL": "https://api.wiley.com/onlinelibrary/tdm/v1/articles/10.1002%2Feqe.2294",
+          "content-type": "unspecified",
+          "content-version": "vor",
+          "intended-application": "text-mining"
+        },
+        {
+          "URL": "https://onlinelibrary.wiley.com/doi/pdf/10.1002/eqe.2294",
+          "content-type": "unspecified",
+          "content-version": "vor",
+          "intended-application": "similarity-checking"
+        }
+      ],
+      "update-to": null,
+      "relation": {}
+    },
+    {
+      "DOI": "10.1007/s10518-014-9681-2",
+      "title": [
+        "Adaptive model-based tracking control for real-time hybrid simulation"
+      ],
+      "author": [
+        {
+          "given": "Pei-Ching",
+          "family": "Chen",
+          "sequence": "first",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Chia-Ming",
+          "family": "Chang",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "suffix": "Jr.",
+          "given": "Billie F.",
+          "family": "Spencer",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Keh-Chyuan",
+          "family": "Tsai",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        }
+      ],
+      "container-title": [
+        "Bulletin of Earthquake Engineering"
+      ],
+      "volume": "13",
+      "issue": "6",
+      "page": "1633-1653",
+      "article-number": null,
+      "published-online": {
+        "date-parts": [
+          [
+            2014,
+            9,
+            27
+          ]
+        ]
+      },
+      "published-print": {
+        "date-parts": [
+          [
+            2015,
+            6
+          ]
+        ]
+      },
+      "published": {
+        "date-parts": [
+          [
+            2014,
+            9,
+            27
+          ]
+        ]
+      },
+      "URL": "https://doi.org/10.1007/s10518-014-9681-2",
+      "link": [
+        {
+          "URL": "http://link.springer.com/content/pdf/10.1007/s10518-014-9681-2.pdf",
+          "content-type": "application/pdf",
+          "content-version": "vor",
+          "intended-application": "text-mining"
+        },
+        {
+          "URL": "http://link.springer.com/article/10.1007/s10518-014-9681-2/fulltext.html",
+          "content-type": "text/html",
+          "content-version": "vor",
+          "intended-application": "text-mining"
+        },
+        {
+          "URL": "http://link.springer.com/content/pdf/10.1007/s10518-014-9681-2",
+          "content-type": "unspecified",
+          "content-version": "vor",
+          "intended-application": "similarity-checking"
+        },
+        {
+          "URL": "http://link.springer.com/content/pdf/10.1007/s10518-014-9681-2.pdf",
+          "content-type": "application/pdf",
+          "content-version": "vor",
+          "intended-application": "similarity-checking"
+        }
+      ],
+      "update-to": null,
+      "relation": {}
+    },
+    {
+      "DOI": "10.1016/j.ymssp.2019.106345",
+      "title": [
+        "Adaptive tracking control for real-time hybrid simulation of structures subjected to seismic loading"
+      ],
+      "author": [
+        {
+          "given": "Alejandro",
+          "family": "Palacio-Betancur",
+          "sequence": "first",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "ORCID": "https://orcid.org/0000-0003-1609-5801",
+          "authenticated-orcid": false,
+          "given": "Mariantonieta",
+          "family": "Gutierrez Soto",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        }
+      ],
+      "container-title": [
+        "Mechanical Systems and Signal Processing"
+      ],
+      "volume": "134",
+      "issue": null,
+      "page": "106345",
+      "article-number": "106345",
+      "published-online": null,
+      "published-print": {
+        "date-parts": [
+          [
+            2019,
+            12
+          ]
+        ]
+      },
+      "published": {
+        "date-parts": [
+          [
+            2019,
+            12
+          ]
+        ]
+      },
+      "URL": "https://doi.org/10.1016/j.ymssp.2019.106345",
+      "link": [
+        {
+          "URL": "https://api.elsevier.com/content/article/PII:S0888327019305667?httpAccept=text/xml",
+          "content-type": "text/xml",
+          "content-version": "vor",
+          "intended-application": "text-mining"
+        },
+        {
+          "URL": "https://api.elsevier.com/content/article/PII:S0888327019305667?httpAccept=text/plain",
+          "content-type": "text/plain",
+          "content-version": "vor",
+          "intended-application": "text-mining"
+        }
+      ],
+      "update-to": null,
+      "relation": {}
+    },
+    {
+      "DOI": "10.1016/j.ymssp.2019.106346",
+      "title": [
+        "A study on a benchmark control problem for real-time hybrid simulation with a tracking error-based adaptive compensator combined with a supplementary proportional-integral-derivative controller"
+      ],
+      "author": [
+        {
+          "given": "Junjie",
+          "family": "Tao",
+          "sequence": "first",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Oya",
+          "family": "Mercan",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        }
+      ],
+      "container-title": [
+        "Mechanical Systems and Signal Processing"
+      ],
+      "volume": "134",
+      "issue": null,
+      "page": "106346",
+      "article-number": "106346",
+      "published-online": null,
+      "published-print": {
+        "date-parts": [
+          [
+            2019,
+            12
+          ]
+        ]
+      },
+      "published": {
+        "date-parts": [
+          [
+            2019,
+            12
+          ]
+        ]
+      },
+      "URL": "https://doi.org/10.1016/j.ymssp.2019.106346",
+      "link": [
+        {
+          "URL": "https://api.elsevier.com/content/article/PII:S0888327019305679?httpAccept=text/xml",
+          "content-type": "text/xml",
+          "content-version": "vor",
+          "intended-application": "text-mining"
+        },
+        {
+          "URL": "https://api.elsevier.com/content/article/PII:S0888327019305679?httpAccept=text/plain",
+          "content-type": "text/plain",
+          "content-version": "vor",
+          "intended-application": "text-mining"
+        }
+      ],
+      "update-to": null,
+      "relation": {}
+    },
+    {
+      "DOI": "10.3390/app10207101",
+      "title": [
+        "Kalman Filter-Based Adaptive Delay Compensation for Benchmark Problem in Real-Time Hybrid Simulation"
+      ],
+      "author": [
+        {
+          "ORCID": "https://orcid.org/0000-0002-6168-7710",
+          "authenticated-orcid": false,
+          "given": "Xizhan",
+          "family": "Ning",
+          "sequence": "first",
+          "affiliation": [
+            {
+              "name": "College of Civil Engineering, Huaqiao University, Xiamen 361021, China"
+            },
+            {
+              "name": "Key Laboratory for Intelligent Infrastructure and Monitoring of Fujian Province, Huaqiao University, Xiamen 361021, China"
+            }
+          ],
+          "role": [
+            {
+              "role": "author",
+              "vocabulary": "crossref"
+            }
+          ]
+        },
+        {
+          "given": "Zhen",
+          "family": "Wang",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "School of Civil Engineering and Architecture, Wuhan University of Technology, Wuhan 430070, China"
+            }
+          ],
+          "role": [
+            {
+              "role": "author",
+              "vocabulary": "crossref"
+            }
+          ]
+        },
+        {
+          "given": "Bin",
+          "family": "Wu",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "School of Civil Engineering and Architecture, Wuhan University of Technology, Wuhan 430070, China"
+            }
+          ],
+          "role": [
+            {
+              "role": "author",
+              "vocabulary": "crossref"
+            }
+          ]
+        }
+      ],
+      "container-title": [
+        "Applied Sciences"
+      ],
+      "volume": "10",
+      "issue": "20",
+      "page": "7101",
+      "article-number": null,
+      "published-online": {
+        "date-parts": [
+          [
+            2020,
+            10,
+            13
+          ]
+        ]
+      },
+      "published-print": null,
+      "published": {
+        "date-parts": [
+          [
+            2020,
+            10,
+            13
+          ]
+        ]
+      },
+      "URL": "https://doi.org/10.3390/app10207101",
+      "link": [
+        {
+          "URL": "https://www.mdpi.com/2076-3417/10/20/7101/pdf",
+          "content-type": "unspecified",
+          "content-version": "vor",
+          "intended-application": "similarity-checking"
+        }
+      ],
+      "update-to": null,
+      "relation": {}
+    },
+    {
+      "DOI": "10.1016/j.mechmachtheory.2022.104817",
+      "title": [
+        "Adaptive model predictive control for actuation dynamics compensation in real-time hybrid simulation"
+      ],
+      "author": [
+        {
+          "ORCID": "https://orcid.org/0000-0001-9388-0593",
+          "authenticated-orcid": false,
+          "given": "N.",
+          "family": "Tsokanas",
+          "sequence": "first",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "R.",
+          "family": "Pastorino",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "B.",
+          "family": "Stojadinović",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        }
+      ],
+      "container-title": [
+        "Mechanism and Machine Theory"
+      ],
+      "volume": "172",
+      "issue": null,
+      "page": "104817",
+      "article-number": "104817",
+      "published-online": null,
+      "published-print": {
+        "date-parts": [
+          [
+            2022,
+            6
+          ]
+        ]
+      },
+      "published": {
+        "date-parts": [
+          [
+            2022,
+            6
+          ]
+        ]
+      },
+      "URL": "https://doi.org/10.1016/j.mechmachtheory.2022.104817",
+      "link": [
+        {
+          "URL": "https://api.elsevier.com/content/article/PII:S0094114X22000878?httpAccept=text/xml",
+          "content-type": "text/xml",
+          "content-version": "vor",
+          "intended-application": "text-mining"
+        },
+        {
+          "URL": "https://api.elsevier.com/content/article/PII:S0094114X22000878?httpAccept=text/plain",
+          "content-type": "text/plain",
+          "content-version": "vor",
+          "intended-application": "text-mining"
+        }
+      ],
+      "update-to": null,
+      "relation": {}
+    },
+    {
+      "DOI": "10.3389/fbuil.2024.1394952",
+      "title": [
+        "Robust decentralized adaptive compensation for the multi-axial real-time hybrid simulation benchmark"
+      ],
+      "author": [
+        {
+          "given": "María",
+          "family": "Quiroz",
+          "sequence": "first",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Cristóbal",
+          "family": "Gálmez",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Gastón A.",
+          "family": "Fermandois",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        }
+      ],
+      "container-title": [
+        "Frontiers in Built Environment"
+      ],
+      "volume": "10",
+      "issue": null,
+      "page": null,
+      "article-number": "1394952",
+      "published-online": {
+        "date-parts": [
+          [
+            2024,
+            7,
+            8
+          ]
+        ]
+      },
+      "published-print": null,
+      "published": {
+        "date-parts": [
+          [
+            2024,
+            7,
+            8
+          ]
+        ]
+      },
+      "URL": "https://doi.org/10.3389/fbuil.2024.1394952",
+      "link": [
+        {
+          "URL": "https://www.frontiersin.org/articles/10.3389/fbuil.2024.1394952/full",
+          "content-type": "unspecified",
+          "content-version": "vor",
+          "intended-application": "similarity-checking"
+        }
+      ],
+      "update-to": null,
+      "relation": {}
+    },
+    {
+      "DOI": "10.3389/fbuil.2024.1477804",
+      "title": [
+        "Adaptive compensation for multi-axial real-time hybrid simulation via nonlinear parameter estimation"
+      ],
+      "author": [
+        {
+          "given": "Santiago",
+          "family": "Ruiz",
+          "sequence": "first",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Wei",
+          "family": "Song",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        }
+      ],
+      "container-title": [
+        "Frontiers in Built Environment"
+      ],
+      "volume": "10",
+      "issue": null,
+      "page": null,
+      "article-number": "1477804",
+      "published-online": {
+        "date-parts": [
+          [
+            2024,
+            12,
+            17
+          ]
+        ]
+      },
+      "published-print": null,
+      "published": {
+        "date-parts": [
+          [
+            2024,
+            12,
+            17
+          ]
+        ]
+      },
+      "URL": "https://doi.org/10.3389/fbuil.2024.1477804",
+      "link": [
+        {
+          "URL": "https://www.frontiersin.org/articles/10.3389/fbuil.2024.1477804/full",
+          "content-type": "unspecified",
+          "content-version": "vor",
+          "intended-application": "similarity-checking"
+        }
+      ],
+      "update-to": null,
+      "relation": {}
+    },
+    {
+      "DOI": "10.1080/15732479.2025.2575024",
+      "title": [
+        "Efficient data assimilation for delay compensation in real-time hybrid simulations"
+      ],
+      "author": [
+        {
+          "given": "Keita",
+          "family": "Uemura",
+          "sequence": "first",
+          "affiliation": [
+            {
+              "name": "Department of Civil and Earth Resources Engineering, Kyoto University",
+              "place": [
+                "Kyoto-city, Kyoto, Japan"
+              ]
+            }
+          ],
+          "role": [
+            {
+              "role": "author",
+              "vocabulary": "crossref"
+            }
+          ]
+        },
+        {
+          "given": "Ryota",
+          "family": "Tsutaba",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "Department of Civil and Earth Resources Engineering, Kyoto University",
+              "place": [
+                "Kyoto-city, Kyoto, Japan"
+              ]
+            }
+          ],
+          "role": [
+            {
+              "role": "author",
+              "vocabulary": "crossref"
+            }
+          ]
+        },
+        {
+          "given": "Sho",
+          "family": "Kameda",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "Department of Civil and Earth Resources Engineering, Kyoto University",
+              "place": [
+                "Kyoto-city, Kyoto, Japan"
+              ]
+            }
+          ],
+          "role": [
+            {
+              "role": "author",
+              "vocabulary": "crossref"
+            }
+          ]
+        },
+        {
+          "given": "Yuya",
+          "family": "Morishita",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "Department of Nuclear Engineering, Kyoto University",
+              "place": [
+                "Kyoto-city, Kyoto, Japan"
+              ]
+            }
+          ],
+          "role": [
+            {
+              "role": "author",
+              "vocabulary": "crossref"
+            }
+          ]
+        },
+        {
+          "given": "Yoshikazu",
+          "family": "Takahashi",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "Department of Civil and Earth Resources Engineering, Kyoto University",
+              "place": [
+                "Kyoto-city, Kyoto, Japan"
+              ]
+            }
+          ],
+          "role": [
+            {
+              "role": "author",
+              "vocabulary": "crossref"
+            }
+          ]
+        }
+      ],
+      "container-title": [
+        "Structure and Infrastructure Engineering"
+      ],
+      "volume": null,
+      "issue": null,
+      "page": "1-16",
+      "article-number": null,
+      "published-online": {
+        "date-parts": [
+          [
+            2025,
+            10,
+            22
+          ]
+        ]
+      },
+      "published-print": null,
+      "published": {
+        "date-parts": [
+          [
+            2025,
+            10,
+            22
+          ]
+        ]
+      },
+      "URL": "https://doi.org/10.1080/15732479.2025.2575024",
+      "link": [
+        {
+          "URL": "https://www.tandfonline.com/doi/pdf/10.1080/15732479.2025.2575024",
+          "content-type": "unspecified",
+          "content-version": "vor",
+          "intended-application": "similarity-checking"
+        }
+      ],
+      "update-to": null,
+      "relation": {}
+    }
+  ]
+}

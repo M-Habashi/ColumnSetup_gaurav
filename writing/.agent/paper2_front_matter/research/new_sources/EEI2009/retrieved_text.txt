@@ -1,0 +1,14 @@
+https://api.elsevier.com/content/article/pii/S0141029609001096
+doi:10.1016/j.engstruct.2009.03.002
+1-s2.0-S0141029609001096
+10.1016/j.engstruct.2009.03.002
+S0141-0296(09)00109-6
+Online energy-based error indicator for the assessment of numerical and experimental errors in a hybrid simulation
+Engineering Structures
+Journal
+01410296
+2009-09-30
+September 2009
+0
+false
+false

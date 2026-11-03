@@ -1,0 +1,15 @@
+{
+  "checkpoint_commit": "93c75c00",
+  "baseline_version": 177,
+  "instruction_sha256": "fc0ec5c0572f2d81b660edab8cfb1c3de532584c2ba8bdac3e6fc593df64b036",
+  "requested_sections": [
+    "Abstract",
+    "Introduction",
+    "Literature review"
+  ],
+  "application_authorized": true,
+  "source_limitation": "Scite current search returned monthly limit 250 calls, resets 2026-12-01 UTC. Original publisher and repository fallback permitted.",
+  "initial_draft_preserved": true,
+  "phase": "complete",
+  "version": 178
+}

@@ -1,0 +1,839 @@
+===== PDF PAGE 1 =====
+Engineering Structures 31 (2009) 1987–1996
+Contents lists available at ScienceDirect
+Engineering Structures
+journal homepage: www.elsevier.com/locate/engstruct
+Online energy-based error indicator for the assessment of numerical and
+experimental errors in a hybrid simulation
+M. Ahmadizadeh a,∗,1, G. Mosqueda b,1
+a Department of Civil Engineering, Shiraz University, Shiraz, Iran
+b Department of Civil, Structural and Environmental Engineering, University at Buffalo, State University of New York, Buffalo, NY 14260, USA
+a r t i c l e
+i n f o
+Article history:
+Received 2 June 2008
+Received in revised form
+1 December 2008
+Accepted 4 March 2009
+Available online 5 April 2009
+Keywords:
+Real-time hybrid simulation
+Online error assessment
+Energy balance
+Accuracy
+Stability
+a b s t r a c t
+Hybrid simulation is an effective structural test technique combining the numerical simulation of
+substructures with predictable behavior, and experimental testing of complex components that are
+difficult to model. Consequently, hybrid simulation is prone to both numerical and experimental errors.
+In this paper, the dominant sources of numerical and experimental errors that can contaminate the
+results of a hybrid simulation are examined. It is shown that linearized analytical stability and accuracy
+limits for algorithms and test procedures used in a hybrid simulation may fail to adequately predict the
+results due to errors and nonlinearities of actual tests. An alternative approach based on monitoring
+the energy balance of the structural system is proposed to capture the effects of both experimental and
+numerical errors. This method extends an existing experimental error indicator to also account for (a)
+errors resulting from modification of experimental measurements by iterative corrections in numerical
+integrators or other signal correction procedures, and (b) numerical errors in the integration algorithm
+including equilibrium errors and kinematic relations between displacement, velocity and acceleration.
+The effectiveness of the proposed energy error indicator in predicting severity of errors is demonstrated
+through numerical and experimental simulations using various integration procedures.
+© 2009 Elsevier Ltd. All rights reserved.
+1. Introduction
+Hybrid simulation combines the physical testing of experimen-
+tal substructures that may be difficult to model with the numerical
+analysis of the remaining parts of the structure. As a result, both nu-
+merical and experimental errors are expected to contaminate the
+results of a hybrid simulation. Numerical errors can usually be re-
+duced within allowable tolerances by following certain modeling
+and analysis guidelines. Errors in experimental substructures
+can also be reduced by proper tuning and calibration of test equip-
+ment and using high-performance instrumentation. However, it is
+virtually impossible to entirely eliminate all numerical and exper-
+imental errors, even after applying compensation procedures.
+In feedback systems like hybrid simulation, even small errors
+can accumulate during the experiment and significantly alter the
+∗Corresponding address: Department of Civil Engineering, Shiraz University,
+Zand St, Shiraz, 71348-51156, Iran. Tel.: +98 (711) 613 3074; fax: +98 (711) 647
+3161.
+E-mail address: ahmadiz@shirazu.ac.ir (M. Ahmadizadeh).
+1 Assistant professor.
+simulation outcome, yielding inaccurate and possibly unstable
+results. Thus, it is important to recognize the source of errors
+in hybrid simulation, reduce these errors where possible, and
+develop error indices to quantify the effect of remaining errors
+on the simulation results. The errors of individual hybrid
+simulation procedures have been widely studied, and their
+stability and accuracy limits are well established. Examples of
+these procedures include integration methods [1,2] and delay
+compensation procedures [3,4]. However, the results from most
+of these studies are based on linear single-degree-of-freedom
+(SDF) systems, and often do not include experimental errors
+and nonlinearities in the experimental or numerical model. For
+this reason, most of the analytically-calculated stability and
+accuracy limits may not adequately predict the outcome of
+hybrid simulations. Methods for the evaluation of errors after
+the experiment have also been developed [5]. However, since
+repeating a hybrid simulation due to unacceptable accuracy
+can be costly due to damage to experimental substructures, it
+is often desirable to assess the accuracy and stability of the
+system during the simulation. On-line measures can provide real-
+time information for the early detection of excessive errors in
+preliminary low-level simulations, or during the main test to
+stop the simulation preferably before damaging the experimental
+substructures.
+0141-0296/$ – see front matter © 2009 Elsevier Ltd. All rights reserved.
+doi:10.1016/j.engstruct.2009.03.002
+
+
+===== PDF PAGE 2 =====
+1988
+M. Ahmadizadeh, G. Mosqueda / Engineering Structures 31 (2009) 1987–1996
+In this paper, an energy-based error indicator for a hybrid
+simulation is proposed that captures the effects of both numerical
+and experimental errors on the simulation results. The procedure
+builds upon a previously proposed experimental error indicator
+[6] to include the effects of (a) errors resulting from modification
+of experimental measurements by signal correction or numerical
+integration procedures, and (b) numerical errors in integration
+algorithms satisfying the equilibrium equation and kinematic
+relations between displacement, velocity and acceleration. The
+first extension is necessary to accurately capture experimental
+errors when applying integration algorithms with correction steps,
+and the second evaluates the suitability of integration algorithms
+and integration time step. Modeling errors also affect hybrid
+simulation results, but they are highly dependent on specific
+applications, and are considered beyond the scope of this study.
+The overall energy balance error is used as a quantifiable
+reliability measure that indicates the severity of both numerical
+and experimental errors in hybrid simulation results. When used
+online, this error indicator can provide real-time information
+on the performance of simulation components such as the
+experimental setup, numerical analysis, and procedures for
+compensation and correction of signals. The effectiveness of
+the proposed error indicator in capturing both numerical and
+experimental errors is demonstrated through numerical and
+experimental simulations.
+2. Hybrid simulation
+In a hybrid simulation, the equation of motion of the combined
+numerical and experimental structural model can be expressed as:
+Ma + Cv + Ku + r = f
+(1)
+in which M, C and K are mass, damping, and stiffness matrix of the
+numerical substructure, f is the external force vector, u, v, and a are
+displacement, velocity and acceleration vectors, respectively, and r
+is the restoring force measured in the experimental substructures.
+Note that the experimental restoring force vector may include
+strain-dependent, damping, or inertial forces, depending on the
+properties of the experimental substructure.
+In a hybrid simulation, time-stepping integration procedures
+are applied to solve the equation of motion. In addition to
+equilibrium, the integration procedure needs to maintain proper
+kinematic relations among the states. For example, the finite
+difference kinematic relations in the Newmark’s Beta integration
+procedure [7] are:
+un = un−1 + 1t vn−1 +
+
+1
+2 −β
+
+(1t)2 an−1 + β (1t)2 an
+(2)
+vn = vn−1 + (1 −γ ) 1t an−1 + γ 1t an
+(3)
+where 1t is the integration time step, n is the integration step
+number, and β and γ are integration parameters that affect the
+stability and accuracy of the integration scheme. Note that the
+presence of the term an on the right-hand side of Eq. (2) when
+β ̸= 0 (the implicit form) requires an iterative solution scheme for
+nonlinear problems, which are difficult to implement in a hybrid
+simulation [8–10]. For this reason, most hybrid simulations utilize
+simplified integration procedures that do not need iterations.
+These methods include explicit methods that eliminate iterations
+by choosing β = 0, and the operator-splitting method [11] that use
+the initial stiffness approximation to apply a single step correction
+to account for implicit terms of Eq. (2). These integration methods
+have been used in the hybrid simulations presented in this paper,
+and their actual performance in experiments is evaluated using the
+proposed energy error indicator.
+3. Sources of error in hybrid simulation
+Errors are introduced into a hybrid simulation by the struc-
+tural model idealizations and imposed boundary conditions, the
+approximate numerical methods used to solve the equation of
+motion, and the experimental setup. Fig. 1 shows the components
+of a displacement-controlled (pseudo-dynamic) hybrid simulation,
+along with the error sources that may exist in each component.
+As illustrated, the major components of hybrid simulation consist
+of the numerical integration module and the experimental setup.
+The experimental subsystem consists of mechanical loading
+controllers, servo-hydraulic actuators for application of forces and
+displacements, and the measurement instrumentation. In Fig. 1,
+numerical integration is shown with two substeps: (1) the states
+are first updated using the measurements received from the ex-
+perimental setup to complete the integration step; (2) the next
+integration step begins by calculating the desired displacement
+and sending this value to the experimental setup as the target
+command. Two compensation and correction blocks are also
+shown as parts of the numerical simulation subsystem in Fig. 1,
+which tend to minimize the effects of experimental errors in the
+simulation [12]. These procedures will not completely eliminate
+the errors and may introduce additional errors due to modeling
+assumptions as indicated in Fig. 1. It is also shown that errors may
+exist in the widely-used interpolation procedure for delay com-
+pensation and signal generation in real-time simulations [4] to
+account for different sampling rates of numerical and experimental
+simulations.
+A number of hybrid simulation integration methods require
+a numerical model of the experimental substructure such as its
+tangent stiffness. These experimental models normally involve
+idealizations that result in discrepancies between the observed
+outcomes of the model and physical test subsystem, shown as
+errors in the experimental model in Fig. 1. The experimental setup
+also introduces various sources of error in hybrid simulation that
+can have the most substantial influence on the simulation results.
+These errors include actuator tracking errors and controller tuning,
+calibration errors of the instrumentation, and noise generated in
+measurement instrumentation and A/D converters (Fig. 1).
+4. Assessment of accuracy and stability
+It is often difficult to extend the numerical accuracy and
+stability limits of individual test procedures to hybrid simulations
+due to system nonlinearities and experimental errors that are
+unique to each simulation. As a result, simulation instability
+may occur well before reaching the stability limits that are
+calculated analytically for linear SDF systems. For example, when
+the negative damping effect resulting from actuator delay [13] in
+a linear simulation becomes greater than the combined structural
+damping and numerical damping in the integration algorithm,
+instability can occur even within the stability limit of the
+numerical integration algorithm. Instability may also occur in a
+linear hybrid simulation with smaller delays due to measurement
+noise (acting as a high-frequency excitation signal) and other
+errors [14]. On the other hand, a nonlinear hybrid simulation
+with larger delay may remain stable (but inaccurate) as a result
+of additional hysteretic energy dissipation that overcomes the
+negative damping effect. These nonlinearities and experimental
+errors also affect the analytical stability limits of numerical
+integration procedures, and often reduce their stability range.
+For this reason, it is important to develop error indicators
+that account for nonlinearities and experimental errors in each
+simulation, preferably without dependency on the numerical and
+experimental models.
+
+
+===== PDF PAGE 3 =====
+M. Ahmadizadeh, G. Mosqueda / Engineering Structures 31 (2009) 1987–1996
+1989
+Fig. 1. Sources of error in hybrid simulation.
+4.1. Reliability measures for experimental errors
+One of the main goals of a hybrid simulation is to identify
+the structural properties of the experimental substructure, thus
+an effort should be made to ensure that these properties are
+accurately captured in the simulation. Mosqueda et al. [6] used
+energy to quantify the difference between actual experimental
+behavior (measured forces versus measured displacements) and
+that observed in explicit numerical simulations (measured forces
+versus desired displacements):
+Eerr
+E
+= EO
+E −EE =
+Z  rmT dud −
+Z  rmT dum
+(4)
+in which r and du are experimental restoring force and incremental
+displacement vectors, and superscripts d and m denote the desired
+and measured values, respectively; EE is the actual energy stored
+in, or dissipated by the experimental substructures calculated at
+experimental sampling rate, EO
+E is the energy dissipation observed
+by the numerical analysis subsystem calculated at numerical
+integration rate, and Eerr
+E
+is the experimental energy dissipation
+error. The calculation of actual experimental energy dissipation at
+experimental clock rate allows for the inclusion of interpolation
+or re-sampling errors in the resulting energy error, which may
+be significant in simulations with relatively large integration time
+steps. This equation mainly captures the difference between the
+desired and measured displacements (such as those resulting
+from actuator delay and tracking errors). The error given by
+Eq. (4) can be calculated as an overall error by including all
+experimental degrees of freedom in the computations, but it can
+also be calculated independently for each actuator to monitor its
+individual performance or to avoid the cancelation of experimental
+energy errors of opposite algebraic signs. This energy error term
+can be normalized by input energy to give a non-dimensional error
+indicator that is only dependent on the experimental errors (hybrid
+simulation error monitor, HSEM) [6]:
+HSEM =
+Eerr
+E
+EI + Emax
+E
+(5)
+where:
+EI =
+Z
+fTdu
+(6)
+is the input energy (e.g. from earthquake excitation), and:
+Emax
+E
+=
+1
+2
+uT
+0Keu0
+(7)
+is the maximum experimental strain energy. The strain energy
+is used in the denominator to prevent large values of error in
+the beginning of simulation, when the input energy is small. Ke
+is the initial stiffness matrix of the test structure, and u0 is an
+experimental displacement vector, which can be roughly selected
+as the yield displacement of the experimental substructure.
+Mosqueda et al. [13] showed that one can limit the displacement
+and force errors of a hybrid simulation by limiting the amount
+of the HSEM. Since the majority of errors in a hybrid simulation
+are likely from experimental sources, the HSEM can be a suitable
+choice for monitoring the simulation quality.
+A number of error compensation procedures [12] apply
+corrections on the measured forces to compensate actuator
+tracking errors. In addition, some integration methods [11,14,15]
+modify the already-applied displacements and measured forces
+in their first substep (shown in Fig. 1) to improve the stability
+of the simulation. Although the errors that may be introduced
+through these modifications affect the accuracy of the captured
+experimental hysteresis, they cannot be observed in the HSEM
+proposed in [6]. In order to consider these effects, the energy error
+between the experimental and analytical subsystems is defined as:
+Eerr
+EA = EC
+E −EE =
+Z
+rTdu −
+Z  rmT dum
+(8)
+in which r and du (without superscripts) are the final force and
+displacement values used in numerical analysis (immediately after
+updating the states in the numerical integration subsystem in
+Fig. 1). These values are found at the end of each integration step,
+possibly after some modifications or iterations, and are used in the
+next simulation step. For this reason, the hysteretic behavior using
+these values is called herein the corrected or converged hysteresis,
+and the corresponding energy dissipation is termed EC
+E . Similar to
+EO
+E , EC
+E is also calculated at each integration step.
+It should be noted that the above-mentioned correction or
+iteration procedures normally work on both measured forces
+and displacements to maintain their phase agreement in the
+simulation. In addition to the experimental errors that can also
+be seen in Eerr
+E , the energy error given by Eq. (8) indicates
+whether the modifications made on the force and displacement
+measurements are in agreement with the actual experimental
+behavior. That is, if the integrator corrections or iterations lead
+to a significant alteration of the actual hysteretic behavior of
+the experimental behavior, Eerr
+EA
+takes nonzero values. These
+errors may result from the use of approximate models of
+the experimental subsystem, piecewise linear approximations
+of nonlinear experimental hysteretic behavior, and inaccurate
+correction or excessive modification of measured forces and
+displacements for actuator tracking errors. Note that the correction
+of measured forces and displacements will only be accurate if
+
+
+===== PDF PAGE 4 =====
+1990
+M. Ahmadizadeh, G. Mosqueda / Engineering Structures 31 (2009) 1987–1996
+the energy dissipated by the converged hysteresis is equal to the
+energy dissipated by the measured hysteresis. Hence, it can be seen
+that not all errors in Eerr
+EA have experimental sources, some of which
+may originate from the numerical simulation module.
+4.2. Global energy balance for evaluation of experimental and
+numerical errors
+In this section, the HSEM concept is extended to capture both
+numerical and experimental errors. Filiatrault et al. [16] proposed
+the use of an energy balance equation to estimate the extent of
+numerical errors in nonlinear seismic analyses, and showed that
+it can be a better accuracy measure than comparing peak response
+parameters, such as displacements and accelerations. In addition,
+the terms in the energy balance equation can be computed for a
+hybrid simulation while the peak response parameters cannot be
+compared since the ‘‘exact’’ solution is not known. The unbalanced
+energy is used in this study to develop a normalized error indicator
+for online assessment of simulation accuracy. In order to include
+both numerical and experimental errors in this index, the energy
+balance evaluation procedure is modified as described next.
+The energy balance equation of a simulation can be obtained
+by integrating the equation of motion (Eq. (1)) over displace-
+ment [16]:
+EK + ED + ES + EC
+E = EI
+(9)
+in which EK is the kinetic energy of numerical mass, ED is the energy
+dissipated through viscous damping in numerical substructure, ES
+is the strain energy stored or dissipated in numerical substructure:
+EK =
+1
+2
+vTM v
+(10)
+ED =
+Z
+vTC du
+(11)
+ES =
+Z
+uTK du
+(12)
+and EC
+E is the energy stored or dissipated in the experimental
+substructure as observed by the numerical integrator.
+Both numerical and experimental errors affect how well the
+energy balance is maintained. For example, experimental errors
+make experimental energy EE differ from EC
+E used in numerical
+analysis to satisfy the equation of motion. On the other hand,
+numerical truncation errors or relaxed convergence tolerances
+may result in small differences between left- and right-hand sides
+of Eq. (9). Hence, an overall energy error can be defined as:
+Eerr = EI −(EK + ED + ES + EE)
+(13)
+where EC
+E is replaced by its actual value EE. Within the engineering
+precision requirements, and if the convergence tolerance for
+the integration algorithm is sufficiently small, the energy error
+obtained from Eq. (13) will be very close to Eerr
+EA from Eq. (8). That is,
+it essentially includes the difference between actual experimental
+and converged energies, when the experiment and the numerical
+simulation are in phase. In particular it cannot capture all of the
+errors of numerical integration procedure, since most integration
+methods satisfy the equation of motion (Eq. (1)) and its integral
+form (Eq. (9)).
+However, satisfying the equation of motion is not sufficient for
+an accurate and stable simulation; the numerical simulation pro-
+cedure should also maintain proper kinematic relations between
+displacement, velocity and acceleration, as governed by Eqs. (2)
+and (3). For example, in the explicit Newmark integration method,
+the acceleration vector in each step is directly calculated from the
+equation of motion, but the displacement is not updated accord-
+ing to the acceleration at the current step [β = 0 in Eq. (2)]. As a
+result, equilibrium is satisfied, but the accurate kinematic relations
+among the states are not fully enforced, leading to conditional sta-
+bility of this integration method. In order to include the kinematic
+errors that may occur in the numerical simulation module of
+hybrid simulation, it is proposed to replace the velocity in Eqs. (10)
+and (11) by the first derivative of displacement:
+EK =
+1
+2 ˙uTM ˙u
+(14)
+ED =
+Z
+˙uTC du.
+(15)
+It should be noted that in each integration step, the velocity in
+Eqs. (10) and (11) is obtained from Eq. (3), while ˙u in Eqs. (14) and
+(15) is calculated as:
+˙un =
+1
+1t (un −un−1) .
+(16)
+With this modification, any error in the kinematic relation between
+displacement and velocity (and hence, between displacement
+and acceleration) will be reflected as a discrepancy of kinetic
+and damping energies from those satisfying Eq. (9). That is, the
+energy error given by Eq. (13) will also include the effects of
+differences of velocities and accelerations with time-derivatives
+of displacements. While this difference may seem insignificant,
+it is demonstrated later that the velocities given by Eqs. (3) and
+(16) can vary substantially in explicit integration methods. Similar
+to Eq. (5), a non-dimensional energy error indicator (EEI) can be
+calculated based on overall unbalanced energy:
+EEI =
+Eerr
+EI + Emax
+E
+.
+(17)
+Since the error terms that constitute Eq. (17) can be calculated
+based on the experimental measurements and the states calculated
+in the simulation, EEI can be calculated online. Note that this error
+index does not directly depend on the structural properties, such as
+natural period of the test structure or the extent of nonlinearities of
+the simulation. Only a nonzero elastic energy term Emax
+E
+is required
+for normalization the energy error.
+5. Modeling of errors
+Numerical models of hybrid simulation systems have been
+used to study the performance of the proposed error indicator in
+capturing different experimental and numerical errors. Numerical
+models are preferred for performance evaluation of new proce-
+dures because unlike actual hybrid simulations, the ‘‘exact’’ or
+baseline solution can be obtained for the simulation by simply
+eliminating all uncertainty sources of the experimental model.
+A direct comparison of the results will then give a measure of the
+performance of the procedure under evaluation. In addition, the
+properties of the ‘‘experimental setup’’ model and its error sources
+can be easily altered in a numerical simulation to conduct para-
+metric studies that are not feasible using an experimental setup.
+Numerical errors exist by default in numerical models of hybrid
+simulation. However, the experimental errors need to be explicitly
+modeled in the system to obtain a realistic simulation. For this
+purpose, the simplified MATLAB Simulink model shown in Fig. 2
+is used to simulate the response of a SDF experimental setup.
+As shown, a Bouc–Wen stiffness model [17,18] is utilized for
+calculation of the experimental restoring force. In order to include
+the dynamics of the experimental setup and measurement noise
+in the simplified models, a controlled error signal consisting
+of random and systematic error components is added to the
+
+
+===== PDF PAGE 5 =====
+M. Ahmadizadeh, G. Mosqueda / Engineering Structures 31 (2009) 1987–1996
+1991
+Fig. 2. Simplified Simulink model for computer simulation of a SDF experimental substructure.
+Fig. 3. Simulink model for artificial introduction of systematic and random errors in displacement signal.
+displacement prior to being applied to the experimental model
+(Fig. 3). The systematic error is generated by a normally distributed
+random number multiplied by the displacement increment, where
+the displacement increment serves as a first order approximation
+to velocity. The resulting errors are systematic with direction and
+magnitude proportional to velocity. Particularly, if the mean of the
+random number is less than zero, the added error signal will result
+in an apparent lag. Delay can also be introduced by the integer delay
+block of Fig. 2 as multiples of sampling period.
+In addition to the velocity-dependent systematic error, a second
+source from a normally distributed random signal is added to
+the error signal to mimic the random noise contamination in
+the simulated measurements. A similar approach is followed for
+introducing random experimental errors and noise in the force
+signal. This simple model, which provides reasonable results when
+compared to experimentally measured errors [13], is used in this
+study to demonstrate the effect of different hybrid simulation
+errors on the error indicator given by Eq. (17).
+6. Numerical studies
+A series of numerical simulations have been carried out to
+study the effects of hybrid simulation errors on the simulation
+results and EEI given by Eq. (17). The simulations include actuator
+tracking errors, measurement noise, numerical integration errors,
+and errors of the experimental substructure models. For this
+purpose, an SDF system has been considered with a natural period
+of 0.4 s. The damping is assumed to be 5% of critical, and is
+numerically modeled. The entire stiffness of the system is modeled
+in an essentially strain-dependent experimental substructure,
+using the model shown in Fig. 2, with Bouc-Wen model parameters
+selected to produce a ductile nonlinear behavior and a yield
+displacement of 10 mm. The structural response resulting from
+the 1940 El Centro earthquake has been simulated using explicit
+Newmark [7] and Operator-Splitting [11] integration methods,
+which are widely used in hybrid simulations. The exact simulation
+results are obtained for comparison purposes using a small-time-
+step implicit integration method without considering the hybrid
+simulation errors.
+One of the most critical errors in hybrid simulation is the
+systematic servo-hydraulic actuator delay, which introduces an
+apparent negative damping effect [3,13]. Consequently, delay
+typically amplifies the response parameters by adding energy
+to the system, thus resulting in negative values of EEI. If
+uncompensated delay is large enough to fully overcome the
+energy dissipation (numerical, viscous and hysteretic damping)
+capacity of the system, the simulation will be unstable. Random
+tracking errors are also common in hybrid simulation, and may
+alter the results. However, the effects of random errors are
+less significant than delay, because they do not systematically
+add errors to the simulation. Hence the errors resulting from
+random tracking errors can usually be ignored in the presence
+of more significant errors such as delay. Excessive amounts of
+pure random tracking errors have been observed to result in
+positive values of EEI in nonlinear experiments. This can be
+explained by considering that random tracking errors will result
+in additional displacement cycles that distort the experimental
+energy dissipation at experimental sampling rate. This can
+also occur when using numerical integration methods that
+apply iterative displacements on the experimental substructure.
+Monitoring of these errors can be done using either HSEM or EEI
+as discussed earlier.
+Next, the effects of force measurement noise are studied by
+eliminating delay and tracking errors of the actuator and using
+different ratios of noise standard deviation to the maximum
+restoring force. These simulations have been carried out using
+explicit Newmark integration, since this method does not modify
+the measured forces in the simulation. The simulation results
+shown in Fig. 4 demonstrate the structural response modification
+with noise. The displacement history shows that the peak response
+is mildly affected by the measurement noise at levels considered
+in these simulations. However, even small amounts of noise are
+
+
+===== PDF PAGE 6 =====
+1992
+M. Ahmadizadeh, G. Mosqueda / Engineering Structures 31 (2009) 1987–1996
+Fig. 4. Effect of force measurement noise on displacement history and energy error indicator (EEI) with different ratios of noise standard deviation to the maximum restoring
+force.
+Fig. 5. Effect of integration time step on displacement history and energy error indicator (EEI) for explicit Newmark method.
+observed to alter quantities such as nonlinear deformations and
+permanent drifts. The energy error index shows that random
+measurement noise can also add energy to the system, but with
+less severity compared to the systematic errors caused by actuator
+delay.
+The performance of the proposed energy error indicator in
+capturing numerical errors in integration procedure has also been
+studied through numerical simulations. In these simulations, the
+actuator tracking errors and measurement noise are calibrated
+to the actual experimental results [13]. A delay compensation
+procedure [12] is also used to compensate the delay in actuator
+response, similar to an actual hybrid simulation. Figs. 5 and 6
+show the simulation results using these methods with different
+integration time steps, ranging from 0.005 to 0.100 s. All of
+these time steps are within the stability limit of the explicit
+integration method, 0.127 s. As illustrated, the energy error
+increases with larger integration time steps. In the simulations
+using explicit integration, the energy error tends to constantly
+increase throughout the simulation. However, the energy error
+in the simulations using operator-splitting remains mostly steady
+with abrupt increments near the peak response, where large
+nonlinear excursions occur. Note that this nonlinear behavior
+cannot be fully captured by the initial stiffness matrix used in the
+operator-splitting method, resulting in significant increments of
+EEI near the peak response. Overall, the operator-splitting method
+demonstrates smaller errors compared to the explicit method. It
+has been observed that displacement errors can be limited within
+reasonable ranges by restricting the energy balance error value to
+about 20%.
+The continuously increasing errors in the explicit Newmark
+method can be explained by considering the fact that in this
+method, larger numerical errors exist due to the approximate
+kinematic relationships between displacements, velocities and
+accelerations, as discussed earlier. For example, Fig. 7(a) shows
+the difference between the velocity used to satisfy the equation
+of motion, and the velocity obtained by differentiation of
+displacement for an integration time step of 0.1 s. The proposed
+error indicator captures this difference by using the derivative of
+displacement in calculation of damping and kinetic energies.
+The operator splitting method, on the other hand, better
+satisfies the kinematic relations among the states by updating the
+displacements after calculation of the new acceleration vector.
+Using the initial stiffness matrix of the experimental substructure,
+the experimental restoring forces are also updated according to the
+new displacements. As a result, the kinematic errors are reduced
+as shown in Fig. 7(b), but significant errors remain in steps with
+large nonlinear deformations, where the initial stiffness matrix
+may not be a reasonable approximation. This is shown in Fig. 8
+for an integration time step of 0.05 s, where converged hysteretic
+behavior is observed to be notably different from the actual
+behavior, mostly due to the use of initial stiffness in nonlinear
+simulation steps. These errors are also captured in the proposed
+error indicator by using the actual experimental energy dissipation
+in place of the energy dissipated considering the final converged
+response in the numerical simulation.
+Additional numerical studies have demonstrated that the errors
+using the operator-splitting integration method are smaller in
+simulation with predominantly linear behavior of experimental
+substructure, which supports the above statements. On the other
+hand, it has been observed that errors using the explicit Newmark
+method increase in simulations with reduced nonlinearity. This
+can be attributed to the increased apparent stiffness of structures
+with dominantly linear behavior. In these simulations, the
+instability of explicit integration (accompanied by excessively
+large values of EEI) was also observed to occur before reaching
+the analytical stability limit. These observations demonstrate that
+
+
+===== PDF PAGE 7 =====
+M. Ahmadizadeh, G. Mosqueda / Engineering Structures 31 (2009) 1987–1996
+1993
+Fig. 6. Effect of integration time step on displacement history and energy error indicator (EEI) for operator-splitting method.
+Fig. 7. Comparison of velocities and derivatives of displacement with integration time step of 0.1 s, (a) explicit Newmark method, (b) operator-splitting method.
+Fig. 8. Effect large of integration time step on the converged hysteretic behavior of the experimental substructure — operator-splitting method with 0.05-s time step.
+in addition to the properties of the test structure, experimental
+errors, response nonlinearities and properties of the excitation
+signal may also affect the accuracy and stability of hybrid
+simulations. The proposed energy error indicator given by Eq. (17)
+includes most of these effects, and was shown to be effective
+for assessing the accuracy and stability of the hybrid simulation
+results.
+7. Experimental verifications
+The results of hybrid numerical and experimental simulations
+are presented to verify the use of EEI in actual experiments. Fig. 9
+illustrates the hybrid simulation test system in the Structural
+Engineering and Earthquake Simulation Laboratory at University
+at Buffalo. The hardware consists of two separate programmable
+real-time computers (running MATLAB xPC kernel) to handle
+the numerical simulation and compensation control of the test
+system [19]. In SDF experimental simulations, the cantilever
+column shown in Fig. 9 was used as the experimental substructure.
+This column provides lateral resistance through replaceable
+coupons inserted in the clevis at the base. The number of coupons
+and the numerical mass were selected to achieve a natural period
+of 0.5 s. Damping of 5% of critical was numerically modeled, and
+the response was simulated for the 1978 Tabas earthquake
+(a near-fault record with peak ground acceleration of 0.85g).
+The amplitude of this earthquake was scaled to small values, to
+avoid damage to the experimental setup in case of instabilities.
+The integration time step in these experiments was selected to
+be 0.01 s.
+In the first series of the experimental studies, the effect of using
+a delay compensation procedure on the accuracy and stability of
+the simulation is studied. The delay was measured to be 15 ms
+in the present experimental setup. Fig. 10 shows the simulation
+results using a displacement extrapolation approach [3] for delay
+
+
+===== PDF PAGE 8 =====
+1994
+M. Ahmadizadeh, G. Mosqueda / Engineering Structures 31 (2009) 1987–1996
+Fig. 9. Hardware architecture of the hybrid simulation test system at SEESL (after [19]) and SDF experimental setup.
+Fig. 10. Hybrid simulation results of a 0.5-s period structure subjected to low-amplitude excitation with delay compensation - (a) displacement and EEI, and (b) a close-up
+view of the displacement corrections.
+compensation. As shown, the simulation remains stable, and
+according to EEI, with a good accuracy. This implies that delay has
+been properly estimated and compensated during this simulation,
+as illustrated in a close-up view in Fig. 10. When delay is not
+compensated, the simulation becomes unstable as shown in Fig. 11.
+This figure demonstrates that the response constantly increases,
+even before the earthquake strong motion begins. The EEI values
+in this figure show that a significant amount of energy is added
+to the system as a result of errors. The simulation is stopped at
+about 6 s following the detection of excessive errors due to system
+instability. It is shown that with an energy error limit of 15% of
+input, the simulation could have been stopped at 4 s, before the
+displacement exceeds the maximum expected displacement for
+this low-level simulation.
+Next, a two-degree-of-freedom experimental setup was assem-
+bled by mounting two columns identical to that shown in Fig. 9
+on top of each other (Fig. 12). The two degree of freedom system,
+with the same properties and natural periods of 0.5 and 0.13 s, was
+used in simulations using operator-splitting and explicit Newmark
+integration methods. The simulation using operator-splitting inte-
+gration approach was observed to be stable and accurate, with less
+than a 0.5% energy error at the end of simulation. The explicit New-
+mark approach, however, failed to maintain the stability through
+the simulation, as shown in Fig. 13. Up to about 13 s, the simula-
+tion shows an acceptable accuracy, which can be observed through
+the small values of EEI. The displacement history was also ob-
+served to be in close agreement with that obtained from operator-
+splitting method up to this point. At this time, it appears that the
+
+
+===== PDF PAGE 9 =====
+M. Ahmadizadeh, G. Mosqueda / Engineering Structures 31 (2009) 1987–1996
+1995
+Fig. 11. Hybrid simulation results of a 0.5-s period structure subjected to low-amplitude excitation without delay compensation.
+Fig. 12. Two-degree-of-freedom experimental setup.
+accumulation of errors becomes significant, which eventually
+renders the simulation unstable through spurious excitation of the
+second mode of vibration. It should be noted that the ratio of
+integration time step to the lowest natural period is 0.08, which is
+well below the explicit integration stability limit of 1/π. Fig. 13 also
+illustrates that EEI takes larger values than HSEM, since the latter
+only includes the effects of actuator tracking errors, while EEI also
+includes errors introduced by the numerical integration algorithm.
+Again, an energy error limit of 15% of input shows the instability
+problem shortly after 13 s, before the instability appears clearly in
+the displacement results. Hence, EEI proves to be useful as a
+reliable sign of excessive errors, which should be used to stop the
+simulation prior to large errors or instability. In addition, it may
+also be possible to use EEI in online or post-experiment procedures
+to correct the results of hybrid simulations, which is currently
+under investigation.
+8. Conclusions
+An energy-based error indicator is proposed for holistic
+assessment of the accuracy and stability of hybrid simulations.
+For this purpose, the energy balance equation was modified
+to include the effects of: (i) the discrepancies between the
+actual experimental energy dissipation (hysteretic behavior)
+and that conceived by the numerical simulation module, (ii)
+the discrepancies in satisfying kinematic relations between
+displacement, velocity, and acceleration, and (iii) the errors in
+satisfying the governing equation of motion. It was shown that the
+energy error indicator effectively captures the effects of dominant
+errors in a hybrid simulation, including actuator delay and tracking
+errors, numerical errors of the integration algorithm, and errors
+of the experimental substructure models. It was observed that
+limiting the energy error to about 20% of input energy can ensure
+the reliability of the results from hybrid simulation. It was also
+demonstrated through experiments that an energy error warning
+limit of about 15% of input can be used to effectively capture
+excessive errors during hybrid simulations that can potentially
+lead to instability. Preliminary numerical simulations may be
+necessary to adjust these accuracy and stability limits for specific
+applications.
+It was also demonstrated that the analytically-calculated
+stability and accuracy limits may not adequately portray the
+outcome of hybrid simulations, mainly due to the experimental
+errors and nonlinearities. The proposed energy error indicator
+was demonstrated to be an efficient test-specific alternative that
+includes the effects of both numerical and experimental errors
+without the need for numerical modeling of the test system.
+Acknowledgement
+This work was partially supported by the National Science
+Foundation grants CMMI-0748111 and CMS-0402490 for improve-
+ment of hybrid testing capabilities through NEES maintenance,
+Fig. 13. Hybrid simulation results of a 0.5-s period 2DF structure subjected to low-amplitude excitation — explicit Newmark method.
+
+
+===== PDF PAGE 10 =====
+1996
+M. Ahmadizadeh, G. Mosqueda / Engineering Structures 31 (2009) 1987–1996
+operations and management task. Their support is gratefully
+acknowledged. Any opinions, findings, and conclusions or recom-
+mendations expressed in this material are those of the authors and
+do not necessarily reflect those of the National Science Foundation.
+References
+[1] Shing PB, Mahin SA. Experimental error propagation in pseudodynamic
+testing. UCB/EERC-83/12. Berkeley (CA): Earthquake Engineering Research
+Center. University of California; 1983.
+[2] Shing PB, Mahin SA. Pseudodynamic test method for seismic performance
+evaluation. UCB/EERC-84/01. Berkeley (CA): Earthquake Engineering Re-
+search Center. University of California; 1984.
+[3] Horiuchi T, Inoue M, Konno T, Namita Y. Real-time hybrid experimental system
+with actuator delay compensation and its application to a piping system with
+energy absorber. Earthq Eng Struct Dyn 1999;28(10):1121–41.
+[4] Nakashima M, Masaoka N. Real-time on-line test for MDOF systems. Earthq
+Eng Struct Dyn 1999;28(4):393–420.
+[5] Thewalt CR, Roman M. Performance parameters for pseudodynamic tests. J
+Struct Eng – ASCE 1994;120(9):2768–81.
+[6] Mosqueda G, Stojadinovic B, Mahin SA. Real-time error monitoring for hybrid
+simulation. I: Methodology and experimental verification. J Struct Eng 2007;
+133(8):1100–8.
+[7] Newmark NM. A method of computation for structural dynamics. J Eng Mech
+1959;85:67–94.
+[8] Bayer V, Dorka UE, Fullekrug U, Gschwilm J. On real-time pseudo-dynamic sub-
+structure testing: Algorithm, numerical and experimental results. Aerosp Sci
+Technol 2005;9(3):223–32.
+[9] Shing PB, Stavridis A, Wei Z, Stauffer E, Wallen R, Jung RY. Validation of a fast
+hybrid test system with substructure tests. In: 17th analysis and computation
+specialty conference. 2006.
+[10] Wu B, Wang Q, Shing PB, Ou J. Equivalent force control method for generalized
+real-time substructure testing with implicit integration. Earthq Eng Struct Dyn
+2007;36(9):1127–49.
+[11] Nakashima M, Kaminoso T, Ishida M, Kazuhiro A. Integration techniques
+for substructure online test. In: 4th US national conference of earthquake
+engineering. Palm Springs (CA): Earthquake Engineering Research Institute;
+1990.
+[12] Ahmadizadeh M, Mosqueda G, Reinhorn AM. Compensation of actuator delay
+and dynamics for real-time hybrid structural simulation. Earthq Eng Struct
+Dyn 2008;37(1):21–42.
+[13] Mosqueda G, Stojadinovic B, Mahin SA. Real-time error monitoring for hybrid
+simulation. II: Structural response modification with error. J Struct Eng 2007;
+133(8):1109–17.
+[14] Mosqueda G, Ahmadizadeh M. Combined implicit or explicit integration steps
+for hybrid simulation. Earthq Eng Struct Dyn 2007;36(15):2325–43.
+[15] Wu B, Xu G, Wang Q, Williams MS. Operator-splitting method for real-time
+substructure testing. Earthq Eng Struct Dyn 2006;35(3):293–314.
+[16] Filiatrault A, Leger P, Tinawi R. On the computation of seismic energy in
+inelastic structures. Eng Struct 1994;16(6):425–36.
+[17] Bouc R. Forced vibration of mechanical systems with hysteresis. In: 4th
+conference on nonlinear oscillations. 1967.
+[18] Wen Y. Method for random vibration of hysteretic systems. J Eng Mech 1976;
+102(2):249–63.
+[19] Shao X. Unified control platform for real-time dynamic hybrid simulation.
+Ph.D. dissertation. Buffalo (NY): Department of Civil, Structural, and Environ-
+mental Engineering, University at Buffalo; 2006.

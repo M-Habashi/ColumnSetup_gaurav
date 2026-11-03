@@ -1,0 +1,30 @@
+{
+  "version": 178,
+  "references": 19,
+  "equations": 51,
+  "existing_sections_preserved": true,
+  "citation_links_numbered_by_first_appearance": true,
+  "instruction_file_unchanged": true,
+  "instruction_sha256": "fc0ec5c0572f2d81b660edab8cfb1c3de532584c2ba8bdac3e6fc593df64b036",
+  "new_headings": [
+    "Abstract",
+    "1 Introduction",
+    "1.1 Literature review",
+    "1.2 Scope and objectives"
+  ],
+  "review_required_fix": "Paper1 unsupported in-press status replaced by submitted author manuscript Rev1",
+  "optional_fix": "Peiris title-page initials used",
+  "prose_review": "No required scientific or flow corrections",
+  "remaining_issue": "Existing chordal/separate-factor NCF definition mismatch remains outside requested front-matter changes",
+  "browser_version": 178,
+  "browser_broken_citation_targets": 0,
+  "browser_inline_math": [
+    "H∞",
+    "u",
+    "y",
+    "λ"
+  ],
+  "browser_horizontal_overflow": false,
+  "browser_console_errors": [],
+  "review_artifact_preview_height": 3837
+}

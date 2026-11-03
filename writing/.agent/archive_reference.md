@@ -215,3 +215,98 @@ The following records support the five examples in writing_guide.md. Each releva
 **Connection:** Paper 2, Section 4.2: identifies the 1940 El Centro record that excites the numerical substructure, with the attribution “record analyzed by Neumann”. The project copy (`main/input_signals/earthquakes.mat`, `el_centro`, 0.02 s, 41.2 s with 5 s of leading zeros, peak 3.135 m/s²) matches the widely distributed north–south series ([Vibrationdata](https://vibrationdata.com/elcentro.htm), “Time History Data File for North-South Component”) in 1,559 of 1,560 samples after a fitted cubic baseline correction. The sample at 20.94 s has the opposite sign.
 
 **Limits:** does not document the provenance or processing of the project's digital series. Do not attribute this exact series to Neumann or claim a confirmed database download. No claim that Neumann was first is made.
+
+
+## Paper 2 front matter, version 178, verified 2026-11-03
+
+This index records the sources used for the new Abstract and Section 1. Earlier reference numbers in this archive are historical. Current numbers follow the unified manuscript bibliography. Actual original passages were checked by the researcher, writer and contextual reviewer at the locations stated. Quotes normalize line breaks. Full claim mapping is in [draft_ledger.md](paper2_front_matter/draft_ledger.md), with [literature access and notice checks](paper2_front_matter/literature_evidence.md). No source is certified notice-free.
+
+### Front-matter source 1: `silva`
+
+**Source:** Silva, C. E., Gomez, D., Maghareh, A., Dyke, S. J., and Spencer, B. F., Jr. (2020), “Benchmark control problem for real-time hybrid simulation,” *Mechanical Systems and Signal Processing*, 135, 106381. DOI: 10.1016/j.ymssp.2019.106381
+
+**Original:** [original.pdf](../ref_papers/P08/original.pdf). Author preprint dated 2019-02-06, Updated_V23. Introduction and Section 3.5, PDF p. 17. Bibliography identifies related 2020 journal work.
+
+**Evidence anchor:** “the responses of the reference model would typically not be available for an RTHS”.
+
+**Supported use and limit:** Displacement-controlled interface, separate tracking/global criteria and the unavailable complete-structure response.
+
+### Front-matter source 2: `condori`
+
+**Source:** Condori Uribe, J. W., Salmeron, M., Patino, E., Montoya, H., Dyke, S. J., Silva, C. E., Maghareh, A., Najarian, M., and Montoya, A. (2023), “Experimental benchmark control problem for multi-axial real-time hybrid simulation,” *Frontiers in Built Environment*, 9, 1270996. DOI: 10.3389/fbuil.2023.1270996
+
+**Original:** [original.pdf](../ref_papers/P02/original.pdf). Publisher version. Abstract p. 1, criteria pp. 14–16 and physical example Section 5, pp. 20–25.
+
+**Evidence anchor:** “techniques for tracking both translation and rotation degrees of freedom”.
+
+**Supported use and limit:** Physical multi-axial benchmark, identified uncertainty and separated evaluation criteria.
+
+### Front-matter source 3: `galmez`
+
+**Source:** Gálmez, C., and Fermandois, G. (2020), “Online stability analysis for real-time hybrid simulation testing,” *Frontiers in Built Environment*, 6, 134. DOI: 10.3389/fbuil.2020.00134
+
+**Original:** [original.pdf](../ref_papers/P07/original.pdf). Publisher version. Sections 2.2–2.3, pp. 3–4 and conclusion p. 13.
+
+**Evidence anchor:** “does not require a model of the experimental substructure or the transfer system”.
+
+**Supported use and limit:** Feedback-work versus numerical-dissipation warning. Linear virtual evidence, not a head-to-head comparison with this study.
+
+### Front-matter source 4: `maghareh`
+
+**Source:** Maghareh, A., Fu, Y., Montoya, H., Condori, J., Wang, Z., Dyke, S. J., and Montoya, A. (2020), “A reflective framework for performance management (REFORM) of real-time hybrid simulation,” *Frontiers in Built Environment*, 6, 568742. DOI: 10.3389/fbuil.2020.568742
+
+**Original:** [original.pdf](../ref_papers/P03/original.pdf). Publisher version. Framework pp. 4–7 and virtual Studies 2–3, pp. 8–12.
+
+**Evidence anchor:** “updated parameters and associated uncertainties of the physical substructure”.
+
+**Supported use and limit:** Particle filtering, run-time indicators, threshold-based protective decoupling and virtual stiffness-loss cases. Extends the existing archive entry.
+
+### Front-matter source 5: `aguila`
+
+**Source:** Aguila, A. J., Li, H., Palacio-Betancur, A., Ahmed, K. A., Kovalenko, I., and Gutierrez Soto, M. (2024), “Conditional adaptive time series compensation and control design for multi-axial real-time hybrid simulation,” *Frontiers in Built Environment*, 10, 1384235. DOI: 10.3389/fbuil.2024.1384235
+
+**Original:** [original.pdf](../ref_papers/P05/original.pdf). Publisher version. Sections 2.3–2.4, pp. 6–9, especially p. 8.
+
+**Evidence anchor:** “Conditional adaptation to improve tracking for high noise-to-signal ratio”.
+
+**Supported use and limit:** Conditional compensation of delay/amplitude errors under small response relative to noise, not a stability-margin claim.
+
+### Front-matter source 6: `calayir`
+
+**Source:** Calayir, M., Tao, J., and Mercan, O. (2025), “Application of adaptive discrete feedforward controller in multi-axial real-time hybrid simulation,” *Actuators*, 14(11), 525. DOI: 10.3390/act14110525
+
+**Original:** [publisher_scope_and_version_checks.txt](paper2_front_matter/research/new_sources/publisher_scope_and_version_checks.txt). Original publisher body, Sections 2.4.2 and 3, saved lines 163–199. Complete PDF not acquired.
+
+**Evidence anchor:** “This update is performed through the least squares estimation”.
+
+**Supported use and limit:** Online feedforward updating and virtual uncertain-plant evaluation. Whole-paper reading and a formal stability proof are not claimed.
+
+### Front-matter source 7: `peiris`
+
+**Source:** Peiris, L. D. H., Bartl, A., du Bois, J. L., and Plummer, A. R. (2020), “Passivity control with adaptive feed-forward filtering for real-time hybrid tests,” *IFAC Journal of Systems and Control*, 12, 100081. DOI: 10.1016/j.ifacsc.2020.100081
+
+**Original:** [Peiris2020.pdf](intro_lit_benchmark/runs/P07/A/sources/Peiris2020.pdf). Peer-reviewed author manuscript. Sections 2.2–2.3, printed pp. 7–8, experiments pp. 16–17.
+
+**Evidence anchor:** “It acts on the numerical substructure”.
+
+**Supported use and limit:** Variable numerical damping with adaptive feedforward, tested with physical stiffening and a numerical-stiffness step.
+
+### Front-matter source 8: `chen`
+
+**Source:** Chen, Y., Meng, X., Gan, T., Xu, W., Peng, C., Guo, T., and Chen, C. (2026), “Particle swarm-optimized robust H∞ control with frequency domain evaluation for real-time hybrid simulation,” *Structural Control and Health Monitoring*, 2026, 8053214. DOI: 10.1155/stc/8053214
+
+**Original:** [complete_publisher_pdf_text.txt](paper2_front_matter/research/new_sources/Chen2026/complete_publisher_pdf_text.txt). Complete paginated publisher-PDF text. Printed p. 5, lines 385–391 and physical Sections 4–5, pp. 7–15. Binary PDF unavailable.
+
+**Evidence anchor:** “the PSO procedure in this study is performed offline”.
+
+**Supported use and limit:** Offline optimized fixed robust controller, physical single/dual-actuator nonlinear damper tests. No claim of online NCF adaptation.
+
+### Front-matter source 9: `gomaa`
+
+**Source:** Gomaa, M., Patino, E. D., Villamizar, J. N., Condori Uribe, J. W., and Dyke, S. J., “An online stability indicator for real-time hybrid simulation emphasizing physical substructure degradation,” submitted author manuscript, Rev1.
+
+**Original:** [paper1_full_manuscript.docx](../ref_papers/P01_Gomaa_online_stability/paper1_full_manuscript.docx). Submitted author manuscript Rev1. Sections 2, 4–7, native Equation 37, Section 6.3 and conclusion. Publication year/status unestablished.
+
+**Evidence anchor:** “the effective specimen stiffness is estimated using a moving least-squares fit”.
+
+**Supported use and limit:** Degradation-related outer-loop gain amplification, separate-factor NCF, stiffness-updated plant and virtually evaluated switching. No transfer of its proof to present adaptation.

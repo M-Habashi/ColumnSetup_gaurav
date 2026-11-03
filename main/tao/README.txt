@@ -1,60 +1,49 @@
-TAO - standalone SP2 test 2 virtual hybrid simulation
+TAO - standalone virtual hybrid simulation
 
-Run simulate_tao.m in MATLAB. Requires Control System Toolbox; no Simulink,
-hardware, project helpers, external data files, or network connection.
-Copy this entire folder anywhere to use it independently.
+Open simulate_tao.m in MATLAB and press Run.
+Requires Control System Toolbox and Signal Processing Toolbox.
+No Simulink, hardware connection, project helpers, or external data is used.
+Copy this whole folder to the other machine. All file locations are resolved
+from the script's own folder; no fixed or stored absolute paths are required.
+
+The run shows one figure and prints only:
+  COMPLETED, then a table of two NCF margins and a table of J1-J7; or
+  UNSTABLE, with no NCF/J tables and no unstable time-history integration.
+COMPLETED means both modeled closed loops are stable and the simulation
+finished. It is not a statement about physical-test limits.
+The result struct remains in the MATLAB workspace. No output files are
+written automatically. J values and NCF values are reported, not plotted.
+
+The script's stiffness_scale multiplies both specimen stiffness values.
+Mass, damping, digital PID and phase lead stay fixed. The full/reference FEM
+also stays fixed. Set intensity_factor to a number to override the saved
+excitation intensity, or leave [] to use simulation_config.mat.
+Defaults: stiffness_scale 1, intensity 1, time scale 10, sample rate 2048 Hz.
 
 Each input MAT file contains one struct named block:
-  earthquake.mat           Unscaled El Centro record, time [s], ag [m/s^2].
-  fem_numerical.mat        Numerical-substructure M/K, interface DOFs and C.
-  fem_reference.mat        Complete reference M/K/C and control-point mapping.
-  phase_lead.mat           Saved sp2_sat lead AND notch; Tustin discretization.
-  outer_controller.mat     Digital PID, filter N, gain scale, Forward Euler.
-  parametric_transfer.mat  Physical analog transfer-system coefficients.
-  specimen.mat             Specimen parameters for both saved model roles.
-  blackbox_transfer.mat    Fixed fitted H_dc_dm for the VHS comparison.
+  earthquake.mat           Unscaled El Centro time [s] and ag [m/s^2].
+  fem_numerical.mat        Numerical FEM M/K/C and interface definition.
+  fem_reference.mat        Full/reference FEM M/K/C and control-point mapping.
+  phase_lead.mat           Lead plus notch, discretized using Tustin.
+  outer_controller.mat     Digital PID with Forward Euler integration/filter.
+  parametric_transfer.mat  Physical transfer-system coefficients.
+  specimen.mat             Feedback-spring and transfer-model specimen data.
   simulation_config.mat   Sample interval, excitation scaling and force sign.
 
-Source: saved_results/tests/sp2_or/SP2_HS.mat (report label sp2_test2).
-Transfer models: sp2_2_20260728_233103.mat. Phase lead is recovered from the
-embedded sp2_sat.mat data. All required values are copied into this folder;
-the original files and their old absolute paths are not used at runtime.
+Saved specimen roles are preserved:
+  block.feedback uses sp1_5000 parameters for fm = k*dm.
+  block.transfer uses sp2 parameters inside the physical transfer system.
+The physical transfer function is rebuilt with the scaled specimen stiffness.
+This is a linear model; it does not include specimen hysteresis, saturation,
+noise, adaptive OSI/auth protection, or physical-test pause events.
 
-Default excitation: intensity 1, time scale 10, 2048 Hz, 411.8 s.
-These are the saved test settings. Current vHS.m defaults to intensity 0.025;
-set intensity_factor = 0.025 in simulate_tao.m to use that amplitude instead.
-The VHS equations and all comparison settings are otherwise identical.
-
-The outer controller here is the digital PID around H_dc_dm. The analog PI
-coefficients Kp/Ki belong to the physical transfer model, not this digital PID.
-As in current vHS.m, this is a LINEAR model: force feedback is fm = k*dm.
-It does not recreate physical hysteresis, saturation, noise, actuator limits,
-adaptive OSI/auth protection, or pause events from the actual experiment.
-Structural damping is included in both FEM blocks.
-
-Specimen roles are deliberately preserved:
-  block.feedback: sp1_5000.mat, used for the VHS force-feedback spring.
-  block.transfer: sp2.mat, used when identifying the physical transfer system.
-The names differ in the saved experiment; silently replacing either would
-change the baseline. Edit either struct in specimen.mat to change its values.
-The script's stiffness_scale multiplies BOTH stiffness values, and the
-physical transfer function is rebuilt from its equations on every run.
-Mass and damping stay fixed. The black-box fit and reference FEM stay fixed.
-For degraded cases, the black-box comparison is a fixed-transfer surrogate,
-not an independently identified degraded actuator model.
-
-tao_simulate.m assembles the discrete Newmark/lead/PID/plant feedback system
-and evaluates it with lsim. It accounts for current-step force feedthrough
-and the same sample timing as vHS.m, including the first all-zero sample.
-vhs_reference.m is a frozen copy of the current vHS.m response engine and
-its local helpers. It independently checks the assembled black-box response
-using the original sample-by-sample algorithm. No original script is modified.
-
-simulate_tao.m returns result in the workspace and saves results/simulation.mat
-(one top-level result struct), comparison.csv, replication_check.csv and a
-response plot. Results are generated outputs and can be deleted/regenerated.
-Relative_RMS_percent = 100 * RMS(current-baseline) / RMS(baseline).
-The parametric comparison uses the black-box simulation as baseline; the
-replication check uses the frozen original VHS recurrence as baseline.
-Commands and measured displacement are mm; floor responses are stored in m
-and converted to mm in the comparison tables. Force is N.
+NCF margins: numerical loop -num*k*G_T*T and outer-controller loop PID*H,
+where T = feedback(PID*H,1). The loop-only normalized distance is
+abs(1+L)/sqrt(2*(1+abs(L)^2)), minimized on 10,000 logarithmic frequencies
+from 0.1 to 80 Hz. Margins are computed only after BOTH loops pass stability.
+J1 is tracking delay [ms]. J2/J3 are tracking RMS/peak error [%].
+J4-J6 are floor-response RMS errors against the full FEM [%].
+J7 is interface displacement NMSE against the full FEM [%].
+J metrics use the 20 Hz, sixth-order zero-phase filter on measured dm.
+Commands and measured displacement are mm; stored floor response is m;
+force is N, mass kg, stiffness N/m, and damping N*s/m.
