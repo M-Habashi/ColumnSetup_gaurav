@@ -68,6 +68,8 @@ Each point: the preference, **Why:** the reason ("inferred" when the author has 
 
 - Report what supports the message and nothing that is hard to explain or would invite reviewer questions. Do not list internal file or design names (such as `sp2_sat`). Describe the item technically instead, for example by giving the phase-lead transfer function. Skip minor settings such as the PID derivative gain, comparison tables that add nothing, and differences between tests that need justification. State the common setting instead, such as the 0.4 target.
   - Section 4 outline, 2026-11-02: removed the test-summary table, the D value of the PID, the phase-lead file names, the discussion of the fem_5k source specimen, the different targets of the two tests, and the low λ tracking discussion.
+- Do not justify routine test settings or identities that the reader does not need. Say "a column specimen in the setup of Section 2.2" without stating whether it is the same specimen. Give the time scale factor without a reason.
+  - Section 4 draft, 2026-11-02.
 - Measure time from the start of the earthquake, both in the text and in the figures. The pre-earthquake part of a record adds nothing.
   - Section 4 outline, 2026-11-02: "the earthquake starts at about 99 s" was dropped. Figures start at the earthquake.
 

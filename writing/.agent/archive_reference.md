@@ -203,3 +203,15 @@ The following records support the five examples in writing_guide.md. Each releva
 **Verified 2026-10-18, secondary only:** two research agents read a transcription. Section I, p. 1371, Eq. (1) defines the generalized stability margin b_{P,C}; p. 1372 gives its chordal (Riemann sphere) interpretation. Codrons (2005), Section 2.2.2, p. 10, Eq. (2.12) states b = min κ(G, −1/K) and attributes it to this paper. The original PDF was not opened.
 
 **Connection:** Paper 2, Section 2.3: the chordal distance χ(ω) is Vinnicombe's margin with P = L and C = 1, and its minimum is the NCF margin. No claim that Vinnicombe was first is made.
+
+### Neumann1941
+
+**Source:** F. Neumann (1941), “The analysis of the El Centro record of the Imperial Valley earthquake of May 18, 1940.” Transactions, American Geophysical Union 22(2), 400. [DOI](https://doi.org/10.1029/TR022i002p00400-1) · [Publisher abstract](https://agupubs.onlinelibrary.wiley.com/doi/abs/10.1029/TR022i002p00400-1).
+
+**Verified 2026-11-02, abstract only:** a GPT-6.1 Sol research agent read the publisher's abstract, author information, publication details and recommended citation. The full article PDF was not accessed.
+
+**Quotation (Abstract, p. 400):** “strong-motion accelerograph record obtained by the United States Coast and Geodetic Survey at El Centro, California”
+
+**Connection:** Paper 2, Section 4.2: identifies the 1940 El Centro record that excites the numerical substructure, with the attribution “record analyzed by Neumann”. The project copy (`main/input_signals/earthquakes.mat`, `el_centro`, 0.02 s, 41.2 s with 5 s of leading zeros, peak 3.135 m/s²) matches the widely distributed north–south series ([Vibrationdata](https://vibrationdata.com/elcentro.htm), “Time History Data File for North-South Component”) in 1,559 of 1,560 samples after a fitted cubic baseline correction. The sample at 20.94 s has the opposite sign.
+
+**Limits:** does not document the provenance or processing of the project's digital series. Do not attribute this exact series to Neumann or claim a confirmed database download. No claim that Neumann was first is made.
