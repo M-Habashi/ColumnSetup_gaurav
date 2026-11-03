@@ -158,7 +158,7 @@ P("The plant comprises the specimen of stiffness $k$ and the transfer system, wh
   "controller and closes the outer controller loop.")
 P("The NCF OSI block runs alongside the outer-controller loop and does not alter the signals within it. It collects "
   "the reference $u(t)$ and the measured displacement $y(t)$ over a moving window and estimates the NCF margin of "
-  "the loop at each update. The adaptive law then compares this estimate with a target margin and updates "
+  "the loop at each update. The adaptive controller then compares this estimate with a target margin and updates "
   "the adaptive factor $\\lambda$. A lower margin reduces $\\lambda$ to restore stability, while a sufficient margin "
   "lets $\\lambda$ recover toward one to retain tracking performance.")
 RAW('''<figure id="fig1"><svg role="img" aria-labelledby="f1t f1d" viewBox="0 0 602 200" data-units="px">
@@ -395,10 +395,10 @@ P("Three limiting cases show how {eq:beta} moves between the branches as the evi
 P("The final margin is then taken as the infimum of the fused margin over $\\Omega$, as in {eq:bncf}:")
 E("bosi", r"b_{\mathrm{OSI},n}=\min_{\omega\in\Omega}\beta_n(\omega).",
   "b_(\"OSI\",n)=\"min\"┬(ω∈Ω)  β_n (ω).")
-P("The NCF OSI margin $b_{\\mathrm{OSI},n}$ is the only quantity that the adaptive law of Section 3.1.4 receives from the estimator. Figure 5 summarizes one complete update, from the measured signals to this margin and the adaptive factor that it sets.")
+P("The NCF OSI margin $b_{\\mathrm{OSI},n}$ is the only quantity that the adaptive controller of Section 3.1.4 receives from the estimator. Figure 5 summarizes one complete update, from the measured signals to this margin and the adaptive factor that it sets.")
 
 H2("3.1.4", "Adaptive controller update", "s5")
-P("The NCF OSI margin indicates whether the outer controller loop keeps enough robustness, and the adaptive factor $\\lambda$ provides the means to restore it. Section 2.3 showed that specimen degradation mainly amplifies the loop gain, and scaling the controller output by $\\lambda<1$ offsets this amplification in {eq:L}. For example, a loop amplified by a factor $g$ regains its initial gain when $\\lambda=1/g$. Full cancellation is not required, however, because the loop only needs to regain the target margin. Every reduction beyond the target margin weakens the corrective control action and compromises the tracking performance. The adaptive law therefore reduces $\\lambda$ only as far as the margin requires, based on the margin error at update $n$:")
+P("The NCF OSI margin indicates whether the outer controller loop keeps enough robustness, and the adaptive factor $\\lambda$ provides the means to restore it. Section 2.3 showed that specimen degradation mainly amplifies the loop gain, and scaling the controller output by $\\lambda<1$ offsets this amplification in {eq:L}. For example, a loop amplified by a factor $g$ regains its initial gain when $\\lambda=1/g$. Full cancellation is not required, however, because the loop only needs to regain the target margin. Every reduction beyond the target margin weakens the corrective control action and compromises the tracking performance. The adaptive controller therefore reduces $\\lambda$ only as far as the margin requires, based on the margin error at update $n$:")
 E("lerr", r"e_n=b_{\mathrm{OSI},n}-b_{\mathrm{tar}}.",
   "e_n=b_(\"OSI\",n)−b_(\"tar\").")
 P("Here $b_{\\mathrm{tar}}$ is the target NCF margin, set by the guideline of {citet:gomaa}, and a negative error indicates insufficient margin that calls for a smaller adaptive factor. Conversely, a positive error indicates spare margin, which allows $\\lambda$ to recover toward one and restore tracking performance.")
@@ -406,7 +406,7 @@ P("Reducing and restoring the adaptive factor carry different risks, which depen
 E("lam", r"\lambda_{n+1}=\begin{cases}\lambda_n\exp(\kappa_{\mathrm{red}}e_n),&e_n<0,\\\lambda_n\exp(\kappa_{\mathrm{rec}}e_n),&e_n\ge0,\end{cases}\qquad\lambda_{n+1}\in[\lambda_{\mathrm{min}},1].",
   "λ_(n+1)={■(λ_n exp(κ_\"red\" e_n),&e_n<0,@λ_n exp(κ_\"rec\" e_n),&e_n≥0,)┤  λ_(n+1)∈[λ_\"min\",1].")
 P("Here $\\kappa_{\\mathrm{red}}$ and $\\kappa_{\\mathrm{rec}}$ are the reduction and recovery gains. The adaptive factor keeps changing until the margin reaches the target or $\\lambda$ reaches one of its bounds. The lower bound $\\lambda_{\\mathrm{min}}$ is the smallest permitted factor, and the upper bound of one corresponds to the full controller output.")
-P("The updated factor $\\lambda_{n+1}$ scales the controller output during the next update interval and also enters {eq:qmod}, {eq:rho}, {eq:bres} and {eq:b0}. Consequently, the next margin estimate already accounts for this adaptive controller update.")
+P("The updated factor $\\lambda_{n+1}$ scales the controller output during the next update interval and also <span data-user-edit=''>affects</span> {eq:qmod}, {eq:rho}, {eq:bres} and {eq:b0}. Consequently, the next margin estimate already accounts for this adaptive controller update.")
 
 RAW('''<figure id="fig2"><svg role="img" aria-labelledby="f2t f2d" viewBox="0 0 1000 575">
 <title id="f2t">Structure of one estimator update</title>
@@ -478,64 +478,63 @@ RAW('''<figure id="fig2"><svg role="img" aria-labelledby="f2t f2d" viewBox="0 0 
 
 
 T1 = [
-    ("$\\Delta t$", "0.125 s", "—", "Design", "Update interval"),
-    ("$T_w$, $N$", "0.5 s, 1024", "—", "Design", "Window duration and samples per window at $f_s=2048$ Hz"),
-    ("$\\Omega$", "2–80 Hz, 37 bins", "—", "Design", "Analysis frequencies, 58–62 Hz excluded"),
-    ("$\\eta_s$", "0.39", "0.25 s", "Calibrated", "Weight of the new spectrum, Equations ({n:ewuu})–({n:ewyu})"),
-    ("$\\eta_A$", "4.54", "—", "Calibrated", "Activity threshold relative to command noise, {eq:act}"),
-    ("$\\ell_{\\mathrm{th}}$", "$10^{-3}$", "—", "Calibrated", "Input-leverage threshold, {eq:lev}"),
-    ("$\\epsilon$", "0.1", "—", "Design", "Lower bound of the confirmation, Equation ({n:confirm})"),
-    ("$\\rho_{\\mathrm{th}}$", "1.5", "—", "Calibrated", "Confirmation threshold, Equation ({n:confirm})"),
-    ("$\\eta_g$", "0.12", "1.0 s", "Calibrated", "Weight of the newest accepted amplification, {eq:gmem}"),
-    ("$r_g$", "0.73", "0.4 s", "Calibrated", "Recovery factor per update, {eq:gdecay}"),
-    ("$b_{\\mathrm{tar}}$", "0.40", "—", "Design", "Target NCF margin, Equation ({n:lerr})"),
-    ("$\\kappa_{\\mathrm{red}}$", "0.625", "—", "Calibrated", "Reduction gain of $\\lambda$, Equation ({n:lam})"),
-    ("$\\kappa_{\\mathrm{rec}}$", "0.20", "—", "Calibrated", "Recovery gain of $\\lambda$, Equation ({n:lam})"),
-    ("$\\lambda_{\\mathrm{min}}$", "0.20", "—", "Design", "Smallest permitted adaptive factor, Equation ({n:lam})"),
+    ("$f_s$", "2048 Hz", "Sampling frequency"),
+    ("$\\Delta t$", "0.125 s", "Update interval"),
+    ("$T_w$", "0.5 s", "Window duration"),
+    ("$\\eta_s$", "0.39", "Weight of the new spectrum (time constant 0.25 s), Equations ({n:ewuu})–({n:ewyu})"),
+    ("$\\eta_A$", "4.54", "Activity threshold relative to command noise, {eq:act}"),
+    ("$\\ell_{\\mathrm{th}}$", "$10^{-3}$", "Input-leverage threshold, {eq:lev}"),
+    ("$\\epsilon$", "0.1", "Lower bound of the confirmation, Equation ({n:confirm})"),
+    ("$\\rho_{\\mathrm{th}}$", "1.5", "Confirmation threshold, Equation ({n:confirm})"),
+    ("$\\eta_g$", "0.12", "Weight of the newest accepted amplification (time constant 1.0 s), {eq:gmem}"),
+    ("$r_g$", "0.73", "Recovery factor per update (time constant 0.4 s), {eq:gdecay}"),
+    ("$b_{\\mathrm{tar}}$", "0.40", "Target NCF margin, Equation ({n:lerr})"),
+    ("$\\kappa_{\\mathrm{red}}$", "0.625", "Reduction gain of $\\lambda$, Equation ({n:lam})"),
+    ("$\\kappa_{\\mathrm{rec}}$", "0.20", "Recovery gain of $\\lambda$, Equation ({n:lam})"),
+    ("$\\lambda_{\\mathrm{min}}$", "0.20", "Smallest permitted adaptive factor, Equation ({n:lam})"),
 ]
 
 
 H2("3.2", "Calibration", "s32")
-P("The equations of Section 3.1 fix the structure of the estimator and the adaptive law, but they leave the values of 14 parameters open. Table 1 lists these parameters with their values and roles, and six of them are design values. These design values follow from the test setup and the analysis, so they are set directly rather than calibrated. The window duration $T_w$ of 0.5 s gives a frequency resolution of 2 Hz, which also sets the lower bound of $\\Omega$. The upper bound of 80 Hz matches the band over which the plants were identified in Section 2.3. The update interval $\\Delta t$ of 0.125 s gives four updates per window duration, so consecutive windows share 75% of their samples. The target $b_{\\mathrm{tar}}=0.4$ follows the guideline proposed by {citet:gomaa}, and $\\lambda_{\\mathrm{min}}=0.2$ keeps part of the controller output active. Finally, $\\epsilon=0.1$ is the lower bound of the confirmation, chosen in Section 3.1.2 to keep some trust in output-power inference.")
-P("The remaining eight parameters are hyperparameters, which are calibrated in this section. They set how quickly the indicator follows a change, how much evidence each branch requires and how strongly the adaptive factor responds. Each of these values balances two competing needs, as the spectral averaging weight $\\eta_s$ of Section 3.1.1 illustrates. A larger $\\eta_s$ lets the spectra follow a degrading specimen sooner, but it also leaves more scatter between updates. Suitable values also depend on the laboratory, the equipment, the specimen and its material, which differ between experiments. The hyperparameters therefore cannot be fixed from theory alone and must be calibrated against cases in which the true margin is known. Calibration selects their values so that the indicator follows the true margin and the adaptive factor holds the loop near the target margin.")
-RAW('<figure class="table" id="tab1"><figcaption><b>Table 1.</b> Parameters of the NCF OSI and the adaptive law. The averaging weights follow '
-    + inline("$\\eta=1-\\exp(-\\Delta t/\\tau)$") + ' and the recovery factor follows '
-    + inline("$r_g=\\exp(-\\Delta t/\\tau)$") + ' from the listed time constant.</figcaption><table>'
-    + "<thead>" + trow(["Symbol", "Value", "$\\tau$", "Type", "Role"], "th") + "</thead><tbody>"
-    + "".join(trow(r) for r in T1) + "</tbody></table></figure>")
-P("A known margin requires a plant that is known at every instant, including while the specimen degrades. The two plants $H_0$ and $H_d$ identified in Section 2.3 meet this requirement for the column specimen of this study. To impose damage numerically, both plants receive the same command $v(t)$, and their outputs are mixed:")
+P("To obtain parameter values for the NCF OSI framework developed in Section 3.1, calibration is performed using numerical cases with known stability margins. In these cases, the estimated margin $b_{\\mathrm{OSI}}$ is compared with the independently computed true margin $b_{\\mathrm{NCF}}$ as the specimen changes.")
+P("The true margin is obtained from the plants $H_0$ and $H_d$ identified experimentally in Section 2.3 at specimen stiffnesses of 7.20 and 5.38 MN/m, respectively. To prescribe the transition between these states, both plants receive the same command $v(t)$, and their outputs are mixed using a damage index $\\delta(t)\\in[0,1]$:")
 E("mix", r"y(t)=\big[1-\delta(t)\big]\,y_0(t)+\delta(t)\,y_d(t),", "y(t)=[1−δ(t)] y_0 (t)+δ(t) y_d (t),")
-P("where $y_0$ and $y_d$ are the outputs of $H_0$ and $H_d$, and $\\delta(t)\\in[0,1]$ is the damage index. The initial state corresponds to $\\delta=0$, and the damaged state to $\\delta=1$. While $\\delta$ is constant, superposition makes this mixture equivalent to the single linear plant $(1-\\delta)H_0+\\delta H_d$ driven by $v(t)$. This plant interpolates the responses of the two states and does not represent an intermediate stiffness. The true margin at each update therefore follows from {eq:bncf} applied to its loop $\\lambda C\\big[(1-\\delta)H_0+\\delta H_d\\big]$. This margin is computed independently of the estimator, so it serves as the benchmark for judging $b_{\\mathrm{OSI}}$.")
-P("The calibration cases are built from three features, and each feature targets one part of the framework. The first feature is the damage history, which tests how quickly the indicator follows a change during each 120 s case. Sudden damage steps $\\delta$ from zero to one at 40 s and back to zero at 80 s. Gradual damage ramps $\\delta$ up between 20 and 50 s and back down between 70 and 100 s. The return to $\\delta=0$ emulates the stiffness recovery that Section 3.1.2 discussed for a specimen with nonlinear hysteresis. This return therefore tests the recovery update of {eq:gdecay}, which releases the remembered amplification.")
-P("The second feature is the excitation band of the reference $u(t)$, which determines which branch can observe the change. In both bands, the reference is band-limited white noise with an RMS of 0.15 mm. In every case, sensor noise with a standard deviation of 0.05 mm is added to the measured displacement, so unexcited frequencies still carry output power. Wideband excitation covers 2 to 80 Hz, which includes the frequencies of the minimum margin, between 35 and 39 Hz in Section 2.3. The wideband cases therefore test direct identification, and they set its spectral averaging weight $\\eta_s$, activity threshold $\\eta_A$ and leverage threshold $\\ell_{\\mathrm{th}}$. Narrowband excitation covers 2 to 10 Hz and leaves the frequencies of the minimum margin unexcited, so direct identification cannot observe the change there. Output-power inference must then detect the reduced margin, and the narrowband cases set its hyperparameters. Their damage onset sets the confirmation threshold $\\rho_{\\mathrm{th}}$ and the averaging weight $\\eta_g$, and their return sets the recovery factor $r_g$.")
-P("The third feature is the adaptive factor, which is either fixed at one or active during the case. With $\\lambda$ fixed, the cases test whether the indicator alone estimates the margin correctly as the damage changes. With $\\lambda$ active, the same cases test whether the loop is held near the target while tracking is retained. These active cases set the reduction gain $\\kappa_{\\mathrm{red}}$ and the recovery gain $\\kappa_{\\mathrm{rec}}$. The fixed and active versions of each case use the same reference and sensor-noise records, so their differences come from $\\lambda$ alone. Table 2 lists the resulting eight cases, which cover every combination of the three features.")
+P("Here, $y_0$ and $y_d$ are the outputs of $H_0$ and $H_d$, and $\\delta=0$ and $\\delta=1$ recover the initial and damaged states. At update $n$, holding $\\delta$ at its current value $\\delta_n$ makes this mixture equivalent to the plant $(1-\\delta_n)H_0+\\delta_nH_d$. The true margin is therefore calculated from the loop formed by this plant and the scaled controller $\\lambda_nC$:")
+E("calmargin", r"\begin{array}{l}L_n(s)=\lambda_n C(s)\big[(1-\delta_n)H_0(s)+\delta_nH_d(s)\big],\\ b_{\mathrm{NCF},n}=b_{\mathrm{NCF}}(L_n).\end{array}",
+  "L_n (s)=λ_n C(s)[(1−δ_n)H_0 (s)+δ_n H_d (s)],  b_(\"NCF\",n)=b_(\"NCF\") (L_n).")
+P("The calibration cases are divided into two categories. In the first, the outer controller is kept fixed by setting $\\lambda=1$. Comparing $b_{\\mathrm{OSI}}$ with the true margin then assesses estimation accuracy for the chosen parameter set as the specimen changes. In the second category, the adaptive controller is active and $\\lambda$ is updated using the estimated margin. These cases assess its ability to hold the true margin near the target, which keeps the outer controller loop stable while maximizing tracking performance. Table 1 lists the parameter values adopted for the NCF OSI framework in this study.")
+RAW('<figure class="table" id="tab1"><figcaption><b>Table 1.</b> Parameters of the NCF OSI and the adaptive controller.</figcaption><table>'
+    + "<thead>" + trow(["Symbol", "Value", "Description"], "th") + "</thead><tbody>"
+    + "".join(trow(r) for r in T1) + "</tbody></table></figure>")
+P("Each category contains four 120 s cases that combine sudden or gradual damage with wideband or narrowband excitation. For sudden damage, $\\delta$ steps from zero to one at 40 s and returns to zero at 80 s. For gradual damage, $\\delta$ increases linearly from zero to one between 20 and 50 s and decreases to zero between 70 and 100 s. In both histories, the return to $\\delta=0$ emulates the stiffness recovery and tests whether the recovery update releases the remembered amplification.")
+P("Both excitation bands use a band-limited white-noise reference $u(t)$ with an RMS of 0.15 mm. Displacement sensor noise with a standard deviation of 0.05 mm is added in every case, so output power is present at unexcited frequencies. Wideband excitation covers frequencies up to 80 Hz, including the 35–39 Hz range where the minimum margin was found in the experiments performed in Section 2.3. These cases test direct identification at those frequencies.")
+P("Narrowband excitation covers only frequencies up to 10 Hz and leaves the 35–39 Hz frequencies unexcited. These cases therefore test output-power inference where direct identification cannot observe the change.")
+P("The corresponding cases with $\\lambda$ fixed and active use the same reference and sensor-noise records, so their differences result from controller adaptation. Table 2 lists all eight cases.")
 RAW('<figure class="table" id="tab_cases"><figcaption><b>Table 2.</b> Calibration cases.</figcaption>'
     '<table>'
     + "<thead>" + trow(["Case", "Damage history", "Excitation", "Adaptive factor"], "th") + "</thead><tbody>"
     + "".join(trow(r) for r in [
-        ("1", "Sudden", "Wideband, 2–80 Hz", "Fixed, $\\lambda=1$"),
-        ("2", "Gradual", "Wideband, 2–80 Hz", "Fixed, $\\lambda=1$"),
-        ("3", "Sudden", "Narrowband, 2–10 Hz", "Fixed, $\\lambda=1$"),
-        ("4", "Gradual", "Narrowband, 2–10 Hz", "Fixed, $\\lambda=1$"),
-        ("5", "Sudden", "Wideband, 2–80 Hz", "Active"),
-        ("6", "Gradual", "Wideband, 2–80 Hz", "Active"),
-        ("7", "Sudden", "Narrowband, 2–10 Hz", "Active"),
-        ("8", "Gradual", "Narrowband, 2–10 Hz", "Active"),
+        ("1", "Sudden", "Wideband, up to 80 Hz", "Fixed, $\\lambda=1$"),
+        ("2", "Gradual", "Wideband, up to 80 Hz", "Fixed, $\\lambda=1$"),
+        ("3", "Sudden", "Narrowband, up to 10 Hz", "Fixed, $\\lambda=1$"),
+        ("4", "Gradual", "Narrowband, up to 10 Hz", "Fixed, $\\lambda=1$"),
+        ("5", "Sudden", "Wideband, up to 80 Hz", "Active"),
+        ("6", "Gradual", "Wideband, up to 80 Hz", "Active"),
+        ("7", "Sudden", "Narrowband, up to 10 Hz", "Active"),
+        ("8", "Gradual", "Narrowband, up to 10 Hz", "Active"),
     ]) + "</tbody></table></figure>")
-P("Figures 6 and 7 show the cases with $\\lambda$ fixed and active, respectively, and each column presents one case in three panels. The first panel plots the command $v(t)$ and the measured displacement $y(t)$, and the second shows the damage index $\\delta$. The third panel compares the estimated $b_{\\mathrm{OSI}}$ with the true margin $b_{\\mathrm{NCF}}$ and the target $b_{\\mathrm{tar}}$, and it adds $\\lambda$ in the adaptive cases.")
+P("Two metrics summarize each case and are evaluated after the first 5 s of the record. The estimation error measures how closely the indicator follows the true margin over the $N$ evaluated updates of each case:")
+E("err", r"e=\frac{1}{N}\sum_{n}\big|b_{\mathrm{OSI},n}-b_{\mathrm{NCF},n}\big|.",
+  "e=1/N ∑_n |b_(\"OSI\",n)−b_(\"NCF\",n) |.")
+P("The unsafe time $U$ is the percentage of updates with the true margin below the target:")
+E("unsafe", r"U=100\,\frac{N_u}{N},", "U=100 N_u/N,")
+P("where $N_u$ is the number of updates with $b_{\\mathrm{NCF},n}<b_{\\mathrm{tar}}$. The parameter values in Table 1 minimize the calibration cost")
+E("cost", r"J=\bar{e}+\bar{U}/1000,", "J=ē+Ū/1000,")
+P("where $\\bar{e}$ is the estimation error averaged over the eight cases and $\\bar{U}$ is the unsafe time averaged over the adaptive cases 5–8. The unsafe time of cases 1–4 is excluded because it does not depend on the parameters. The factor 1000 makes 1% of unsafe time count as much as an estimation error of 0.001.")
 RAW('<figure id="fig_cal_fixed"><img src="figures/fig_calibration_fixed.png" alt="Calibration cases 1 to 4 with the adaptive factor fixed" style="width:100%;max-width:100%;display:block;margin:0 auto;background:#fff"/><figcaption><b>Figure 6.</b> Calibration cases 1–4 with the adaptive factor fixed at one.</figcaption></figure>')
 RAW('<figure id="fig_cal_adapt"><img src="figures/fig_calibration_adaptive.png" alt="Calibration cases 5 to 8 with the adaptive factor active" style="width:100%;max-width:100%;display:block;margin:0 auto;background:#fff"/><figcaption><b>Figure 7.</b> Calibration cases 5–8 with the adaptive factor active.</figcaption></figure>')
-P("Four metrics in Table 3 summarize each case, and they are evaluated after the first 5 s of the record. The estimation error is the mean of $|b_{\\mathrm{OSI}}-b_{\\mathrm{NCF}}|$, which measures how closely the indicator follows the true margin. The roughness is the median absolute second difference of $b_{\\mathrm{OSI}}$, multiplied by 1000, which measures the scatter between updates without penalizing a steady change. The travel is the total variation of $\\lambda$, which measures how much the controller output is adjusted. The unsafe time is the percentage of time with $b_{\\mathrm{NCF}}<b_{\\mathrm{tar}}-0.02$, so small deviations of a loop held at the target are not counted.")
-RAW('<figure class="table" id="tab_metrics"><figcaption><b>Table 3.</b> Calibration metrics with '
-    + inline("$b_{\\mathrm{tar}}=0.4$") + '.</figcaption><table>'
-    + "<thead>" + trow(["Case", "Estimation error", "Roughness", "Travel of $\\lambda$", "Unsafe time (%)"], "th") + "</thead><tbody>"
-    + "".join(trow(r) for r in [
-        ("1", "0.014", "10.5", "—", "34.8"), ("2", "0.014", "11.8", "—", "25.1"),
-        ("3", "0.017", "0.010", "—", "34.8"), ("4", "0.032", "0.52", "—", "25.1"),
-        ("5", "0.014", "10.1", "1.44", "1.5"), ("6", "0.015", "11.1", "1.38", "0.0"),
-        ("7", "0.022", "0.023", "2.44", "3.6"), ("8", "0.037", "0.53", "2.64", "1.0"),
-    ]) + "</tbody></table></figure>")
-P("With $\\lambda$ fixed, the estimation error stays at or below 0.032, so the indicator follows the true margin in both bands. Because $\\lambda$ stays at one, the unsafe time depends on the damage history alone. It is 34.8% for sudden damage and 25.1% for gradual damage in both bands. Activating $\\lambda$ with the same signals reduces the unsafe time to at most 3.6%, and the estimation error stays at or below 0.037. The narrowband cases adjust $\\lambda$ more, with a travel of 2.44 and 2.64 against 1.44 and 1.38 in the wideband cases.")
+P("The first panel of each column in Figure 6 shows the command $v(t)$ and the measured displacement $y(t)$ under wideband or narrowband excitation. The second panel shows the damage index $\\delta$, which mixes the initial plant $H_0$ at $\\delta=0$ with the damaged plant $H_d$ at $\\delta=1$. The third panel compares the estimate $b_{\\mathrm{OSI}}$ with the true margin $b_{\\mathrm{NCF}}$ and the target $b_{\\mathrm{tar}}$, and ideally $b_{\\mathrm{OSI}}$ and $b_{\\mathrm{NCF}}$ coincide at every update. With $\\lambda=1$, the true margin falls from 0.59 in the initial state to 0.34 in the damaged state, below the target. It therefore stays below the target for 40.0 s under sudden damage and 33.9 s under gradual damage. In the wideband cases 1 and 2, the estimate follows both the drop and the return of the true margin. At the excited 35–39 Hz frequencies, this margin comes from direct identification, and its small scatter reflects the short windows of noisy measurements. In the narrowband cases 3 and 4, the estimate matches the true margin in the initial state but scatters more strongly after damage. These 35–39 Hz frequencies are unexcited, so the prior identification, which is exact for the initial plant, supplies the margin there before damage. Because the prior no longer matches the damaged plant, output-power inference then supplies this margin from output power that is mostly sensor noise.")
+P("Figure 7 repeats these cases as cases 5–8 with the adaptive controller active, and the third panel adds $\\lambda$ on the right axis. Ideally, $\\lambda$ stays at one in the initial state and, after damage, falls just enough to hold the true margin at the target. In the wideband cases 5 and 6, $\\lambda$ is about 0.8 during damage, and the true margin remains close to the target. In the narrowband cases 7 and 8, the more scattered estimate makes $\\lambda$ fluctuate between about 0.6 and 0.9. Because the recovery gain is smaller than the reduction gain, a low reading lowers $\\lambda$ more than an equally high reading raises it. The controller therefore becomes more conservative than in the wideband cases, and the true margin stays mostly above the target. After a sudden onset in cases 5 and 7, the true margin briefly drops to 0.34 until $\\lambda$ responds. For sudden damage, the time below the target falls from 40.0 s to 11.0 s in case 5 and 5.0 s in case 7. For gradual damage, it falls from 33.9 s to 4.8 s in case 6 and 3.0 s in case 8. These times show that the adaptive controller effectively keeps the true margin near or above the target for both excitation bands and damage histories.")
 
 H1("", "Appendix A. Assumptions and limitations", "appA")
 P("The estimator and its calibration rely on the following assumptions, and each one limits how the reported indicator should be interpreted.")

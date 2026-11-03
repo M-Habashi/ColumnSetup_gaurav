@@ -16,6 +16,7 @@ Each point: the preference, **Why:** the reason ("inferred" when the author has 
 1. **Positive tone for this work, measured tone for the literature.** Leave out limiting or negative words such as "only" about our own method unless the sentence or the method truly needs them. When showing a gap in the literature, focus on what other authors did and what their work lacks. Negative words are acceptable there, but never aggressive.
    **Why:** limiting words give the method a negative feel that the sentence does not need.
    - v152: "$\hat{g}_n$ is reliable only when the observed power ratio …" → "is reliable when …"
+   - v169: never call our estimate "low-biased" or an "underestimate". Explain a conservative result through the design instead, here the recovery gain being smaller than the reduction gain. Close a results paragraph with what the numbers show for the method, for example that the adaptive controller keeps the margin near or above the target for every excitation band and damage history.
 2. **Separate the cited idea from this work.** After citing a source's idea, mark which method belongs to this study.
    **Why:** (inferred) the reader must tell the borrowed idea apart from this paper's own branch.
    - v150: "This idea inspired the output-power inference branch, which treats …" → "… branch employed in this study, which treats …"
@@ -25,6 +26,7 @@ Each point: the preference, **Why:** the reason ("inferred" when the author has 
    - v150: "this increase alone does not reveal the exact change of the loop" → "the identified loop alone does not reveal the amplification"
    - v156: avoid "curve" for the per-bin margins. Call them margins, and name $\beta_n(\omega)$ once. Avoid a vague "its own loop" and write "its own transfer function estimate" (the author's term). Keep the established "outer controller loop".
    - v154: "averaged recursively, as the spectra were in Equations (11)–(13)" → "similar to the spectra in …" (inferred: "as" can read as "because", and the log-scale average is analogous, not identical)
+   - v166 general comment: use “adaptive controller” instead of “adaptive law” throughout manuscript prose and captions.
 4. **Give the purpose where the choice appears.** State why an operation is used in the sentence that introduces it. Before an equation, say at a high level what it does: what it combines with what, compared with which reference, and what goes wrong without it. A mechanism alone ("pulls toward one") is not a purpose.
    **Why:** (inferred) the reader sees the purpose at the moment of the choice, not one equation later. The author could not see why $\tilde{g}_n$ pulls toward one or what it blends.
    - v155: frame a mechanism by the physical need and its benefit for the experiment, not by an internal property of the equations. The recovery update exists because a specimen with nonlinear hysteresis can regain stiffness that Equation (31) cannot detect, and the update is needed "to maximize tracking performance". Do not describe it through rates. The author said the "same rate for both directions" framing was wrong.
@@ -35,21 +37,43 @@ Each point: the preference, **Why:** the reason ("inferred" when the author has 
    - v154 comment: the memory-release paragraph was "still over complicated" because "the concept is simple". Rewritten from five sentences to four.
    - v154: do not spell out what a test implies statistically. Drop "The output power is then below its initial reference at more than half of the frequencies" ("What is half of the frequency? Don't make it complicated").
    - v156: do not wedge a list of symbols between the subject and the verb, and do not split one idea over two thin sentences. "These per-bin values, $b_{\mathrm{id},n}$, $b_{\mathrm{pow},n}$ and $b_{0,n}$, form three margin curves over $\Omega$. The fusion combines the three curves bin by bin, and each weight should reflect the evidence available at that bin." sounded "weird" → "The fusion combines the resulting margin curves … over $\Omega$, weighting them at each bin by the evidence observed there."
+   - v167: cut detail the reader does not need. Drop "discussed in Section 3.1.2" when the concept was just explained, "linear" in "the linear plant", the 2 Hz lower band limit ("up to 80 Hz"), the "travel of λ" metric, the "−0.02" tolerance, and the full metrics table. State the single cost that the calibration minimizes instead. Table 1's last column is "Description", not "Role".
    - v162: do not restate what the previous paragraph already argued. "Here $\kappa_{\mathrm{red}}$ and $\kappa_{\mathrm{rec}}$ are the reduction and recovery gains, and a smaller recovery gain makes recovery slower than reduction." was "a stupid sentence [that] adds no information" → "… are the reduction and recovery gains."
    - v154: remove a clause the author finds unclear rather than patching it: "a small $\eta_g$ that holds a detected amplification also delays it".
    - v152: "a real amplification is accompanied by an increase of $\hat{L}_n$ there, whereas a false one is not." → "… an increase of $\hat{L}_n$ there."
 6. **Technical, exact statements.** Name a parameter by what it does in its equation. A recursive average gives the new value the weight η and the remembered value 1 − η. Never call η a "fraction". Replace loose phrases such as "the output power shows when this occurs" with the test that is actually used. When explaining a concept, do not quote parameter values or point to Table 1. The table holds the numbers.
    **Why:** the author said "fraction" "just doesn't make sense", and specific values are not needed to explain the concept.
+   - v170: use notation the hybrid simulation community knows. The indicator function $\mathbb{1}(\cdot)$ became a count, $U=100\,N_u/N$ with $N_u$ the number of unsafe updates.
+   - v167: define a metric by an equation, not by a verbal description ("The roughness is the median absolute second difference of $b_{\mathrm{OSI}}$ …" → an equation for $r$).
    - v154: "moves the remembered value toward the newest one by only the fraction $\eta_g$" → "the newest accepted amplification is weighted by $\eta_g$ and the remembered value by $1-\eta_g$"
    - v159: give each direction its own parameter instead of a gain times a ratio: $\kappa$ and $\mu\kappa$ → $\kappa_{\mathrm{red}}$ and $\kappa_{\mathrm{rec}}$ (inferred: a ratio parameter adds a step the reader must undo). The gain paragraph dropped "With the values in Table 1, a margin 0.1 below the target reduces $\lambda$ by about 6% per update …".
+   - v166 Table 1 comments: give $f_s$ its own row and omit $N$ and the analysis-band row. Remove the conversion formulas from the caption. Merge relevant time constants into the Role entries rather than retaining a separate $\tau$ column. (Inferred: keep the table focused on the parameter values and their roles.)
+   - v166 follow-up: explain what the calibration cases test without listing the individual parameters assigned to each case. Describe the excitation limits as “frequencies up to 80 Hz” and “frequencies up to 10 Hz,” and attribute the 35–39 Hz minimum-margin frequencies to the experiments in Section 2.3.
 
-7. **No jump without a transition.** Each sentence must follow from the one before it. Do not switch to a new quantity or test without a link that says why it comes next.
+7. **Plan the progression of information.** Identify the paragraph's reader question and outline the factual steps that answer it before drafting. Each sentence must add a needed relation or fact at the point the reader needs it. Open a section with its next task, using the established framework name when the framework is the subject. Introduce examples after the main operation or comparison is clear. Check the reasoning before choosing transition words or polishing sentence length.
    **Why:** a sudden switch is "confusing and distracting".
    - v154 draft: after a sentence about the weight $\eta_g$, the next sentence jumped to "A median of $q_{\mathrm{obs},n}$ over $\Omega$ below one means …" with no link.
+   - Section 3.2 draft discussion, 2026-11-02: “The estimator and adaptive law … require parameter values that support accurate stability estimation and effective controller adaptation” restated general goals. The author requested the established “NCF OSI framework” and an explanation of the adopted calibration approach before parameter examples. The author approved replacing the guide's opening and flow rules with proposition planning and reviewing each sentence's contribution and placement.
+   - Section 3.2 classification, 2026-11-02: “six … design values” and “remaining eight … hyperparameters” → present the calibration approach without classifying directly selected and calibrated parameters. This is an author-approved presentation choice, not a change to the implementation.
+   - Section 3.2 order, 2026-11-02: explain how the true margin is obtained from the identified plants and their interpolation before introducing the two calibration categories. The fixed-controller cases assess estimation accuracy for the chosen parameter set. The active-controller cases assess the tradeoff between stability and tracking.
+
+## Figures
+
+- "Black-and-white friendly" means keep the colours and add distinct line styles where two lines would merge in grayscale. Do not lighten or desaturate the colours.
+  - v168: λ became a dash-dot line so it separates from the black $b_{\mathrm{NCF}}$, and the command kept its full copper colour.
+- Follow each results figure directly with an observation paragraph. Cover what each panel shows and what its values mean, what the ideal or expected result is, what is observed in each case, and why cases differ. Give results in physical units the reader can picture, such as the unsafe time in seconds, rather than a summary paragraph of percentages.
+  - v168: the summary "With λ fixed, the estimation error stays at or below 0.032 … at most 9.6% …" was replaced by observation paragraphs for Figures 6 and 7.
+
+## Reporting experiments
+
+- Report what supports the message and nothing that is hard to explain or would invite reviewer questions. Do not list internal file or design names (such as `sp2_sat`). Describe the item technically instead, for example by giving the phase-lead transfer function. Skip minor settings such as the PID derivative gain, comparison tables that add nothing, and differences between tests that need justification. State the common setting instead, such as the 0.4 target.
+  - Section 4 outline, 2026-11-02: removed the test-summary table, the D value of the PID, the phase-lead file names, the discussion of the fem_5k source specimen, the different targets of the two tests, and the low λ tracking discussion.
+- Measure time from the start of the earthquake, both in the text and in the figures. The pre-earthquake part of a record adds nothing.
+  - Section 4 outline, 2026-11-02: "the earthquake starts at about 99 s" was dropped. Figures start at the earthquake.
 
 ## Before presenting a draft
 
-- Always run a reviewer subagent on the draft in its context, meaning the preceding and following paragraphs and the equations. It checks every adjacent sentence pair for a missing transition, plus unclear claims and repeated or vague words. Fix what it finds, then present the draft. This is a lighter, always-on step, separate from the optional GPT-6 Sol review in `writing_guide.md`.
+- Always run a reviewer subagent on the draft in its context, meaning the preceding and following paragraphs and the equations. It identifies sentences that repeat an established point, introduce detail prematurely, leave a necessary relation unstated, or use a generic benefit instead of an explanation. For each finding, it quotes the sentence and explains the reader's difficulty. It also checks factual support, adjacent sentence pairs, and paragraph boundaries. Fix supported findings before presenting the draft. This is a lighter, always-on step, separate from the optional GPT-6 Sol review in `writing_guide.md`.
   - From: the author on 2026-11-02: "You need to have a reviewer. Always think of the sub-agent reviewer."
 
 ## Reading the author's edits
