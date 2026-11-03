@@ -1,0 +1,18 @@
+{
+  "paper_id": "P11",
+  "cutoff": "2024-12-17",
+  "discovery_cutoff": "2024-12-16",
+  "target_doi": "10.3389/fbuil.2024.1477804",
+  "target_title": "Adaptive compensation for multi-axial real-time hybrid simulation via nonlinear parameter estimation",
+  "target_aliases": [],
+  "target_identifier_patterns": [
+    "fbuil20241477804"
+  ],
+  "source_folder": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\ref_papers\\P11",
+  "source_version": "publisher version of record",
+  "holdout": false,
+  "role": "added-case validation, selected for corpus scope before any output",
+  "brief_sha256": "c85b2260b148d50cf5924db6ba1cb87aa47f763027b13db75d17a61741a531bc",
+  "brief_hash_scheme": "SHA256 actual file bytes before first writing launch",
+  "input_revision": "1.0, all masks have complete grammatical neighboring context; weak text tailored to target method errors"
+}

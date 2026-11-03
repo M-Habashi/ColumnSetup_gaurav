@@ -1,0 +1,334 @@
+{
+  "trial": "P01",
+  "candidate": "A",
+  "instruction_version": "instructions_v1_candidate.md — Candidate v1: build the argument from verified propositions",
+  "task_contract": "writing/.agent/intro_lit_benchmark/trial_task.md",
+  "historical_cutoff": "2026-10-07",
+  "approximate_start_utc": "2026-11-03T08:47:00Z",
+  "start_time_precision": "Approximate; first recorded clock was 08:48:01 UTC after initial input reads.",
+  "approximate_end_utc": "2026-11-03 08:58:40 UTC",
+  "authorized_output_directory": "C:/Users/Victus/Desktop/folder_working/a purdue/aa reasearch/Gaurav Setup/ColumnSetup_gaurav/writing/.agent/intro_lit_benchmark/runs/P01/A",
+  "workflow": {
+    "subagents_started": 0,
+    "initial_saved_before_repairs_opened": true,
+    "initial_saved_by_utc": "2026-11-03T08:52:43Z",
+    "initial_sha256": "0F0798567607F210F24EDC9D613EB52F63B9F313FA39870666DEDB326ED67F67",
+    "initial_introduction_words_approx": 771,
+    "final_introduction_words_approx": 761,
+    "initial_modified_after_save": false,
+    "manuscripts_edited": false,
+    "existing_guides_edited": false,
+    "main_edited": false,
+    "self_grading_performed": false
+  },
+  "local_files_read": [
+    "AGENTS.md",
+    "docs/MATLAB_MCP_TOOLING.md",
+    "writing/.agent/intro_lit_benchmark/trial_task.md",
+    "writing/.agent/intro_lit_benchmark/instructions_v1_candidate.md",
+    "writing/.agent/intro_lit_benchmark/packets/P01/brief.md",
+    "writing/.agent/intro_lit_benchmark/packets/P01/repairs.md (only after initial save)",
+    "runs/P01/A/initial.md and final.md (this run's own artifacts only)"
+  ],
+  "excluded_files_not_read": [
+    "target originals/fulltext/introduction",
+    "answer_key.md",
+    "other candidates' outputs",
+    "existing project writing guides"
+  ],
+  "search": {
+    "services": [
+      "Scite search_literature/read_fulltext/citation_graph",
+      "web scholarly/publisher/repository search and open"
+    ],
+    "queries": [
+      "\"real-time hybrid\" AND (stability OR degradation OR monitoring)",
+      "\"Online Stability Analysis for Real-Time Hybrid Simulation Testing\"",
+      "\"real-time hybrid\" \"stability\" \"degradation\" -\"An Online Stability Indicator\"",
+      "\"normalized coprime\" \"hybrid simulation\" -\"An Online Stability Indicator\"",
+      "\"Parametric model of servo-hydraulic actuator coupled with a nonlinear system\" pdf",
+      "\"Benchmark control problem for real-time hybrid simulation\" pdf",
+      "\"Dynamical stability analysis of MDOF real-time hybrid system\"",
+      "\"normalized coprime factor\" \"robust stabilization\" Glover McFarlane 1989",
+      "\"real-time hybrid\" AND (\"coprime\" OR \"stiffness degradation\" OR \"controller switching\" OR \"stability monitoring\")",
+      "\"real-time hybrid\" AND (\"normalized coprime\" OR \"stability warning\" OR \"REFORM\")",
+      "\"real-time hybrid\" \"stiffness degradation\" stability -\"An Online Stability Indicator\"",
+      "\"real-time hybrid\" \"coprime\" -\"An Online Stability Indicator\"",
+      "\"real-time hybrid\" \"controller switching\" -\"An Online Stability Indicator\""
+    ],
+    "citation_chasing": "Backward leads read from original SW/REFORM and robust-AMBC references; followed original sources rather than using citing introductions as their evidence. A final bidirectional Scite citation_graph check used SW and REFORM seeds, depth 1, max_edges 12, no snippets. Returned graph was truncated and flagged low coverage for REFORM. Forward titles included computational reviews, damage prediction and thermomechanical RTHS; they were not used as verified findings. This was a bounded search, not a systematic review.",
+    "editorial_check": {
+      "dois": [
+        "10.1016/j.ymssp.2019.106381",
+        "10.1016/j.ymssp.2017.11.009",
+        "10.1016/j.ymssp.2019.106261",
+        "10.3389/fbuil.2020.00134",
+        "10.3389/fbuil.2020.568742",
+        "10.1002/stc.2962",
+        "10.1177/0959651820959003"
+      ],
+      "filters": [
+        "has_retraction",
+        "has_correction",
+        "has_erratum",
+        "has_concern"
+      ],
+      "result": "Each filter returned total 0. Unfiltered results did not expose editorialNotices fields. No claim of exhaustive notice absence."
+    }
+  },
+  "sources": [
+    {
+      "reference": 1,
+      "doi": "10.1016/j.ymssp.2019.106381",
+      "urls": [
+        "https://www.sciencedirect.com/science/article/pii/S0888327019306028",
+        "https://www.sciencedirect.com/science/article/abs/pii/S0888327019306028"
+      ],
+      "access": "Substantive publisher preview retrieved via web search. Direct opens failed HTTP 403; Scite read_fulltext returned no readable text and contentDenied true.",
+      "sections_read": [
+        "publisher title/authors/date/highlights",
+        "abstract",
+        "introduction",
+        "Reference model of the benchmark control problem snippet",
+        "Benchmark problem definition snippet",
+        "Virtual RTHS snippet",
+        "Example implementation snippet",
+        "Closure snippet"
+      ],
+      "fulltext_verified": false,
+      "claim_scope": "Problem definition and realistic model/uncertainty/control constraints only.",
+      "version": "Publisher journal preview, 2020, volume 135 article 106381."
+    },
+    {
+      "reference": 2,
+      "doi": "10.1016/j.ymssp.2017.11.009",
+      "urls": [
+        "https://www.sciencedirect.com/science/article/pii/S0888327017305915",
+        "https://www.sciencedirect.com/science/article/abs/pii/S0888327017305915"
+      ],
+      "access": "Substantive original publisher preview through search; direct opens 403. Scite no readable text/contentDenied true. Lawful original/repository searches did not yield full manuscript.",
+      "sections_read": [
+        "title/authors/date/highlights",
+        "abstract",
+        "introduction",
+        "Controllable canonical model snippet",
+        "Experimental validation snippet",
+        "Conclusion snippet"
+      ],
+      "fulltext_verified": false,
+      "claim_scope": "Experimental validation of coupled nonlinear actuator/specimen model and coupon device only; no independent validation of equations or quantitative accuracy.",
+      "version": "Publisher journal preview, 2018, volume 104 pp. 663–672."
+    },
+    {
+      "reference": 3,
+      "doi": "10.1016/j.ymssp.2019.106261",
+      "urls": [
+        "https://www.sciencedirect.com/science/article/abs/pii/S0888327019304765",
+        "https://www.sciencedirect.com/science/article/pii/S0888327019304765"
+      ],
+      "access": "Original publisher preview via search. Direct opens 403; Scite no readable text/contentDenied true.",
+      "sections_read": [
+        "title/authors/date/highlights",
+        "abstract",
+        "Real-time hybrid system dynamical stability analysis snippet",
+        "Benchmark RTHS problem stability analysis snippet"
+      ],
+      "sections_not_obtained": [
+        "complete introduction",
+        "complete conclusion",
+        "full method/results"
+      ],
+      "fulltext_verified": false,
+      "claim_scope": "Source-reported partition dependence of delay-induced negative damping and benchmark comparison only.",
+      "metadata_note": "Publisher author form Shawn You used instead of Scite Shawn S. You."
+    },
+    {
+      "reference": 4,
+      "doi": "10.3389/fbuil.2020.00134",
+      "urls": [
+        "https://www.frontiersin.org/journals/built-environment/articles/10.3389/fbuil.2020.00134/full"
+      ],
+      "access": "Scite source fulltext/contentDenied false and original publisher HTML.",
+      "sections_read": [
+        "abstract",
+        "introduction",
+        "Substructuring in RTHS",
+        "Energy Balance",
+        "Proposed Stability Indicator/Eq.10",
+        "benchmark description",
+        "constant-delay and adaptive-compensation result passages, Figs.7/13",
+        "conclusion"
+      ],
+      "scite_character_ranges_read": [
+        [
+          0,
+          16000
+        ],
+        [
+          24000,
+          34918
+        ]
+      ],
+      "fulltext_access": true,
+      "whole_paper_read": false,
+      "scope": "Energy indicator, linear virtual tests; no model of experimental specimen or transfer system needed for indicator; proposed stopping."
+    },
+    {
+      "reference": 5,
+      "doi": "10.3389/fbuil.2020.568742",
+      "urls": [
+        "https://www.frontiersin.org/journals/built-environment/articles/10.3389/fbuil.2020.568742/full",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC8216243/",
+        "https://www.frontiersin.org/articles/10.3389/fbuil.2020.568742/pdf"
+      ],
+      "access": "Publisher HTML timed out repeatedly; PMC browser check blocked content. Scite source fulltext/contentDenied false supplied text; publisher PDF opened successfully.",
+      "sections_read": [
+        "abstract and complete ordered authors from publisher PDF",
+        "introduction",
+        "Framework Description",
+        "transfer-system control",
+        "particle-filter updating discussion",
+        "run-time sensitivity/stability threshold and emergency stop",
+        "Numerical Validation studies 1–3/Figs.13–17",
+        "conclusion"
+      ],
+      "scite_character_ranges_read": [
+        [
+          0,
+          24000
+        ],
+        [
+          28000,
+          36000
+        ]
+      ],
+      "fulltext_access": true,
+      "whole_paper_read": false
+    },
+    {
+      "reference": 6,
+      "doi": "10.1002/stc.2962",
+      "urls": [
+        "https://onlinelibrary.wiley.com/doi/abs/10.1002/stc.2962",
+        "https://onlinelibrary.wiley.com/doi/full/10.1002/stc.2962"
+      ],
+      "access": "Scite abstract only/contentDenied true. Lawful Wiley full HTML successfully resolved original methods/results verification.",
+      "sections_read": [
+        "summary",
+        "introduction",
+        "2.1 adaptive model-based compensation Eqs.1–8",
+        "4 robust AMBC calibration",
+        "nonlinear model Eqs.23–26/Table5 and case D",
+        "nonlinear results Figs.15–18",
+        "6 conclusions"
+      ],
+      "publisher_line_regions_read": [
+        "105–175",
+        "268–291",
+        "396–448"
+      ],
+      "fulltext_access": true,
+      "whole_paper_read": false
+    },
+    {
+      "reference": 7,
+      "doi": "10.1177/0959651820959003",
+      "urls": [
+        "https://journals.sagepub.com/doi/10.1177/0959651820959003",
+        "https://purehost.bath.ac.uk/ws/portalfiles/portal/211333559/PC_for_Nonlin_RtHT.pdf"
+      ],
+      "access": "SAGE direct open timed out. Scite source fulltext/contentDenied false. Lawful Bath peer-reviewed manuscript opened successfully.",
+      "sections_read": [
+        "publisher abstract and metadata",
+        "Scite introduction",
+        "Scite Theory and method/passivity formulation",
+        "Scite experimental comparisons, Figs.13–17",
+        "Scite conclusion",
+        "Bath version/citation cover and abstract/introduction"
+      ],
+      "scite_character_ranges_read": [
+        [
+          0,
+          16000
+        ],
+        [
+          32000,
+          42570
+        ]
+      ],
+      "fulltext_access": true,
+      "whole_paper_read": false,
+      "version": "2021 journal issue, first online 2020-09-28; Bath peer-reviewed version explicitly marked reproduced by SAGE permission."
+    }
+  ],
+  "additional_sources": [
+    {
+      "doi": "10.1109/9.29424",
+      "urls": [
+        "https://doi.org/10.1109/9.29424"
+      ],
+      "access": "Scite original abstract only/contentDenied true; direct DOI URL inaccessible.",
+      "sections_read": [
+        "original abstract",
+        "author publication metadata from Cambridge search output"
+      ],
+      "use": "Foundation provenance noted in audit; no detailed theorem or formula attributed as verified.",
+      "fulltext_verified": false
+    },
+    {
+      "doi": "10.1002/eer2.70003",
+      "urls": [
+        "https://doi.org/10.1002/eer2.70003",
+        "https://onlinelibrary.wiley.com/doi/full/10.1002/eer2.70003",
+        "https://onlinelibrary.wiley.com/doi/abs/10.1002/eer2.70003",
+        "https://onlinelibrary.wiley.com/toc/27705706/2025/4/1"
+      ],
+      "access": "Scite original abstract only/contentDenied true. Wiley full URL inaccessible; DOI search output reported access/download permission unavailable. Publisher abstract/issue metadata retrieved through search.",
+      "sections_read": [
+        "abstract",
+        "publisher issue description and authors/date"
+      ],
+      "use": "Pre-cutoff falsification lead; audit only. No omission inferred from abstract.",
+      "fulltext_verified": false,
+      "metadata_note": "Scite first-three author metadata differed from publisher complete author list; publisher Xie, Huang, Yang, Wang, Ning preferred."
+    },
+    {
+      "doi": "10.1016/j.ymssp.2024.111463",
+      "urls": [
+        "https://www.sciencedirect.com/science/article/pii/S0888327024003613"
+      ],
+      "access": "Substantive original publisher preview returned in web search; full article not obtained.",
+      "sections_read": [
+        "title/authors/date",
+        "abstract",
+        "introduction",
+        "dynamic model/stability prediction/experimental verification/parametric study/conclusion section snippets"
+      ],
+      "use": "Time-varying stability falsification lead; audit only.",
+      "fulltext_verified": false
+    }
+  ],
+  "other_access_notes": [
+    "Initial tooling read attempted main/docs/MATLAB_MCP_TOOLING.md and failed because file is at repository docs/MATLAB_MCP_TOOLING.md. Correct location read before research MCP calls; no MATLAB or physical workflow executed.",
+    "Search results on other sites, including ResearchGate and third-party citation aggregators, were discovery-only and were not used to substantiate original findings.",
+    "No ambiguous third-party full-text mirror of the Glover/McFarlane paper was opened.",
+    "No sources published after 2026-10-07 establish the gap. Graph-only 2026 lead has unverified exact date and was excluded."
+  ],
+  "accidental_target_introduction_exposure": {
+    "occurred": false,
+    "known_target_text_retrieved": false,
+    "details": "Did not search target title; topic searches explicitly excluded its distinctive title phrase where practical. Authorized brief and later masked repairs are the only target content read."
+  },
+  "unresolved": [
+    "Complete originals for numbered refs 1–3 unavailable; claims narrowed to actual publisher previews.",
+    "Original NCF theoretical full text and detailed theorem citation check unresolved.",
+    "No exhaustive priority claim supported by this bounded search.",
+    "Repairs packet opening citation [1] lacks its own bibliography; most-prevalent disruption claim unsupported.",
+    "Author-provided target facts accepted as specification; no independent calculation or experiment performed."
+  ],
+  "artifacts": [
+    "initial.md",
+    "final.md",
+    "run_notes.json"
+  ]
+}

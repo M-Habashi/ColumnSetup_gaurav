@@ -1,0 +1,68 @@
+{
+  "paper_id": "P09",
+  "candidate": "A",
+  "model": "gpt-6.1-sol",
+  "instruction": "v3",
+  "retrieval_contract": "1.4",
+  "status": "final_parent_grade",
+  "scores": {
+    "O": 15,
+    "S": 17,
+    "E": 24,
+    "G": 12,
+    "F": 13,
+    "R": 10
+  },
+  "total": 91,
+  "critical_failures": [],
+  "comparison_eligibility": {
+    "blind_reconstruction": true,
+    "instruction_isolation": true,
+    "writing_and_source_audit": true,
+    "paired_model_blind_comparison": true
+  },
+  "completion_status": "Accepted for the bounded review introduction. Comprehensive historical review-body coverage and detailed comparisons with inaccessible earlier methods remain incomplete.",
+  "acceptance": true,
+  "acceptance_scope": "Introduction with supported examples and a complementary synthesis purpose, not an exhaustive or first-in-field review claim.",
+  "comprehensive_review_complete": false,
+  "checks": {
+    "source_support": "Six complete originals read, with versions, section anchors, concise excerpts and unresolved leads separated. The conference paper is a direct original despite being accessed through web PDF extraction rather than a local saved file.",
+    "parent_new_source_check": {
+      "url": "https://www.caee.ca/10CCEEpdf/2010EQConf-000977.pdf",
+      "identity": "Marley, Hart and Kuchma, 2010, conference paper 977, 10 pages",
+      "support": "PDF pages 2-4 describe two LBCBs, six-actuator geometry, mixed force/displacement control and four completed planar wall tests. PDF page 4 explicitly distinguishes prescribed cyclic protocols from rejected HS testing. PDF page 10 marks coupled-wall testing as future work. The draft correctly limits the example to completed prescribed physical tests."
+    },
+    "central_scope": "The physical loading-device original, original multi-axial dissertation and existing REFORM architecture support a complementary organising purpose. Missing Nakata 2007 and Phillips-Spencer 2013 bodies prohibit detailed claims about those methods, but the introduction makes none. Lack of exhaustive coverage does not invalidate the propositions actually made.",
+    "exposure": "No target introduction or other writing guides reported read. Operational PDF skill and tooling runbook exposure disclosed. Those do not supply competing writing instructions.",
+    "source_availability": "Undermind metadata access succeeded after reported reset. PDF-link results for earlier leads were unavailable. This differs from the P07 temporary quota condition.",
+    "revision": "Initial prose preserved unchanged with recorded hash. Final improves equipment-to-coupling transition, controlled-vs-nonzero coordinate distinction, timing role and ending. Full surrounding repair passages provided."
+  },
+  "deductions": [
+    {
+      "dimension": "S",
+      "quote": "Its role complements actuator compensation by addressing coordination between computational and control rates",
+      "reason": "A useful relationship, but several adjacent single-interface RTHS sources take space that could cover additional independent multi-actuator implementations. Earlier review literature was not assessed."
+    },
+    {
+      "dimension": "G",
+      "quote": "A complementary review can relate such architectures to the mechanical configurations",
+      "reason": "A supported, bounded synthesis purpose, but the difference from earlier syntheses is not established. No first-review or absence claim is made, so this is a limitation rather than a fabricated gap."
+    },
+    {
+      "dimension": "F",
+      "quote": "Integration is therefore already an established research direction",
+      "reason": "The repeated reminders about what was already established and what was virtual interrupt progression. Several scope qualifications could be incorporated once within the positive synthesis."
+    },
+    {
+      "dimension": "E",
+      "quote": "The material-specific claims surrounding the middle mask need original material/strain-rate evidence",
+      "reason": "Supported replacement is supplied, but the inherited material-specific historical claim and references remain unresolved. The audit correctly identifies this."
+    }
+  ],
+  "instruction_lessons": [
+    "For a review introduction, direct originals covering devices, coordinate/control methods and existing integration can support a bounded synthesis purpose without a field-wide absence claim.",
+    "Do not equate an introduction supported by selected examples with completion of an exhaustive review body. Record those statuses separately.",
+    "Prescribed physical loading, hybrid coupling, controlled coordinates, nonzero targets and validation conditions require separate descriptions.",
+    "Supplementary metadata discovery after a quota reset improved coverage but still did not recover key original bodies. Prompt quality cannot replace source access."
+  ]
+}

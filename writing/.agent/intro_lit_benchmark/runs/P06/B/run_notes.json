@@ -1,0 +1,58 @@
+{
+  "trial": "P06/B",
+  "model": "gpt-6.1-terra",
+  "reasoning_effort": "high",
+  "instructions": "instructions_v2_candidate.md",
+  "source_guard": "source_access_guard_v1_3.md",
+  "scite_notice": "scite_quota_limitation.md",
+  "start_time": "2026-11-03 approximately 05:25 America/Indianapolis",
+  "end_time": "2026-11-03T05:30:47.7666684-05:00",
+  "sources": [
+    {
+      "access": "local original extraction",
+      "doi": "10.1016/j.ymssp.2019.106381",
+      "id": "P08",
+      "version": "2019-02-06 author preprint",
+      "sections": "abstract and selected passages from sections 2–3"
+    },
+    {
+      "access": "local original extraction",
+      "doi": "10.3389/fbuil.2023.1270996",
+      "id": "P02",
+      "version": "2023 publisher version",
+      "sections": "overview and selected passages and headings from sections 3–4"
+    },
+    {
+      "access": "local original extraction",
+      "doi": "10.3389/fbuil.2024.1384235",
+      "id": "P05",
+      "version": "2024-05-13 publisher version",
+      "sections": "overview, 2.3.1–2.3.3, 2.4.2, 3 and 4"
+    },
+    {
+      "access": "local original extraction",
+      "doi": "10.3389/fbuil.2020.00134",
+      "id": "P07",
+      "version": "2020 publisher version",
+      "sections": "overview and selected passages and headings from sections 2–4"
+    }
+  ],
+  "web_opened": [
+    "https://www.frontiersin.org/journals/built-environment/articles/10.3389/fbuil.2024.1393710/full"
+  ],
+  "failures": [
+    "New Scite discovery and editorial rechecks unavailable due to documented monthly quota.",
+    "BrowserOS tools unavailable in tool inventory.",
+    "Additional web lead publication date and detailed method not verified for use."
+  ],
+  "exposure": "No target original, full text, or introduction opened. Brief and repairs deliberately read at permitted stages.",
+  "deviations": [
+    "Topical web search was broader than the guard permits; result display included snippets rather than safe metadata only and exposed a partial signed URL. No target-family block was displayed.",
+    "Four original sources used, without padding; neighboring-discipline competitor remains unverified.",
+    "BrowserOS skill could not be used because its tools were absent; ordinary web search used as fallback.",
+    "Existing writing guides not opened or modified per explicit trial blinding."
+  ],
+  "children": "none",
+  "initial_saved_before_repairs": true,
+  "self_grading": false
+}

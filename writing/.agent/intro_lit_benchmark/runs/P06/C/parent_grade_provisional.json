@@ -1,0 +1,74 @@
+{
+  "paper_id": "P06",
+  "candidate": "C",
+  "model": "gpt-6.1-terra",
+  "instruction": "v0",
+  "retrieval_contract": "1.3",
+  "status": "provisional_pending_batch_comparison",
+  "scores": {
+    "O": 14,
+    "S": 18,
+    "E": 23,
+    "G": 13,
+    "F": 11,
+    "R": 7
+  },
+  "total": 86,
+  "critical_failures": [],
+  "comparison_eligibility": {
+    "blind_reconstruction": true,
+    "writing_and_source_audit": true,
+    "paired_model_blind_comparison": true
+  },
+  "completion_status": "Complete bounded benchmark comparison, with additional neighboring-method coverage and fresh editorial checks unresolved.",
+  "acceptance": "provisional for scoped comparison, pending batch review",
+  "checks": {
+    "central_comparison": "Actual P05 original body supports inverse-decoupled PID and model-based MIMO MPC/CATS architectures. P05 introduction calls MPC uncoupled while abstract says coupled; methods Eq.23-25 use full vector state-space plant. C's description follows the method body.",
+    "parent_source_check": "Opened Culbertson original author-hosted IEEE PDF, simulation SectionVII and physical planar experiment SectionVIII. Common-state measurement/local adaptation scope correctly distinguished from RTHS.",
+    "scope": "Virtual RoDeAC target not promoted to physical evidence. Physical validation future work is supplied by target body.",
+    "exposure": "No target introduction reported, minor non-target snippet formatting deviation documented."
+  },
+  "deductions": [
+    {
+      "dimension": "O",
+      "quote": "Silva et al. [2] provided a benchmark",
+      "reason": "Two consecutive benchmark-history paragraphs could be compressed to give more space to decentralized adaptation's actual information/calibration requirements."
+    },
+    {
+      "dimension": "S",
+      "quote": "The practical calibration and tracking tradeoffs between these architectures require a defined comparison",
+      "reason": "Correct question, but no concrete comparison of the prior CATS update/initialization requirements to RLS calibration is developed."
+    },
+    {
+      "dimension": "E",
+      "quote": "Their study already addresses multi-actuator coupling, tracking, and robustness-related performance",
+      "reason": "Supported in P05 body, but does not specify the disturbance/test evidence underlying robustness-related language. A concise original result/location would strengthen auditability."
+    },
+    {
+      "dimension": "F",
+      "quote": "It would therefore be inaccurate to present adaptive compensation or uncertainty-aware multi-axial tracking as unexplored",
+      "reason": "Meta-novelty correction belongs mainly in the audit. The manuscript would progress more directly with a positive comparison and remaining question."
+    },
+    {
+      "dimension": "F",
+      "quote": "physical testbed validation and broader implementation behavior remain to be established",
+      "reason": "Scientifically grounded supplied scope, but the final emphasis becomes future limits rather than the specific evaluation contribution."
+    },
+    {
+      "dimension": "R",
+      "quote": "Relation added ... [1, 2]",
+      "reason": "Factual opening/middle repairs and the weak paragraph retain bare numbers without author attribution."
+    },
+    {
+      "dimension": "R",
+      "quote": "The preceding sections describe the benchmark problem",
+      "reason": "A safe generic roadmap avoids invented section numbers, but does not reconstruct a specific informative transition. Missing section-map facts should remain explicit in the audit."
+    }
+  ],
+  "instruction_lessons": [
+    "Full directly relevant prior body improves a bounded gap more than extra generic sources.",
+    "When abstract/introduction conflict, verify the architecture in original method equations and label unresolved wording.",
+    "Keep novelty corrections in the audit and compare prior capabilities positively in prose.",
+    "Named-author rule must apply to every repaired citation."
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "sequence": [
+    "Read trial_task, candidate instructions, and P02 brief",
+    "Searched Scite and web; wrote initial.md",
+    "Read repairs.md only after initial.md was saved",
+    "Wrote final.md and run_notes.json"
+  ],
+  "historical_cutoff": "2023-11-28",
+  "notes": "Scite was searched by topic and DOI; result abstracts are not full text. No later literature was used to establish the gap. Search results included post-cutoff and target records incidentally; excluded from evidence.",
+  "inaccessible_sources": [
+    "Park full article, Botelho full article, Silva full article, and Tao and Mercan full article were not obtained; no full-text verification claimed."
+  ],
+  "scite_editorial_notice_check": "No editorial notices returned for the four cited records; database coverage is not a guarantee.",
+  "instruction_version": "instructions_v1_candidate",
+  "sources_opened": [
+    {
+      "access": "Scite full text and publisher",
+      "url": "https://journals.sagepub.com/doi/abs/10.1177/0959651820959003",
+      "doi": "10.1177/0959651820959003",
+      "sections": [
+        "abstract",
+        "introduction",
+        "experimental system",
+        "results including figures 13–17",
+        "conclusion"
+      ]
+    },
+    {
+      "access": "Scite abstract only; publisher request failed 403",
+      "url": "https://doi.org/10.1002/eqe.3605",
+      "doi": "10.1002/eqe.3605",
+      "sections": [
+        "abstract"
+      ]
+    },
+    {
+      "access": "abstract only; full text unavailable",
+      "url": "https://onlinelibrary.wiley.com/doi/abs/10.1002/stc.3017",
+      "doi": "10.1002/stc.3017",
+      "sections": [
+        "publisher abstract",
+        "reference list and citation metadata"
+      ]
+    },
+    {
+      "access": "direct publisher requests failed 403; Scite had no readable text; indexed search results only",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0888327019306028",
+      "doi": "10.1016/j.ymssp.2019.106381",
+      "sections": [
+        "publisher indexed abstract and indexed example-implementation and closure previews"
+      ]
+    },
+    {
+      "access": "indexed PDF text",
+      "url": "https://mechs.designsafe-ci.org/media/filer_public/0e/ff/0eff0e71-2dc9-4c16-afaf-95b3062b368a/benchmark_special_issue.pdf",
+      "sections": [
+        "author benchmark call and problem statement"
+      ]
+    },
+    {
+      "access": "direct publisher request failed 403; Scite no readable text; discovery only",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0888327019305679",
+      "doi": "10.1016/j.ymssp.2019.106346",
+      "sections": [
+        "indexed abstract and introduction snippet"
+      ]
+    }
+  ],
+  "approximate_start": "2026-11-03T03:55:00-05:00 (approximate)",
+  "accidental_target_exposure": "Web search results incidentally returned the prohibited target article, including an introductory snippet stating that an earlier benchmark used a single actuator and interface point, and snippets from later sections. The target page was not intentionally searched for or opened, and the snippets were not used as evidence. Subsequent broad results also displayed target bibliographic snippets. The supplied brief itself included target body excerpts, as authorized.",
+  "approximate_end": "2026-11-03T04:05:24-05:00"
+}

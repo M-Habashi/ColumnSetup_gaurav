@@ -1,0 +1,75 @@
+{
+  "pdf_signature": "%PDF-",
+  "page_count": 13,
+  "sha256": "6e5a70be0efc707a7bf30162eb3b5b88ef9a4aebd387e5b33328ece3b09a0198",
+  "text_extraction": "PyMuPDF get_text(sort=False), every PDF page, with explicit PDF page separators",
+  "extracted_chars": 51762,
+  "page_text_chars": [
+    3911,
+    6777,
+    1302,
+    5293,
+    4865,
+    4582,
+    4580,
+    2659,
+    3146,
+    1153,
+    1126,
+    6213,
+    5828
+  ],
+  "all_pdf_pages_extracted": true,
+  "section_coverage": [
+    {
+      "section": "Opening/title/authors/abstract",
+      "pdf_pages": [
+        1,
+        1
+      ],
+      "verified": true
+    },
+    {
+      "section": "INTRODUCTION",
+      "pdf_pages": [
+        1,
+        2
+      ],
+      "verified": true
+    },
+    {
+      "section": "FRAMEWORK DESCRIPTION",
+      "pdf_pages": [
+        2,
+        7
+      ],
+      "verified": true
+    },
+    {
+      "section": "NUMERICAL VALIDATION",
+      "pdf_pages": [
+        7,
+        12
+      ],
+      "verified": true
+    },
+    {
+      "section": "CONCLUSIONS",
+      "pdf_pages": [
+        12,
+        12
+      ],
+      "verified": true
+    },
+    {
+      "section": "REFERENCES",
+      "pdf_pages": [
+        12,
+        13
+      ],
+      "verified": true
+    }
+  ],
+  "visual_check": "First PDF page rendered and inspected for title, author order, publication/version identity.",
+  "limitations": "Plain text retains embedded text and figure/table captions. PDF remains authoritative for figures, tables, mathematical layout, and glyph rendering."
+}

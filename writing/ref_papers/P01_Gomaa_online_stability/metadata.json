@@ -1,0 +1,22 @@
+{
+  "id": "P01",
+  "title": "An Online Stability Indicator for Real-Time Hybrid Simulation Emphasizing Physical Substructure Degradation",
+  "authors": [
+    "Mohamed Gomaa",
+    "Edwin D. Patino",
+    "Juan Nicolas Villamizar",
+    "Johnny W. Condori Uribe",
+    "Shirley J. Dyke"
+  ],
+  "year": null,
+  "doi": null,
+  "dyke_coauthor": true,
+  "version": "author-provided submitted manuscript Rev1, file modified 2026-10-07",
+  "source_url": null,
+  "full_text_status": "complete author-provided DOCX with all-body paragraph and table text extraction, native layout in original",
+  "scite_fulltext_status": "title lookup returned zero records",
+  "local_original": "paper1_full_manuscript.docx",
+  "local_text": "fulltext.txt",
+  "editorial_notices": null,
+  "notes": "No publication status or year inferred. Equations and layout remain authoritative in original DOCX."
+}

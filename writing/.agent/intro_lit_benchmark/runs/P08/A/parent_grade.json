@@ -1,0 +1,68 @@
+{
+  "paper_id": "P08",
+  "candidate": "A",
+  "model": "gpt-6.1-sol",
+  "instruction": "v3",
+  "retrieval_contract": "1.4",
+  "status": "final_parent_grade",
+  "scores": {
+    "O": 15,
+    "S": 19,
+    "E": 24,
+    "G": 14,
+    "F": 13,
+    "R": 10
+  },
+  "total": 95,
+  "critical_failures": [],
+  "comparison_eligibility": {
+    "blind_reconstruction": true,
+    "instruction_isolation": true,
+    "writing_and_source_audit": true,
+    "paired_model_blind_comparison": false,
+    "paired_model_reason": "P08/B read prohibited existing Paper2 guide."
+  },
+  "completion_status": "Complete bounded mechanism/benchmark comparison supported by four original bodies and one limited original-author purpose abstract. No exhaustive priority claim.",
+  "acceptance": true,
+  "checks": {
+    "closest_benchmark": "Gao2011 original technical report explicitly proposes a benchmark role and shows why partition/global-response criteria matter. This grounds the current contribution without falsely asserting no earlier benchmarks existed.",
+    "parent_source_check": "Read saved34-page Gao report title, PDF27 local-RMS limitation and PDF31 conclusions/benchmark proposition. Source identity, date and actual findings support the draft.",
+    "scope": "Fermandois zero-target feedback regulation and AMRI experimental reference preserved. Current benchmark virtual, later physical phase envisioned.",
+    "repair": "Detects broken institution-name fragment. Supplies complete surrounding passage with verified sources instead of guessing survey identity.",
+    "exposure": "No target introduction or other instruction guide reported. Later/unrelated metadata headings emitted before own-date resolution, excluded from evidence. Record as retrieval deviation.",
+    "process": "Own-command completion reads are operational output collection, distinct from research-service/reset polling. Future task wording should clarify this."
+  },
+  "deductions": [
+    {
+      "dimension": "S",
+      "quote": "Shared benchmark problems offer an established way to organize these choices",
+      "reason": "The final connection is strong, but some prior-method paragraphs retain separate-paper summaries rather than tighter cross-source synthesis."
+    },
+    {
+      "dimension": "E",
+      "quote": "Original article body not opened",
+      "reason": "Ohtori's purpose/scope claim is appropriately limited to its original-author abstract. Full-body coverage is not established for that entry."
+    },
+    {
+      "dimension": "G",
+      "quote": "a common RTHS problem can specify",
+      "reason": "Supported scoped need. Additional earlier community/test-system benchmark bodies are not exhaustively checked, so broader novelty is not established."
+    },
+    {
+      "dimension": "F",
+      "quote": "These alternatives already address changing operating conditions",
+      "reason": "Useful comparison, but occasional meta-statements about what a useful comparison must do could be replaced by the actual direct scope comparison."
+    },
+    {
+      "dimension": "F",
+      "quote": "The conditions of that loop extend beyond nominal actuator delay",
+      "reason": "A long seven-paragraph route to the community benchmark could be compressed without losing the main mechanisms."
+    }
+  ],
+  "instruction_lessons": [
+    "Exact institutional technical reports can provide original methods/results and explicit benchmark precedents.",
+    "A fair scoped benchmark contribution does not depend on proving historical absence.",
+    "V3 surrounding-passage repair handles a genuinely damaged packet well.",
+    "Body-supported nearest precedent distinguishes acceptable scoped review from a merely generic motivation."
+  ]
+}

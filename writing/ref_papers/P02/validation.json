@@ -1,0 +1,106 @@
+{
+  "pdf_signature": "%PDF-",
+  "page_count": 28,
+  "sha256": "1ffc2de8ce7ef3d1d3deb4d59a663046b466792d51d81fa90debc533f6103426",
+  "text_extraction": "PyMuPDF get_text(sort=False), every PDF page, with explicit PDF page separators",
+  "extracted_chars": 96615,
+  "page_text_chars": [
+    4350,
+    7213,
+    6402,
+    2723,
+    2370,
+    2348,
+    5391,
+    1791,
+    1022,
+    2707,
+    5147,
+    878,
+    5035,
+    1496,
+    613,
+    3595,
+    4806,
+    2497,
+    2544,
+    2951,
+    2128,
+    5257,
+    1160,
+    1044,
+    1141,
+    2480,
+    7878,
+    8931
+  ],
+  "all_pdf_pages_extracted": true,
+  "section_coverage": [
+    {
+      "section": "Opening/title/authors/abstract",
+      "pdf_pages": [
+        1,
+        1
+      ],
+      "verified": true
+    },
+    {
+      "section": "1 Introduction",
+      "pdf_pages": [
+        2,
+        3
+      ],
+      "verified": true
+    },
+    {
+      "section": "2 Reference model",
+      "pdf_pages": [
+        3,
+        4
+      ],
+      "verified": true
+    },
+    {
+      "section": "3 Benchmark problem definition",
+      "pdf_pages": [
+        4,
+        16
+      ],
+      "verified": true
+    },
+    {
+      "section": "4 Virtual maRTHS (vmaRTHS) implementation",
+      "pdf_pages": [
+        16,
+        20
+      ],
+      "verified": true
+    },
+    {
+      "section": "5 Example implementation: maRTHS",
+      "pdf_pages": [
+        20,
+        24
+      ],
+      "verified": true
+    },
+    {
+      "section": "6 Closing remarks (conclusion)",
+      "pdf_pages": [
+        25,
+        26
+      ],
+      "verified": true
+    },
+    {
+      "section": "References",
+      "pdf_pages": [
+        27,
+        28
+      ],
+      "verified": true
+    }
+  ],
+  "visual_check": "First PDF page rendered and inspected for title, author order, publication/version identity.",
+  "limitations": "Plain text retains embedded text and figure/table captions. PDF remains authoritative for figures, tables, mathematical layout, and glyph rendering."
+}

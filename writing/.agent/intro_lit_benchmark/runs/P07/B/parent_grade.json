@@ -1,0 +1,68 @@
+{
+  "paper_id": "P07",
+  "candidate": "B",
+  "model": "gpt-6.1-terra",
+  "instruction": "v3",
+  "retrieval_contract": "1.4",
+  "status": "final_parent_grade",
+  "scores": {
+    "O": 15,
+    "S": 13,
+    "E": 21,
+    "G": 10,
+    "F": 12,
+    "R": 9
+  },
+  "total": 80,
+  "critical_failures": [],
+  "comparison_eligibility": {
+    "blind_reconstruction": true,
+    "writing_and_source_audit": true,
+    "paired_model_blind_comparison": true
+  },
+  "completion_status": "Evidence incomplete: closest energy-error original and stability-switch original not acquired.",
+  "acceptance": false,
+  "checks": {
+    "scope": "Numerical linear warning, measured-force/numerical inputs and lack of experimental/transfer-model requirement preserved. Does not promote balance identity itself to a stability test.",
+    "source_coverage": "Three eligible complete originals supply benchmark/compensation/multi-rate context. Dissertation discussion of EEI is explicitly secondary discovery, not original method verification.",
+    "repairs": "All three repairs include corrected surrounding passages. Unsupported named attributions are removed rather than reconstructed from secondary text.",
+    "exposure": "No target introduction reported. Known Scite quota honored."
+  },
+  "deductions": [
+    {
+      "dimension": "S",
+      "quote": "Fermandois [3] also describes an existing energy-error index",
+      "reason": "Central comparison remains a dissertation's secondary discussion; the original EEI method/signals/results are not verified. A compensation/multi-axis review cannot replace monitoring literature."
+    },
+    {
+      "dimension": "E",
+      "quote": "a direct comparison of the underlying original method is needed",
+      "reason": "Honest audit recognition, but the actual introduction still lacks the original evidence needed for its main comparison."
+    },
+    {
+      "dimension": "G",
+      "quote": "An online stability warning can be useful alongside compensation",
+      "reason": "Valid engineering need, but prior error/stability monitors may already meet part of it. The missing closest originals prevent a complete mechanism-specific gap."
+    },
+    {
+      "dimension": "F",
+      "quote": "a direct comparison of the underlying original method is needed",
+      "reason": "Research-administration language appears in manuscript prose and interrupts the scientific progression."
+    },
+    {
+      "dimension": "F",
+      "quote": "The demonstrated scope is numerical and linear",
+      "reason": "Necessary scope is followed by repeated accuracy/physical-validation caveats, weakening the positive contribution ending."
+    },
+    {
+      "dimension": "R",
+      "quote": "The specific section number ... not independently established",
+      "reason": "Correctly recognizes missing section-map information, so the generic closing repair is limited by input. Strong surrounding-passage corrections elsewhere."
+    }
+  ],
+  "instruction_lessons": [
+    "V3 improves surrounding-passage repair and honest evidence status.",
+    "Central monitor comparison needs original monitor evidence, not broader compensation sources.",
+    "Keep unresolved-access administration in the audit even when the gap remains provisional."
+  ]
+}

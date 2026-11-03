@@ -1,0 +1,79 @@
+{
+  "id": "P08",
+  "title": "Benchmark control problem for real-time hybrid simulation",
+  "authors": [
+    "Christian E. Silva",
+    "Daniel Gomez",
+    "Amin Maghareh",
+    "Shirley J. Dyke",
+    "Billie F. Spencer Jr."
+  ],
+  "year": 2020,
+  "doi": "10.1016/j.ymssp.2019.106381",
+  "version": "Author preprint dated February 6, 2019, supplied as Updated_V23 in the official companion-code archive. Not the published version of record.",
+  "source_url": "https://raw.githubusercontent.com/MECHS-RCN/BENCHMARKS/master/RTHS%20code%20RT%20V23.zip",
+  "landing_url": "https://mechs.designsafe-ci.org/resources/projects-data-benchmarks/",
+  "archive_member": "Benchmark_Control_Problem_for_Real_time_Hybrid_Simulation_Updated_V23.pdf",
+  "scite_fulltext_status": "unavailable_no_readable_text",
+  "notes": [
+    "Full author order verified on PDF page 1 and publisher/Crossref metadata. Year 2020 describes the published article. The acquired preprint is explicitly dated 2019.",
+    "The 40-page preprint has 78 references. Publisher landing page lists 79 references. Do not represent this as an identical final journal version.",
+    "Scite read_fulltext returned zero characters, contentDenied=true, no source field. Publisher page requires organizational access/purchase. LibKey returned an HTML access/speedbump page, not a PDF.",
+    "Official DesignSafe MECHS benchmark page links the MECHS-RCN/BENCHMARKS repository. Its companion ZIP lawfully provides this complete author manuscript."
+  ],
+  "dyke_coauthor": true,
+  "full_text_status": "complete",
+  "local_original": "original.pdf",
+  "local_text": "fulltext.txt",
+  "editorial_notices": [],
+  "editorial_notice_check": "Scite search_literature inspected on acquisition date. No editorialNotices field or notices returned. This records the tool response, not an independent guarantee of absence.",
+  "acquisition_date": "2026-11-03",
+  "acquisition_timestamp": "2026-11-03T03:38:09.224874-05:00",
+  "pdf_page_count": 40,
+  "pdf_signature": "%PDF-1.5",
+  "sha256": "e7a1dbad4990e169418fa51b868d5aa296b342b6f9c6fb8dee387edbb440c62c",
+  "text_character_count": 90312,
+  "text_extraction": "PyMuPDF all pages, UTF-8, form-feed page separators. Natural PDF content order for P10, spatially sorted for P08/P09. Equations, figures and table layout should be checked against original.pdf.",
+  "verified_section_coverage": [
+    {
+      "section": "Opening/title/authors/abstract",
+      "pdf_pages": "1",
+      "verified": true
+    },
+    {
+      "section": "1. Introduction",
+      "pdf_pages": "2-4",
+      "verified": true
+    },
+    {
+      "section": "2. Reference model of the benchmark control problem",
+      "pdf_pages": "4-9",
+      "verified": true
+    },
+    {
+      "section": "3. Benchmark problem definition",
+      "pdf_pages": "9-20",
+      "verified": true
+    },
+    {
+      "section": "4. Virtual RTHS (vRTHS)",
+      "pdf_pages": "20-26",
+      "verified": true
+    },
+    {
+      "section": "5. Example implementation",
+      "pdf_pages": "26-29",
+      "verified": true
+    },
+    {
+      "section": "6. Closure",
+      "pdf_pages": "29-31",
+      "verified": true
+    },
+    {
+      "section": "References [1]-[78]",
+      "pdf_pages": "32-40",
+      "verified": true
+    }
+  ]
+}

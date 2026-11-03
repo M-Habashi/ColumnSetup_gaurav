@@ -75,6 +75,9 @@ Each point: the preference, **Why:** the reason ("inferred" when the author has 
 
 ## Reporting experiments
 
+- Fit a constitutive model to the specimen hysteresis, then fix its parameters before evaluating the hybrid/reference comparison. Do not refit to reduce the J criteria.
+  **Why:** the author accepts comparison errors and wants the reference specimen to represent the measured hysteresis independently of those errors.
+  - Author's comment, 2026-11-03: "Dont refit to minimize the j values / Fit it to match hysterises / I accept J errors it is fine".
 - Report what supports the message and nothing that is hard to explain or would invite reviewer questions. Do not list internal file or design names (such as `sp2_sat`). Describe the item technically instead, for example by giving the phase-lead transfer function. Skip minor settings such as the PID derivative gain, comparison tables that add nothing, and differences between tests that need justification. State the common setting instead, such as the 0.4 target.
   - Section 4 outline, 2026-11-02: removed the test-summary table, the D value of the PID, the phase-lead file names, the discussion of the fem_5k source specimen, the different targets of the two tests, and the low λ tracking discussion.
 - Do not justify routine test settings or identities that the reader does not need. Say "a column specimen in the setup of Section 2.2" without stating whether it is the same specimen. Give the time scale factor without a reason.
@@ -101,3 +104,10 @@ Each point: the preference, **Why:** the reason ("inferred" when the author has 
 
 - A highlight only points to where the comment applies. Its start and end are approximate, so judge the affected words from the comment's meaning, not from the highlight's boundaries.
   - v152: the highlight "there, whereas a false one is not" began at "there", but the comment targeted the contrast, so "there" was kept.
+
+
+## Introduction and literature workflow
+
+- Keep introduction and literature-review instructions in the separate `writing_introduction_and_literature.md` workflow, covering outline from the study goal, original-reference research, drafting and refinement.
+  **Why:** the author explicitly requested a separate workflow that develops an introduction and literature review from scratch within one request.
+  - Author request, 2026-11-03: “These instructions are separate from the other writing instructions” → a dedicated `writing_introduction_and_literature.md` file. This records a workflow preference, not a change to the manuscript or its technical claims.

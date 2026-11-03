@@ -1,0 +1,85 @@
+{
+  "id": "P11",
+  "title": "Adaptive compensation for multi-axial real-time hybrid simulation via nonlinear parameter estimation",
+  "authors": [
+    "Santiago Ruiz",
+    "Wei Song"
+  ],
+  "year": 2024,
+  "published_date": "2024-12-17",
+  "doi": "10.3389/fbuil.2024.1477804",
+  "dyke_coauthor": false,
+  "version": "publisher version of record",
+  "version_doi": "10.3389/fbuil.2024.1477804",
+  "source_url": "https://www.frontiersin.org/journals/built-environment/articles/10.3389/fbuil.2024.1477804/pdf",
+  "source_record_url": "https://www.frontiersin.org/journals/built-environment/articles/10.3389/fbuil.2024.1477804/full",
+  "full_text_status": "complete_pdf_and_extracted_text",
+  "scite_fulltext_status": "not_attempted_known_monthly_quota_exhausted",
+  "local_original": "original.pdf",
+  "local_text": "fulltext.txt",
+  "page_count": 13,
+  "checked_pdf_pages": 13,
+  "checked_text_pages": 13,
+  "sha256_original": "36bf01e4da226a2e60e2d3d0c35432f30ce7aa832200913d987d4bdf4b1b6846",
+  "folder": "P11",
+  "primary_rths_set": true,
+  "scope": "structural multi-axial RTHS; virtual benchmark compensation with nonlinear parameter estimators",
+  "editorial_notices": null,
+  "editorial_notices_check": "New Scite check unavailable because monthly quota exhausted. No notice clearance asserted.",
+  "section_coverage": [
+    {
+      "section": "Title/authors/abstract",
+      "pdf_pages": [
+        1,
+        1
+      ],
+      "verified": true
+    },
+    {
+      "section": "Introduction",
+      "pdf_pages": [
+        1,
+        2
+      ],
+      "verified": true
+    },
+    {
+      "section": "Methodology",
+      "pdf_pages": [
+        2,
+        6
+      ],
+      "verified": true
+    },
+    {
+      "section": "Results",
+      "pdf_pages": [
+        6,
+        12
+      ],
+      "verified": true
+    },
+    {
+      "section": "Conclusion",
+      "pdf_pages": [
+        12,
+        12
+      ],
+      "verified": true
+    },
+    {
+      "section": "References",
+      "pdf_pages": [
+        13,
+        13
+      ],
+      "verified": true
+    }
+  ],
+  "notes": [
+    "Added after scope audit, before P11 trial. P10 retained as supplementary HS contrast.",
+    "Original DOI, author order, date, open CC BY license and section presence checked directly in complete publisher PDF.",
+    "Direct publisher download HTTP200,37145779bytes. Web PDF limit was a tool-size restriction, not evidence of a missing original.",
+    "All13pages text-checked. PDF authoritative for equations, figures and layout."
+  ]
+}

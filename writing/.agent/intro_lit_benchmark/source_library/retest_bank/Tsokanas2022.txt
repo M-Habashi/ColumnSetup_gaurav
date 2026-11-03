@@ -1,0 +1,1128 @@
+--- PDF page1 ---
+ETH Library
+Adaptive model predictive
+control for actuation dynamics
+compensation in real-time hybrid
+simulation
+Journal Article
+Author(s):
+Tsokanas, Nikolaos 
+; Pastorino, Roland; Stojadinovic, Bozidar 
+Publication date:
+2022-06
+Rights / license:
+Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International
+Originally published in:
+Mechanism and Machine Theory 172, https://doi.org/10.1016/j.mechmachtheory.2022.104817
+This page was generated automatically upon download from the ETH Zurich Research Collection.
+For more information, please consult the Terms of use.
+
+
+--- PDF page2 ---
+Mechanism and Machine Theory 172 (2022) 104817
+Available online 14 March 2022
+0094-114X/© 2022 The Authors.
+Published by Elsevier Ltd.
+This is an open access article under the CC BY-NC-ND license
+(http://creativecommons.org/licenses/by-nc-nd/4.0/).
+Contents lists available at ScienceDirect
+Mechanism and Machine Theory
+journal homepage: www.elsevier.com/locate/mechmt
+Research paper
+Adaptive model predictive control for actuation dynamics
+compensation in real-time hybrid simulation
+N. Tsokanas a,∗, R. Pastorino b, B. Stojadinović a
+a ETH Zurich, IBK, D-BAUG, Stefano-Franscini Platz 5, 8093 Zurich, Switzerland
+b Siemens Industry Software NV, Interleuvenlaan 68, 3001 Leuven, Belgium
+A R T I C L E
+I N F O
+Keywords:
+Real-time hybrid simulation
+Adaptive model predictive control
+Kalman filter
+Real-time model identification
+Dynamic response
+Actuation dynamics compensation
+A B S T R A C T
+Hybrid simulation is used to obtain the dynamic response of a system whose components
+consist of physical and numerical substructures. The coupling of these substructures is achieved
+by actuation systems, which are commanded in closed-loop control setting. To ensure high
+fidelity of such hybrid simulations, performing them in real-time is necessary. However,
+real-time hybrid simulation poses challenges since the inherent dynamics of the actuation
+system introduce time delays, thus modifying the dynamic response of the investigated system.
+Therefore, a tracking controller is required to adequately compensate for such time delays. In
+this study, a novel tracking controller is proposed for dynamics compensation in real-time hybrid
+simulations. It is based on adaptive model predictive control, a linear time-varying Kalman filter,
+and a real-time model identification algorithm. Within the latter, auto-regressive exogenous
+polynomial models are identified in real-time to estimate the changing plant dynamics. A
+parametric virtual case study, encompassing a virtual motorcycle, is used to validate the
+performance and robustness of the proposed controller. Results demonstrate the effectiveness
+of the proposed controller for real-time hybrid simulations.
+1. Introduction
+Hybrid simulation (HS), sometimes also called hardware-in-the-loop (HiL) or system-in-the-loop testing, is an experimental co-
+simulation method used to obtain the dynamic response of a prototype system whose model consists of numerical (NS) and physical
+substructures (PS). The so-called hybrid model is obtained by the coupling of NS and PS. Such coupling is achieved using an efficient
+interface data exchange system and an actuation system, i.e., an arrangement of motors or actuators, which are responsible for
+continuously synchronizing the interfaces of the substructures and are commanded in a closed-loop control setting. HS is based on
+a step-by-step numerical solution of the equations governing the motion of the hybrid model [1,2]. In more detail, in each time step
+of HS, the NS generates a command that needs to be tracked by the PS to preserve synchronization of the substructures’ boundary
+conditions. The dynamic response of the PS is then measured using appropriate sensors and fed back to the NS to establish the state
+of the hybrid model and advance the HS to the next time step.
+HS is a desirable dynamic response testing technique, and it is widely used across different engineering applications [3–10], since
+it combines the versatility and risk-free testing of numerical simulations along with the realism of experimental campaigns. However,
+ensuring high fidelity of hybrid dynamic response simulations of a loading-rate-sensitive prototype often necessitates performing
+HS in real-time. Real-time hybrid simulation (RTHS) poses several challenges. One challenge arises from complex NS because of
+the computational power required to compute the NS response on time, i.e., within the HS time step. For example, to adequately
+∗Corresponding author.
+E-mail address:
+tsokanas@ibk.baug.ethz.ch (N. Tsokanas).
+https://doi.org/10.1016/j.mechmachtheory.2022.104817
+Received 9 November 2021; Received in revised form 6 February 2022; Accepted 27 February 2022
+
+
+--- PDF page3 ---
+Mechanism and Machine Theory 172 (2022) 104817
+2
+N. Tsokanas et al.
+capture the dynamic response of high dimensional and/or nonlinear numerical models, it is common practice to decrease the time
+step of the NS simulation which increases the demanded computational power. Not completing the computations to establish the
+state of the NS on time introduces delays and risks distorting the time scale of HS. In such cases, model order reduction of the NS
+is a very effective countermeasure [11,12].
+Another challenge in RTHS originates from the PS, specifically from the actuation system, as its inherent dynamics introduce time
+delays that modify the dynamic response of the PS and hence compromise the fidelity of the entire HS. Addressing this challenge
+is the focus of this paper.
+Various control schemes for dynamics compensation in RTHS exist in the literature. A selection of such schemes is presented
+below. An initial approach has been developed by Horiuchi using a polynomial extrapolation algorithm [13], which was afterwards
+extended into an adaptive scheme [14,15]. Compensation for the phase shift of the actuation system, via phase-lead compensators,
+was also proposed by various authors [16–18]. Inverse compensation is another technique used in RTHS, in which an inverse
+model of the actuation system is employed as a feedforward compensator [19,20]. In order to improve the robustness of RTHS in
+the presence of experimental uncertainties, adaptive compensation strategies were developed aiming at estimating in real-time the
+controller parameters [21–24]. 𝐻∞loop shaping control schemes were also proposed as an alternative robust approach [25,26].
+Additionally, a feedforward-feedback control scheme based on the linear–quadratic regulator (LQR) and Kalman filter was developed
+for controlling both single and multi-actuation setups [27,28]. A model-based sliding mode control approach has also been developed
+for RTHS making use of a reduced plant [29]. Recently, a control scheme based on model predictive control (MPC) [30] was also
+presented.
+As shown in [30], MPC is an effective control strategy for RTHS. A key advantage of MPC is its ability to perform optimization
+in real-time as well as satisfying constraints of the examined system, e.g., actuation system capacity limitations. However, in MPC
+the real-time optimization is performed based on predictions of the future dynamic response of the system under control. Therefore,
+the performance of the optimization depends on the accuracy of the predictions. Classical MPC utilizes a prediction model, e.g., a
+linear time-invariant (LTI) dynamic model, for these predictions. In case the dynamics of the examined system are highly nonlinear
+or linear with time-varying parameters, the predictions from a LTI model may not be accurate and thus the performance of MPC
+will be degraded. In this regard, an adaptive MPC [31–34] is a suitable solution, since the LTI model used to predict the dynamic
+response of the controlled system is adapted during the simulation in order to capture the changing dynamics of the system under
+control (the co-called plant). Some of the common practices for model updating in MPC include real-time system identification and
+successive linearization [35,36].
+This study presents a novel tracking controller for dynamics compensation in RTHS extending the classical MPC of [30] to an
+adaptive scheme. It is based on the adaptive MPC approach, a linear time-varying Kalman filter, and a real-time model identification
+algorithm. Within the latter, auto-regressive exogenous (ARX) polynomial models are identified in real-time to estimate the changing
+plant dynamics and are used to update the prediction model of the adaptive MPC. In addition, the goal of the Kalman filter is twofold;
+to provide low-noise plant outputs, needed in the optimization phase of the MPC, and to estimate plant states when these are not
+available from measurements. A parametric virtual RTHS case study, encompassing a virtual motorcycle, is used to demonstrate
+and validate the performance and robustness of the proposed controller.
+The paper is organized as follows. Section 2 describes the tracking controller. Section 3 introduces the virtual RTHS case study
+where the proposed controller is developed, validated and demonstrated. Section 4 discusses the obtained results and Section 5
+presents the overall conclusions of this study.
+2. The tracking controller
+In this section, the individual components of the proposed tracking controller are described. As mentioned above, these
+correspond to the adaptive MPC, the linear time-varying Kalman filter and a real-time model identification algorithm used to update
+the prediction model of the MPC. Fig. 1 illustrates the block diagram of the controller. The plant corresponds to the system under
+control. The latter is addressed in more detail in Section 3.
+2.1. Adaptive model predictive control
+In the MPC approach, the current control action is calculated by solving, in each control interval, a finite horizon optimization
+problem utilizing the current state of the plant as its initial conditions. The outcome of this optimization is an optimal control
+sequence. The first control action of this sequence is used in the current control interval [37,38]. Control intervals are sets of
+consecutive time steps, obtained from a sampling frequency that the MPC uses internally. Essentially, a MPC solves a finite horizon
+optimization problem similar to 𝐻∞and LQR control techniques. A fundamental difference nevertheless lies in the fact that MPC
+solves it in real-time; namely, at each control interval a new optimization problem in a receding horizon approach is solved.
+Therefore, the control actions are updated in real-time, while in classical optimal control, e.g., LQR, the optimization is solved
+offline and thus the control law is defined prior to the simulation and remains constant. Additionally, MPC offers the capability
+of satisfying hard constraints regarding the inputs, outputs and/or states of the plant while solving the optimization problem in
+real-time [39].
+A MPC encompasses four elements, namely the prediction model, the performance index (or the cost function), the constraints,
+and a solver used to compute the control actions. The prediction model constitutes the core of the MPC as it is used to predict the
+future plant outputs based on information available up to the current time instant, e.g., previous and current inputs/outputs, and
+
+
+--- PDF page4 ---
+Mechanism and Machine Theory 172 (2022) 104817
+3
+N. Tsokanas et al.
+Fig. 1. Architecture of the proposed tracking controller.
+Fig. 2. MPC structure of the tracking controller.
+on the future control actions [40]. As mentioned above, the overall performance of MPC is directly influenced by the responses of
+the prediction model. Therefore, this model should capture the dynamics of the plant as accurately as possible. Although the MPC
+updates the control actions in real-time, the controller is still not adaptive in its structure, e.g., the prediction model remains the
+same. Updating the prediction model in real-time results in the so-called adaptive MPC.
+Fig. 2 displays the structure of the MPC and Fig. 3 illustrates its methodology. In more details, the prediction model predicts
+at each control interval 𝑘the next plant outputs ̂𝒚(𝑘+ 𝑖|𝑘), 𝑖= 0, … , 𝑃for every time instant 𝑖within a prediction horizon 𝑃. The
+notation ̂𝒚(𝑘+ 𝑖|𝑘) corresponds to the output at the time instant 𝑘+ 𝑖evaluated at 𝑘. The control sequence 𝒛𝑇
+𝑘= [𝒖(𝑘|𝑘)𝑇… 𝒖(𝑘+
+𝑖|𝑘)𝑇… 𝒖(𝑘+ 𝑃−1|𝑘)𝑇] includes the sequence of future control actions 𝒖(𝑘+ 𝑖|𝑘). At each 𝑘, a new control sequence is computed
+optimizing a new cost function expressed by:
+𝐉∗(𝒓𝑘, ̂𝒚𝑘, 𝒛𝑘) =
+𝑛𝑦
+∑
+𝑗=1
+𝑃
+∑
+𝑖=1
+{𝑤𝑦𝑗[𝑟𝑗(𝑘+ 𝑖|𝑘) −̂𝑦𝑗(𝑘+ 𝑖|𝑘)]}2+
+(1)
+𝑛𝑢
+∑
+𝑗=1
+𝑃−1
+∑
+𝑖=0
+{𝑤𝑢𝑗[𝑢𝑗(𝑘+ 𝑖|𝑘) −𝑢𝑗(𝑘+ 𝑖−1|𝑘)]}2,
+where 𝑛𝑦is the number of plant outputs, 𝑛𝑢the number of plant inputs, 𝑟𝑗(𝑘+ 𝑖|𝑘) the reference value to be tracked at the 𝑖th time
+instant step from the 𝑗th plant output, ̂𝑦𝑗(𝑘+𝑖|𝑘) the predicted value of the 𝑗th plant output at the 𝑖th time instant, 𝑢𝑗(𝑘+𝑖|𝑘) the 𝑗th
+plant input at the 𝑖th time instant, 𝑤𝑦𝑗the tuning weight of the 𝑗th plant output and 𝑤𝑢𝑗the tuning weight of the 𝑗th plant input.
+In addition, a disturbance 𝒅and a measurement noise model 𝒏are used in the proposed tracking controller, representing potential
+disturbances and sensor noise that could be present in RTHS. The models of the disturbance 𝒅and the noise 𝒏are expressed in
+state-space, as described in Eqs. (2) and (3), respectively:
+𝒙𝑑(𝑘+ 1) = 𝑨𝑑𝒙𝑑(𝑘) + 𝑩𝑑𝒖𝑑(𝑘)
+(2)
+𝒅(𝑘) = 𝑪𝑑𝒙𝑑(𝑘) + 𝑫𝑑𝒖𝑑(𝑘),
+𝒙𝑛(𝑘+ 1) = 𝑨𝑛𝒙𝑛(𝑘) + 𝑩𝑛𝒖𝑛(𝑘)
+(3)
+
+
+--- PDF page5 ---
+Mechanism and Machine Theory 172 (2022) 104817
+4
+N. Tsokanas et al.
+Fig. 3. MPC methodology.
+𝒏(𝑘) = 𝑪𝑛𝒙𝑛(𝑘) + 𝑫𝑛𝒖𝑛(𝑘),
+where 𝑨𝑑, 𝑩𝑑, 𝑪𝑑, 𝑫𝑑and 𝑨𝑛, 𝑩𝑛, 𝑪𝑛, 𝑫𝑛are matrices associated with the disturbance 𝒅and noise 𝒏, respectively. Accordingly,
+𝒙𝑑and 𝒙𝑛denote the states of the disturbance and noise models, respectively. The inputs to these state-space models, namely 𝒖𝑑
+for the disturbance and 𝒖𝑛for the noise, are Gaussian variables with zero mean and unit variance.
+The control sequence 𝒛𝑘is computed at the beginning of each control interval in the optimizer (see Fig. 2). The cost function
+of Eq. (1) is formulated into a Quadratic Programming (QP) problem [41,42] and this is what the optimizer eventually solves. The
+QP formulation admits:
+min
+𝒙(1
+2 𝒙𝑇𝑯𝒙+ 𝒇𝑇𝒙)
+(4)
+subject to
+𝑨𝒙≤𝒃,
+(5)
+where the 𝑨𝒙≤𝒃inequality represents the applied constraints, 𝒙the solution vector and 𝑯its Hessian matrix. The vectors 𝑨and
+𝒃define the constraints, and 𝒇is a vector computed using:
+𝒇= 𝐾𝒙(𝑘|𝑘)𝑇𝒙(𝑘|𝑘) + 𝐾𝒓(𝑘|𝑘)𝑇𝒓(𝑘|𝑘) + 𝐾𝒖(𝑘|𝑘−1)𝑇𝒖(𝑘|𝑘−1),
+(6)
+where 𝒓(𝑘|𝑘) is the reference signal at the current control interval, 𝒖(𝑘|𝑘−1) is the applied control action from the previous control
+interval and 𝐾a weighting factor. Recall that the (𝑖|𝑘) notation represents the value of a signal at the time step 𝑖of the prediction
+horizon 𝑃, evaluated in the control interval 𝑘. For a more comprehensive review of QP, the reader is encouraged to consult [43,44].
+In the proposed tracking controller, the QP problem of Eqs. (4) and (5) is solved employing an active-set solver which applies
+the KWIK algorithm [45]. The latter is a built-in QP solver from the Model Predictive Toolbox of MATLAB, used in this study to
+compute the control law sequence [46].
+The utilized adaptive MPC algorithm is summarized as follows:
+1. Prediction step: Considering a discrete time multiple-input-multiple-output (MIMO) system that represents a linearized
+model of the plant, the prediction model in state-space formulation at the control interval 𝑘follows:
+𝒙𝑝(𝑘+ 1) = 𝑨𝑘
+𝑝𝒙𝑝(𝑘) + 𝑩𝑘
+𝑝𝒖(𝑘)
+(7)
+𝒚𝑝(𝑘) = 𝑪𝑘
+𝑝𝒙𝑝(𝑘) + 𝑫𝑘
+𝑝𝒖(𝑘),
+where 𝑨𝑘
+𝑝, 𝑩𝑘
+𝑝, 𝑪𝑘
+𝑝and 𝑫𝑘
+𝑝are matrices associated with the prediction model at the control interval 𝑘, representing the plant
+dynamics.
+2. Identification step: At each control interval 𝑘, an ARX polynomial model of the plant is identified and used to adapt
+the prediction model of MPC, i.e., the matrices 𝑨𝑘
+𝑝, 𝑩𝑘
+𝑝, 𝑪𝑘
+𝑝and 𝑫𝑘
+𝑝, (see Section 2.3 for a more detail description of the
+algorithm).
+3. Update step: At each control interval 𝑘, the Kalman gain 𝑳and the innovation gain 𝑴vectors of the Kalman filter are
+updated to be consistent with the adapted prediction model (see Section 2.2).
+
+
+--- PDF page6 ---
+Mechanism and Machine Theory 172 (2022) 104817
+5
+N. Tsokanas et al.
+4. Optimization step: Using the current state estimates and predicted plant outputs from the Kalman filter (Eqs. (18) and (20)),
+the MPC solves the optimization problem described by Eq. (1) for the current control interval 𝑘:
+min
+𝒛𝑘𝐉∗(𝒓𝑘, ̂𝒚𝑘, 𝒛𝑘)
+(8)
+subject to
+𝑢𝑗𝑚𝑖𝑛≤𝑢𝑗≤𝑢𝑗𝑚𝑎𝑥,
+(9)
+where the above constraints represent safety limits regarding input signals to the actuation system.
+5. Control step: The control sequence 𝒛𝑇
+𝑘= [𝒖(𝑘|𝑘)𝑇… 𝒖(𝑘+𝑖|𝑘)𝑇… 𝒖(𝑘+𝑃−1|𝑘)𝑇] for the current control interval is computed
+and its first control action is applied to the plant.
+6. Steps 1–5 are repeated till the completion of the RTHS.
+If the control interval coincides with the sampling frequency of RTHS, then at the next time step of RTHS a new optimization will
+be performed and a new control sequence will be computed taking into account the new information available, e.g., disturbance,
+noise, introduced in that time step. When the control interval is larger than the RTHS time step, i.e., includes several time steps, then
+the first control action of step 5 will be applied as long as the ongoing control interval lasts. Therefore, reducing the time steps in the
+control interval would result in a more robust MPC. However, the smaller the control interval the more the optimizations that must
+be performed, thus increasing the computational load. In this regard, a higher dimensional prediction model, that could potentially
+capture more accurately the plant dynamics, would increase the performance of MPC as the predictions would be more accurate.
+Nonetheless, a higher dimensional model would require additional computational power. Consequently, taken the aforementioned
+points into consideration, there exist a trade-off between controller accuracy and its computational performance and simulation
+model accuracy and its computational performance.
+In the work presented herein, the values of the 𝑃, 𝑤𝑦𝑗and 𝑤𝑢𝑗parameters of Eq. (1), as well as the control interval 𝑘are
+computed offline, through trial and error, and remain constant. Although values of the aforementioned parameters are case-study
+dependent, the following guidelines may be followed as a first trial [46]:
+• Acquire each 𝑘at a sampling rate 𝑇𝑠, in the range of 10% and 25% of the minimum desirable closed-loop response time. As
+mentioned above, a decrease of 𝑇𝑠would increase the required computational effort. Additionally, 𝑇𝑠should be greater than
+the sampling rate of RTHS.
+• Select 𝑃such that the desirable closed-loop response time 𝑇, equals approximately 𝑃𝑇𝑠, and the controller is internally stable.
+Recall that in each control interval, the prediction model predicts the next plant outputs for every time instant within the
+prediction horizon 𝑃. Therefore, a radical increase in the length of 𝑃would result in more computations within each control
+interval, thus increasing the computational load. On the contrary, a radical decrease of the length of 𝑃could affect the stability
+properties of the controller.
+• Further optimize the controller performance by tuning of the weight coefficients 𝑤𝑦𝑗and 𝑤𝑢𝑗and not by tuning of 𝑃.
+2.2. Linear time-varying Kalman filter
+As mentioned above, the performance of the MPC depends on the accuracy of the predicted plant outputs. In order to provide
+the MPC with low-noise plant outputs, a Kalman filter is used. If the Kalman filter was not included in the tracking controller, noisy
+measurements would have been used in the optimization, degrading thus the performance of the MPC. Furthermore, the Kalman
+filter provides estimates of the plant states when there are none available from the plant sensors. Since the prediction model of
+the MPC is adapted in real-time, the gain vectors of the Kalman filter also need to be adapted in real-time, resulting in a linear
+time-varying Kalman filter. The disturbance and noise models of Eqs. (2) and (3), respectively, are implemented according to Fig. 1,
+following:
+𝒙𝑝(𝑘+ 1) = 𝑨𝑘
+𝑝𝒙𝑝(𝑘) + 𝑩𝑘
+𝑝𝒖(𝑘) + 𝒅(𝑘)
+(10)
+𝒚(𝑘) = 𝑪𝑘
+𝑝𝒙(𝑘) + 𝑫𝑘
+𝑝𝒖(𝑘) + 𝒏(𝑘).
+Considering Eqs. (7), (2) and (3), Eq. (10) can be rewritten as:
+𝒙𝑐(𝑘+ 1) = 𝑨𝑘
+𝑐𝒙𝑐(𝑘) + 𝑩𝑘
+𝑐𝒖𝑐(𝑘)
+(11)
+𝒚(𝑘) = 𝑪𝑘
+𝑐𝒙𝑐(𝑘) + 𝑫𝑘
+𝑐𝒖𝑐(𝑘),
+where
+𝑨𝑘
+𝑐=
+⎡
+⎢
+⎢⎣
+𝑨𝑘
+𝑝
+𝑩𝑝𝑑𝑪𝑑
+𝟎
+𝟎
+𝑨𝑑
+𝟎
+𝟎
+𝟎
+𝑨𝑛
+⎤
+⎥
+⎥⎦
+,
+𝑩𝑘
+𝑐=
+⎡
+⎢
+⎢⎣
+𝑩𝑘
+𝑝
+𝑩𝑝𝑑𝑫𝑑
+𝟎
+𝟎
+𝑩𝑑
+𝟎
+𝟎
+𝟎
+𝑩𝑛
+⎤
+⎥
+⎥⎦
+,
+(12)
+𝑪𝑘
+𝑐=
+[
+𝑪𝑘
+𝑝
+𝟎
+𝑪𝑛
+]
+,
+𝑫𝑘
+𝑐=
+[
+𝑫𝑘
+𝑝
+𝟎
+𝑫𝑛
+]
+,
+𝒙𝑇
+𝑐=
+[
+𝒙𝑇
+𝑝
+𝒙𝑇
+𝑑
+𝒙𝑇
+𝑛
+]
+and 𝒖𝑇
+𝑐= [
+𝒖𝑇
+𝒖𝑇
+𝑑
+𝒖𝑇
+𝑛
+] .
+
+
+--- PDF page7 ---
+Mechanism and Machine Theory 172 (2022) 104817
+6
+N. Tsokanas et al.
+𝑩𝑝𝑑denotes the input vector of the disturbance to the plant. 𝑨𝑘
+𝑝, 𝑩𝑘
+𝑝, 𝑪𝑘
+𝑝and 𝑫𝑘
+𝑝matrices are updated in real-time, while
+𝑨𝑑, 𝑩𝑑, 𝑪𝑑and 𝑫𝑑and 𝑨𝑛, 𝑩𝑛, 𝑪𝑛and 𝑫𝑛of Eqs. (2) and (3) as well as 𝑩𝑝𝑑are considered constant during RTHS. The 𝒙𝑐, 𝒖𝑐vectors
+contain the states and inputs of the plant 𝑝, the disturbance 𝒅and the noise 𝒏. The process noise covariance 𝑸, the measurement
+noise covariance 𝑹and the noise cross covariance 𝑵matrices of the Kalman filter are constant during RTHS and are computed
+from the following expectations:
+𝑸= E[𝒅𝒅𝑇],
+𝑹= E[𝒏𝒏𝑇],
+𝑵= E[𝒅𝒏𝑇].
+(13)
+Fig. 1 displays the interconnection of the Kalman filter within the proposed tracking controller. In more detail, at each control
+interval 𝑘, the 𝒙𝑐states are estimated as follows:
+1. Gain computations step: The gain vectors 𝑳, 𝑴of the Kalman filter are updated to be consistent with the adapted prediction
+model:
+𝑳𝑘=
+(
+𝑨𝑘
+𝑐𝑷𝑘|𝑘−1𝑪𝑘𝑇
+𝑐
++ 𝑵
+)(
+𝑪𝑘
+𝑐𝑷𝑘|𝑘−1𝑪𝑘𝑇
+𝑐
++ 𝑹
+)−1
+,
+(14)
+𝑴𝑘= 𝑷𝑘|𝑘−1𝑪𝑘𝑇
+𝑐
+(
+𝑪𝑘
+𝑐𝑷𝑘|𝑘−1𝑪𝑘𝑇
+𝑐
++ 𝑹
+)−1
+,
+(15)
+𝑷𝑘+1|𝑘= 𝑨𝑘
+𝑐𝑷𝑘|𝑘−1𝑨𝑘𝑇
+𝑐
+−
+(
+𝑨𝑘
+𝑐𝑷𝑘|𝑘−1𝑪𝑘𝑇
+𝑐
++ 𝑵
+)
+𝑳𝑘𝑇+ 𝑸,
+(16)
+where 𝑳𝑘, 𝑴𝑘denote the 𝑳, 𝑴gain vectors at the control interval 𝑘and 𝑷𝑘+1|𝑘the state estimate error covariance matrix at
+𝑘+ 1, calculated with information obtained from the 𝑘control interval.
+2. Estimation step: The states for the next, 𝑘+ 1, control interval are estimated as:
+𝒙𝑐(𝑘+ 1|𝑘) = 𝑨𝑘
+𝑐𝒙𝑐(𝑘|𝑘−1) + 𝑩𝑘
+𝑐1𝒖(𝑘) + 𝑳𝑘[𝒚(𝑘) −𝑪𝑘
+𝑐𝒙𝑐(𝑘|𝑘−1)],
+(17)
+where 𝒖(𝑘) the control action used from 𝑘−1 till 𝑘, 𝒚(𝑘) the plant output measured at 𝑘and 𝑩𝑘
+𝑐1 the first column of 𝑩𝑘
+𝑐.
+3. Measurement update step: The current state estimates 𝒙𝑐(𝑘|𝑘) is adjusted with the latest measurements:
+𝒙𝑐(𝑘|𝑘) = 𝒙𝑐(𝑘|𝑘−1) + 𝑴𝑘[𝒚(𝑘) −𝑪𝑘
+𝑐𝒙𝑐(𝑘|𝑘−1)],
+(18)
+where 𝒙𝑐(𝑘|𝑘−1) denotes the state estimates of Eq. (17), obtained from the previous 𝑘−1 control interval.
+4. Prediction step: With the current state estimates of the plant (Eq. (18)), the controller predicts plant outputs for the entire
+prediction horizon of the current control interval:
+(a) For any successive time instant of the prediction horizon, 𝑖= 1, … , 𝑃, the predicted plant states are obtained by:
+𝒙𝑐(𝑘+ 𝑖|𝑘) = 𝑨𝑘
+𝑐𝒙𝑐(𝑘+ 𝑖−1|𝑘) + 𝑩𝑘
+𝑐1𝒖(𝑘+ 𝑖−1|𝑘).
+(19)
+(b) The predicted plant output for 𝑖= 1, … , 𝑃is obtained by:
+̂𝒚(𝑘+ 𝑖|𝑘) = 𝑪𝑘
+𝑐𝒙𝑐(𝑘+ 𝑖|𝑘).
+(20)
+2.3. Real-time model identification algorithm
+At each control interval 𝑘, a real-time model identification algorithm is employed and ARX polynomial models [47] of the plant
+are identified and then used to update the prediction model of the MPC. The formulation of ARX polynomial models is the following:
+𝑨(𝑧)𝒚(𝑡) = 𝑩(𝑧)𝒖(𝑡) + 𝒆(𝑡),
+(21)
+where 𝑧−1 is a time shift operator, 𝑨(𝑧) = 1 + 𝜶1𝑧−1 + 𝜶2𝑧−2 + ⋯+ 𝜶𝑛𝑎𝑧−𝑛𝑎, 𝑩(𝑧) = 𝒃1 + 𝒃2𝑧−1 + 𝒃3𝑧−2 + ⋯+ 𝒃𝑛𝑏𝑧−(𝑛𝑏−1) and 𝒖(𝑡), 𝒚(𝑡)
+and 𝒆(𝑡) the inputs, outputs and error respectively.
+The model identification is based on the recursive infinite-history algorithm [48] following:
+𝜽(𝑡) = 𝜽(𝑡−1) + 𝑲(𝑡)(𝒚(𝑡) −𝒚pred(𝑡|𝜽)),
+(22)
+where
+𝜽(𝑡) = [
+𝜶1(𝑡)
+𝜶2(𝑡)
+…
+𝜶𝑛𝑎(𝑡)
+𝒃1(𝑡)
+…
+𝒃𝑏𝑛(𝑡)
+] ,
+(23)
+corresponds to the identified parameters at time 𝑡, 𝒚(𝑡) the measured plant output at 𝑡, 𝒚pred(𝑡|𝜽) = 𝝍𝑇(𝑡)𝜽(𝑡−1) the prediction of
+𝒚(𝑡) accounting for measurements up to 𝑡−1 and 𝑲(𝑡) = 𝑸𝑖𝑑(𝑡)𝝍(𝑡), where 𝝍(𝑡) is the gradient of 𝒚pred(𝑡|𝜽) and 𝑸𝑖𝑑(𝑡) admits:
+𝑸𝑖𝑑(𝑡) =
+𝑷𝑖𝑑(𝑡−1)
+1 + 𝝍𝑇(𝑡)𝑷𝑖𝑑(𝑡−1)𝝍(𝑡),
+(24)
+where
+𝑷𝑖𝑑(𝑡) = 𝑷𝑖𝑑(𝑡−1) + 1 −𝑷𝑖𝑑(𝑡−1)𝝍(𝑡)𝝍𝑇(𝑡)𝑷𝑖𝑑(𝑡−1)
+1 + 𝝍𝑇(𝑡)𝑷𝑖𝑑(𝑡−1)𝝍(𝑡)
+.
+(25)
+
+
+--- PDF page8 ---
+Mechanism and Machine Theory 172 (2022) 104817
+7
+N. Tsokanas et al.
+𝑷𝑖𝑑(𝑡) represents the covariance of parameter identification error with 𝑷𝑖𝑑(0) = 1.
+At each control interval, the parameters 𝜽(𝑡) are identified and the 𝑨(𝑧), 𝑩(𝑧) polynomial are converted to state-space formulation
+resulting in the 𝑨𝑘
+𝑝, 𝑩𝑘
+𝑝, 𝑪𝑘
+𝑝and 𝑫𝑘
+𝑝matrices used in Eq. (7).
+As mentioned earlier, a Kalman filter is used in the control scheme for state estimation and the recursive infinite-history algorithm
+for real-time parameter identification of the prediction model. As displayed in Fig. 1, these are implemented as two separate blocks,
+in a decentralized approach. This approach offers the flexibility of the independent design of the state and the parameter estimation
+algorithms. Consequently, a variety of combinations of different real-time model identification algorithms can easily be tested. A
+single joint algorithm, a centralized approach, featuring both state and parameter estimation could also be implemented, but this
+is not examined in this study.
+3. Case study
+To validate the performance and robustness of the proposed AMPC tracking controller, a parametric case study is utilized. To
+facilitate the design and testing of the controller, the hybrid model is simulated virtually in the sense that all of its substructures are
+simulated numerically and thus virtual PS (vPS) are employed instead of physical specimens. In this section, the utilized performance
+metrics are defined first, then the problem formulation of the case study is introduced and, finally, the design properties of the
+tracking controller are addressed.
+3.1. Performance metrics
+To assess the performance of the controller, three metrics are defined. These are:
+1. Tracking time-delay, defined by the correlation between the reference signal 𝑟and plant output 𝑦:
+𝐽1 =
+(
+arg max
+𝑘
+(Corr(𝑟(𝑖), 𝑦(𝑖−𝑘))))
+𝑓RTHS
+[msec],
+(26)
+where 𝑓RTHS = 10 kHz is the sampling frequency of RTHS.
+2. Normalized Root Mean Square Error (NRMSE) of the tracking error, denoted as:
+𝐽2 =
+√
+√
+√
+√
+√
+√
+√
+∑𝑁
+𝑖=1
+[
+𝑦(𝑖) −𝑟(𝑖)
+]2
+∑𝑁
+𝑖=1
+[
+𝑟(𝑖)
+]2
+× 100
+[%].
+(27)
+3. Peak Tracking Error (PTE), denoted as:
+𝐽3 = max |𝑦(𝑖) −𝑟(𝑖)|
+max |𝑟(𝑖)|
+× 100
+[%].
+(28)
+Above, 𝐽1 represents the maximum cross-correlation between the reference and the measured plant output. It is used to quantify how
+these two signals differ in time. Specifically, cross-correlation represents the number of time steps that the measured plant output
+should be shifted to match the reference. For 𝐽1 > 0 the measured plant output has a delay with respect to the reference, i.e., there is a
+tracking delay, while for 𝐽1 < 0 the measured plant output is leading the reference, i.e., overcompensation is occurring. Performance
+measure 𝐽2 establishes the level of how quantitatively different the reference and measured plant output are, considering the entire
+simulation period. Performance measure 𝐽3 represents the maximum tracking error. The objective of the tracking controller is to
+maintain 𝐽1, 𝐽2 and 𝐽3 as close to zero as possible [49].
+3.2. Problem formulation
+The case study prototype is a motorcycle. The hybrid model of the motorcycle is made of four NS and one vPS. The NS are: (i)
+the engine, (ii) the motorcycle body dynamics, (iii) the rear wheel braking system and (iv) the front wheel braking system. The vPS
+is the electrically continuously variable transmission (eCVT) of the motorcycle.
+The eCVT vPS corresponds to a MIMO model with two sets of one input/one output. The first set is connected to the motorcycle
+engine NS and the second one to the motorcycle body NS. The latter connection corresponds to the transmission output shaft of
+the motorcycle. The engine NS simulates the dynamics of the combustion engine. It is represented by a multi-input-single-output
+(MISO) model, with its inputs being the throttle percentage 𝑡ℎ𝑟and the angular velocity of the engine 𝜔𝑒𝑛and its single output
+being the torque of the engine 𝜏ref
+𝑒𝑛. The motorcycle body NS represents the body or chassis dynamics of the motorcycle together
+with the dynamics of the wheels, tires and suspensions along with the road profile and the environmental driving conditions. It is
+represented by a MIMO model with 3 sets of one input/one output. The first set is connected to the eCVT vPS with the torque 𝜏𝑣𝑑
+as input and the angular velocity 𝜔𝑣𝑑of the transmission output shaft as output. The second and third sets are linked to the rear
+and front wheel braking system NS respectively. Both braking systems are MISO models. The rear wheel braking system NS inputs
+are the angular velocity of the rear wheel 𝜔𝑟𝑤and the applied force on the brake pedal 𝐹𝑟𝑤
+𝑏𝑟while its single output is the braking
+torque of the rear wheel 𝜏𝑟𝑤. Respectively, the front wheel braking system NS inputs are the angular velocity of the front wheel 𝜔𝑓𝑤
+and the applied force on the brake lever 𝐹𝑓𝑤
+𝑏𝑟
+and its single output is the braking torque in the front wheel 𝜏𝑓𝑤. Fig. 4 illustrates the
+
+
+--- PDF page9 ---
+Mechanism and Machine Theory 172 (2022) 104817
+8
+N. Tsokanas et al.
+Fig. 4. Hybrid model block diagram.
+Fig. 5. The eCVT test bench.
+interconnections between NS and the vPS, while Fig. 5 depicts the real eCVT PS that would be utilized in a non-virtual RTHS. To
+develop the substructures of the hybrid model, the multi-physics simulation software Simcenter Amesim was used. The report of [50]
+offers a thorough description of the utilized substructures along with the equations governing their motion. To interconnect and
+co-simulate all substructures as well as the RTHS algorithm in real-time, the Simcenter real-time platform was used.
+The forces applied on the brake pedal (to activate the rear wheel brakes) and the brake lever (to activate the front wheel brakes)
+are considered equal and expressed in Newton, 𝐹𝑟𝑤
+𝑏𝑟= 𝐹𝑓𝑤
+𝑏𝑟, and 𝑡ℎ𝑟, 𝐹𝑟𝑤
+𝑏𝑟as defined in Eqs. (29) and (30) respectively. The maximum
+applied throttle is 0.5 (50%), which corresponds to half-open throttle. In Fig. 6 the applied driving scenario of the case study is
+shown. The road profile, i.e., height of the ground, is expressed by the ℎ(𝑥) sinusoidal signal and follows Eq. (31), where 𝑥is the
+current motorcycle position in meters. The ambient wind velocity is considered to be zero. The simulation duration of the case study
+is 45 s A fourth-order Runge–Kutta (RK4) method with a fixed time step of 0.1 msec is used as the numerical integration scheme in
+the conducted RTHS of the dynamic response of the motorcycle virtual hybrid model during the driving scenario. The RK4 method
+was used as it provides adequate order of accuracy with limited computational load, in comparison with other implicit methods,
+as well as because it is simple to implement. Fig. 7 displays some indicative dynamic responses of the virtual hybrid model of the
+motorcycle, excited under the driving scenario on the given road profile and in the given wind conditions.
+
+
+--- PDF page10 ---
+Mechanism and Machine Theory 172 (2022) 104817
+9
+N. Tsokanas et al.
+Fig. 6. Case study driving scenario.
+𝑡ℎ𝑟(𝑡) =
+⎧
+⎪
+⎪
+⎨
+⎪
+⎪⎩
+0.125𝑡
+, 5 ≤𝑡< 9
+0.5
+, 9 ≤𝑡≤13
+−0.125𝑡
+, 13 < 𝑡≤17
+0
+, elsewhere
+(29)
+𝐹𝑟𝑤
+𝑏𝑟(𝑡) =
+⎧
+⎪
+⎪
+⎨
+⎪
+⎪⎩
+10𝑡
+, 20 ≤𝑡< 25
+50
+, 25 ≤𝑡≤32
+−10𝑡
+, 32 < 𝑡≤37
+0
+, elsewhere
+(30)
+ℎ(𝑥) =
+⎧
+⎪
+⎨
+⎪⎩
+0
+, 0 ≤𝑥≤2
+0.02
+(
+cos ( 2𝜋𝑥
+3
+) −1
+)
+, elsewhere
+(31)
+Because the eCVT vPS (the motorcycle transmission) has two inputs, 𝜏𝑒𝑛and 𝜔𝑣𝑑, two actuation systems would be required if
+the RTHS would be conducted physically; hence two individual tracking controllers would be needed. However, without loss of
+generality and for the sake of simplicity, one actuation system/tracking controller is utilized as illustrated in Fig. 4. It is applied
+between the eCVT vPS and the Engine NS as the interconnection between the two has the highest frequency content thus requiring
+the compensation for the RTHS to be as good as possible.
+The plant of the case study corresponds to the eCVT vPS actuation system, i.e., the inverter and the electric motor of Fig. 4.
+Therefore, the plant output 𝑦of Fig. 1 corresponds to the torque of the engine 𝜏𝑒𝑛while the reference 𝑟signal to 𝜏ref
+𝑒𝑛. Measurements
+were conducted on the corresponding test bench at the testing facilities of Siemens Industry Software for the system identification
+of the inverter and the electric motor. This actuation system was identified as a second-order transfer function. Such system is
+represented in continuous time as follows:
+𝐺𝑚(𝑠) =
+𝑏1𝑠+ 𝑏0
+𝑎2𝑠2 + 𝑎1𝑠+ 𝑎0
+,
+(32)
+where
+𝑏1 = 0, 𝑏0 = 𝑎0 = 5657, 𝑎2 = 1 and 𝑎1 = 78.62.
+(33)
+It can also be expressed as 𝐺𝑚(𝑠) = 𝜔2
+𝑛∕(𝑠2 + 2𝜁𝜔𝑛𝑠+ 𝜔2
+𝑛), with 𝜔𝑛and 𝜁its natural frequency and damping, respectively.
+In a study by Silva et al. [49], coefficients of variation of up to 5% and 7% of the plant’s natural frequency and damping,
+respectively, were identified after conducting several HS runs. These were mainly due to physical changes of the experimental setup
+after repeated testing. Therefore, in order to simulate potential variations of the plant 𝐺𝑚used in this study, its natural frequency
+𝜔𝑛and damping 𝜁were selected to vary. To be conservative and expose the tracking controller to more severe conditions, 𝜔𝑛and
+𝜁vary with a coefficient of variation of 15% and 17% respectively, during the simulation, every 0.25 s of the RTHS. The variations
+are implemented by changing the values of 𝑏0, 𝑎0. Particularly, 𝑎0 ∼(5657, 1640.53) and 𝑏0 equals 𝑎0. Therefore, the goal of
+the real-time model identification algorithm, presented in Section 2.3 is to capture the applied variations of 𝐺𝑚and to correctly
+identify its changing dynamics and provide the MPC with the updated prediction model. Fig. 9a–d illustrate in blue color the applied
+variations of 𝐺𝑚over the simulation time. The initial values of 𝐺𝑚are those of Eq. (33).
+Furthermore, to assess the robustness of the proposed tracking controller under various hybrid model configurations, eleven
+parameters of the motorcycle virtual hybrid model are selected to vary. Table 1 provides an overview of these parameters. A uniform
+
+
+--- PDF page11 ---
+Mechanism and Machine Theory 172 (2022) 104817
+10
+N. Tsokanas et al.
+Fig. 7. Indicative hybrid model responses: (a) angular velocity of the rear wheel, (b) braking torque of the rear wheel, (c) angular velocity of the transmission
+output shaft, (d) torque of the transmission output shaft, (e) torque of the engine and (f) motorcycle velocity.
+distribution is assigned to each chosen parameter. Their mean values and standard deviations are identified from [51–53] to reflect
+a range of possible parameter variations of the corresponding motorcycle components. The nominal parameter values for this case
+study are their mean values. Using the Latin hypercube sampling (LHS) method [54], 200 samples are obtained from each parameter
+and hence 200 hybrid model evaluations are performed. In contrast with 𝑎0, 𝑏0 parameters of 𝐺𝑚that are varying in real-time, the
+parameters of Table 1 remain constant during each RTHS run, but their values are changed in every successive RTHS. For the scope
+
+
+--- PDF page12 ---
+Mechanism and Machine Theory 172 (2022) 104817
+11
+N. Tsokanas et al.
+Table 1
+Motorcycle virtual hybrid model parameters with their assigned statistical distributions.
+Parameter
+Description
+Distribution
+Mean value
+Standard deviation
+Units
+𝐾𝑟𝑡
+Vertical stiffness rear tire
+Uniform
+58 570
+11 714
+N/m
+𝑍𝑟𝑡
+Vertical damping rear tire
+Uniform
+11 650
+3495
+Ns/m
+𝐾𝑓𝑡
+Vertical stiffness front tire
+Uniform
+25 000
+5000
+N/m
+𝑍𝑓𝑡
+Vertical damping front tire
+Uniform
+2134
+640.2
+Ns/m
+𝐾𝑟𝑠
+Stiffness rear suspension
+Uniform
+125 000
+25 000
+N/m
+𝑍𝑟𝑠
+Damping rear suspension
+Uniform
+10 000
+3000
+Ns/m
+𝐾𝑓𝑠
+Stiffness front suspension
+Uniform
+19 000
+3800
+N/m
+𝑍𝑓𝑠
+Damping front suspension
+Uniform
+1250
+375
+Ns/m
+𝑀
+Motorcycle mass
+Uniform
+300
+6
+kg
+𝐽
+Engine moment of inertia
+Uniform
+0.0115
+0.0023
+kg m2
+𝜇
+Engine coefficient of viscous friction
+Uniform
+0.001
+0.00005
+Nm/(rev/min)
+of the presented study, 200 sample points are considered sufficient to adequately capture the underlying probability space and thus
+to expose the tracking controller to wide parameter variations. To check the stability of the proposed tracking controller under the
+variation of Table’s 1 parameters, several RTHS were conducted first using the minimum and the maximum values of the random
+variables. No instabilities were observed. Additionally, all the 200 simulations were stable. This can be appreciated from the results
+presented in Table 2 and Fig. 8 of Section 4, as in each case the hybrid model response was stable.
+3.3. Tracking controller design properties
+The initial matrices of the prediction model (𝑨0
+𝑝, 𝑩0
+𝑝, 𝑪0
+𝑝and 𝑫0
+𝑝of Eq. (7)) coincide with the dynamics of the plant model of
+Eq. (32) and follow:
+𝑨0
+𝑝=
+[0.96859
+−0.0348
+0.02519
+0.9996
+]
+, 𝑩0
+𝑝=
+[0.0031
+0
+]
+,
+(34)
+𝑪0
+𝑝= [
+0
+11.0488
+] , 𝑫0
+𝑝= [
+0
+] .
+The disturbance 𝑑and noise 𝑛models, described in Eqs. (2) and (3), respectively, admit:
+𝑥𝑑(𝑘+ 1) = 𝑥𝑑(𝑘) + 0.0004𝑢𝑑(𝑘)
+(35)
+𝑑(𝑘) = 𝑥𝑑(𝑘),
+𝑛(𝑘) = 𝑢𝑛(𝑘),
+(36)
+with 𝐴𝑑= 1, 𝐵𝑑= 0.0004, 𝐶𝑑= 1 and 𝐷𝑑= 0, while 𝐴𝑛= 0, 𝐵𝑛= 0, 𝐶𝑛= 0 and 𝐷𝑛= 1. Recall that the inputs to the disturbance and
+noise models, i.e., 𝑢𝑑and 𝑢𝑛, respectively, follow the standard Gaussian distribution, namely 𝑢𝑑, 𝑢𝑛∼(0, 1). According to Eqs. (11)
+and (12), the state-space formulation of the plant dynamics for 𝑘= 0, including the disturbance and noise models follows:
+𝑨𝑐=
+⎡
+⎢
+⎢
+⎢
+⎢⎣
+0.96859
+−0.0348
+1
+0
+0.02519
+0.9996
+1
+0
+0
+0
+1
+0
+0
+0
+0
+0
+⎤
+⎥
+⎥
+⎥
+⎥⎦
+, 𝑩𝑐=
+⎡
+⎢
+⎢
+⎢
+⎢⎣
+0.0031
+0
+0
+0
+0
+0
+0
+0.0004
+0
+0
+0
+0
+⎤
+⎥
+⎥
+⎥
+⎥⎦
+,
+(37)
+𝑪𝑐= [
+0
+11.0488
+0
+0
+] , 𝑫𝑐= [
+0
+0
+1
+] ,
+The 𝑄, 𝑅coefficients of Eq. (13) equal the variances of the disturbance 𝑑and noise 𝑛, respectively, whereas 𝑁= 0 as it is assumed
+that 𝑑and 𝑛are not correlated. The initial Kalman filter gain vectors admit:
+𝑳0 = [
+0.157
+0.917
+0.398
+]𝑇⋅10−3,
+(38)
+𝑴0 = [
+0.195
+0.912
+0.398
+]𝑇⋅10−3.
+The tuning weights of Eq. (1) are selected to be 𝑤𝑦= 5.204 and 𝑤𝑢= 0.096, while 𝑛𝑢, 𝑛𝑦equal to 1 as the plant is a single-input-
+single-output (SISO) model. Each control interval is obtained with a sampling frequency of 2.5 kHz and the prediction horizon is
+𝑃= 10. The constraints of Eq. (9) represent safety limits regarding the plant input and admit:
+−200 ≤𝑢≤200
+[Nm].
+(39)
+
+
+--- PDF page13 ---
+Mechanism and Machine Theory 172 (2022) 104817
+12
+N. Tsokanas et al.
+Table 2
+Performance metrics results.
+Nominal
+Stochastic
+Mean values
+Standard deviation
+𝐽1 [ms]
+2.5
+2.5
+0
+𝐽2 [%]
+0.32
+0.34
+0.01
+𝐽3 [%]
+2.79
+2.82
+0.21
+Fig. 8. Normalized histograms of 𝐽1, 𝐽2 and 𝐽3, obtained from 200 virtual RTHS evaluations.
+4. Results and discussions
+Table 2 presents the performance metrics, 𝐽1, 𝐽2 and 𝐽3, of the proposed tracking controller for the aforementioned simulation
+and Fig. 8 displays their normalized histograms.
+The nominal results of Table 2 refer to the case when the mean values of the parameters in Table 1 were used: hence they
+correspond to a single deterministic RTHS. The stochastic results refer to the outcomes from the 200 RTHS evaluations. In both
+deterministic (nominal) and stochastic cases, the parameters 𝑎0, 𝑏0 of 𝐺𝑚vary as displayed in Fig. 9.
+As mentioned above, the performance of the tracking controller is assessed by how close to zero the performance metrics are.
+From Table 2 and Fig. 8, it can be appreciated that 𝐽1, 𝐽2 and 𝐽3 are quite small and hence the proposed control scheme can
+adequately regulate the desired plant output even under the presence of hybrid model parameter and plant dynamics variations,
+proving as well its robustness.
+Fig. 9 also presents in red color the parameters of the plant dynamics that the real-time model identification algorithm estimates
+at each control interval. As stated in Eq. (29), for the first 5 s of the simulation there is no input (zero values) to the hybrid model and
+hence the output is also zero. As a result, the identification algorithm returns zero values. It can be observed that after the first 5 s,
+the algorithm starts to respond. Recall that there were no applied variations for 𝑎1 and 𝑏1. However, the algorithm fails to accurately
+identify these two parameters (Fig. 9b,d). Nevertheless, their deviation is relatively small. Regarding 𝑎0 and 𝑏0, the predictions are
+satisfactory as shown from Fig. 9a,c. Fig. 10 displays the overall identification error of the real-time model identification algorithm,
+defined as:
+𝜀(𝑡) =
+𝑦(𝑡) −𝑦pred(𝑡)
+max |𝑦(𝑡)|
+× 100
+[%].
+(40)
+From Fig. 10, it can be stated that the overall identification error is quite small and thus the parameter identifications are acceptable.
+It should be noted that the performance of the real-time model identification algorithm is crucial for the overall performance of
+the adaptive MPC. The model that the algorithm identifies is used internally in MPC as its prediction model. Hence, faulty system
+identification of the plant could yield large tracking errors.
+Fig. 11 displays, for the nominal RTHS case, the reference values of the plant, namely the output of the engine NS 𝜏ref
+𝑒𝑛, and the
+plant output, namely the input to the vPS, 𝜏𝑒𝑛. An ideal tracking controller should be able to compensate for the actuation system
+dynamics so that 𝜏ref
+𝑒𝑛and 𝜏𝑒𝑛are as close as possible. As shown from Fig. 11, the tracking error between the two signals is very
+small indeed.
+Based on the above results, the proposed tracking controller can provide the desired performance and at the same time be robust
+to hybrid model and actuation system variations, as well as to the introduced disturbances and measurement noise. Additionally,
+using the proposed tracking controller, the tracking errors and time delays that are introduced due to the inherent dynamics of
+the actuation system used, are satisfactorily compensated, enabling thus RTHS outcomes of high fidelity. As a result, the proposed
+control scheme is demonstrated to be suitable for RTHS.
+
+
+--- PDF page14 ---
+Mechanism and Machine Theory 172 (2022) 104817
+13
+N. Tsokanas et al.
+Fig. 9. Applied variations in the parameters of the plant and the identified values from the real-time model identification algorithm: (a) 𝑎0, (b) 𝑎1, (c) 𝑏0 and
+(d) 𝑏1.
+(For interpretation of the references to color in this figure legend, the reader is referred to the web version of this article.)
+Fig. 10. Plant system identification error.
+5. Conclusions
+In this study, a novel tracking controller for dynamics compensation in real-time hybrid simulation was proposed. Although
+real-time hybrid simulation is an effective testing technique, it is challenging as the inherent dynamics of the actuation system
+introduce time delays that require compensation. Therefore, a good tracking controller is an element of the physical specimen
+
+
+--- PDF page15 ---
+Mechanism and Machine Theory 172 (2022) 104817
+14
+N. Tsokanas et al.
+Fig. 11. Torque responses of the engine NS: reference 𝜏ref
+𝑒𝑛and measured 𝜏𝑒𝑛. (For interpretation of the references to color in this figure legend, the reader is
+referred to the web version of this article.)
+testing setup needed to obtain high fidelity real-time hybrid simulation. The proposed control scheme is an extension of the model
+predictive control presented in [30] to include an adaptive behavior. It is based on adaptive model predictive control, a linear
+time-varying Kalman filter, and a real-time model identification algorithm. For the latter, ARX polynomial models are identified in
+real-time to estimate the changing plant dynamics and are used to update the prediction model of the model predictive controller. A
+parametric virtual real-time hybrid simulation case study is used to validate the performance and robustness of the proposed control
+scheme. In particular, the plant dynamics were varying during the simulation in the presence of disturbance and measurement noise.
+Additionally, parameters of the hybrid model were chosen and assigned with random values via prescribed probability distributions.
+A total of 200 samples were generated and 200 hybrid simulation evaluations were performed to assess whether the proposed control
+scheme is robust and preserves the desired performance. Results indicate that the controller can guarantee small tracking errors under
+uncertainties that may be present during the hybrid simulation. As a result, the effectiveness of the proposed control methodology
+was demonstrated proving that the adaptive model predictive control is a suitable approach for real-time hybrid simulation. Future
+work aims to deploy the proposed tracking controller in a test bench as well as to examine how multiple model predictive controllers
+could coordinate in real-time, controlling multiple individual physical substructures of a hybrid model.
+Declaration of competing interest
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared
+to influence the work reported in this paper.
+Data availability statement
+All data and code that support the findings of this study are available from the corresponding author upon reasonable request.
+Acknowledgments
+This project has received funding from the European Union’s Horizon 2020 research and innovation programme under the Marie
+Skłodowska-Curie grant agreement No. 764547. The sole responsibility of this publication lies with the author(s). The European
+Union is not responsible for any use that may be made of the information contained herein.
+References
+[1] A.H. Schellenberg, S.A. Mahin, G.L. Fenves, Advanced Implementation of Hybrid Simulation, Tech. Rep. PEER 2009/104, Pacific Earthquake Engineering
+Research Center, University of California, Berkeley, 2009, p. 286.
+[2] N. Tsokanas, Real-Time and Stochastic Hybrid Simulation (Doctoral Thesis), ETH Zurich, 2021, http://dx.doi.org/10.3929/ethz-b-000504284.
+[3] G. Abbiati, I. Lanese, E. Cazzador, O.S. Bursi, A. Pavese, A computational framework for fast-time hybrid simulation based on partitioned time integration
+and state-space modeling, Struct. Control Health Monit. 26 (10) (2019) e2419.
+[4] G. Abbiati, S. Marelli, N. Tsokanas, B. Sudret, B. Stojadinović, A global sensitivity analysis framework for hybrid simulation, Mech. Syst. Signal Process.
+146 (2021).
+[5] W. Song, C. Sun, Y. Zuo, V. Jahangiri, Y. Lu, Q. Han, Conceptual study of a real-time hybrid simulation framework for monopile offshore wind turbines
+under wind and wave loads, Front. Built Environ. 6 (2020).
+[6] N. Tsokanas, R. Pastorino, B. Stojadinović, A comparison of surrogate modeling techniques for global sensitivity analysis in hybrid simulation, Mach.
+Learn. Knowl. Extr. 4 (1) (2022) 1–21.
+[7] S. Idinyang, A. Franza, C.M. Heron, A.M. Marshall, Real-time data coupling for hybrid testing in a geotechnical centrifuge, Int. J. Phys. Model. Geotech.
+19 (4) (2018) 208–220.
+
+
+--- PDF page16 ---
+Mechanism and Machine Theory 172 (2022) 104817
+15
+N. Tsokanas et al.
+[8] N. Tsokanas, G. Abbiati, K. Kanellopoulos, B. Stojadinovic, Multi-axial hybrid fire testing based on dynamic relaxation, Fire Saf. J. (2021) 103468.
+[9] N. Tsokanas, X. Zhu, G. Abbiati, S. Marelli, B. Sudret, B. Stojadinović, A global sensitivity analysis framework for hybrid simulation with stochastic
+substructures, Front. Built Environ. 7 (2021) 154.
+[10] N. Tsokanas, B. Stojadinovic, A stochastic real-time hybrid simulation of the seismic response of a magnetorheological damper, 2020, http://dx.doi.org/
+10.3929/ethz-b-000462979.
+[11] G. Miraglia, M. Petrovic, G. Abbiati, N. Mojsilovic, B. Stojadinovic, A model-order reduction framework for hybrid simulation based on component-mode
+synthesis, Earthq. Eng. Struct. Dyn. 49 (8) (2020) 737–753.
+[12] N. Tsokanas, T. Simpson, R. Pastorino, E. Chatzi, B. Stojadinovic, Model order reduction for real-time hybrid simulation: Comparing polynomial chaos
+expansion and neural network methods, 2021, http://dx.doi.org/10.31224/osf.io/h2bnm, Preprint at EngrXiv.
+[13] T. Horiuchi, Development of a real-time hybrid experimental system with actuator delay compensation, in: Proc. 11th World Conference on Earthquake
+Engineering, 1996.
+[14] M. Wallace, D. Wagg, S. Neild, An adaptive polynomial based forward prediction algorithm for multi-actuator real-time dynamic substructuring, Proc. R.
+Soc. A 461 (2064) (2005) 3807–3826, Publisher: Royal Society.
+[15] M.I. Wallace, J. Sieber, S.A. Neild, D.J. Wagg, B. Krauskopf, Stability analysis of real-time dynamic substructuring using delay differential equation models,
+Earthq. Eng. Struct. Dyn. 34 (15) (2005) 1817–1832.
+[16] J. Zhao, C. French, C. Shield, T. Posbergh, Considerations for the development of real-time dynamic testing using servo-hydraulic actuation, Earthq. Eng.
+Struct. Dyn. 32 (11) (2003) 1773–1794.
+[17] P.J. Gawthrop, M.I. Wallace, S.A. Neild, D.J. Wagg, Robust real-time substructuring techniques for under-damped systems, Struct. Control Health Monit.
+14 (4) (2007) 591–608.
+[18] R.-Y. Jung, P. Benson Shing, E. Stauffer, B. Thoen, Performance of a real-time pseudodynamic test system considering nonlinear structural response, Earthq.
+Eng. Struct. Dyn. 36 (12) (2007) 1785–1809.
+[19] P.A. Bonnet, C.N. Lim, M.S. Williams, A. Blakeborough, S.A. Neild, D.P. Stoten, C.A. Taylor, Real-time hybrid experiments with Newmark integration,
+MCSmd outer-loop control and multi-tasking strategies, Earthq. Eng. Struct. Dyn. 36 (1) (2007) 119–141.
+[20] C. Chen, J.M. Ricles, Analysis of actuator delay compensation methods for real-time testing, Eng. Struct. 31 (11) (2009) 2643–2655.
+[21] Y. Chae, K. Kazemibidokhti, J.M. Ricles, Adaptive time series compensator for delay compensation of servo-hydraulic actuator systems for real-time hybrid
+simulation, Earthq. Eng. Struct. Dyn. 42 (11) (2013) 1697–1715.
+[22] P.-C. Chen, C.-M. Chang, B.F. Spencer, K.-C. Tsai, Adaptive model-based tracking control for real-time hybrid simulation, Bull. Earthq. Eng. 13 (6) (2015)
+1633–1653.
+[23] A. Najafi, B.F. Spencer, Adaptive model reference control method for real-time hybrid simulation, Mech. Syst. Signal Process. 132 (2019) 183–193.
+[24] T. Simpson, V.K. Dertimanis, E.N. Chatzi, Towards data-driven real-time hybrid simulation: Adaptive modeling of control plants, Front. Built Environ. 6
+(2020).
+[25] G. Ou, A.I. Ozdagli, S.J. Dyke, B. Wu, Robust integrated actuator control: experimental verification and real-time hybrid-simulation implementation, Earthq.
+Eng. Struct. Dyn. 44 (3) (2015) 441–460.
+[26] X. Ning, Z. Wang, H. Zhou, B. Wu, Y. Ding, B. Xu, Robust actuator dynamics compensation method for real-time hybrid simulation, Mech. Syst. Signal
+Process. 131 (2019) 49–70.
+[27] B. Phillips, B. Spencer Jr., Model-based multiactuator control for real-time hybrid simulation, J. Eng. Mech. 139 (2) (2013) 219–228.
+[28] B. Phillips, B. Spencer, Model-based feedforward-feedback actuator control for real-time hybrid simulation, J. Struct. Eng. 139 (7) (2013) 1205–1214.
+[29] H. Li, A. Maghareh, H. Montoya, J.W. Condori Uribe, S.J. Dyke, Z. Xu, Sliding mode control design for the benchmark problem in real-time hybrid
+simulation, Mech. Syst. Signal Process. 151 (2021) 107364.
+[30] N. Tsokanas, D. Wagg, B. Stojadinović, Robust model predictive control for dynamics compensation in real-time hybrid simulation, Front. Built Environ.
+6 (2020).
+[31] H. Fukushima, T.-H. Kim, T. Sugie, Adaptive model predictive control for a class of constrained linear systems based on the comparison model, Automatica
+43 (2) (2007) 301–308.
+[32] K. Zhang, Y. Shi, Adaptive model predictive control for a class of constrained linear systems with parametric uncertainties, Automatica 117 (2020) 108974.
+[33] M. Bujarbaruah, X. Zhang, M. Tanaskovic, F. Borrelli, Adaptive stochastic MPC under time-varying uncertainty, IEEE Trans. Automat. Control 66 (6) (2021)
+2840–2845.
+[34] A. Dhar, S. Bhasin, Indirect adaptive MPC for discrete-time LTI systems with parametric uncertainties, IEEE Trans. Automat. Control 66 (11) (2021)
+5498–5505.
+[35] B.R. Maner, F.J. Doyle, B.A. Ogunnaike, R.K. Pearson, A nonlinear model predictive control scheme using second order Volterra models, in: Proceedings
+of 1994 American Control Conference - ACC ’94, Vol. 3, 1994, pp. 3253–3257.
+[36] E. Kaiser, J.N. Kutz, S.L. Brunton, Sparse identification of nonlinear dynamics for model predictive control in the low-data limit, Proc. R. Soc. A 474
+(2219) (2018) 20180335.
+[37] D.Q. Mayne, J.B. Rawlings, C.V. Rao, P.O.M. Scokaert, Constrained model predictive control: Stability and optimality, Automatica 36 (6) (2000) 789–814.
+[38] J.A. Rossiter, Model-Based Predictive Control: A Practical Approach, in: Control series, CRC Press, Boca Raton, 2003.
+[39] E. Zafiriou, Robust model predictive control of processes with hard constraints, Comput. Chem. Eng. 14 (4–5) (1990) 359–371.
+[40] E.F. Camacho, C. Bordons, in: M.J. Grimble, M.A. Johnson (Eds.), Model Predictive Control, in: Advanced Textbooks in Control and Signal Processing,
+Springer London, London, 2007.
+[41] P. Tndel, T.A. Johansen, A. Bemporad, An algorithm for multi-parametric quadratic programming and explicit MPC solutions, Automatica 39 (3) (2003)
+489–497.
+[42] F. Delbos, J.C. Gilbert, Global linear convergence of an augmented Lagrangian algorithm for solving convex quadratic optimization problems, J. Convex
+Anal. 12 (1) (2005) 45–69.
+[43] G. Bitsoris, Positively invariant polyhedral sets of discrete-time linear systems, Internat. J. Control 47 (6) (1988) 1713–1726.
+[44] S.P. Boyd, L. Vandenberghe, Convex Optimization, Cambridge University Press, Cambridge, UK ; New York, 2004.
+[45] C. Schmid, L.T. Biegler, Quadratic programming methods for reduced hessian SQP, Comput. Chem. Eng. 18 (9) (1994) 817–832.
+[46] A. Bemporad, N.L. Ricker, M. Morari, Model Predictive Control Toolbox: Getting Started Guide, The Math Works, 2020.
+[47] H. Akaike, Fitting autoregressive models for prediction, Ann. Inst. Statist. Math. 21 (1) (1969) 243–247.
+[48] L. Ljung, System Identification Theory for the User, second ed., in: Prentice Hall Information and System Sciences Series, Prentice Hall, Upper Saddle
+River, N.J, 1999.
+[49] C.E. Silva, D. Gomez, A. Maghareh, S.J. Dyke, B.F. Spencer, Benchmark control problem for real-time hybrid simulation, Mech. Syst. Signal Process. 135
+(2020) 106381.
+[50] S.M. Pinheiro, Motorcycle Modeling for eCVT-in-the-Loop Real-Time Hybrid Testing (Master’s thesis), University of Porto, Porto, Portugal, 2020.
+[51] T. Kimishima, T. Nakamura, T. Suzuki, The effects on motorcycle behavior of the moment of inertia of the Crankshaft, SAE Trans. 106 (1997) 1993–2003.
+[52] M. Tanelli, Modelling, Simulation and Control of Two-Wheeled Vehicles, John Wiley & Sons, 2014.
+[53] R. Sharp, S. Evangelou, D. Limebeer, Advances in the modelling of motorcycle dynamics, Multibody Syst. Dyn. (ISSN: 1573-272X) 12 (3) (2004) 251–283.
+[54] M.D. Mckay, R.J. Beckman, W.J. Conover, A comparison of three methods for selecting values of input variables in the analysis of output from a computer
+code, Technometrics 42 (1) (2000) 55–61.

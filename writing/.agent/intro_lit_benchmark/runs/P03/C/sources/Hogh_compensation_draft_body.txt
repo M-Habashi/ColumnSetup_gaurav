@@ -1,0 +1,2002 @@
+PDF PAGE 184
+For Peer Review
+ 
+ 
+ 
+ 
+ 
+ 
+Compensation Methods in Real-Time Hybrid Simulation 
+ 
+ 
+Journal: Strain 
+Manuscript ID Draft 
+Manuscript Type: Full Paper 
+Date Submitted by the Author: n/a 
+Complete List of Authors: Høgh, Jacob; Technical University of Denmark, Department of Mechanical 
+Engineering 
+Waldbjørn, Jacob; Technical University of Denmark, Department of Civil 
+Engineering 
+Andersen, Sebastian; Technical University of Denmark, Department of Civil 
+Engineering 
+Berggreen, Christian; Technical University of Denmark, Department of 
+Wind Energy 
+Keywords: 
+compensation method, composites, control, digital image correlation, finite 
+element, hardware-in-the-loop, hybrid simulation, inertia force 
+compensation, mRTHS, real-time 
+  
+ 
+ 
+Strain
+
+PDF PAGE 185
+For Peer Review
+1 
+ 
+Title:  
+Compensation Methods in Real-Time Hybrid Simulation 
+Running Head Title: 
+Compensation Methods in RTHS 
+Authors:  
+Jacob H. Høgh (JHH)1, jhho@mek.dtu.dk, phone: +45 45251967 
+Jacob P. Waldbjørn (JPW)2, jpwa@byg.dtu.dk, phone: +45 40185431 
+Sebastian Andersen (SA)2, seba@byg.dtu.dk, phone: +45 45255048 
+Christian Berggreen (CB)1, cbe@mek.dtu.dk, phone: +45 45251373 
+Affiliations and Addresses: 
+1. Department of Mechanical Engineering, Technical University of Denmark, Kgs. Lyngby, Denmark,  
+Nils Koppels Allé 403, 2800 Kgs. Lyngby, Denmark 
+ 
+2. Department of Civil Engineering, Technical University of Denmark, Kgs. Lyngby, Denmark Brovej 118, 
+2800 Kgs. Lyngby, Denmark 
+Page 1 of 36
+Strain
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+
+PDF PAGE 186
+For Peer Review
+2 
+ 
+Compensation Methods in Real-Time Hybrid Simulation 
+Jacob Høgh1, Jacob Waldbjørn2, Sebastian Andersen2 and Christian Berggreen1 
+1Department of Mechanical Engineering, Technical University of Denmark 
+2Department of Civil Engineering, Technical University of Denmark 
+Abstract 
+Hybrid simulation is a sub structural testing method where a structure’s behaviour is obtained by combining a 
+numerical simulation with a physical experiment. This paper presents compensation methods in real-time hybrid 
+simulation in order to account for compliance and inertia forces of the load train in the physical experiment. The 
+compensators are developed for hybrid simulation with a complex load train transferring several degrees of 
+freedom in the shared boundary. The compensator accounting for the compliance of the load train utilizes digital 
+image correlation in an outer control loop. The inertia compensator is applicable for test setups where the load 
+train has considerable mass compared to the specimen. Both compensation methods proved valid for lower 
+frequencies i.e. f < 1.48Hz, but due to communication lag and limitations in computational resources it was not 
+possible to increase accuracy for loading frequencies higher than 2.96Hz hybrid simulation.  
+Keywords: compensation methods, digital image correlation, finite element model, hybrid simulation, real-time 
+Introduction 
+Hybrid simulation is a testing method where the main part of a structure is simulated while a subsection is tested 
+in an experiment. The actions in the shared boundary between the simulation and experiment are fed between 
+the two in an iterative process to simulate the behaviour of the entire structure [1]. The experiment is in this way 
+implemented as a subroutine in the numerical calculation. Hybrid simulation is a well proven simulation method 
+for structures with an overall linear response while a subsection behaves non-linearly. Hybrid simulation was 
+developed during the 1970s for modelling structural behaviour in earthquake engineering [2]. Much effort has 
+been made in earthquake engineering, especially for testing of damping systems for buildings [3], [4] and [5] or 
+other earthquake protection [6], [7] and [8]. However, hybrid simulation has been applied to many different fields 
+of engineering e.g. automobile [9], motor [10], robotics [11], space [12], train [13] and wind turbines [14] etc.  
+Much effort has been invested in developing and implementing explicit time integration schemes, e.g. central 
+difference, operator splitting [15], direct integration algorithm [16], as well as implicit schemes, e.g. 
+unconditionally stable implicit scheme [17], generalized alpha methods [18] and others. Furthermore, 
+compensation methods to accommodate for the delay in the transfer system has been developed and 
+implemented in hybrid simulation, e.g. feed-forward phase lead compensator and restoring force compensator 
+[19], the improved adaptive inverse technique [20], prediction by third order polynomial fitted to previous 
+displacement values [21], a discrete third order inverted compensator [22]. 
+Hybrid simulation is therefore a well proven sub-structural testing method. However, in all the mentioned 
+studies the focus has been on a fairly simple connection between the numerical model and the physical 
+experiment, the so called shared boundary. This limits hybrid simulation to testing of structures where the shared 
+boundary is made up of a hinge or other simple fixtures so that the actions from the experiment are easily 
+translated to the numerical model and vice versa, this being the case when testing e.g. earthquake damper [23]. In 
+Page 2 of 36
+Strain
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+
+PDF PAGE 187
+For Peer Review
+3 
+ 
+the study presented in this paper, the authors seek to broaden the application of hybrid simulation to structures 
+with a more complex shared boundary between the numerical model and physical experiment. This being the 
+case in structures where no clear mechanical connection is dividing the structure in the physical experiment and 
+numerical model, formerly referred to as single component hybrid simulation [24].  In this type of testing the 
+number of degrees of freedom in the shared boundary is in principal infinite and the transferring and monitoring 
+of actions between numerical model and physical experiment therefore not trivial [25]. 
+The main focus of this paper is to develop compensation methods for hybrid simulation of a structure with 
+complex shared boundary. As mentioned before this setup requires a comprehensive load train and the 
+compliance and inertia forces of this therefore becomes an issue during dynamic testing. The compliance 
+problem is solved by measuring the displacements directly on the specimen and correcting the applied 
+displacement in an outer control loop similar to the one developed in [26] except here, the displacements and 
+rotations are measured by digital image correlation (DIC) and the trigonometric relation between the shared 
+boundary and actuators different. The inertia force due to the mass of the load train is compensated for by 
+measuring the accelerations, deriving the inertia forces and subtracting them from the restoring forces. The 
+compensators are tested in a real-time hybrid simulation using the central difference method for time integration, 
+a Lagrange polynomial [27] extrapolator for the command signal and an single order direct inverted compensator 
+[28] to account for the transfer system delay. The hybrid simulation is conducted on a glass fibre reinforced 
+polymer (GFRP) beam clamed in on end and free in the other. 
+Test Setup  
+The full structure selected for the analysis was a GFRP (Glass Fibre Reinforced Polymer) composite box girder 
+clamped at one end and loaded vertically by an actuator at the tip. Two holes were made in the sides of the 
+structure of length 590mm and height 45mm in order to weaken the shear stiffness thereby yielding non-linear 
+stress strain behaviour due to large strains. The dimensions of the beam are presented in Fig. 1.  
+ 
+Fig. 1 The dimensions of the full structure that is separated in numerical model and Experimental subsection 
+In the hybrid simulation the experimental subsection consist of the beam from the clamped support and 792mm 
+towards the tip, cf. Fig. 1. The remainder of the beam is modelled numerically and due to the lack of boundary 
+conditions statically under determinate, however the model is restrained by the restoring forces from the 
+experimental substructure iteratively fed into the finite element model. The experimental setup for the hybrid 
+simulation is presented in Fig. 2 (a) and (b). The transition zone between the shared boundary and the load train 
+of 108mm is selected in order to ensure that any stress concentrations from the load train, is not measured in the 
+shared boundary by the DIC system. 
+a) 
+b) 
+Page 3 of 36
+Strain
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+
+PDF PAGE 188
+For Peer Review
+4 
+ 
+ 
+ 
+Fig. 2 a) Sketch of experimental subsection, with the three DIC measurement points at the shared boundary, and a 108mm 
+transition zone between the experimental subsection and the load train b) picture of the experimental setup 
+Material Properties 
+The material properties of the structure have been determined for another specimen from the same batch of the 
+pultruded GFRP beam, cf. [25]. The stiffness was determined in accordance with D3039/D3039M – 08 [29] and 
+D5379/D5379M – 12 [30]. The 1 direction is longitudinal of the beam, 2-direction is in-plane perpendicular. 
+Table 1 Stiffness properties of the composite 
+E1 [GPa] E2 [GPa] ν12 [-] ν21 [-] G12 [GPa] G21 [GPa] 
+28.36 
+9.96 
+0.23 
+0.08 
+3.41 
+3.06 
+The characteristic material strengths are specified in the Fiberline Composites A/S manual [31]. 
+Table 2 Characteristic strengths of pultruded glass fiber beam 
+Property 
+- 
+Unit 
+Tensile 0° 
+240 
+MPa 
+Tensile 90° 
+50 
+MPa 
+Compression 0° 
+240 
+MPa 
+Compression 90° 
+70 
+MPa 
+Shear 
+25 
+MPa 
+Mass 
+1825 
+kg/m3 
+The dynamic properties of the structure are determined by a modal analysis of the reference structure. The 
+natural frequencies were determined to: f1 = 8.90Hz and f2 = 52.59Hz, for the first and second vertical bending 
+modes. The natural frequencies was later determined in a vibration test, where the full structure was stroke by a 
+hammer and the accelerations was measured by an accelerometer connected to a vibration meter and logged by a 
+A/D instrument. The frequencies was determined to f1 = 7.40Hz and f2 = 47.3Hz. The first natural frequency is 
+used as a reference for the hybrid simulation hence the tests are performed with and external loading, cf. Fig. 1, 
+with frequency at: 1%, 10%, 20%, 30% and 40% of the first natural frequency. 
+Test Equipment 
+The hybrid simulation program is running on a LabVIEW compact Rio board NI9073, that send command 
+signals a PID (Proportional-Integral-Derivative) controller by LabVIEW output module NI9263 16bit resolution 
+and 100kHz signal generation frequency [32]. The signals from the controller and DIC system is input by a 
+Page 4 of 36
+Strain
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+
+PDF PAGE 189
+For Peer Review
+5 
+ 
+LabVIEW NI9205 module with 16bit of resolution and 250kHz acquisition frequency [33]. The PID controller 
+is an MTS (Material Testing Systems, 14000 Technology Drive, Eden Prairie, MN USA 55344) TestStar II 
+controller with three channels and 3.0kHz command signal generation. The hydraulic actuators are: one MTS 
+±25kN actuator with a ±25kN load cell and LVDT (Linear Variable Differential Transducer) with static and 
+dynamic stroke of 182.9mm and 152.4mm, respectively, and two ±5kN actuators with ±5kN load cells and 
+LVDTs with static and dynamic stroke of 114.3mm and 101.6mm, respectively. 
+The DIC (Digital Image Correlation) system used is ARAMIS 12M by GOM (Gesellschaft für Optische 
+Messtechnik mbH, Mittelweg 7-8, 38106 Braunschweig, Germany). The DIC system is stereo system with two 
+CCD (Charged-couple Device) chip 12 megapixel cameras: 4096pix x 3072pix, and 24mm focal length Titanar 
+lenses. The system is setup 295mm from the specimen with 108mm between the cameras yielding a measuring 
+volume of 200mm x 150mm, calibrated by a 175mm x 140mm calibration object. The DIC system runs the 
+software PONTOS Live vs. 8 capable of performing point measurements, process and send data real-time, via 
+Ethernet cable using UDP (User Datagram Protocol) and SCPI (Standard Commands for Programmable 
+Instruments) protocol, cf. [34] and [35]. 
+The vibration meter determining the Eigen frequencies of the specimen is a Vibration Meter Type 2511 [36] 
+from Brüel & Kjær (Brüel og Kjær Sound & Vibration Measurement A/S, Skodsborgvej 307, 2850 Nærum, 
+Denmark), measuring accelerations in the range: [0.3Hz ; 15kHz]. 
+Finite Element Modelling 
+A finite element model to simulate the numerical substructure is organized. The model is made with plane Euler-
+Bernoulli elements containing two nodes with two transversal and one rotational degree of freedom in each 
+node. Linear shape functions are used to model the horizontal element deformations and third order 
+polynomials are used to model the transverse deformations and rotations. Full details about the element are 
+given in [37]. The equations of motion in the numerical simulations are written on the form: 
+ 
+(1) 
+Where Mn is the mass matrix, Cn the damping matrix, Qn the internal restoring forces and F the external load. 
+All of these refer to the numerical model, indicated by the subscript n. The vector R represents the inertia, 
+damping and restoring forces of the physical substructure, measured by the actuators.  
+The numerical part is modelled with 20 beam elements and solved by use of the central difference method, 
+which is an explicit time integration scheme, with a time step of ∆t = 10-2 s. However, in order to minimize the 
+computational time, the equations of motion in eq. (1 are projected onto a reduced basis. In the present case is 
+used a Taylor basis with one linear mode and one modal derivative, cf. [38] for details. However, as the Euler-
+Bernoulli element does not include shear flexibility, which has a significant influence on the response, the modes 
+used in the Taylor basis introduce some discontinuities in, among other thing, the rotations at the common 
+interface. The consequences of this are discussed in more detail in [38]. Furthermore a damping ratio of 20% is 
+included in the first mode to remove the high frequency excitation of the modes. 
+Hybrid Simulation Setup – Multi Rate Approach 
+A substructural test of the GFRP composite box girder is conducted using a multi-rate real-time hybrid 
+simulation (mrRTHS) approach. Here the numerical and experimental substructure is operated at two different 
+Page 5 of 36
+Strain
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+
+PDF PAGE 190
+For Peer Review
+6 
+ 
+rates to optimize the available computational resources and enhance flexibility to the architecture of the hybrid 
+simulation communication loop, [27], [39], [40]. The overall framework of the mrRTHS communication loop 
+contains two loops named main- and outer-loop with an execution rate of ∆T = 0.020 sec (50Hz) and δt = 0.002 
+sec (500Hz) respectively cf. Fig. 3. 
+ 
+Fig. 3 Simplified schematic block diagram representing the overall architecture of the mrRTHS communication loop 
+The strategy is handled through the real-time target (National Instruments cRIO – 9074) which is capable of 
+providing deterministic and real-time control and monitoring capabilities [41]. Through the main loop the 
+numerical model is discretized using plane Euler-Bernoulli elements (see chapter: “Finite Element Modelling”) to 
+compute the next displacement signal based on the external load and last available restoring force received from 
+the experimental substructure. Next the DIC Compensator (see chapter “Real-Time Digital Image Correlation 
+Compensator”) is implemented to enhance the tracking performance between the shared boundary on the 
+experimental substructure and displacement signal. By the current and three previous displacement data points a 
+finer control signal is generated with the time step δt, using a third order polynomial algorithm [42]. The 
+numerical substructure, DIC compensator and extrapolator are executed with a sampling rate of ∆T by the 
+400MHz on-board single core processor which is embedded in the real-time target. Through the outer loop the 
+control signal is compensated to account for actuator dynamics using an inverted first order compensator [43] 
+and transmitted to the transfer system by an analogue signal with the time step δt. Here the transfer system 
+consists of a PID controller and three servo hydraulic actuators named: A, B and C cf. Fig. 3. The restoring force 
+from the experimental substructure is acquired and in order to remove the dynamic effects of the load train from 
+the restoring force the Inertia Compensator (see subchapter “Real-Time Inertia Force Compensator”) is 
+implemented. The inverted first order compensator, communication interface between the real-time target and 
+transfer system and Inertia Compensator is executed with an execution rate of δt by the Field Programmable 
+Gate Array (FPGA) which – like the single core real-time processor - is embedded in the real-time target. Thus 
+the main- and outer-loop is dedicated its own processor to allocate computationally independent and separate 
+resources. The program was developed in [44]. 
+Real-Time Digital Image Correlation Compensator 
+From previous research [25] it was documented that the compliance in the load train gave rise to a large error 
+between the commanded displacement in the actuators and the displacements measured at the shared boundary 
+directly on the specimen. A real-time digital image correlation compensator is therefore utilized in the hybrid 
+simulation. The compensator is referred to as: DIC Compensator. 
+Page 6 of 36
+Strain
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+
+PDF PAGE 191
+For Peer Review
+7 
+ 
+The displacement in the shared boundary is calculated by three measurement points, assuming linear cross 
+sectional deformation. This allows for 1st order shear deformations of the cross section, cf.  Timoshenko beam 
+theory. The x- and y-displacement of the shared boundary is calculated as the average of the three points, while 
+the rotation is calculated by the angle between the top and bottom point. The x, y and z- axis follows the 
+coordinate system specified in Fig. 1. The ux, uy, uz and φz are the displacements in the x-, y- and z-directions and 
+rotation around the z-axis, respectively. The n denotes the DIC point number, cf. Fig. 2. 
+ 
+ 
+  (2) 
+ 
+ 
+ 
+  (3) 
+ 
+ 
+ 
+  (4) 
+ 
+The DIC Compensator is applied in an outer control loop structure; cf. eq. (5) (the inner control loop being the 
+PID loop for the LVDT and servo valve). The displacement commanded to the hybrid simulation program for 
+the n’th iteration is named Dc(n). This is determined by the desired displacement with zero error, Dc0(n) added 
+the error from the previous iteration e(n-1) multiplied by a proportional gain KDIC. The error in the previous 
+iteration e(n-1) is determined by the previous command signal Dc(n-1) and the feedback displacement measured 
+with the DIC system DDIC(n-1). It is noted that the displacement is a vector of horizontal and vertical 
+displacements and rotations around the z-axis, D = [x y φz]. The displacements and rotations are transformed 
+into displacements in the actuators by a trigonometric relation [25]. 
+ 
+ 
+(5) 
+ 
+(6) 
+A similar approach has previously been applied hybrid simulation [26] using LVDTs to measure six degrees of 
+freedom (three displacements and three rotations) instead of DIC. The accuracy of the DIC system is evaluated 
+by the standard deviation of the noise of the measured displacements and rotation; cf. Table 3. The error was 
+measured in a noise test with zero displacement applied the specimen.  
+Table 3 standard deviation (SD) of error of displacements and rotation 
+SD ux [µm] 
+SD uy [µm] 
+SD φz [°] 
+SD uz [µm] 
+0.419 
+4.157 
+1.108e-3 
+0.777 
+The communication delay between the DIC system and the hybrid simulation program is 160ms from the data is 
+measured by the cameras until the data is processed and arrives in the hybrid program. The specimen is loaded 
+by a sinusoidal displacement and it is desirable to compensate for a difference between the command and 
+feedback signal as close to the current value as possible, since the error between command and feedback might 
+be must different at the peaks of the since wave than at the zero point. In Table 4 the percentage of the loading 
+period is plotted for five frequencies for the delay of 160ms.  
+Table 4 the 160ms delay’s portion of the sine period for 5 frequencies 
+Frequency [Hz] 
+Period [ms] 
+Delay relative to period [%] 
+0.074 
+13513 
+1.2 
+0.74 
+1351 
+11.8 
+1.48 
+676 
+23.7 
+Page 7 of 36
+Strain
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+
+PDF PAGE 192
+For Peer Review
+8 
+ 
+2.22 
+450 
+25.6 
+2.96 
+338 
+47.3 
+Real-Time Inertia Force Compensator 
+In order to compensate for the inertia force from the mass of the load train an inertia force compensator is 
+developed. In the remaining paper the compensator is referred to as; Inertia Compensator. The compensator 
+calculates the inertia force of the load train by the mass and the acceleration derived from the double 
+differentiated command signal. This force is subtracted the force measured in the load cells thereby obtaining the 
+restoring force from the specimen.  
+ 
+  (7) 
+The differentiation is performed by finite differencing. 
+ 
+(8) 
+The mass of the load train was determined, by a oscillation test, where the load train oscillates vertically at 
+2.96Hz with 9.25mm amplitude, to m = 25.68kg, without any specimen installed. The vibration test also shows 
+whether the load train runs smoothly. The force as function of acceleration is plotted in Fig. 4. Ideally the trend 
+should be linear; however a shift in the force is observed when the oscillations change direction. This shift is 
+most likely caused by Coulomb damping due to friction in the swivels and hinges connecting the actuators to the 
+load train and supports.  
+ 
+Fig. 4 Oscillations of the load train at 2.96Hz frequency and 9.25mm amplitude 
+In order to demonstrate the necessity of the Inertia Compensator the inertia force is calculated for the 
+frequencies and amplitude used in the hybrid simulation. This is done by double differentiating the sinusoidal 
+displacement function and finding the max acceleration and multiplying by the mass. 
+ 
+ 
+(9) 
+ 
+ 
+(10) 
+ 
+Page 8 of 36
+Strain
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+
+PDF PAGE 193
+For Peer Review
+9 
+ 
+The inertia force of the load train is compared to the section forces at the shared boundaries, i.e. if the inertia 
+force of the load train is comparable to the restoring force of the specimen the inertia force required. The 
+vertical restoring force from the specimen is determined by the external load applied the structure in the 
+reference test. The forces are plotted in Fig. 5. It is observed that the inertia force is increasing for higher 
+frequencies while the section force is decreasing towards the natural frequency of the composite beam. Fig. 5 
+shows the necessity for Inertia Compensation for tests at higher frequencies e.g. f > 0.5Hz. 
+ 
+Fig. 5 Inertia force of a load train evaluated for the frequencies and amplitudes used in the hybrid simulation 
+Results 
+No Compensation 
+In order to evaluate the need for compensators in the hybrid simulation a hybrid simulation was run at different 
+frequencies without DIC or Inertia Compensation. In Fig. 6 the x-, y- displacements and rotation around the z-
+axis in the shared boundary are plotted for a loading frequency of 0.074Hz. The standard deviation of the error 
+between the command signal and feedback for all 5 frequencies are listed in Table 5. For evaluation of error the 
+maximum amplitude of each DOF is listed in the table. 
+a) 
+b) 
+Page 9 of 36
+Strain
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+
+PDF PAGE 194
+For Peer Review
+10 
+ 
+c) 
+ 
+Fig. 6 Displacement of the shared boundary for a loading frequency of 0.074Hz, command and feedback for the three DOFs a) 
+ux, b) uy c) φz 
+The results show poor correspondence between the command and feedback for the displacements and rotations 
+except for y-displacements. However, for higher frequencies the y-displacement error also becomes considerably, 
+e.g. at f = 2.96Hz the error is 24.5% of the amplitude.  
+Table 5 standard deviation (SD) of error between command and feedback and amplitude of command for comparison, no 
+compensation 
+Frequency [Hz] 
+SD ux [mm] 
+SD uy [mm] 
+SD φz [deg] 
+0.074 
+0.2368 
+0.9339 
+0.0204 
+0.74 
+0.2313 
+1.4847 
+0.0203 
+1.48 
+0.2139 
+1.7797 
+0.0207 
+2.22 
+0.2175 
+4.7717 
+0.0234 
+2.96 
+0.1965 
+5.8946 
+0.0249 
+Amplitude of 
+command signal 
+ 
+0.4626 
+ 
+24.0869 
+ 
+0.0526 
+DIC Compensator 
+In order to accommodate for the compliance of the test rig a DIC Compensator is applied. The DIC system 
+measures the deformations in the shared boundary in three points and then calculates the overall x and y 
+displacements and the rotation around the z axis. The command and DIC feedback signal is plotted in Fig. 7 In 
+these tests the gain was set to KDIC = [0.0075 ; 0.10] before the loop became unstable. 
+a) 
+b) 
+Page 10 of 36
+Strain
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+
+PDF PAGE 195
+For Peer Review
+11 
+ 
+c) 
+ 
+Fig. 7 Displacement of the shared boundary for a loading frequency of 0.074Hz, command and feedback for the three DOFs a) 
+displacement ux, b) displacement uy c) rotation φz 
+Table 6 standard deviation of error between command and feedback, DIC compensation 
+Frequency [Hz] 
+SD ux [mm] 
+SD uy [mm] 
+SD φz [deg] 
+0.074 
+0.0403 
+0.5383 
+0.0038 
+0.74 
+0.2238 
+0.4940 
+0.0099 
+1.48 
+0.1899 
+1.3850 
+0.0130 
+2.22 
+0.1616 
+3.8033 
+0.0166 
+2.96 
+0.1680 
+5.7519 
+0.0203 
+Amplitude of 
+command signal 
+ 
+0.4626 
+ 
+24.0869 
+ 
+0.0526 
+In Table 6 the standard deviation of the error between the command signal and feedback DIC measurements are 
+presented for the five loading frequencies. In order to evaluate the error the amplitude of displacements are 
+written for each DOF. It is observed that for 0.074Hz the error for all DOFs are less than 9% while for 2.96Hz 
+the error is higher than 23%. The improvement by DIC compensation is evaluated by comparing the command 
+versus feedback error when not using DIC compensation to the same error when using DIC compensation. The 
+improvement in percent is plotted in Fig. 8. It is observed that the DIC Compensator improves the correlation 
+between command and feedback signal for all frequencies for the displacements and rotation in the shared 
+boundary. The improvement is decreasing for higher loading frequencies. 
+Page 11 of 36
+Strain
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+
+PDF PAGE 196
+For Peer Review
+12 
+ 
+ 
+Fig. 8 Improvement by DIC compensation in terms of standard deviation of error between the command and feedback 
+Inertia Compensator 
+The inertia force is calculated by the acceleration which is determined by double differentiation of the 
+displacement command signal, cf. eq. (8). In Fig. 9 the restoring force from the specimen is plotted with and 
+without the Inertia Compensator for four frequencies; 0.74Hz, 1.48Hz, 2.22Hz and 2.96Hz.  
+ 
+Fig. 9 The restoring force in the hybrid simulation with and without Inertia Compensation for four loading frequencies 
+It is observed that the inertia force of the load train is insignificant in the slow tests i.e. 0.074Hz and 0.74Hz, 
+while at the highest frequency of 2.96Hz the force measured in the load cell is only 19.2% of the force acting on 
+the specimen, cf. Table 7. The remaining force acting on the specimen is from the inertia force of the load train. 
+The inertia force of the load train must therefore be included in the hybrid simulation for higher loading 
+frequencies. 
+Page 12 of 36
+Strain
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+
+PDF PAGE 197
+For Peer Review
+13 
+ 
+Table 7 comparison of force with and without compensation 
+Frequency 
+[Hz] 
+Force Amplitude 
+No Inertia Compensation 
+[N] 
+Force Amplitude 
+Inertia Compensation 
+[N] 
+Uncompensated force as ratio 
+of compensated force [%] 
+0.074 
+40.1 
+40.9 
+98.1 
+0.74 
+42.3 
+49.0 
+86.4 
+1.48 
+41.0 
+69.3 
+59.1 
+2.22 
+39.5 
+107.1 
+36.9 
+2.96 
+28.8 
+150.1 
+19.2 
+Due to compliance of the load train the displacement of the shared boundary was not as commanded by the 
+hybrid testing program, cf. Table 6. This gave rise to an error in the inertia force, since this was calculated on the 
+basis of the command signal. A hybrid simulation was therefore performed with both the Inertia Compensator 
+and DIC Compensator utilized. 
+Combined Effect of Inertia- and DIC Compensator 
+Both compensators are applied the hybrid simulation for the five tested frequencies. The command and 
+feedback signal is plotted in Fig. 10 for the shared boundary between the finite element model and the 
+experimental subsection for the loading frequency of 0.074Hz. For the remaining four frequencies the standard 
+deviation of the error between command and displacement is listed in Table 8. 
+a) 
+b) 
+c) 
+Page 13 of 36
+Strain
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+
+PDF PAGE 198
+For Peer Review
+14 
+ 
+ 
+Fig. 10 command vs feedback displacements and rotation of the shared boundary for the three DOFs a) ux, b) uy c) φz 
+Table 8 standard deviation of error between command and feedback, inertia and DIC compensation 
+Frequency [Hz] 
+SD ux [mm] 
+SD uy [mm] 
+SD φz [deg] 
+0.074 
+0.0488 
+0.1118 
+0.0033 
+0.74 
+0.2239 
+0.6244 
+0.0100 
+1.48 
+0.1921 
+1.4533 
+0.0132 
+2.22 
+0.1642 
+4.0538 
+0.0173 
+2.96 
+0.1979 
+6.8682 
+0.0221 
+Amplitude of 
+command signal 
+ 
+0.4626 
+ 
+24.0869 
+ 
+0.0526 
+When comparing the standard deviation of error with and without the Inertia Compensator and DIC 
+Compensator, it is seen that using the Inertia Compensator together with DIC compensation increases the error 
+slightly. This is most likely caused by the increasing noise in the test the double differentiation used in the inertia 
+Compensator induces, cf. eq. (8). In Fig. 10 some oscillations of the rotation is observed which is due to the P-
+gain of the DIC Compensator, cf. eq. (5) and (6), is close to going instable.  
+Total errors: Communications lag from DIC, noise in measurements from DIC system cf. Table 3, high 
+frequency vibrations in the specimen, noise due to finite differencing of the displacement signal, cf. eq. (8). 
+Discussion 
+Digital Image Correlation Compensator 
+The DIC Compensator shows good correlation between command and feedback for lower frequencies i.e. f < 
+1.48 Hz for displacements and rotation, cf. Fig. 8. However, at higher frequencies the improvement goes 
+towards zero compared to no compensation, cf. Fig. 8. When observing the command vs feedback for the 
+different frequencies it is seen that the lag between command and feedback becomes a bigger problem for higher 
+frequencies, cf. Table 4. The problem occurs when attempting to compensate the command signal at the top of a 
+peak with an error missing at the bottom of the valley of the sine wave. This problem could be solved by 
+decreasing the communication delay between the DIC system and the hybrid simulation program. Alternatively, 
+extrapolation methods could be applied the DIC Compensator to predict the error instead of using it directly. 
+However, for the given tests this was not possible due to limited computational capacities of the hardware. 
+Page 14 of 36
+Strain
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+
+PDF PAGE 199
+For Peer Review
+15 
+ 
+Another issue with the DIC Compensator was the P-gain approach applied to compensating the command 
+signal, cf. eq. (5) and (6). Desirably the gain KDIC should be set to approximately 1.0, however that caused the 
+actuators to change position too violently which yielded noise in the restoring forces, which then led to instability 
+of the hybrid simulation. Therefore the gain was set in the range of  KDIC = [0.0075 ; 0.10], due to these fairly 
+low gains, together with the communication lag, the program was simply not able to reach the desired amplitudes 
+at higher frequencies i.e. f > 1.48Hz.  
+Inertia Compensator 
+The results shows that the Inertia Compensator is crucial for running real time hybrid simulation with a load 
+train with high mass compared to the specimen. The inertia force compensator shows that at higher frequencies 
+> 1.48Hz the compensator must be included since the inertia force accounts > 40% of the force measured in the 
+actuator. 
+The accuracy of the Inertia Compensator as it is designed depends on the accuracy of the feedback vs command 
+signal, since the compensator uses commanded displacements to calculate inertia force of the load train. In the 
+tests conducted it was possible to get a high degree of correlation between the command and feedback 
+displacement for lower loading frequencies < 1.48Hz. In order to improve the accuracy of the inertia force it 
+could be calculated by the feedback displacement instead of the command. However, this will result in a high 
+degree of noise in the inertia force since it is calculated on the basis on double differentiated feedback 
+displacements, which will always be noisier than a command signal. To get rid of the noise one could filter the 
+displacements but that takes computational resources from running the hybrid simulation. In the tests conducted 
+here this was not possible due to the capacity of the hardware and the degree of accuracy of the finite element 
+model. The tests therefore shows that the best approach is to optimize the correlation between command and 
+feedback displacement e.g. by DIC compensation or others and thereafter use the command signal to calculate 
+the accelerations and thereby the inertia forces. In this way the Inertia Compensator is as accurate as possible 
+while releasing as much computational resources for other tasks in the hybrid loop i.e. increase accuracy of the 
+FEM model, time integration scheme etc. 
+It is noted that the Inertia Compensator is only applied vertical restoring force and not the horizontal force or 
+moment. This is due to the horizontal inertia force and moment is insignificant to the loads applied the specimen 
+due to the very small displacements and rotations even for large amplitude tests i.e. y > 20mm, x < 1mm, φz < 
+0.1°, at least for frequencies in the given range [0 ; 2.96Hz]. Furthermore the stiffness of the specimen in the 
+longitudinal direction is much higher than in the vertical direction and eventual inertia forces from the load train 
+has therefore much lower effects on the specimen. 
+Combined effect of Digital Image Correlation and Inertia Compensator 
+In order to achieve compensate for both compliance and inertia force of the load train both compensators was 
+applied simultaneously, cf. Fig. 10. The DIC Compensator should ideally be able to increase the accuracy of the 
+inertia Compensator since an error in the inertia compensator was the feedback displacement not following the 
+command at higher frequencies i.e. 1.48Hz, cf. Table 5. The DIC Compensator should be able to solve this 
+problem. The DIC Compensator did indeed improve the accuracy of the feedback signal for lower frequencies, 
+however for higher frequencies little improvement was observed; cf. Table 6, due to the communication lag. 
+The main improvements to be made to the hybrid simulation setup presented, is to decrease communication lag 
+between DIC system and hybrid simulation program by e.g. using another DIC system with less communication 
+lag. Another improvement would be to increase the computational resources of the hybrid simulation program 
+by utilizing other computational hardware. In this way high pass filtering could be applied to the load and DIC 
+displacement feedback signals. The P-gain, cf. eq. (5) and (6), of the DIC Compensator could thereby be 
+Page 15 of 36
+Strain
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+
+PDF PAGE 200
+For Peer Review
+16 
+ 
+increased without causing instability of the program, and lower errors between command and feedback be 
+obtained. This would also improve the inertia compensator that uses the command signal. 
+Conclusion 
+This study shows the necessity for compensation methods in real time hybrid simulation in the case of high 
+compliance and mass of the load train compared to the specimen tested. Two compensation methods are 
+applied: DIC compensation, to account for compliance of the load train and Inertia Compensation to account 
+for the mass of the load train. The DIC Compensator proved valid for all tested frequencies with higher 
+improvement for lower frequencies. For higher frequencies i.e. f > 1.48Hz, the compensator is converging 
+towards zero improvements, cf. Fig. 8. This is assumed to be due to the communication lag between the DIC 
+system and hybrid program. The Inertia Compensator proved valid, however for higher frequencies i.e. f > 
+1.48Hz the error between the command and feedback displacements led to a too high error in the inertia 
+compensator. The two compensators were implemented in the hybrid simulation program simultaneously in 
+order to accommodate for the compliance of the load train and thereby also improve the accuracy of the inertia 
+force in the inertia compensator. The combined effect of the compensators improved the accuracy of the hybrid 
+simulation for low frequencies e.g. f < 1.48Hz. However, for higher frequencies the compensators need 
+improvements before fully valid. The main improvements suggested are: minimizing the communication delay to 
+the DIC system, filtering the noise from the Inertia Compensator and increasing the amount of computational 
+resources in the CPU running the simulation. The latter would allow for smaller time steps and higher degree of 
+filtering of the measurements before used in the compensators. 
+Acknowledgement 
+The authors acknowledge the funding by the Danish Centre for Composite Structures and Materials for Wind 
+Turbine Blades (DCCSM), which is funded by the Danish Council for Strategic Research within Sustainable 
+Energy and Environment (grant 09-067212). Furthermore the authors acknowledge Fiberline Composites A/S 
+for providing the GFRP beams tested in the hybrid simulation. 
+References 
+[1]  M. Nakashima, J. McCormick and T. Wang, “Chapter 1 Hybrid simulation: A historical perspective,” in 
+Hybrid Simulation - Theory, Implementation and Applications, London, UK, Taylor & Francis, 2008, pp. 3-14. 
+[2]  K. Takanashi and M. Nakashima, “Japanese Activities on On-Line Testing,” Journal of Engineering Mechanics, 
+vol. 113, no. 7, pp. 1014-1032, 1987.  
+[3]  Y. Chae, J. M. Ricles and R. Sause, “Large-scale rths of a three-story steel frame building with mr dampers,” 
+Earthquake Engineering and Structural Dynamics, vol. 43, no. 13, pp. 1915-1933, 2014.  
+[4]  T. L. Karavalis, J. M. Ricles, R. Sause and C. Chen, “Experimental evaluation of the seismic performance of 
+steel MRFs with compressed elastomer dampers using large-scale real-time hybrid simulation,” Engineering 
+Structures, vol. 33, pp. 1859-1869, 2011.  
+[5]  J. E. Carrion, B. F. Spencer Jr. and B. M. Phillips, “Real-time hybrid testing of a semi-actively controlled 
+structure with an MR-damper,” in American Control Conference, St. Louis, MO, USA, 2009.  
+[6]  M. Ito, Y. Murata, K. Hoki and M. Nakashima, “Online hybrid test on buildings with stud-type damper 
+made of slitted steel plates stiffened by wood panels,” in 12th East Asia-Pacific Conference on Structural 
+Page 16 of 36
+Strain
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+
+PDF PAGE 201
+For Peer Review
+17 
+ 
+Engineering and Construction, EASEC12, 2011.  
+[7]  A. Jacobsen, T. Hitaka and M. Nakashima, “Online test of building frame with slit-wall dampers capable of 
+condition assement,” Journal of Constructional Steel Research, vol. 66, no. 11, pp. 1320-1329, 2010.  
+[8]  S. Plude, R. Christenson, Z. Jiang and S. J. Kim, “Real-time hybrid simulation of a complex bridge model 
+with mr dampers using the convolution integral method,” Smart Materials and Structures, vol. 22, no. 10, 2013.  
+[9]  K.-C. Lee, J.-W. Jeon, D.-H. Hwang, S.-H. Lee and Y.-J. Kim, “Development of Antilock Braking 
+Controller Using Hardware In-the-Loop Simulatin and Field Test,” in The 30th Annual Conference of the IEEE 
+Industrial Electronics Society, Busan, Korea, 2004.  
+[10] C. Dufour, T. Ishikawa, S. Abourida and J. Bélanger, “Modern Hardware-In-the-Loop Simulation 
+Technology for Fuel Cell Hybrid Electric Vehicles,” in 2007 Vehicle Power and Propulsion Conference, 2008.  
+[11] K. Osaki, A. Konno and M. Uchiyama, “Delay Time Compensation for a Hybrid Simulator,” Advanced 
+Robotics, vol. 24, pp. 1081-1098, 2010.  
+[12] H. Yan, Z. Ye, D. Cong, J. Han and H. Li, “Space docking hybrid simulation prototype experiment system,” 
+Chinese Journal of Mechanical Engineering, vol. 43, no. 9, pp. 51-56, 2007.  
+[13] A. Facchinetti and S. Bruni, “Hardware-in-the-loop hybrid simulation of pantograph-catenary interaction,” 
+Journal of Sound and Vibration, Vols. 2783-2797, p. 331, 2012.  
+[14] W. Song and W. Su, “A wind turbine hybrid simulation framework considering aeroelastic effects,” in 
+Proceedings of the SPIE, 2015.  
+[15] B. Wu, G. Xu, Q. Wang and M. Williams, “Operator-splitting method for real-time substructure testing,” 
+Earthquake Engineering and Structureal Dynamics, vol. 35, no. 3, pp. 293-314, 2005.  
+[16] C. Cheng and J. M. Ricles, “Development of Direct Integration Algorithms for Structural Dynamics Using 
+Discrete Control Theory,” Journal of Engineering Mechanics, vol. 134, no. 8, pp. 676-683, 2008.  
+[17] P.-S. B. Shing, M. T. Vannan and E. W. Carter, “Implicit time integration for pseudodynamic tests,” 
+Earthquake Engineering and Structural Dynamics, vol. 20, pp. 551-576, 1991.  
+[18] J. Chung and G. M. Hulbert, “A Time Integration Algorithm for Structural Dynamics with Improved 
+Numerical Dissipation: The Generalized-alpha Method,” Journal of Applied Mechanics, vol. 60, pp. 371-375, 
+1993.  
+[19] P.-C. Chen and K.-C. Tsai, “Dual compensation strategy for real-time hybrid testing,” Earthquake Engineering 
+and Structural Dynamics, vol. 42, no. 1, pp. 1-23, 2013.  
+[20] C. Chen, J. M. Ricles and T. Guo, “Improved Adaptive Inverse Compensation Technique for Real-Time 
+Hybrid Simulatino,” Journal of Engineering Mechanics, vol. 138, no. 12, pp. 1432-1446, 2012.  
+[21] T. Horuichi, M. Inoue, T. Konno and Y. Namita, “Real-time hybrid experimental system with actuator delay 
+compensation and its application to a piping system with energy absorber,” Earthquake Engineering and 
+Structural Dynamics, vol. 28, no. 10, pp. 1121-1141, 1999.  
+[22] B. M. Phillips and B. F. Spencer, “Model-based servo-hydraulic control for real-time hybrid simulatino,” 
+Newmark Structural Engineering Laboratory, Urbana-Champaign, Illinois, USA, 2011. 
+[23] C. Chen, J. M. Ricles and T. L. Karavasilis, “Evaluation of a real-time hybrid simulation system for 
+performance evaluation of structures with rate dependent devices subjected to seismic loading,” Engineering 
+Structures, vol. 35, pp. 71-82, 2012.  
+[24] J. Waldbjørn, J. Høgh, C. Berggreen, J. Wittrup-Schmidt and K. Branner, “Hybrid Testing of Composite 
+Structures with Single-axis Control,” in The 19th International Conference on Composite Materials, Montreal, 
+Canada, 2013.  
+Page 17 of 36
+Strain
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+
+PDF PAGE 202
+For Peer Review
+18 
+ 
+[25] J. Høgh, J. Waldbjørn, J. Wittrup-Schmidt, H. Stang and C. Berggreen, “Quasi-static single-component 
+hybrid simulation of a composite structure with multi-axis control,” Strain, vol. 51, pp. 459-473, 2015.  
+[26] B. F. Spencer, C.-M. Chang, T. M. Frankie and D. A. Kuchima, “Multiple Degrees of Freedom Positioning 
+Correction for Hybrid Simulation,” Journal of Earthquake Engineering, vol. 19, no. 2, pp. 277-296, 2015.  
+[27] P. A. Bonnet, The Development of Multi-axis Real-time Subrstructure Testing, Oxford: University of 
+Oxford, 2006.  
+[28] G. Ellis, Control System Design Guide - A Practical Guide, San Diego, California, USA: Elsevier Academic 
+Press, 1990.  
+[29] ASTM, Standard Test Method for Tensile Properties of Polymer Matrix Composite Materials, West 
+Conshohocken, Pennsylvania, United States of America: ASTM International, 2011.  
+[30] ASTM, Standard Test Method for Shear Properties of Composite Materialsby the V-Notched Beam 
+Method, West Conshohocken, Pennsylvania, United States of America: ASTM International, 2014.  
+[31] F. C. A/S, Konstruktionshåndbog, Kolding, Denmark: Fiberline Composites A/S, 2003.  
+[32] National Instruments, “National Instruments, NI 9263,” National Instruments, 1 December 2015. [Online]. 
+Available: http://sine.ni.com/nips/cds/view/p/lang/da/nid/208806. [Accessed 1 December 2015]. 
+[33] National Instruments, “National Instruments, NI 9205,” National Instruments, 1 December 2015. [Online]. 
+Available: http://sine.ni.com/nips/cds/view/p/lang/da/nid/208800. [Accessed 1 December 2015]. 
+[34] S. Consortium, Volume 1: Syntax and Style, USA: SCPI Consortium, 1999.  
+[35] GOM, “PONTOS Live streaming with SCPI protocol,” GOM, 7 August 2015. [Online]. Available: 
+https://support.gom.com/display/KNOWLEDGE/PONTOS+Live+streaming+with+SCPI+protocol. 
+[Accessed 7 August 2015]. 
+[36] Brüel & Kjær, Vibration Meter Type 2511, Brüel & Kjær, 1978.  
+[37] S. Andersen, “Reduction Method for Kinematic Nonlinear Real-time Simulation,” Journal for Numerical 
+Methods in Engineering (in review).  
+[38] J. Waldbjørn, J. Høgh and S. Andersen, “Multi-Rate Hybrid Simulation with Multi-axial Control,” To be 
+submitted.  
+[39] M. Nakashima og N. Masaoka, »Real time on-line test for MDOF systems,« Earthquake Engineering and 
+Structural Dynamics, årg. 28, nr. 4, pp. 393-420, 1999.  
+[40] J. P. Waldbjoern, S. Andersem, J. H. Hoegh, J. W. Schmidt, C. Berggreen and H. Stang, “Single-component 
+Multi-rate Real Time Hybrid Simulation pilot test on a composite structure,” To be published.  
+[41] NI, »http://www.ni.com/pdf/manuals/375874b.pdf,« National Instruments, - 6 2014. [Online]. [Senest 
+hentet eller vist den 21 11 2014]. 
+[42] A. Maghareh, J. P. Waldbjoern, S. J. Dyke and A. Prakash, “Adaptive multi-rate interface: development and 
+experimental verification of an interface for multi-rate real-time hybrid simulation,” Earthquake Engineering 
+and Structural Dynamics, Accepted for publication (2015).  
+[43] J. P. Waldbjoern, A. Maghareh, G. Ou, S. J. Dyke and H. Stang, “Multi-rate Real Time Hybrid Simulation 
+operated on a flexible LabVIEW real-time platform,” Smart Structures and Systems, Submitted for peer review 
+(2015).  
+[44] J. P. Waldbjørn, S. Andersen, J. H. Høgh, J. Wittrup-Schmidt, C. Berggreen and H. Stang, “Single-
+component Multi-rate Real Time Hybrid Simulation pilot test on a composite structure,” To be submitted, 
+2016.  
+[45] GOM, PONTOS Live V8 Manual, Braunschweig, Germany: GOM, 2015.  
+Page 18 of 36
+Strain
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+
+PDF PAGE 203
+For Peer Review
+19 
+ 
+[46] P.-S. B. Shing and T. Manivannan, “On the Accuracy of an Implicit Algorithm for Pseudodynamic Tests,” 
+Earthquake Engineering and Structural Dynamics, vol. 19, pp. 631-651, 1990.  
+[47] A. Bonelli and O. S. Bursi, “Generalized-alpha methods for seismic structural testing,” Earthquake Engineering 
+and Structural Dynamics, vol. 33, pp. 1067-1102, 2004.  
+[48] T. Horiuchi and M. Nakagawa, “Development of a real-time hybrid experimental system with actuator delay 
+compensation,” in Eleventh World Conference on Earthquake Engineering, 1996.  
+[49] P. A. Bonnet, »The development of multi-axis real-time substructure testing,« University of Oxford, Oxford, 
+United Kingdom, 2006. 
+ 
+ 
+Page 19 of 36
+Strain
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60

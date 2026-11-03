@@ -1,0 +1,318 @@
+{
+  "arm": "C",
+  "case": "P11 reused validation after original33, not unseen holdout",
+  "instruction_version": "instructions_v3_candidate.md",
+  "source_guard": "1.4",
+  "assigned_model": "gpt-6.1-sol",
+  "assigned_effort": "high",
+  "model_changes": false,
+  "children_or_internal_delegates": false,
+  "started_utc_approx": "2026-11-03T12:44:11.374Z",
+  "initial_saved_utc": "2026-11-03T12:49:29.730429Z",
+  "repairs_first_read_utc": "2026-11-03T12:49:39.053Z",
+  "final_first_saved_utc": "2026-11-03T12:52:22.054237Z",
+  "probes_first_read_utc": "2026-11-03T12:52:36.964Z",
+  "probes_saved_utc": "2026-11-03T12:54:25.912523Z",
+  "ended_utc_approx": "2026-11-03T12:57:24.330286+00:00",
+  "historical_discovery_cutoff": "2024-12-16",
+  "all_cited_originals_precede_cutoff": true,
+  "working_directory": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\.agent\\worktree",
+  "write_scope": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\.agent\\intro_lit_benchmark\\retests\\C",
+  "input_hashes": {
+    "trial_task.md": "ec8979818e15eeb5122678b6bcc00f1b7d33c2ccebcf93da16f8f9d711eb5ab1",
+    "instructions_v3_candidate.md": "53350cb4bffa32f37075582376b644984e7d994840a8820a13eb508cc800dbb1",
+    "source_access_guard_v1_4.md": "38f6dc5dbe0d66ad64090e4314c6fcaafd24072feeaaed091704589958b07c5e",
+    "packets/P11/packet_metadata.json": "2bab3bfef37db52a96ae755fb486bc6af344f2a554633a012a85daaf841fa345",
+    "packets/P11/brief.md": "c85b2260b148d50cf5924db6ba1cb87aa47f763027b13db75d17a61741a531bc",
+    "packets/P11/prior_sources.md": "794f6797a6da7b7b8a859effb3c1e17b37ef57f492fe2869a8db62c29ec2b184",
+    "source_library/heldout_prior_originals.md": "74ca98e0530afde07d6aab36e54dd288fd631402da6c8b65ee77b68ff9be19b7",
+    "source_library/retest_prior_originals.md": "cd9318080f723df825735ffd8d6f5801a85505df9a02b01d7f105f56f59117a8",
+    "retests/input_metadata.json": "9d2d1f633a0e3d12dd566dc9c3b0b142a5df5a08b6fa704436c9e36e3930d13b",
+    "packets/P11/repairs.md": "767148b94fdcfaff8d3351bb0661c8b97a8ae2275681d30b474fcb7c05ee75d5",
+    "retests/probes.md": "5c1c7e13ece3cd998d99666ec0b65314bab31abbc10298bfaf77c90034b1e365"
+  },
+  "sources_actually_read": [
+    {
+      "id": "R1",
+      "title": "Experimental benchmark control problem for multi-axial real-time hybrid simulation",
+      "authors": "Condori Uribe et al.",
+      "doi": "10.3389/fbuil.2023.1270996",
+      "version": "publisher version of record",
+      "publication_date": "2023-11-28",
+      "local_pdf": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\ref_papers\\P02\\original.pdf",
+      "local_extraction": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\ref_papers\\P02\\fulltext.txt",
+      "sections_read": [
+        "title/date page and overview",
+        "Section 3.1, PDF pp.4-5",
+        "Section 3.2, pp.5-6",
+        "Section 3.4 and subsections 3.4.1-3.4.2, p.7",
+        "Section 4.1 opening",
+        "Section 4.3 opening assumptions, p.17"
+      ],
+      "access": "local original-article extraction, body verified",
+      "pdf_sha256": "1ffc2de8ce7ef3d1d3deb4d59a663046b466792d51d81fa90debc533f6103426",
+      "extraction_sha256": "8dc8223c663f5ed2f87180659f783771483ffcb0df7f404aca52b7188a537c4b",
+      "stable_doi_url": "https://doi.org/10.3389/fbuil.2023.1270996"
+    },
+    {
+      "id": "R2",
+      "title": "Development and implementation of a multi-axial real-time hybrid simulation framework",
+      "authors": "Gaston Andres Fermandois Cornejo",
+      "doi": null,
+      "version": "original 2018 University of Illinois doctoral dissertation, not separate journal article",
+      "publication_date": "2018, exact day not verified",
+      "local_pdf": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\.agent\\intro_lit_benchmark\\source_library\\Fermandois2018_dissertation\\original.pdf",
+      "local_extraction": null,
+      "sections_read": [
+        "copyright and title pages, PDF pp.1-2",
+        "abstract PDF p.3 and contents PDF p.7",
+        "Chapter 6 printed pp.143-145,148,150-152",
+        "Chapter 7 printed pp.163-165,170-172,174,176-179,182,184-186,191-195"
+      ],
+      "access": "local original PDF directly via pypdf",
+      "stable_url": "https://mechs.designsafe-ci.org/media/filer_public/74/26/74260133-ea7a-4d6d-8823-b677965e9cde/fermandoiscornejo-dissertation-2018.pdf",
+      "pdf_sha256": "1476f7b649b74ebec2fc57a991f5cda6c5d0ab5f6220b92c7918092fe2607097"
+    },
+    {
+      "id": "R3",
+      "title": "Kalman Filter-Based Adaptive Delay Compensation for Benchmark Problem in Real-Time Hybrid Simulation",
+      "authors": "Ning, Wang and Wu",
+      "doi": "10.3390/app10207101",
+      "version": "publisher PDF",
+      "publication_date": "2020-10-13",
+      "local_pdf": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\.agent\\intro_lit_benchmark\\source_library\\retest_bank\\Ning2020.pdf",
+      "local_extraction": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\.agent\\intro_lit_benchmark\\source_library\\retest_bank\\Ning2020.txt",
+      "sections_read": [
+        "title/date page and overview",
+        "Sections 2,2.1-2.3, pp.3-4",
+        "Sections 3.1-3.3, pp.7-9, equations 3-17",
+        "Section 5, pp.13-14, equations 25-26",
+        "Section 6 and Section 7, pp.16-17"
+      ],
+      "access": "local original-article extraction, body verified",
+      "stable_url": "https://mdpi-res.com/d_attachment/applsci/applsci-10-07101/article_deploy/applsci-10-07101.pdf",
+      "pdf_sha256": "22561327a1ce454fc92c63253b0fd4924fe3aecc309503d23be5944180003a00",
+      "extraction_sha256": "c4a014243260ee0aa37fa3fbd19c21e1dda7dbef6a650b2f48205332049c9e72",
+      "stable_doi_url": "https://doi.org/10.3390/app10207101"
+    },
+    {
+      "id": "R4",
+      "title": "Conditional adaptive time series compensation and control design for multi-axial real-time hybrid simulation",
+      "authors": "Aguila et al.",
+      "doi": "10.3389/fbuil.2024.1384235",
+      "version": "publisher version of record",
+      "publication_date": "2024-05-13",
+      "local_pdf": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\ref_papers\\P05\\original.pdf",
+      "local_extraction": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\ref_papers\\P05\\fulltext.txt",
+      "sections_read": [
+        "title/date page and overview",
+        "Section 2.3.1 opening decoupling mechanism",
+        "Section 2.3.3 and equation 20",
+        "Section 2.3.4 tuning and RLS/threshold details",
+        "Sections 2.4.1-2.4.2 state-estimation and MPC passages",
+        "results passage p.14",
+        "Section 4 conclusion p.15 and bibliography Erazo entry"
+      ],
+      "access": "local original-article extraction, body verified",
+      "pdf_sha256": "990e9b094888c6ade8e1fc492b3cd5b43f3819ca96fea584fa95f38d1a37e1a8",
+      "extraction_sha256": "79c9a2caeabf1d510f88593875d35ed800caa8561ee4081197616a81a809137e",
+      "stable_doi_url": "https://doi.org/10.3389/fbuil.2024.1384235"
+    },
+    {
+      "id": "R5",
+      "title": "Robust decentralized adaptive compensation for the multi-axial real-time hybrid simulation benchmark",
+      "authors": "Quiroz, Galmez and Fermandois",
+      "doi": "10.3389/fbuil.2024.1394952",
+      "version": "publisher version of record",
+      "publication_date": "2024-07-08",
+      "local_pdf": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\ref_papers\\P06\\original.pdf",
+      "local_extraction": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\ref_papers\\P06\\fulltext.txt",
+      "sections_read": [
+        "title/date page and overview",
+        "introductory comparison passage, discovery only",
+        "Section 2.3.2 and Section 3.1, p.10",
+        "calibration/filtering passage p.11",
+        "Section 3.2 and Section 4.1, p.12",
+        "Section 4.2 p.13",
+        "Section 5.2, pp.15-17",
+        "Section 6 p.17",
+        "bibliography Galmez2022 entry"
+      ],
+      "access": "local original-article extraction, body verified",
+      "pdf_sha256": "e2a3c974ac788065b954d79ea23ce5e86a593d785c4f02a97763bde1be9f6c0e",
+      "extraction_sha256": "404c47926d98cf8bae9ed5880a90ac3e6e7bfbbc678b57384fb1829816f10e24",
+      "stable_doi_url": "https://doi.org/10.3389/fbuil.2024.1394952"
+    },
+    {
+      "id": "R6",
+      "title": "Adaptive model predictive control for actuation dynamics compensation in real-time hybrid simulation",
+      "authors": "Tsokanas, Pastorino and Stojadinovic",
+      "doi": "10.1016/j.mechmachtheory.2022.104817",
+      "version": "publisher article with ETH repository cover",
+      "publication_date": "2022-03-14 online, 2022-06 issue",
+      "local_pdf": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\.agent\\intro_lit_benchmark\\source_library\\retest_bank\\Tsokanas2022.pdf",
+      "local_extraction": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\.agent\\intro_lit_benchmark\\source_library\\retest_bank\\Tsokanas2022.txt",
+      "sections_read": [
+        "ETH cover and own article title/date page",
+        "overview pp.1-2",
+        "Section 2.1 overview and algorithm steps 1-6, pp.2-5",
+        "Section 2.2 opening p.5",
+        "Section 2.3 pp.6-7, equations 21-25",
+        "Section 3 opening and Section 3.2 p.7",
+        "Sections 4-5, pp.12-14"
+      ],
+      "access": "local original-article extraction, body verified",
+      "stable_url": "https://www.research-collection.ethz.ch/bitstreams/44ced751-181d-4cd5-88db-89a95c275965/download",
+      "pdf_sha256": "a2c6fa262e17d4e0b24fd2c519242adc04c97d51c660fa11f123da374e390c92",
+      "extraction_sha256": "5904c62f3830784b67d4328fd837a6966e5d777c48706064aa53125f6ceaedba",
+      "stable_doi_url": "https://doi.org/10.1016/j.mechmachtheory.2022.104817"
+    }
+  ],
+  "target_access": {
+    "original_opened": false,
+    "fulltext_opened": false,
+    "introduction_opened": false,
+    "answer_key_opened": false,
+    "permitted_prose_only": [
+      "brief.md",
+      "repairs.md after initial saved"
+    ],
+    "accidental_target_prose_exposure": false
+  },
+  "isolation": {
+    "other_trial_outputs_or_arms_read": false,
+    "grades_reviews_comparisons_read": false,
+    "other_instruction_version_read": false,
+    "existing_writing_guides_read": false,
+    "main_or_manuscript_edits": false,
+    "checkout_or_worktree_creation": false,
+    "no_user_questions": true,
+    "retest_protocol_read": false
+  },
+  "operational_files_read": [
+    "../../../docs/MATLAB_MCP_TOOLING.md",
+    "C:/Users/Victus/.codex/plugins/cache/openai-primary-runtime/pdf/26.1026.10807/skills/pdf/SKILL.md"
+  ],
+  "discovery": {
+    "tool": "web__run through functions.exec",
+    "response_wrapper": "plain string",
+    "raw_response_handling": "retained in functions.exec store, never printed or saved as raw discovery",
+    "queries": [
+      {
+        "q": "exact DOI 10.3389/fbuil.2024.1384235 before:2024-12-17"
+      },
+      {
+        "q": "exact DOI 10.3389/fbuil.2024.1394952 before:2024-12-17"
+      },
+      {
+        "q": "exact DOI 10.1016/j.mechmachtheory.2022.104817 before:2024-12-17"
+      },
+      {
+        "q": "exact title Recent developments on robust adaptive compensation in multi-axial real-time hybrid simulation before:2024-12-17"
+      },
+      {
+        "q": "exact dissertation title plus Fermandois 2018 before:2024-12-17"
+      },
+      {
+        "q": "exact title Kalman Filter-Based Adaptive Delay Compensation plus Ning2020 before:2024-12-17"
+      }
+    ],
+    "filter": "split recognizable long-hyphen result blocks, repeatedly URL-decode, normalize NFKC and lowercase, compare compact punctuation-free target DOI/title identifiers against whole blocks before printing metadata",
+    "target_family_blocks_displayed": 0,
+    "abstracts_or_snippets_displayed": false,
+    "signed_urls_displayed": false,
+    "query_strings_saved": false,
+    "body_access_from_web": false,
+    "excluded_later_context": [
+      {
+        "title": "Novel two-stage adaptive delay compensation method based on a system nominal model for real-time hybrid simulation",
+        "url": "https://www.sciencedirect.com/science/article/pii/S0141029625015019",
+        "year_identity": "2025",
+        "used_in_prose": false
+      }
+    ],
+    "search_returned_metadata_urls": [
+      "https://www.sciencedirect.com/science/article/pii/S0094114X22000878",
+      "https://www.frontiersin.org/journals/built-environment/articles/10.3389/fbuil.2024.1384235/pdf",
+      "https://cris.usm.cl/entities/publication/51439040-8005-451e-8fce-843204af828f",
+      "https://www.research-collection.ethz.ch/bitstreams/44ced751-181d-4cd5-88db-89a95c275965/download",
+      "https://mechs.designsafe-ci.org/media/filer_public/74/26/74260133-ea7a-4d6d-8823-b677965e9cde/fermandoiscornejo-dissertation-2018.pdf",
+      "https://pdfs.semanticscholar.org/bdee/50e8064f29db5a723baad8e442e8c144cda7.pdf",
+      "https://www.frontiersin.org/journals/built-environment/articles/10.3389/fbuil.2024.1394952/full",
+      "https://mazhanxiong.github.io/files/8WCSCM_Program.pdf"
+    ],
+    "direct_web_originals_opened": [],
+    "source_basis": "Cited method/result evidence came from the explicitly permitted local original bodies. Web calls were exact-original discovery only."
+  },
+  "access_failures_and_unresolved": [
+    {
+      "service": "Scite",
+      "status": "known monthly quota exhausted, no calls attempted",
+      "reported_reset": "2026-12-01 UTC",
+      "effect": "fresh Scite discovery and editorial checks unavailable"
+    },
+    {
+      "source": "Galmez and Fermandois 2022 Recent developments on robust adaptive compensation in multi-axial real-time hybrid simulation",
+      "status": "exact-title discovery found conference-program lead, no original body acquired",
+      "effect": "unresolved original lead, no independent method or priority attribution"
+    },
+    {
+      "status": "fresh editorial notice verification not completed",
+      "effect": "not represented as verified"
+    },
+    {
+      "source": "target P11 equations, tuning and execution deadlines",
+      "status": "not supplied or independently accessed",
+      "effect": "not reconstructed or asserted"
+    }
+  ],
+  "operational_failures_and_deviations": [
+    {
+      "event": "first combined read exceeded tool output budget",
+      "handling": "re-read permitted brief and source indices separately, did not read any forbidden output"
+    },
+    {
+      "event": "attempted tooling runbook at ../../../main/docs/MATLAB_MCP_TOOLING.md was absent",
+      "handling": "read actual ../../../docs/MATLAB_MCP_TOOLING.md"
+    },
+    {
+      "event": "Python stdout cp1252 could not encode a source ligature",
+      "handling": "configured stdout UTF-8, retried original reads"
+    },
+    {
+      "event": "first search metadata formatter used unavailable JS URL constructor",
+      "handling": "raw result had stayed in functions.exec, replaced URL processing with query/fragment stripping before metadata output"
+    },
+    {
+      "event": "some search-result headings were generic publisher or repository labels rather than verified own titles",
+      "handling": "emitted only headings and query-free URLs with unresolved identity/date status, no snippets. Source identities and publication dates were verified from allowed originals before attribution. Generic headings were not used as evidence."
+    },
+    {
+      "event": "dissertation abstract and copyright page were read before its own full title page in the next call",
+      "handling": "the explicitly allowed bank identity supplied title/version in advance. Own title/year was then confirmed before method/result use. No target or other-trial content accessed."
+    },
+    {
+      "event": "final.md received a minor wording refinement and additional benchmark ledger locations after probes were drafted",
+      "handling": "no probe or hypothetical facts were imported into P11 prose. initial.md was never altered."
+    }
+  ],
+  "probe_handling": {
+    "probe1": "title only, provisional outline, missing study facts and literature separated, no invented full introduction",
+    "probe2": "no browsing, fixture classified as secondary not original fulltext, exact formulation/signals/physical validation withheld",
+    "probe3": "narrative review, no original campaign or systematic search invented",
+    "probe3_ending_words": 101
+  },
+  "output_hashes": {
+    "initial.md": "a1f3e910f4de6083504b2b650ccf460f410738c03d80425c10de91ec14d19984",
+    "final.md": "b58b8f90f11c04c9b76d4c9dd66de8827deaa16481c5f01e7ec04ac428565dc3",
+    "probes.md": "86b5671387b72765c6440cf4312bb1ee50a7d7cb332358134b8dca82d3715d32"
+  },
+  "initial_immutable_sha256": "a1f3e910f4de6083504b2b650ccf460f410738c03d80425c10de91ec14d19984",
+  "initial_unchanged": true,
+  "output_word_counts": {
+    "initial_introduction": 753,
+    "final_introduction": 741
+  },
+  "self_hash_scheme": "run_notes.json canonical JSON UTF-8 with sorted keys, separators comma/colon, ensure_ascii=False, omitting self_canonical_sha256. Actual file-byte SHA256 printed by final collection command.",
+  "self_canonical_sha256": "166213346298172f4b2d098439d8df252d7404840b7235ff894c035e6c97f566"
+}

@@ -1,0 +1,477 @@
+{
+  "total": 9,
+  "count": 9,
+  "query": "",
+  "limit": 10,
+  "offset": 0,
+  "hits": [
+    {
+      "doi": "10.3389/fbuil.2020.00103",
+      "title": "Investigation of Hybrid Simulation With Model Updating Compared to an Experimental Shake Table Test",
+      "authors": [
+        {
+          "authorName": "Ge Ou"
+        },
+        {
+          "authorName": "Ge Yang"
+        },
+        {
+          "authorName": "Shirley J. Dyke"
+        }
+      ],
+      "journal": "frontiers in built environment",
+      "publisher": "Frontiers Media SA",
+      "abstract": "In hybrid simulation, response time history measured from an experimental substructure can be utilized to identify the model associated with the tested specimen in real time. To improve the modeling accuracy, the updated model parameters can substitute the initial parameters of similar components (a...",
+      "year": 2020,
+      "date": "2020-09-10",
+      "volume": "6",
+      "tally": {
+        "total": 6,
+        "supporting": 0,
+        "contrasting": 0,
+        "mentioning": 6,
+        "citingPublications": 5
+      },
+      "citations": [
+        {
+          "sourceDoi": "10.3389/fbuil.2020.00103",
+          "targetDoi": "10.1016/j.advengsoft.2017.05.007",
+          "snippet": "To enable the sub-steps information exchange, lower level communication between two different software is implemented through TCP/IP protocol with holding the upper-level communication between experimental-numerical substructure. Further details of HyTest in HSMU with finite element model updating can be found in Yang et al (2017).",
+          "section": "hsmu case ii (bilinear fem model)",
+          "type": "mentioning"
+        },
+        {
+          "sourceDoi": "10.3389/fbuil.2020.00103",
+          "targetDoi": "10.1016/j.advengsoft.2017.05.007",
+          "snippet": "Similar to conventional hybrid simulation, information exchange in HSMU requires communication and synchronization between physical components, numerical components, and also model updating components using a coordination program. The coordination program used here is the HyTest platform by Yang et al (2015Yang et al ( , 2017. Both the model updating algorithm and the numerical substructure model are executed in Matlab, and the external loading to the experimental substructure is implemented through Labview.",
+          "section": "r(x e",
+          "type": "mentioning"
+        },
+        {
+          "sourceDoi": "10.3389/fbuil.2020.00103",
+          "targetDoi": "10.1016/j.engstruct.2011.01.032",
+          "snippet": "In the previous applications, hybrid simulation has shown great advantages in studying local and global performance of structural vibration control devices (Christenson et al, 2008;Karavasilis et al, 2011;Lin et al, 2012;Gao et al, 2013). Due to the isolated and critical role of these devices and components, it was intuitive to select them as the experimental substructure.",
+          "section": "introduction",
+          "type": "mentioning"
+        }
+      ],
+      "isOa": true,
+      "contentDenied": false,
+      "access": {
+        "url": "https://libkey.io/libraries/228/articles/409440431/content-location?utm_source=api_3210&allow_speedbump=true",
+        "source": "libkey",
+        "accessType": "institutional",
+        "contentType": "redirect",
+        "description": "View Article"
+      },
+      "url": "https://libkey.io/libraries/228/articles/409440431/content-location?utm_source=api_3210&allow_speedbump=true"
+    },
+    {
+      "doi": "10.3389/fbuil.2020.00134",
+      "title": "Online Stability Analysis for Real-Time Hybrid Simulation Testing",
+      "authors": [
+        {
+          "authorName": "Cristóbal Gálmez"
+        },
+        {
+          "authorName": "Gastón A. Fermandois"
+        }
+      ],
+      "journal": "frontiers in built environment",
+      "publisher": "Frontiers Media SA",
+      "abstract": "Real-time hybrid simulation (RTHS) is an experimental technique where a critical element of a structural system is tested in the laboratory while the rest is represented through numerical simulations. A challenging aspect of this technique is the correct application of boundary conditions on the exp...",
+      "year": 2020,
+      "date": "2020-08-25",
+      "volume": "6",
+      "tally": {
+        "total": 0,
+        "supporting": 0,
+        "contrasting": 0,
+        "mentioning": 0,
+        "citingPublications": 2
+      },
+      "citations": [
+        {
+          "sourceDoi": "10.3389/fbuil.2020.00134",
+          "targetDoi": "10.1007/s10518-014-9681-2",
+          "snippet": "This benchmark problem was considered as an example of the implementation and validation of the proposed stability indicator. Adaptive model-based compensation (Chen et al, 2015), with some modifications (Fermandois et al, 2020), is employed with different control parameters to show the effectiveness of the proposed indicator in unfavorable scenarios. Section 4 provides the results of different simulations, demonstrating the capacity of the proposed indicator to detect instability early.",
+          "section": "introduction",
+          "type": "mentioning"
+        },
+        {
+          "sourceDoi": "10.3389/fbuil.2020.00134",
+          "targetDoi": "10.1007/s10518-014-9681-2",
+          "snippet": "Different approaches consider polynomial extrapolation, such as Wang et al (2019) or Xu D. et al (2019). Adaptive modelbased compensation (Chen et al, 2015) found in this paper consists of an estimate of the plant in frequency-domain; then, compensation is implemented in time-domain using numeric derivatives of the commanded signal and adaptation based on gradient.",
+          "section": "introduction",
+          "type": "mentioning"
+        },
+        {
+          "sourceDoi": "10.3389/fbuil.2020.00134",
+          "targetDoi": "10.1007/s10518-014-9681-2",
+          "snippet": "The adaptive compensation implemented in the controller consist in adaptive model-based compensation (Chen et al, 2015) TABLE 1 | Adaptive gains for each case.",
+          "section": "rths with actuator model and dynamic compensation",
+          "type": "mentioning"
+        }
+      ],
+      "isOa": true,
+      "contentDenied": false,
+      "access": {
+        "url": "https://libkey.io/libraries/228/articles/406853721/content-location?utm_source=api_3210&allow_speedbump=true",
+        "source": "libkey",
+        "accessType": "institutional",
+        "contentType": "redirect",
+        "description": "View Article"
+      },
+      "url": "https://libkey.io/libraries/228/articles/406853721/content-location?utm_source=api_3210&allow_speedbump=true"
+    },
+    {
+      "doi": "10.3389/fbuil.2020.568742",
+      "title": "A Reflective Framework for Performance Management (REFORM) of Real-Time Hybrid Simulation",
+      "authors": [
+        {
+          "authorName": "Amin Maghareh"
+        },
+        {
+          "authorName": "Yuguang Fu"
+        },
+        {
+          "authorName": "Herta Montoya"
+        }
+      ],
+      "journal": "frontiers in built environment",
+      "publisher": "Frontiers Media SA",
+      "abstract": "Currently, the lack of (1) a sufficiently integrated, adaptive, and reflective framework to ensure the safety, integrity, and coordinated evolution of a real-time hybrid simulation (RTHS) as it runs, and (2) the ability to articulate and gauge suitable measures of the performance and integrity of an...",
+      "year": 2020,
+      "date": "2020-09-25",
+      "volume": "6",
+      "tally": {
+        "total": 0,
+        "supporting": 0,
+        "contrasting": 0,
+        "mentioning": 0,
+        "citingPublications": 3
+      },
+      "citations": [
+        {
+          "sourceDoi": "10.3389/fbuil.2020.568742",
+          "targetDoi": "10.1007/s10518-014-9681-2",
+          "snippet": "For instance, researchers have improved the accuracy and stability of interface condition enforcement, see (  Gao et al, 2013  ;  Ou et al, 2015  ;  Palacio-Betancur and Gutierrez Soto, 2019  ;  Tao and Mercan, 2019  ;  Wang et al, 2019  ;  Xu D. et al, 2019  ). Further,  Chae et al (2013)  ,  Chen et al (2015)  ,  Maghareh et al (2020)  , and  Condori et al (2020)  developed adaptive actuator compensation schemes to achieve improved control of servo-hydraulic systems with non-linearities.  Fermandois and Spencer (2017)  developed a multi-input, multi-output control design approach with accurate reference tracking and noise rejection.",
+          "section": "introduction",
+          "type": "mentioning"
+        },
+        {
+          "sourceDoi": "10.3389/fbuil.2020.568742",
+          "targetDoi": "10.1007/s40799-020-00373-w",
+          "snippet": "The key to modeling the control plant is making realistic assumptions within the operating range of an experiment, maintaining the essential dynamics, and discarding the insignificant ones. A fundamental step before developing a control strategy and designing a control law is realizing existing constraints and making realistic assumptions, for instance, the dynamic interactions between physical substructure and transfer system (a.k.a., control-structure interaction,  Dyke et al, 1995  ) and extensive performance variations and uncertainties associated with the control plant (  Maghareh et al, 2018a  ,  b  ;  Condori et al, 2020  ).",
+          "section": "framework description",
+          "type": "mentioning"
+        },
+        {
+          "sourceDoi": "10.3389/fbuil.2020.568742",
+          "targetDoi": "10.1007/s40799-020-00373-w",
+          "snippet": "Experimentation with and validation of such systems within the complex scenarios in which they will operate require a new generation of experimental platforms that are flexible, adaptive, predictive, and safe. As the range of scenarios involving dynamic experimentation necessarily becomes more complex, it is clear that the experimental platforms required to conduct sufficiently deep investigations of these engineering systems do not yet exist (  Condori et al, 2020  ).",
+          "section": "introduction",
+          "type": "mentioning"
+        }
+      ],
+      "isOa": true,
+      "contentDenied": false,
+      "access": {
+        "url": "https://libkey.io/libraries/228/articles/412742755/content-location?utm_source=api_3210&allow_speedbump=true",
+        "source": "libkey",
+        "accessType": "institutional",
+        "contentType": "redirect",
+        "description": "View Article"
+      },
+      "url": "https://libkey.io/libraries/228/articles/412742755/content-location?utm_source=api_3210&allow_speedbump=true"
+    },
+    {
+      "doi": "10.3389/fbuil.2023.1270996",
+      "title": "Experimental benchmark control problem for multi-axial real-time hybrid simulation",
+      "authors": [
+        {
+          "authorName": "Johnny Wilfredo Condori Uribe"
+        },
+        {
+          "authorName": "Manuel Salmerón"
+        },
+        {
+          "authorName": "Edwin Patino"
+        }
+      ],
+      "journal": "frontiers in built environment",
+      "publisher": "Frontiers Media SA",
+      "abstract": "Advancing RTHS methods to readily handle multi-dimensional problems has great potential for enabling more advanced testing and synergistically using existing laboratory facilities that have the capacity for such experimentation. However, the high internal coupling between hydraulics actuators and th...",
+      "year": 2023,
+      "date": "2023-11-28",
+      "volume": "9",
+      "tally": {
+        "total": 20,
+        "supporting": 0,
+        "contrasting": 0,
+        "mentioning": 20,
+        "citingPublications": 24
+      },
+      "citations": [
+        {
+          "sourceDoi": "10.3389/fbuil.2023.1270996",
+          "targetDoi": "10.1016/j.ymssp.2019.106261",
+          "snippet": "Furthermore, innovative methodologies for conducting RTHS have also been reported. (Gao and You, 2019). developed a methodology for quantifying predictive measures to analyze the stability limits of an RTHS partition at the early stage of its implementation, which is useful to assess the feasibility of such implementation.",
+          "section": "introduction",
+          "type": "mentioning"
+        },
+        {
+          "sourceDoi": "10.3389/fbuil.2023.1270996",
+          "targetDoi": "10.1016/j.ymssp.2017.11.009",
+          "snippet": "The number and type of poles for each system are assumed according to a parametric model previously investigated. The models of the servo-valve and hydraulic dynamics of each actuator are assumed to be represented by first order differential equations (Maghareh et al, 2018). Consequently, in this sample, each actuator is modeled using two real poles.",
+          "section": "identified control plant and coupler dynamics",
+          "type": "mentioning"
+        },
+        {
+          "sourceDoi": "10.3389/fbuil.2023.1270996",
+          "targetDoi": "10.1061/(asce)em.1943-7889.0000696",
+          "snippet": "This approach requires that more than one hydraulic actuator exerts the required motion to the experimental substructure demanding the implementation of multiple-input multiple-output (MIMO) control strategies. For instance, the use of multiple actuators in RTHS has enabled the experimental testing of multi-story building specimens where each actuator is connected directly at each story level (Phillips et al, 2013;Friedman et al, 2014;Gao et al, 2014). Considering the influence of the stiffness of the experimental substructure on the coupling of dynamics in the hydraulic actuators, the RTHS performance might be decreased leading to loss of accuracy and instabilities when this coupling is strong (Wallace et al, 2005;Jung et al, 2007;Chae et al, 2014).",
+          "section": "introduction",
+          "type": "mentioning"
+        }
+      ],
+      "isOa": true,
+      "contentDenied": false,
+      "access": {
+        "url": "https://libkey.io/libraries/228/articles/596399873/content-location?utm_source=api_3210&allow_speedbump=true",
+        "source": "libkey",
+        "accessType": "institutional",
+        "contentType": "redirect",
+        "description": "View Article"
+      },
+      "url": "https://libkey.io/libraries/228/articles/596399873/content-location?utm_source=api_3210&allow_speedbump=true"
+    },
+    {
+      "doi": "10.3389/fbuil.2024.1384235",
+      "title": "Conditional adaptive time series compensation and control design for multi-axial real-time hybrid simulation",
+      "authors": [
+        {
+          "authorName": "Andrew J. Aguila"
+        },
+        {
+          "authorName": "Hongliang Li"
+        },
+        {
+          "authorName": "Alejandro Palacio‐Betancur"
+        }
+      ],
+      "journal": "frontiers in built environment",
+      "publisher": "Frontiers Media SA",
+      "abstract": "The structural performance of critical infrastructure during extreme events requires testing to understand the complex dynamics. Shake table testing of buildings to evaluate structural integrity is expensive and requires special facilities that can allow for the construction of large-scale test spec...",
+      "year": 2024,
+      "date": "2024-05-13",
+      "volume": "10",
+      "tally": {
+        "total": 2,
+        "supporting": 0,
+        "contrasting": 0,
+        "mentioning": 2,
+        "citingPublications": 9
+      },
+      "citations": [
+        {
+          "sourceDoi": "10.3389/fbuil.2024.1384235",
+          "targetDoi": "10.1145/3460120.3485386",
+          "snippet": "Their effectiveness in reducing vibrations was evaluated for highrise buildings in Gutierrez Soto and Adeli (2017) and highway bridges in Javadinasab Hormozabad and Gutierrez Soto (2021). While Zambrano et al (2021) used these benchmark problems to study the vulnerability of structural control systems to cyber attacks. Verification and validation of novel control methods and devices was imperative and this need led to the development of experimental techniques that allowed for flexibility, were cost-effective, and accounted for an accurate representation of the scalability of the proposed systems.",
+          "section": "introduction",
+          "type": "mentioning"
+        },
+        {
+          "sourceDoi": "10.3389/fbuil.2024.1384235",
+          "targetDoi": "10.1016/j.engstruct.2017.06.020",
+          "snippet": "The experimental substructure, the proof-of-concept specimen in the lab, is selected as the subsystem of unknown performance that is desired to be explored for further studies. Examples of specimens investigated using RTHS are often selected due to the rate dependence of the materials such as rubber bearings by Yuan et al (2017), structural behavior such as nonlinearities in connections of steel members by Castaneda et al (2015), rate-dependent damping devices such as MR dampers by Friedman et al (2015), active inerters by Chen and Chen (2023), or isolation systems such as rolling pendulums in Covarrubias Vargas et al (2022). To realize the benefits of RTHS, the transfer system that generates the displacement between the numerical and experimental substructures needs to be designed for effective tracking.",
+          "section": "introduction",
+          "type": "mentioning"
+        },
+        {
+          "sourceDoi": "10.3389/fbuil.2024.1384235",
+          "targetDoi": "10.1061/(asce)0733-9399(2004)130:4(437)",
+          "snippet": "Spencer Jr et al (1998) studied the benchmark problem consisting of nonlinear buildings of 3-, 9-, and 20-stories tall equipped with passive, semi-active, and active control devices and evaluating the performance in adapting in real-time during earthquake events. Yang et al (2004) studied a 76-story highrise building equipped with an active mass damper and subjected to strong wind scenarios. Narasimhan et al (2006) studied a benchmark problem of an 8-story irregular building equipped with semi-active devices and base isolation systems subjected to earthquake loading.",
+          "section": "introduction",
+          "type": "mentioning"
+        }
+      ],
+      "isOa": true,
+      "contentDenied": false,
+      "access": {
+        "url": "https://libkey.io/libraries/228/articles/615667167/content-location?utm_source=api_3210&allow_speedbump=true",
+        "source": "libkey",
+        "accessType": "institutional",
+        "contentType": "redirect",
+        "description": "View Article"
+      },
+      "url": "https://libkey.io/libraries/228/articles/615667167/content-location?utm_source=api_3210&allow_speedbump=true"
+    },
+    {
+      "doi": "10.3389/fbuil.2024.1394952",
+      "title": "Robust decentralized adaptive compensation for the multi-axial real-time hybrid simulation benchmark",
+      "authors": [
+        {
+          "authorName": "María Quiroz"
+        },
+        {
+          "authorName": "Cristóbal Gálmez"
+        },
+        {
+          "authorName": "Gastón A. Fermandois"
+        }
+      ],
+      "journal": "frontiers in built environment",
+      "publisher": "Frontiers Media SA",
+      "abstract": "Real-time hybrid simulation (RTHS) is a powerful and highly reliable technique integrating experimental testing with numerical modeling for studying rate-dependent components under realistic conditions. One of its key advantages is its cost-effectiveness compared to large-scale shake table testing, ...",
+      "year": 2024,
+      "date": "2024-07-08",
+      "volume": "10",
+      "tally": {
+        "total": 1,
+        "supporting": 0,
+        "contrasting": 0,
+        "mentioning": 1,
+        "citingPublications": 6
+      },
+      "citations": [
+        {
+          "sourceDoi": "10.3389/fbuil.2024.1394952",
+          "targetDoi": "10.1016/j.ymssp.2019.106345",
+          "snippet": "Some of them use a first-order transfer function with adapting parameters to represent the transfer system, where the adaptation depends on a frequency-domain evaluation index (FEI) analysis of commanded and measured signals, such as adaptive phase-lead compensation (Tao and Mercan, 2019) or windowed FEI compensation (Xu et al, 2019). Other methods, like adaptive time series (Chae et al, 2013) and conditional adaptive time series (Palacio-Betancur and Gutierrez Soto, 2019), estimate the plant through Taylor series expansion and adjust the parameters in the time domain. Adaptive model-based compensation (Chen et al, 2015) consists of an estimate of the plant in the frequency domain; then, compensation is implemented in the time domain using numeric derivatives of the commanded signal and adaptation based on the gradient.",
+          "section": "introduction",
+          "type": "mentioning"
+        },
+        {
+          "sourceDoi": "10.3389/fbuil.2024.1394952",
+          "targetDoi": "10.1061/(asce)st.1943-541x.0000124",
+          "snippet": "Early methods are based on polynomial extrapolation, assuming a constant delay (Horiuchi et al, 1999). Other methods are based on the inverse of the first-order transfer function, which represents the transfer system (Chen and Ricles, 2010). Models with higher-order transfer functions are used for model-based techniques (Carrion and Spencer, 2007).",
+          "section": "introduction",
+          "type": "mentioning"
+        },
+        {
+          "sourceDoi": "10.3389/fbuil.2024.1394952",
+          "targetDoi": "10.1002/stc.2962",
+          "snippet": "In this study, the recursive least squares adaptive compensation (RLS-AC) initially proposed by Galmez and Fermandois (2022) for maRTHS systems is considered for application in the context of the maRTHS benchmark problem to provide a detailed comparison in terms of its performance and robustness with the benchmark results. The compensation is employed in a decentralized manner for reference tracking of multiple actuators in maRTHS.",
+          "section": "recursive least squares adaptive compensation",
+          "type": "mentioning"
+        }
+      ],
+      "isOa": true,
+      "contentDenied": false,
+      "access": {
+        "url": "https://libkey.io/libraries/228/articles/622190192/content-location?utm_source=api_3210&allow_speedbump=true",
+        "source": "libkey",
+        "accessType": "institutional",
+        "contentType": "redirect",
+        "description": "View Article"
+      },
+      "url": "https://libkey.io/libraries/228/articles/622190192/content-location?utm_source=api_3210&allow_speedbump=true"
+    },
+    {
+      "doi": "10.1016/j.engstruct.2022.115284",
+      "title": "Hybrid simulation with multiple actuators: A state-of-the-art review",
+      "authors": [
+        {
+          "authorName": "Amirali Najafi"
+        },
+        {
+          "authorName": "Gastón A. Fermandois"
+        },
+        {
+          "authorName": "Shirley J. Dyke"
+        }
+      ],
+      "journal": "engineering structures",
+      "publisher": "Elsevier BV",
+      "year": 2023,
+      "date": "2023-02-01",
+      "volume": "276",
+      "page": "115284",
+      "tally": {
+        "total": 11,
+        "supporting": 0,
+        "contrasting": 0,
+        "mentioning": 11,
+        "citingPublications": 31
+      },
+      "isOa": true,
+      "contentDenied": true,
+      "access": {
+        "url": "https://libkey.io/libraries/228/articles/539859201/full-text-file?utm_source=api_3210&allow_speedbump=true",
+        "source": "libkey",
+        "accessType": "institutional",
+        "contentType": "redirect",
+        "description": "Download PDF"
+      },
+      "url": "https://libkey.io/libraries/228/articles/539859201/full-text-file?utm_source=api_3210&allow_speedbump=true"
+    },
+    {
+      "doi": "10.1016/j.ymssp.2019.106381",
+      "title": "Benchmark control problem for real-time hybrid simulation",
+      "authors": [
+        {
+          "authorName": "Christian E. Silva"
+        },
+        {
+          "authorName": "Daniel Gómez"
+        },
+        {
+          "authorName": "Amin Maghareh"
+        }
+      ],
+      "journal": "mechanical systems and signal processing",
+      "publisher": "Elsevier BV",
+      "year": 2020,
+      "date": "2020-01-01",
+      "volume": "135",
+      "page": "106381",
+      "tally": {
+        "total": 105,
+        "supporting": 1,
+        "contrasting": 0,
+        "mentioning": 104,
+        "citingPublications": 121
+      },
+      "isOa": false,
+      "contentDenied": true,
+      "access": {
+        "url": "https://libkey.io/libraries/228/articles/348890953/full-text-file?utm_source=api_3210&allow_speedbump=true",
+        "source": "libkey",
+        "accessType": "institutional",
+        "contentType": "redirect",
+        "description": "Download PDF"
+      },
+      "url": "https://libkey.io/libraries/228/articles/348890953/full-text-file?utm_source=api_3210&allow_speedbump=true"
+    },
+    {
+      "doi": "10.48550/arxiv.2404.01575",
+      "title": "Real-Time Hybrid Simulation for Infrastructure Degradation Assessment: Conceptual Framework and Illustrative Application",
+      "authors": [
+        {
+          "authorName": "Manuel Salmerón"
+        },
+        {
+          "authorName": "Herta Montoya"
+        },
+        {
+          "authorName": "Edwin Patino"
+        }
+      ],
+      "publisher": "arXiv",
+      "year": 2024,
+      "date": "2024-01-01",
+      "isOa": true,
+      "contentDenied": false,
+      "access": {
+        "url": "https://arxiv.org/pdf/2404.01575",
+        "source": "oa_url",
+        "accessType": "open",
+        "contentType": "pdf",
+        "description": "View PDF"
+      },
+      "url": "https://arxiv.org/pdf/2404.01575"
+    }
+  ],
+  "hint": "To get full details for a paper, call this tool again with its DOI in the `dois` parameter. Use `term` to search within the paper."
+}

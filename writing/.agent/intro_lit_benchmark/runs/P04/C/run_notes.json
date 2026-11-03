@@ -1,0 +1,25 @@
+{
+  "trial": "P04/C",
+  "instruction_version": "instructions_v0_baseline; source_access_guard_v1_2; packet input revision 1.1",
+  "start_time_approx": "2026-11-03, session start (local time not captured)",
+  "end_time_utc": "2026-11-03T09:50:38.817523+00:00",
+  "discovery_cutoff": "2024-04-01",
+  "source_urls_or_dois_opened": [
+    "10.1016/j.ymssp.2019.106381 (local author preprint extraction, not journal version)",
+    "10.3389/fbuil.2020.00103 (local publisher-original extraction)",
+    "10.3389/fbuil.2020.568742 (local publisher-original extraction)",
+    "10.3389/fbuil.2023.1270996 (local publisher-original extraction; not cited)"
+  ],
+  "sections_read": {
+    "P08": "abstract, introduction, section 3.1",
+    "P10": "abstract, introduction, sections 2–3, conclusion",
+    "P03": "abstract, introduction, framework description, conclusion",
+    "P02": "abstract and introduction"
+  },
+  "inaccessible_sources": [
+    "Scite search_literature: monthly MCP usage limit reached; resets 2026-12-01 UTC",
+    "DOI-specific web-search responses could not be parsed into identifiable safe result blocks and were withheld; no web source body verified"
+  ],
+  "target_exposure": "No target introduction or original opened or displayed. Target title, aliases, and supplied post-introduction and conclusion excerpts were read as authorized. Raw discovery responses remained inside tool code; unidentifiable web blocks were withheld.",
+  "limits": "Closest aging-specific competing method not identified; editorial notices unverified. No target-family discovery metadata displayed. Initial saved before repairs read; no later initial revision."
+}

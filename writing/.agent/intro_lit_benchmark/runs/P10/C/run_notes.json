@@ -1,0 +1,50 @@
+{
+  "trial": "P10/C",
+  "instruction_version": "instructions_v0_baseline.md; source_access_guard_v1_4.md",
+  "approximate_start_utc": "2026-11-03 (session start, exact time not recorded)",
+  "end_utc": "2026-11-03T11:50:23.5668202Z",
+  "files_sha256": {
+    "final.md": "061CC9B1AA953F6054780EC60CC50CBB6D1671959CD23804546BCCBB44BFAE57",
+    "initial.md": "D0C662D3BC6D0F9B859D12B3D218AE9275ABA34185F3BDEAD62B5D33128A0195"
+  },
+  "cutoff": "2020-09-09",
+  "originals": [
+    {
+      "path": "source_library/AMRI2016_carrier/original.pdf",
+      "sections": "PDF pp. 142-144, 154-156; title, introduction, experimental comparison, conclusions",
+      "id": "10.1002/eqe.2713",
+      "version": "publisher article embedded in dissertation, online 2016-02-11"
+    },
+    {
+      "path": "writing/ref_papers/P08/fulltext.txt",
+      "sections": "title, abstract, introduction, transfer-system discussion and references",
+      "id": "10.1016/j.ymssp.2019.106381",
+      "version": "author preprint 2019-02-06, Updated_V23"
+    }
+  ],
+  "metadata_only": [
+    "https://onlinelibrary.wiley.com/doi/10.1002/eqe.2307",
+    "https://onlinelibrary.wiley.com/doi/full/10.1002/stc.2084"
+  ],
+  "inaccessible": [
+    "Kwon and Kammula DOI 10.1002/eqe.2307 full body",
+    "Chuang DOI 10.1002/eqe.2950 full body",
+    "ASCE DOI 10.1061/(ASCE)EM.1943-7889.0000987 full body (403)",
+    "Calabrese DOI 10.1002/stc.2084 full body",
+    "Undermind PDF downloads for all four candidates unavailable",
+    "New Scite discovery and editorial rechecks: quota exhausted, reset reported 2026-12-01 UTC"
+  ],
+  "exposure": "No target original or introduction opened; brief and repairs only. One search result heading contained a non-target snippet; no target-family result intentionally displayed.",
+  "failures": [
+    "pdftotext unavailable; PyMuPDF used",
+    "initial PDF extraction console encoding error; UTF-8 corrected",
+    "main/docs/MATLAB_MCP_TOOLING.md absent; repository-level docs file read"
+  ],
+  "deviations": [
+    "Only two body-verified references due to inaccessible central originals; novelty deliberately withheld",
+    "Initial draft contains an unnumbered Kwon and Kammula mention; it was removed in final without changing initial",
+    "One discovery result heading contained non-target snippet text despite metadata-only display discipline"
+  ],
+  "repairs_opened_after_initial_saved": true,
+  "children": "none"
+}

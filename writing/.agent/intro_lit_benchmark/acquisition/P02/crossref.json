@@ -1,0 +1,936 @@
+{
+  "status": "ok",
+  "message-type": "work",
+  "message-version": "1.0.0",
+  "message": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          9,
+          13
+        ]
+      ],
+      "date-time": "2026-09-13T02:22:09Z",
+      "timestamp": 1789266129776,
+      "version": "build-2803163510"
+    },
+    "reference-count": 69,
+    "publisher": "Frontiers Media SA",
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              2023,
+              11,
+              28
+            ]
+          ],
+          "date-time": "2023-11-28T00:00:00Z",
+          "timestamp": 1701129600000
+        },
+        "content-version": "vor",
+        "delay-in-days": 0,
+        "URL": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
+    "content-domain": {
+      "domain": [
+        "frontiersin.org"
+      ],
+      "crossmark-restriction": true
+    },
+    "short-container-title": [
+      "Front. Built Environ."
+    ],
+    "abstract": "<jats:p>Advancing RTHS methods to readily handle multi-dimensional problems has great potential for enabling more advanced testing and synergistically using existing laboratory facilities that have the capacity for such experimentation. However, the high internal coupling between hydraulics actuators and the nonlinear kinematics escalates the complexity of actuator control and boundary condition tracking. To enable researchers in the RTHS community to develop and compare advanced control algorithms, this paper proposes a benchmark control problem for a multi-axial real-time hybrid simulation (maRTHS) and presents its definition and implementation on a steel frame excited by seismic loads at the base. The benchmark problem enables the development and validation of control techniques for tracking both translation and rotation degrees of freedom of a plant that consists of a steel frame, two hydraulic actuators, and a steel coupler with high stiffness that couples the axial displacements of the hydraulic actuators resulting in the required motion of the frame node. In this investigation, the different components of this benchmark were developed, tested, and a set of maRTHS were conducted to demonstrate its feasibility in order to provide a realistic virtual platform. To offer flexibility in the control design process, experimental data for identification purposes, finite element models for the reference structure, numerical, and physical substructure, and plant models with model uncertainties are provided. Also, a sample example of an RTHS design based on a linear quadratic Gaussian controller is included as part of a computational code package, which facilitates the exploration of the tradeoff between robustness and performance of tracking control designs. The goals of this benchmark are to: extend existing control or develop new control techniques; provide a computational tool for investigation of the challenging aspects of maRTHS; encourage a transition to multiple actuator RTHS scenarios; and make available a challenging problem for new researchers to investigate maRTHS approaches. We believe that this benchmark problem will encourage the advancing of the next-generation of controllers for more realistic RTHS methods.</jats:p>",
+    "DOI": "10.3389/fbuil.2023.1270996",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2023,
+          11,
+          28
+        ]
+      ],
+      "date-time": "2023-11-28T10:02:44Z",
+      "timestamp": 1701165764000
+    },
+    "update-policy": "https://doi.org/10.3389/crossmark-policy",
+    "source": "Crossref",
+    "is-referenced-by-count": 22,
+    "title": [
+      "Experimental benchmark control problem for multi-axial real-time hybrid simulation"
+    ],
+    "prefix": "10.3389",
+    "volume": "9",
+    "author": [
+      {
+        "given": "Johnny W.",
+        "family": "Condori Uribe",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Manuel",
+        "family": "Salmeron",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Edwin",
+        "family": "Patino",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Herta",
+        "family": "Montoya",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Shirley J.",
+        "family": "Dyke",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Christian E.",
+        "family": "Silva",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Amin",
+        "family": "Maghareh",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Mehdi",
+        "family": "Najarian",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Arturo",
+        "family": "Montoya",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "1965",
+    "published-online": {
+      "date-parts": [
+        [
+          2023,
+          11,
+          28
+        ]
+      ]
+    },
+    "reference": [
+      {
+        "key": "B1",
+        "unstructured": "Mechanical simulation2023"
+      },
+      {
+        "key": "B2",
+        "article-title": "Hybrid simulation of large-scale structures at ETH Zurich: the new multi-axial subassemblage testing (MAST) setup",
+        "volume-title": "16th world conference on earthquake engineering",
+        "author": "Abbiati",
+        "year": "2017"
+      },
+      {
+        "key": "B3",
+        "doi-asserted-by": "publisher",
+        "first-page": "509",
+        "DOI": "10.1002/stc.301",
+        "article-title": "Benchmark structural control problem for a seismically excited highway bridge-Part I: phase I Problem definition",
+        "volume": "16",
+        "author": "Agrawal",
+        "year": "2009",
+        "journal-title": "Struct. Control Health Monit."
+      },
+      {
+        "key": "B4",
+        "volume-title": "Finite element procedures",
+        "author": "Bathe",
+        "year": "2014"
+      },
+      {
+        "key": "B5",
+        "doi-asserted-by": "publisher",
+        "first-page": "1869",
+        "DOI": "10.1098/RSTA.2001.0877",
+        "article-title": "The development of realtime substructure testing",
+        "volume": "359",
+        "author": "Blakeborough",
+        "year": "2001",
+        "journal-title": "Philosophical Trans. R. Soc. Lond. Ser. A Math. Phys. Eng. Sci."
+      },
+      {
+        "key": "B6",
+        "doi-asserted-by": "publisher",
+        "first-page": "119",
+        "DOI": "10.1002/EQE.628",
+        "article-title": "Real-time hybrid experiments with Newmark integration, MCSmd outer-loop control and multi-tasking strategies",
+        "volume": "36",
+        "author": "Bonnet",
+        "year": "2007",
+        "journal-title": "Earthq. Eng. Struct. Dyn."
+      },
+      {
+        "key": "B7",
+        "doi-asserted-by": "publisher",
+        "first-page": "1",
+        "DOI": "10.1007/978-3-319-15209-7_1/FIGURES/4",
+        "article-title": "Robust stability and performance analysis for multi-actuator real-time hybrid substructuring",
+        "volume": "4",
+        "author": "Botelho",
+        "year": "2015",
+        "journal-title": "Conf. Proc. Soc. Exp. Mech. Ser."
+      },
+      {
+        "key": "B8",
+        "doi-asserted-by": "publisher",
+        "first-page": "e3017",
+        "DOI": "10.1002/STC.3017",
+        "article-title": "A robust stability and performance analysis method for multi-actuator real-time hybrid simulation",
+        "volume": "29",
+        "author": "Botelho",
+        "year": "2022",
+        "journal-title": "Struct. Control Health Monit."
+      },
+      {
+        "key": "B9",
+        "doi-asserted-by": "publisher",
+        "first-page": "107",
+        "DOI": "10.3389/fbuil.2020.00107",
+        "article-title": "NHERI lehigh experimental facility with large-scale multi-directional hybrid simulation testing capabilities",
+        "volume": "6",
+        "author": "Cao",
+        "year": "2020",
+        "journal-title": "Front. Built Environ."
+      },
+      {
+        "key": "B10",
+        "volume-title": "Development and validation of a real-time computational framework for hybrid simulation of dynamically-excited steel frame structures, Order No. 3555230",
+        "author": "Castaneda",
+        "year": "2012"
+      },
+      {
+        "key": "B11",
+        "doi-asserted-by": "publisher",
+        "first-page": "1915",
+        "DOI": "10.1002/EQE.2429",
+        "article-title": "Large-scale real-time hybrid simulation of a three-story steel frame building with magneto-rheological dampers",
+        "volume": "43",
+        "author": "Chae",
+        "year": "2014",
+        "journal-title": "Earthq. Eng. Struct. Dyn."
+      },
+      {
+        "key": "B12",
+        "doi-asserted-by": "publisher",
+        "first-page": "1276",
+        "DOI": "10.1061/(ASCE)0733-9399(2002)128:12(1276)",
+        "article-title": "Stability and delay compensation for real-time substructure testing",
+        "volume": "128",
+        "author": "Darby",
+        "year": "2002",
+        "journal-title": "J. Eng. Mech."
+      },
+      {
+        "key": "B13",
+        "doi-asserted-by": "publisher",
+        "first-page": "2035",
+        "DOI": "10.1002/EQE.2572",
+        "article-title": "Accurate real-time hybrid earthquake simulations on large-scale MDOF steel structure with nonlinear viscous dampers",
+        "volume": "44",
+        "author": "Dong",
+        "year": "2015",
+        "journal-title": "Earthq. Eng. Struct. Dyn."
+      },
+      {
+        "key": "B14",
+        "doi-asserted-by": "publisher",
+        "first-page": "322",
+        "DOI": "10.1061/(ASCE)0733-9399(1995)121:2(322)",
+        "article-title": "Role of control-structure interaction in protective system design",
+        "volume": "121",
+        "author": "Dyke",
+        "year": "1995",
+        "journal-title": "J. Eng. Mech."
+      },
+      {
+        "key": "B15",
+        "doi-asserted-by": "publisher",
+        "first-page": "245",
+        "DOI": "10.1007/1-4020-4571-9_16",
+        "article-title": "THE MULTI-AXIAL FULL-SCALE SUB-STRUCTURED TESTING AND SIMULATION (MUST-SIM) FACILITY AT THE UNIVERSITY OF ILLINOIS AT URBANA-CHAMPAIGN",
+        "author": "Elnashai",
+        "year": "2006",
+        "journal-title": "Adv. Earthq. Eng. Urban Risk Reduct."
+      },
+      {
+        "key": "B16",
+        "doi-asserted-by": "publisher",
+        "first-page": "394",
+        "DOI": "10.1016/j.ymssp.2019.05.041",
+        "article-title": "Application of model-based compensation methods to real-time hybrid simulation benchmark",
+        "volume": "131",
+        "author": "Fermandois",
+        "year": "2019",
+        "journal-title": "Mech. Syst. Signal Process"
+      },
+      {
+        "key": "B17",
+        "doi-asserted-by": "publisher",
+        "first-page": "671",
+        "DOI": "10.1007/s11803-017-0407-8",
+        "article-title": "Model-based framework for multi-axial real-time hybrid simulation testing",
+        "volume": "16",
+        "author": "Fermandois",
+        "year": "2017",
+        "journal-title": "Earthq. Eng. Eng. Vib."
+      },
+      {
+        "key": "B18",
+        "doi-asserted-by": "publisher",
+        "first-page": "04014150",
+        "DOI": "10.1061/(ASCE)ST.1943-541X.0001093",
+        "article-title": "Large-scale real-time hybrid simulation for evaluation of advanced damping system performance",
+        "volume": "141",
+        "author": "Friedman",
+        "year": "2014",
+        "journal-title": "J. Struct. Eng."
+      },
+      {
+        "key": "B19",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1061/(ASCE)EM.1943-7889.0000696--",
+        "article-title": "Experimental validation of a generalized procedure for MDOF real-time hybrid simulation",
+        "volume": "140",
+        "author": "Gao",
+        "year": "2014",
+        "journal-title": "J. Eng. Mech."
+      },
+      {
+        "key": "B20",
+        "doi-asserted-by": "publisher",
+        "first-page": "815",
+        "DOI": "10.1002/EQE.2246",
+        "article-title": "Real time hybrid simulation: from dynamic system, motion control to experimental error",
+        "volume": "42",
+        "author": "Gao",
+        "year": "2013",
+        "journal-title": "Earthq. Eng. Struct. Dyn."
+      },
+      {
+        "key": "B21",
+        "volume-title": "Development of a robust framework for real-time hybrid simulation: from dynamical system, motion control to experimental error verification, Order No. 3556205",
+        "author": "Gao",
+        "year": "2012"
+      },
+      {
+        "key": "B22",
+        "doi-asserted-by": "publisher",
+        "first-page": "106261",
+        "DOI": "10.1016/j.ymssp.2019.106261",
+        "article-title": "Dynamical stability analysis of MDOF real-time hybrid system",
+        "volume": "133",
+        "author": "Gao",
+        "year": "2019",
+        "journal-title": "Mech. Syst. Signal Process"
+      },
+      {
+        "key": "B23",
+        "unstructured": "DesignSafe-CI2023"
+      },
+      {
+        "key": "B24",
+        "unstructured": "Multihazard engineering collaboratory on hybrid simulation2018"
+      },
+      {
+        "key": "B25",
+        "unstructured": "Multihazard engineering collaboratory on hybrid simulation2019"
+      },
+      {
+        "key": "B26",
+        "doi-asserted-by": "publisher",
+        "first-page": "1785",
+        "DOI": "10.1002/EQE.722",
+        "article-title": "Performance of a real-time pseudodynamic test system considering nonlinear structural response",
+        "volume": "36",
+        "author": "Jung",
+        "year": "2007",
+        "journal-title": "Earthq. Eng. Struct. Dyn."
+      },
+      {
+        "key": "B27",
+        "doi-asserted-by": "publisher",
+        "first-page": "107364",
+        "DOI": "10.1016/J.YMSSP.2020.107364",
+        "article-title": "Sliding mode control design for the benchmark problem in real-time hybrid simulation",
+        "volume": "151",
+        "author": "Li",
+        "year": "2021",
+        "journal-title": "Mech. Syst. Signal Process"
+      },
+      {
+        "key": "B28",
+        "doi-asserted-by": "publisher",
+        "first-page": "e3035",
+        "DOI": "10.1002/STC.3035",
+        "article-title": "Reinforcement learning control method for real-time hybrid simulation based on deep deterministic policy gradient algorithm",
+        "volume": "29",
+        "author": "Li",
+        "year": "2022",
+        "journal-title": "Struct. Control Health Monit."
+      },
+      {
+        "key": "B29",
+        "doi-asserted-by": "publisher",
+        "first-page": "117",
+        "DOI": "10.1007/s11803-021-2073-0",
+        "article-title": "Theoretical and experimental studies on critical time delay of multi-DOF real-time hybrid simulation",
+        "volume": "21",
+        "author": "Liqiao",
+        "year": "2022",
+        "journal-title": "Earthq. Eng. Eng. Vib."
+      },
+      {
+        "key": "B30",
+        "doi-asserted-by": "publisher",
+        "first-page": "2299",
+        "DOI": "10.1002/EQE.2448",
+        "article-title": "Establishing a predictive performance indicator for real-time hybrid simulation",
+        "volume": "43",
+        "author": "Maghareh",
+        "year": "2014",
+        "journal-title": "Earthq. Eng. Struct. Dyn."
+      },
+      {
+        "key": "B31",
+        "doi-asserted-by": "publisher",
+        "first-page": "95",
+        "DOI": "10.1002/EQE.2775",
+        "article-title": "Predictive stability indicator: a novel approach to configuring a real-time hybrid simulation",
+        "volume": "46",
+        "author": "Maghareh",
+        "year": "2017",
+        "journal-title": "Earthq. Eng. Struct. Dyn."
+      },
+      {
+        "key": "B32",
+        "doi-asserted-by": "publisher",
+        "first-page": "663",
+        "DOI": "10.1016/J.YMSSP.2017.11.009",
+        "article-title": "Parametric model of servo-hydraulic actuator coupled with a nonlinear system: experimental validation",
+        "volume": "104",
+        "author": "Maghareh",
+        "year": "2018",
+        "journal-title": "Mech. Syst. Signal Process"
+      },
+      {
+        "key": "B33",
+        "unstructured": "mastlab2023"
+      },
+      {
+        "key": "B34",
+        "unstructured": "MathWorks2023"
+      },
+      {
+        "key": "B35",
+        "doi-asserted-by": "publisher",
+        "first-page": "441",
+        "DOI": "10.1007/s40799-016-0047-3",
+        "article-title": "Multi-directional structural dynamic test using optimized real-time hybrid control system",
+        "volume": "40",
+        "author": "Na",
+        "year": "2016",
+        "journal-title": "Exp. Tech."
+      },
+      {
+        "key": "B36",
+        "doi-asserted-by": "publisher",
+        "first-page": "549",
+        "DOI": "10.1002/stc.293",
+        "article-title": "Benchmark structural control problem for a seismically excited highway bridge-Part III: phase II Sample controller for the fully base-isolated case",
+        "volume": "16",
+        "author": "Nagarajaiah",
+        "year": "2009",
+        "journal-title": "Struct. Control Health Monit."
+      },
+      {
+        "key": "B37",
+        "doi-asserted-by": "publisher",
+        "first-page": "653",
+        "DOI": "10.1002/stc.280",
+        "article-title": "Structural control benchmark problem: phase II-Nonlinear smart base-isolated building subjected to near-fault earthquakes",
+        "volume": "15",
+        "author": "Nagarajaiah",
+        "year": "2008",
+        "journal-title": "Struct. Control Health Monit."
+      },
+      {
+        "key": "B38",
+        "doi-asserted-by": "publisher",
+        "first-page": "589",
+        "DOI": "10.1002/stc.100",
+        "article-title": "Smart base-isolated benchmark building. Part II: phase I sample controllers for linear isolation systems",
+        "volume": "13",
+        "author": "Nagarajaiah",
+        "year": "2006",
+        "journal-title": "Struct. Control Health Monit."
+      },
+      {
+        "key": "B39",
+        "doi-asserted-by": "publisher",
+        "first-page": "115284",
+        "DOI": "10.1016/J.ENGSTRUCT.2022.115284",
+        "article-title": "Hybrid simulation with multiple actuators: a state-of-the-art review",
+        "volume": "276",
+        "author": "Najafi",
+        "year": "2023",
+        "journal-title": "Eng. Struct."
+      },
+      {
+        "key": "B40",
+        "doi-asserted-by": "publisher",
+        "first-page": "110868",
+        "DOI": "10.1016/J.ENGSTRUCT.2020.110868",
+        "article-title": "Decoupled model-based real-time hybrid simulation with multi-axial load and boundary condition boxes",
+        "volume": "219",
+        "author": "Najafi",
+        "year": "2020",
+        "journal-title": "Eng. Struct."
+      },
+      {
+        "key": "B41",
+        "doi-asserted-by": "publisher",
+        "first-page": "183",
+        "DOI": "10.1016/j.ymssp.2019.06.023",
+        "article-title": "Adaptive model reference control method for real-time hybrid simulation",
+        "volume": "132",
+        "author": "Najafi",
+        "year": "2019",
+        "journal-title": "Mech. Syst. Signal Process"
+      },
+      {
+        "key": "B42",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1061/(ASCE)ST.1943-541X.0003138",
+        "article-title": "Multiaxial real-time hybrid simulation for substructuring with multiple boundary points",
+        "volume": "147",
+        "author": "Najafi",
+        "year": "2021",
+        "journal-title": "J. Struct. Eng."
+      },
+      {
+        "key": "B43",
+        "volume-title": "Hybrid simulation primer and dictionary",
+        "author": "Nakata",
+        "year": "2023"
+      },
+      {
+        "key": "B44",
+        "volume-title": "Multi-dimensional mixed-mode hybrid simulation control and applications",
+        "author": "Nakata",
+        "year": "2007"
+      },
+      {
+        "key": "B45",
+        "doi-asserted-by": "publisher",
+        "first-page": "189",
+        "DOI": "10.1061/(ASCE)0733-9399(2010)136:2(189)",
+        "article-title": "Sensitivity-based external calibration of multiaxial loading system",
+        "volume": "136",
+        "author": "Nakata",
+        "year": "2010",
+        "journal-title": "J. Eng. Mech."
+      },
+      {
+        "key": "B46",
+        "doi-asserted-by": "publisher",
+        "first-page": "573",
+        "DOI": "10.1002/stc.99",
+        "article-title": "Smart base-isolated benchmark building. Part I: problem definition",
+        "volume": "13",
+        "author": "Narasimhan",
+        "year": "2006",
+        "journal-title": "Struct. Control Health Monit."
+      },
+      {
+        "key": "B47",
+        "doi-asserted-by": "publisher",
+        "first-page": "657",
+        "DOI": "10.1002/stc.267",
+        "article-title": "Smart base-isolated benchmark building part IV: phase II sample controllers for nonlinear isolation systems",
+        "volume": "15",
+        "author": "Narasimhan",
+        "year": "2008",
+        "journal-title": "Struct. Control Health Monit."
+      },
+      {
+        "key": "B48",
+        "doi-asserted-by": "publisher",
+        "first-page": "49",
+        "DOI": "10.1016/j.ymssp.2019.05.038",
+        "article-title": "Robust actuator dynamics compensation method for real-time hybrid simulation",
+        "volume": "131",
+        "author": "Ning",
+        "year": "2019",
+        "journal-title": "Mech. Syst. Signal Process"
+      },
+      {
+        "key": "B49",
+        "doi-asserted-by": "publisher",
+        "first-page": "366",
+        "DOI": "10.1061/(ASCE)0733-9399(2004)130:4(366)",
+        "article-title": "Benchmark control problems for seismically excited nonlinear buildings",
+        "volume": "130",
+        "author": "Ohtori",
+        "year": "2004",
+        "journal-title": "J. Eng. Mech."
+      },
+      {
+        "key": "B50",
+        "doi-asserted-by": "publisher",
+        "first-page": "732",
+        "DOI": "10.1016/j.ymssp.2019.05.042",
+        "article-title": "Backstepping adaptive control for real-time hybrid simulation including servo-hydraulic dynamics",
+        "volume": "130",
+        "author": "Ouyang",
+        "year": "2019",
+        "journal-title": "Mech. Syst. Signal Process"
+      },
+      {
+        "key": "B51",
+        "doi-asserted-by": "publisher",
+        "first-page": "106345",
+        "DOI": "10.1016/J.YMSSP.2019.106345",
+        "article-title": "Adaptive tracking control for real-time hybrid simulation of structures subjected to seismic loading",
+        "volume": "134",
+        "author": "Palacio-Betancur",
+        "year": "2019",
+        "journal-title": "Mech. Syst. Signal Process"
+      },
+      {
+        "key": "B52",
+        "doi-asserted-by": "publisher",
+        "first-page": "1637",
+        "DOI": "10.1007/S11831-022-09848-Y",
+        "article-title": "Recent advances in computational methodologies for real-time hybrid simulation of engineering structures",
+        "volume": "30",
+        "author": "Palacio-Betancur",
+        "year": "2022",
+        "journal-title": "Archives Comput. Methods Eng."
+      },
+      {
+        "key": "B53",
+        "doi-asserted-by": "publisher",
+        "first-page": "1076",
+        "DOI": "10.1002/EQE.3605",
+        "article-title": "Model-based adaptive kinematic transformation method for accurate control of multi-DOF boundary conditions in conventional tests and hybrid simulations",
+        "volume": "51",
+        "author": "Park",
+        "year": "2022",
+        "journal-title": "Earthq. Eng. Struct. Dyn."
+      },
+      {
+        "key": "B54",
+        "unstructured": "Speedgoat2023"
+      },
+      {
+        "key": "B55",
+        "doi-asserted-by": "publisher",
+        "first-page": "219",
+        "DOI": "10.1061/(ASCE)EM.1943-7889.0000493",
+        "article-title": "Model-based multiactuator control for real-time hybrid simulation",
+        "volume": "139",
+        "author": "Phillips",
+        "year": "2013",
+        "journal-title": "J. Eng. Mech."
+      },
+      {
+        "key": "B56",
+        "doi-asserted-by": "publisher",
+        "first-page": "106381",
+        "DOI": "10.1016/J.YMSSP.2019.106381",
+        "article-title": "Benchmark control problem for real-time hybrid simulation",
+        "volume": "135",
+        "author": "Silva",
+        "year": "2020",
+        "journal-title": "Mech. Syst. Signal Process"
+      },
+      {
+        "key": "B57",
+        "doi-asserted-by": "publisher",
+        "first-page": "1141",
+        "DOI": "10.1002/(sici)1096-9845(1998110)27:11<1141::aid-eqe775>3.0.co;2-s",
+        "article-title": "Benchmark problems in structural control: part II: active tendon system",
+        "volume": "27",
+        "author": "Spencer",
+        "year": "",
+        "journal-title": "Earthq. Eng. Struct. Dyn."
+      },
+      {
+        "key": "B58",
+        "doi-asserted-by": "publisher",
+        "first-page": "1127",
+        "DOI": "10.1002/(SICI)1096-9845(1998110)27:11<1127::AID-EQE774>3.0.CO;2-F",
+        "article-title": "Benchmark problems in structural control: part I-Active Mass Driver system",
+        "volume": "27",
+        "author": "Spencer",
+        "year": "",
+        "journal-title": "Earthq. Eng. Struct. Dyn."
+      },
+      {
+        "key": "B59",
+        "doi-asserted-by": "publisher",
+        "first-page": "20",
+        "DOI": "10.1002/stc.1761",
+        "article-title": "Benchmark problem in active structural control with wireless sensor network",
+        "volume": "23",
+        "author": "Sun",
+        "year": "2016",
+        "journal-title": "Struct. Control Health Monit."
+      },
+      {
+        "key": "B60",
+        "doi-asserted-by": "publisher",
+        "first-page": "530",
+        "DOI": "10.1002/stc.300",
+        "article-title": "Benchmark structural control problem for a seismically excited highway bridge-Part II: phase I Sample control designs",
+        "volume": "16",
+        "author": "Tan",
+        "year": "2009",
+        "journal-title": "Struct. Control Health Monit."
+      },
+      {
+        "key": "B61",
+        "doi-asserted-by": "publisher",
+        "first-page": "106346",
+        "DOI": "10.1016/J.YMSSP.2019.106346",
+        "article-title": "A study on a benchmark control problem for real-time hybrid simulation with a tracking error-based adaptive compensator combined with a supplementary proportional-integral-derivative controller",
+        "volume": "134",
+        "author": "Tao",
+        "year": "2019",
+        "journal-title": "Mech. Syst. Signal Process"
+      },
+      {
+        "key": "B62",
+        "doi-asserted-by": "publisher",
+        "first-page": "123",
+        "DOI": "10.3389/fbuil.2020.00123",
+        "article-title": "Advances in real-time hybrid testing technology for shaking table substructure testing",
+        "volume": "6",
+        "author": "Tian",
+        "year": "2020",
+        "journal-title": "Front. Built Environ."
+      },
+      {
+        "key": "B63",
+        "doi-asserted-by": "publisher",
+        "first-page": "106343",
+        "DOI": "10.1016/j.ymssp.2019.106343",
+        "article-title": "Impedance matching control design for the benchmark problem in real-time hybrid simulation",
+        "volume": "134",
+        "author": "Verma",
+        "year": "2019",
+        "journal-title": "Mech. Syst. Signal Process"
+      },
+      {
+        "key": "B64",
+        "doi-asserted-by": "publisher",
+        "first-page": "3807",
+        "DOI": "10.1098/RSPA.2005.1532",
+        "article-title": "An adaptive polynomial based forward prediction algorithm for multi-actuator real-time dynamic substructuring",
+        "volume": "461",
+        "author": "Wallace",
+        "year": "2005",
+        "journal-title": "Proc. R. Soc. A Math. Phys. Eng. Sci."
+      },
+      {
+        "key": "B65",
+        "doi-asserted-by": "publisher",
+        "first-page": "106262",
+        "DOI": "10.1016/j.ymssp.2019.106262",
+        "article-title": "High performance compensation using an adaptive strategy for real-time hybrid simulation",
+        "volume": "133",
+        "author": "Wang",
+        "year": "2019",
+        "journal-title": "Mech. Syst. Signal Process"
+      },
+      {
+        "key": "B66",
+        "doi-asserted-by": "publisher",
+        "first-page": "106263",
+        "DOI": "10.1016/j.ymssp.2019.106263",
+        "article-title": "Performance study of sliding mode controller with improved adaptive polynomial-based forward prediction",
+        "volume": "133",
+        "author": "Xu",
+        "year": "",
+        "journal-title": "Mech. Syst. Signal Process"
+      },
+      {
+        "key": "B67",
+        "doi-asserted-by": "publisher",
+        "first-page": "649",
+        "DOI": "10.1016/j.ymssp.2019.05.039",
+        "article-title": "Evaluation of frequency evaluation index based compensation for benchmark study in real-time hybrid simulation",
+        "volume": "130",
+        "author": "Xu",
+        "year": "",
+        "journal-title": "Mech. Syst. Signal Process"
+      },
+      {
+        "key": "B68",
+        "doi-asserted-by": "publisher",
+        "first-page": "437",
+        "DOI": "10.1061/(ASCE)0733-9399(2004)130:4(437)",
+        "article-title": "Benchmark problem for response control of wind-excited tall buildings",
+        "volume": "130",
+        "author": "Yang",
+        "year": "2004",
+        "journal-title": "J. Eng. Mech."
+      },
+      {
+        "key": "B69",
+        "doi-asserted-by": "publisher",
+        "first-page": "106260",
+        "DOI": "10.1016/j.ymssp.2019.106260",
+        "article-title": "A robust linear-quadratic-Gaussian controller for the real-time hybrid simulation on a benchmark problem",
+        "volume": "133",
+        "author": "Zhou",
+        "year": "2019",
+        "journal-title": "Mech. Syst. Signal Process"
+      }
+    ],
+    "container-title": [
+      "Frontiers in Built Environment"
+    ],
+    "original-title": [],
+    "link": [
+      {
+        "URL": "https://www.frontiersin.org/articles/10.3389/fbuil.2023.1270996/full",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2023,
+          11,
+          28
+        ]
+      ],
+      "date-time": "2023-11-28T10:02:51Z",
+      "timestamp": 1701165771000
+    },
+    "score": 1,
+    "resource": {
+      "primary": {
+        "URL": "https://www.frontiersin.org/articles/10.3389/fbuil.2023.1270996/full"
+      }
+    },
+    "subtitle": [],
+    "short-title": [],
+    "issued": {
+      "date-parts": [
+        [
+          2023,
+          11,
+          28
+        ]
+      ]
+    },
+    "references-count": 69,
+    "alternative-id": [
+      "10.3389/fbuil.2023.1270996"
+    ],
+    "URL": "https://doi.org/10.3389/fbuil.2023.1270996",
+    "relation": {},
+    "ISSN": [
+      "2297-3362"
+    ],
+    "issn-type": [
+      {
+        "value": "2297-3362",
+        "type": "electronic"
+      }
+    ],
+    "subject": [],
+    "published": {
+      "date-parts": [
+        [
+          2023,
+          11,
+          28
+        ]
+      ]
+    },
+    "article-number": "1270996"
+  }
+}

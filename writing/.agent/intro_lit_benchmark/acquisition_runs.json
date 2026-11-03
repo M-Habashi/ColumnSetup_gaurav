@@ -1,0 +1,94 @@
+{
+  "group_a": {
+    "taskId": "node:delegated-task:command%3Amcp%3A7200f382-b567-455c-b2b9-ce3226d70e76%3Adelegate-task%3A6c254656-7387-4454-9bc8-84cac0d14c87",
+    "childThreadId": "thread:delegated-task:command%3Amcp%3A7200f382-b567-455c-b2b9-ce3226d70e76%3Adelegate-task%3A6c254656-7387-4454-9bc8-84cac0d14c87",
+    "link": "<t3-thread://v2/f1910808-d5a1-4ae4-b2cd-089dbbae3058/thread:delegated-task:command%3Amcp%3A7200f382-b567-455c-b2b9-ce3226d70e76%3Adelegate-task%3A6c254656-7387-4454-9bc8-84cac0d14c87>",
+    "childRunId": "run:thread:thread%3Adelegated-task%3Acommand%253Amcp%253A7200f382-b567-455c-b2b9-ce3226d70e76%253Adelegate-task%253A6c254656-7387-4454-9bc8-84cac0d14c87:ordinal:1",
+    "childNodeId": "node:delegated-task:command%3Amcp%3A7200f382-b567-455c-b2b9-ce3226d70e76%3Adelegate-task%3A6c254656-7387-4454-9bc8-84cac0d14c87",
+    "status": "running",
+    "workState": "working",
+    "hasPendingChildRuns": false,
+    "latestTerminalRunId": null,
+    "latestTerminalStatus": null,
+    "latestTerminalSummary": null,
+    "latestTerminalResultContextTransferId": null,
+    "providerInstanceId": "codex",
+    "model": "gpt-6.1-sol",
+    "options": [
+      {
+        "id": "reasoningEffort",
+        "value": "high"
+      },
+      {
+        "id": "serviceTier",
+        "value": "default"
+      }
+    ],
+    "summary": null,
+    "resultContextTransferId": null,
+    "hasPendingQuestion": false,
+    "pendingApproval": null,
+    "waitTimedOut": false,
+    "next": "Completion wakes this thread, so end your turn. Do not wait on it or poll it."
+  },
+  "group_b": {
+    "taskId": "node:delegated-task:command%3Amcp%3A7200f382-b567-455c-b2b9-ce3226d70e76%3Adelegate-task%3Aa5d4c4d8-f5dd-49d3-a347-e460575438c0",
+    "childThreadId": "thread:delegated-task:command%3Amcp%3A7200f382-b567-455c-b2b9-ce3226d70e76%3Adelegate-task%3Aa5d4c4d8-f5dd-49d3-a347-e460575438c0",
+    "link": "<t3-thread://v2/f1910808-d5a1-4ae4-b2cd-089dbbae3058/thread:delegated-task:command%3Amcp%3A7200f382-b567-455c-b2b9-ce3226d70e76%3Adelegate-task%3Aa5d4c4d8-f5dd-49d3-a347-e460575438c0>",
+    "childRunId": "run:thread:thread%3Adelegated-task%3Acommand%253Amcp%253A7200f382-b567-455c-b2b9-ce3226d70e76%253Adelegate-task%253Aa5d4c4d8-f5dd-49d3-a347-e460575438c0:ordinal:1",
+    "childNodeId": "node:delegated-task:command%3Amcp%3A7200f382-b567-455c-b2b9-ce3226d70e76%3Adelegate-task%3Aa5d4c4d8-f5dd-49d3-a347-e460575438c0",
+    "status": "running",
+    "workState": "working",
+    "hasPendingChildRuns": false,
+    "latestTerminalRunId": null,
+    "latestTerminalStatus": null,
+    "latestTerminalSummary": null,
+    "latestTerminalResultContextTransferId": null,
+    "providerInstanceId": "codex",
+    "model": "gpt-6.1-terra",
+    "options": [
+      {
+        "id": "reasoningEffort",
+        "value": "high"
+      }
+    ],
+    "summary": null,
+    "resultContextTransferId": null,
+    "hasPendingQuestion": false,
+    "pendingApproval": null,
+    "waitTimedOut": false,
+    "next": "Completion wakes this thread, so end your turn. Do not wait on it or poll it."
+  },
+  "group_c": {
+    "taskId": "node:delegated-task:command%3Amcp%3A7200f382-b567-455c-b2b9-ce3226d70e76%3Adelegate-task%3A89ad1877-2331-4920-9705-c68e1fd70264",
+    "childThreadId": "thread:delegated-task:command%3Amcp%3A7200f382-b567-455c-b2b9-ce3226d70e76%3Adelegate-task%3A89ad1877-2331-4920-9705-c68e1fd70264",
+    "link": "<t3-thread://v2/f1910808-d5a1-4ae4-b2cd-089dbbae3058/thread:delegated-task:command%3Amcp%3A7200f382-b567-455c-b2b9-ce3226d70e76%3Adelegate-task%3A89ad1877-2331-4920-9705-c68e1fd70264>",
+    "childRunId": "run:thread:thread%3Adelegated-task%3Acommand%253Amcp%253A7200f382-b567-455c-b2b9-ce3226d70e76%253Adelegate-task%253A89ad1877-2331-4920-9705-c68e1fd70264:ordinal:1",
+    "childNodeId": "node:delegated-task:command%3Amcp%3A7200f382-b567-455c-b2b9-ce3226d70e76%3Adelegate-task%3A89ad1877-2331-4920-9705-c68e1fd70264",
+    "status": "running",
+    "workState": "working",
+    "hasPendingChildRuns": false,
+    "latestTerminalRunId": null,
+    "latestTerminalStatus": null,
+    "latestTerminalSummary": null,
+    "latestTerminalResultContextTransferId": null,
+    "providerInstanceId": "codex",
+    "model": "gpt-6.1-sol",
+    "options": [
+      {
+        "id": "reasoningEffort",
+        "value": "high"
+      },
+      {
+        "id": "serviceTier",
+        "value": "default"
+      }
+    ],
+    "summary": null,
+    "resultContextTransferId": null,
+    "hasPendingQuestion": false,
+    "pendingApproval": null,
+    "waitTimedOut": false,
+    "next": "Completion wakes this thread, so end your turn. Do not wait on it or poll it."
+  }
+}

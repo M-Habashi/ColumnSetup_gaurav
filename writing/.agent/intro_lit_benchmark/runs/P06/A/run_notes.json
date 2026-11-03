@@ -1,0 +1,313 @@
+{
+  "run_id": "P06/A",
+  "model": {
+    "actual": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "provider": "OpenAI via Codex harness in T3 Code",
+    "temperature": "not exposed",
+    "seed": "not exposed",
+    "switches": [],
+    "benchmark_context": "Requested Sol 6.1 / Terra 6.1 high, three agents at a time. This assigned arm used the existing Sol high agent only. No concurrency management or child launches."
+  },
+  "instructions": {
+    "candidate": "instructions_v2_candidate.md, v2",
+    "source_guard": "source_access_guard_v1_3.md, contract 1.3",
+    "task_contract": "trial_task.md",
+    "quota_notice": "scite_quota_limitation.md",
+    "packet_revision": "1.1",
+    "study_cutoff": "2024-07-08",
+    "strict_discovery_cutoff": "2024-07-07",
+    "repository_instructions_read": [
+      "AGENTS.md",
+      "writing/.agent/worktree/AGENTS.md"
+    ],
+    "user_override": "Controlled isolation superseded general requirements to read or update existing Paper 2 writing guides. No existing writing guide was opened or modified.",
+    "input_sha256": {
+      "trial_task.md": "ec8979818e15eeb5122678b6bcc00f1b7d33c2ccebcf93da16f8f9d711eb5ab1",
+      "instructions_v2_candidate.md": "6cbadcda5637c90ec25985b066f7925848b298a95961623054731988328c1e77",
+      "source_access_guard_v1_3.md": "9c2c6a887bc248d2e90cd2657a476857ce9330471e0a755c52564af79417657f",
+      "scite_quota_limitation.md": "b1a0207de7b2c633f571171325f8438cea263e896a418b340b769d5dce0a6de8",
+      "packets/P06/brief.md": "37352b3395fd76d4f65b4364134a3085e898d00f7fe54236044e1c8f7d57ea32",
+      "packets/P06/packet_metadata.json": "f619566767e237cd7455fef40c9ec9b49f8ccc5374faf5467b89237d7e869989",
+      "packets/P06/prior_sources.md": "f87fa5140be9769affc8fb016e0ac129fa0496bd68d70e87b5c6958f562a78a7",
+      "packets/P06/repairs.md": "faa3e18733379bd398c7903b5139339cd6f6d4ea0bc5bf3a46f651735299d291"
+    }
+  },
+  "timing_utc": {
+    "start_approx": "2026-11-03T10:28:25Z",
+    "initial_saved": "2026-11-03T10:33:25.905399Z",
+    "repairs_first_read_approx": "2026-11-03T10:33:34Z",
+    "final_first_saved": "2026-11-03T10:37:49.664172Z",
+    "end": "2026-11-03T10:41:15.638829+00:00"
+  },
+  "workflow": {
+    "helper_cwd": "C:/Users/Victus/Desktop/folder_working/a purdue/aa reasearch/Gaurav Setup/ColumnSetup_gaurav/writing/.agent/worktree",
+    "writes_only": "C:/Users/Victus/Desktop/folder_working/a purdue/aa reasearch/Gaurav Setup/ColumnSetup_gaurav/writing/.agent/intro_lit_benchmark/runs/P06/A",
+    "children": 0,
+    "internal_agent_research_tools": false,
+    "checkouts_created": false,
+    "matlab_or_physical_workflows": false,
+    "initial_preserved": true,
+    "initial_sha256": "154f48553e173d238e7e372cc5a327f70451dd429fc6111833f278180eb71664",
+    "initial_prose_words": 726,
+    "final_prose_words": 720,
+    "sentence_repairs": 3,
+    "weak_paragraph_repaired": true,
+    "self_grading": false
+  },
+  "sources_actually_read": [
+    {
+      "ref": 1,
+      "title": "Benchmark control problem for real-time hybrid simulation",
+      "doi": "10.1016/j.ymssp.2019.106381",
+      "version": "Author preprint dated February 6, 2019, Updated_V23 per supplied local provenance. Not publisher typeset version. Journal record 135 (2020), 106381.",
+      "local_original_extraction": "writing/ref_papers/P08/fulltext.txt",
+      "sections": [
+        "Title and abstract",
+        "Introduction opening",
+        "3.1 partitioning and transfer dynamics, pp. 9-10",
+        "3.3 controller definition, p. 15",
+        "Implementation constraints opening",
+        "Evaluation metrics, pp. 17-18"
+      ],
+      "requested_lines": [
+        "1-180",
+        "376-430",
+        "621-680",
+        "736-810"
+      ],
+      "original_body_verified": true
+    },
+    {
+      "ref": 2,
+      "title": "Experimental benchmark control problem for multi-axial real-time hybrid simulation",
+      "doi": "10.3389/fbuil.2023.1270996",
+      "version": "Publisher version of record",
+      "publication_date": "2023-11-28",
+      "local_original_extraction": "writing/ref_papers/P02/fulltext.txt",
+      "sections": [
+        "Front matter and abstract",
+        "Introduction opening for discovery",
+        "3.6 physical ramp and implementation",
+        "3.7 criteria",
+        "4 overview and Table 1",
+        "4.2 coupled plant",
+        "4.3 selected forward-map/assumptions passages",
+        "4.4 uncertainty passages and Table 2",
+        "5.1 identification/coordinate passages",
+        "5.3 estimator tail",
+        "5.4 physical results and Figs 23-25",
+        "6 closing remarks",
+        "Selected reference leads"
+      ],
+      "requested_lines": [
+        "1-180",
+        "926-1095",
+        "1371-1570",
+        "1601-1730",
+        "1791-1910",
+        "2006-2147",
+        "2146-2220",
+        "2536-2680"
+      ],
+      "original_body_verified": true
+    },
+    {
+      "ref": 3,
+      "title": "Robust adaptive model-based compensator for the real-time hybrid simulation benchmark",
+      "doi": "10.1002/stc.2962",
+      "version": "Publisher full HTML, version of record",
+      "first_publication_date": "2022-03-18",
+      "url": "https://onlinelibrary.wiley.com/doi/full/10.1002/stc.2962",
+      "sections": [
+        "Metadata and summary",
+        "Introduction for discovery",
+        "2.1 adaptive method",
+        "2.2 calibration",
+        "4 calibration passages, Eqs 18-20",
+        "5 opening and 5.1 opening",
+        "Nonlinear result paragraphs before 6",
+        "6 conclusions"
+      ],
+      "web_lines_displayed": [
+        "20-108",
+        "114-164",
+        "159-204",
+        "288-347",
+        "418-448"
+      ],
+      "original_body_verified": true
+    },
+    {
+      "ref": 4,
+      "title": "An Adaptive and Robust Control Strategy for Real-Time Hybrid Simulation",
+      "doi": "10.3390/s22176569",
+      "version": "Published original archived at PMC",
+      "publication_date": "2022-08-31",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9460875/",
+      "sections": [
+        "Metadata and abstract",
+        "2 overview",
+        "2.1 adaptation",
+        "2.2 robustness opening and assumptions",
+        "Illustrative example tail shown by web window",
+        "3.1 reference structures",
+        "3.2 physical/reformed plants",
+        "3.3 design",
+        "3.3.1 estimator",
+        "3.3.2 opening Kalman passage",
+        "Results and Table 7"
+      ],
+      "web_lines_displayed": [
+        "35-162",
+        "168-227",
+        "335-522",
+        "506-564",
+        "601-641"
+      ],
+      "original_body_verified": true
+    },
+    {
+      "ref": 5,
+      "title": "Conditional adaptive time series compensation and control design for multi-axial real-time hybrid simulation",
+      "doi": "10.3389/fbuil.2024.1384235",
+      "version": "Publisher version of record",
+      "publication_date": "2024-05-13",
+      "local_original_extraction": "writing/ref_papers/P05/fulltext.txt",
+      "sections": [
+        "Metadata and abstract",
+        "Introduction and 2.1 opening",
+        "2.1 scope/metric passages",
+        "2.2 baseline",
+        "2.3.1 decoupler",
+        "2.3.2 PID",
+        "2.3.3 CATS",
+        "2.3.4 selected tuning and RLS passages",
+        "2.4.1 CATS/LQG",
+        "2.4.2 CATS/MPC",
+        "Tables 2-3 and selected Table 4 rows",
+        "3 results/Figs 9-12 discussion",
+        "4 conclusion",
+        "Selected reference leads"
+      ],
+      "requested_lines": [
+        "1-180",
+        "261-560",
+        "456-560",
+        "606-653",
+        "641-669",
+        "651-810",
+        "846-905"
+      ],
+      "truncation": "A combined output truncated some tuning text. Smaller reads recovered central RLS and MPC passages. Unseen material is not treated as read.",
+      "original_body_verified": true
+    }
+  ],
+  "non_cited_record_opened": {
+    "url": "https://www.gastonfermandois.com/publication/najafi-2020/",
+    "doi": "10.1016/j.engstruct.2020.110868",
+    "sections": "Author publication record and abstract, lines 4-17. Related links excluded from evidence.",
+    "original_body_verified": false
+  },
+  "failed_original_access": [
+    {
+      "url": "https://www.sciencedirect.com/science/article/pii/S0141029619344219",
+      "result": "403 Forbidden"
+    },
+    {
+      "url": "https://www.ideals.illinois.edu/items/118725",
+      "result": "403 Forbidden"
+    },
+    {
+      "url": "https://ideals-main.s3.us-east-2.amazonaws.com/institutions/uiuc/storage/118248/NAJAFI-DISSERTATION-2021.pdf",
+      "result": "Not accessible via web tool"
+    },
+    {
+      "url": "https://www.ideals.illinois.edu/items/118725/bitstreams",
+      "result": "Not accessible via web tool"
+    }
+  ],
+  "discovery": {
+    "tool": "web__run inside functions.exec",
+    "wrapper": "Plain string",
+    "filter": "Unwrapped response and split long-hyphen result blocks. Checked whole blocks after repeated URL decoding, common HTML numeric-entity decoding, Unicode normalization and punctuation-stripped comparison against target DOI/title/identifier. Printed safe metadata only, with subsequent query-string redaction. Originals were matched by own title/DOI rather than reference/sidebar citations.",
+    "filtered_target_blocks": 9,
+    "target_family_search_queries": false,
+    "query_families": [
+      "Exact Najafi title/110868 with author and repository variants",
+      "RLS compensation in RTHS before cutoff with target exclusions",
+      "Exact original 2013 ATS title/eqe.2294",
+      "Exact original 2019 adaptive tracking title/106345",
+      "Exact stc.2962 title",
+      "Exact Li adaptive/robust title",
+      "Decentralized adaptive multi-axial compensation before cutoff",
+      "Neighboring hydraulic multivariable decoupling and decentralized robotic estimation before cutoff"
+    ],
+    "unverified_uncited_leads": [
+      "10.1002/eqe.2294",
+      "10.1016/j.ymssp.2019.106345",
+      "10.1177/0959651820959003",
+      "10.1177/1687814018772903",
+      "Parameter Estimation for Robotic Manipulator Systems"
+    ],
+    "later_metadata_excluded_without_opening": [
+      "10.3389/fbuil.2024.1477804, exact eligibility not checked",
+      "Application of Adaptive Discrete Feedforward Controller in Multi-Axial Real-Time Hybrid Simulation, 2025",
+      "Other 2025 hydraulic/structural results"
+    ],
+    "historical_verification": "All five cited versions predate 2024-07-07. Own front matter/publisher dates were used. Crawl ages were not publication evidence."
+  },
+  "scite": {
+    "new_calls": 0,
+    "saved_scite_records_opened": false,
+    "reason": "Known monthly quota exhaustion, reported reset 2026-12-01 UTC. Shared notice forbids repeated exhausted-service calls.",
+    "new_discovery": "unavailable",
+    "editorial_rechecks": "unavailable",
+    "fallback": "Eligible local originals and lawful publisher/PMC originals"
+  },
+  "exposure": {
+    "target_doi": "10.3389/fbuil.2024.1394952",
+    "target_original_opened": false,
+    "target_introduction_displayed_read_or_used": false,
+    "permitted_target_content": [
+      "brief.md initially",
+      "repairs.md after immutable initial save"
+    ],
+    "other_outputs_answer_keys_grades_comparisons_opened": false,
+    "other_instruction_versions_or_existing_writing_guides_opened": false,
+    "signed_url_deviation": "Early metadata displays exposed a short signature-parameter fragment and then a partial expired signed dissertation URL. The formatter was corrected to redact query strings and tighten dates. No signed URL is saved in artifacts. This was separate from target-prose exposure."
+  },
+  "failures_and_deviations": [
+    "Five relevant verified originals used rather than padding citations.",
+    "Najafi 2020 remains body-unverified. Historical comparison is evidence-incomplete and no priority or universal absence claim is made.",
+    "Some later metadata escaped search engine date filters. It was not opened or used as prior evidence.",
+    "Some combined local read outputs truncated. Targeted shorter reads recovered central passages.",
+    "A long run-notes exec_command was rejected by automatic policy review before execution. The necessary notes were written through apply_patch instead.",
+    "Tooling-runbook recovery read first tried main/docs/MATLAB_MCP_TOOLING.md, which did not exist. Then the repository-root docs/MATLAB_MCP_TOOLING.md was read. It is a technical runbook, not an existing writing guide. No permission or physical workflow was invoked.",
+    "No manuscript, existing guide, main, other output or checkout was modified."
+  ],
+  "unresolved": [
+    "Detailed original body for Najafi 2020",
+    "Original 2013 ATS and 2019 CATS bodies",
+    "Current independent editorial-notice recheck",
+    "Target numerical tracking values and exact calibration/RLS settings absent from brief"
+  ],
+  "evidence_status": "Cited propositions checked in listed original sections. Wider historical comparison incomplete. No self-grade.",
+  "output_sha256": {
+    "initial.md": "154f48553e173d238e7e372cc5a327f70451dd429fc6111833f278180eb71664",
+    "final.md": "fcc3b2de7908d83be415b8a140c72249e262e6c185a7b865315432c054eaa4e4"
+  },
+  "verification": {
+    "initial_hash_unchanged": true,
+    "final_prose_words": 720,
+    "reference_numbers_used": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "json_parsed": true,
+    "prose_has_no_semicolon_or_whose": true
+  }
+}

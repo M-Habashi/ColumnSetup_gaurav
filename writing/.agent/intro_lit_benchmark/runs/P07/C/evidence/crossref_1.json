@@ -1,0 +1,38 @@
+[
+  {
+    "title": "Online energy-based error indicator for the assessment of numerical and experimental errors in a hybrid simulation",
+    "doi": "10.1016/j.engstruct.2009.03.002",
+    "authors": [
+      "M. Ahmadizadeh",
+      "G. Mosqueda"
+    ],
+    "published": {
+      "date-parts": [
+        [
+          2009,
+          9
+        ]
+      ]
+    },
+    "published_online": null,
+    "published_print": {
+      "date-parts": [
+        [
+          2009,
+          9
+        ]
+      ]
+    },
+    "journal": [
+      "Engineering Structures"
+    ],
+    "volume": "31",
+    "issue": "9",
+    "page": "1987-1996",
+    "url": "https://doi.org/10.1016/j.engstruct.2009.03.002",
+    "links": [
+      "https://api.elsevier.com/content/article/PII:S0141029609001096",
+      "https://api.elsevier.com/content/article/PII:S0141029609001096"
+    ]
+  }
+]

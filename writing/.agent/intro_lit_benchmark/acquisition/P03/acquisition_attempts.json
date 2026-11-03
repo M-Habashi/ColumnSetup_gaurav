@@ -1,0 +1,50 @@
+[
+  {
+    "label": "official_pdf",
+    "url": "https://www.frontiersin.org/journals/built-environment/articles/10.3389/fbuil.2020.568742/pdf",
+    "acquired_at_utc": "2026-11-03T08:31:40.416517+00:00",
+    "http_status": 200,
+    "final_url": "https://www.frontiersin.org/journals/built-environment/articles/10.3389/fbuil.2020.568742/pdf",
+    "content_type": "application/pdf",
+    "bytes": 3183252,
+    "pdf_signature": true,
+    "local_file": "original.pdf",
+    "page_count": 13,
+    "page_char_counts": [
+      5404,
+      8532,
+      3181,
+      8706,
+      6374,
+      6139,
+      6377,
+      3770,
+      5184,
+      1886,
+      1741,
+      8598,
+      7805
+    ],
+    "extracted_chars": 74024,
+    "pdf_metadata": {
+      "/CreationDate": "D:20200923124248+05'30'",
+      "/Subject": "Currently, the lack of (1) a sufficiently integrated, adaptive, and reflective framework to ensure the safety, integrity, and coordinated evolution of a real-time hybrid simulation (RTHS) as it runs, and (2) the ability to articulate and gauge suitable measures of the performance and integrity of an experiment, both as it runs and post-hoc, have prevented researchers from tackling a wide range of complex research problems of vital national interest.",
+      "/Author": "Amin Maghareh",
+      "/Creator": "LaTeX with hyperref package + hypdvips",
+      "/Keywords": "real-time hybrid simulation, run-time sensitivity indicator, self-tuning robust control, run-time stability threshold, RTHS, REFORM, real-time control, RTHS framework",
+      "/Producer": "dvips + MiKTeX GPL Ghostscript  9.0",
+      "/ModDate": "D:20200923143539+05'30'",
+      "/Title": "A Reflective Framework for Performance Management (REFORM) of Real-Time Hybrid Simulation"
+    }
+  },
+  {
+    "label": "crossref",
+    "url": "https://api.crossref.org/works/10.3389/fbuil.2020.568742",
+    "acquired_at_utc": "2026-11-03T08:31:40.416517+00:00",
+    "http_status": 200,
+    "final_url": "https://api.crossref.org/works/10.3389/fbuil.2020.568742",
+    "content_type": "application/json",
+    "bytes": 12445,
+    "pdf_signature": false
+  }
+]

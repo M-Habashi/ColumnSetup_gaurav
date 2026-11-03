@@ -1,0 +1,113 @@
+[
+  {
+    "id": "A",
+    "model": "gpt-6.1-sol",
+    "instruction": "instructions_v2_candidate.md",
+    "paper_id": "P04",
+    "output": "C:/Users/Victus/Desktop/folder_working/a purdue/aa reasearch/Gaurav Setup/ColumnSetup_gaurav/writing/.agent/intro_lit_benchmark/runs/P04/A",
+    "retrieval_contract": "1.2",
+    "taskId": "node:delegated-task:command%3Amcp%3A7200f382-b567-455c-b2b9-ce3226d70e76%3Adelegate-task%3A43cce93c-d283-45fd-a6c7-a2b2dfaddbe7",
+    "childThreadId": "thread:delegated-task:command%3Amcp%3A7200f382-b567-455c-b2b9-ce3226d70e76%3Adelegate-task%3A43cce93c-d283-45fd-a6c7-a2b2dfaddbe7",
+    "link": "<t3-thread://v2/f1910808-d5a1-4ae4-b2cd-089dbbae3058/thread:delegated-task:command%3Amcp%3A7200f382-b567-455c-b2b9-ce3226d70e76%3Adelegate-task%3A43cce93c-d283-45fd-a6c7-a2b2dfaddbe7>",
+    "childRunId": "run:thread:thread%3Adelegated-task%3Acommand%253Amcp%253A7200f382-b567-455c-b2b9-ce3226d70e76%253Adelegate-task%253A43cce93c-d283-45fd-a6c7-a2b2dfaddbe7:ordinal:1",
+    "childNodeId": "node:delegated-task:command%3Amcp%3A7200f382-b567-455c-b2b9-ce3226d70e76%3Adelegate-task%3A43cce93c-d283-45fd-a6c7-a2b2dfaddbe7",
+    "status": "running",
+    "workState": "working",
+    "hasPendingChildRuns": false,
+    "latestTerminalRunId": null,
+    "latestTerminalStatus": null,
+    "latestTerminalSummary": null,
+    "latestTerminalResultContextTransferId": null,
+    "providerInstanceId": "codex",
+    "options": [
+      {
+        "id": "reasoningEffort",
+        "value": "high"
+      },
+      {
+        "id": "serviceTier",
+        "value": "default"
+      }
+    ],
+    "summary": null,
+    "resultContextTransferId": null,
+    "hasPendingQuestion": false,
+    "pendingApproval": null,
+    "waitTimedOut": false,
+    "next": "Completion wakes this thread, so end your turn. Do not wait on it or poll it."
+  },
+  {
+    "id": "B",
+    "model": "gpt-6.1-terra",
+    "instruction": "instructions_v2_candidate.md",
+    "paper_id": "P04",
+    "output": "C:/Users/Victus/Desktop/folder_working/a purdue/aa reasearch/Gaurav Setup/ColumnSetup_gaurav/writing/.agent/intro_lit_benchmark/runs/P04/B",
+    "retrieval_contract": "1.2",
+    "taskId": "node:delegated-task:command%3Amcp%3A7200f382-b567-455c-b2b9-ce3226d70e76%3Adelegate-task%3A48a9a4f1-cfe2-49e7-9ff4-a076a2a39775",
+    "childThreadId": "thread:delegated-task:command%3Amcp%3A7200f382-b567-455c-b2b9-ce3226d70e76%3Adelegate-task%3A48a9a4f1-cfe2-49e7-9ff4-a076a2a39775",
+    "link": "<t3-thread://v2/f1910808-d5a1-4ae4-b2cd-089dbbae3058/thread:delegated-task:command%3Amcp%3A7200f382-b567-455c-b2b9-ce3226d70e76%3Adelegate-task%3A48a9a4f1-cfe2-49e7-9ff4-a076a2a39775>",
+    "childRunId": "run:thread:thread%3Adelegated-task%3Acommand%253Amcp%253A7200f382-b567-455c-b2b9-ce3226d70e76%253Adelegate-task%253A48a9a4f1-cfe2-49e7-9ff4-a076a2a39775:ordinal:1",
+    "childNodeId": "node:delegated-task:command%3Amcp%3A7200f382-b567-455c-b2b9-ce3226d70e76%3Adelegate-task%3A48a9a4f1-cfe2-49e7-9ff4-a076a2a39775",
+    "status": "running",
+    "workState": "working",
+    "hasPendingChildRuns": false,
+    "latestTerminalRunId": null,
+    "latestTerminalStatus": null,
+    "latestTerminalSummary": null,
+    "latestTerminalResultContextTransferId": null,
+    "providerInstanceId": "codex",
+    "options": [
+      {
+        "id": "reasoningEffort",
+        "value": "high"
+      },
+      {
+        "id": "serviceTier",
+        "value": "default"
+      }
+    ],
+    "summary": null,
+    "resultContextTransferId": null,
+    "hasPendingQuestion": false,
+    "pendingApproval": null,
+    "waitTimedOut": false,
+    "next": "Completion wakes this thread, so end your turn. Do not wait on it or poll it."
+  },
+  {
+    "id": "C",
+    "model": "gpt-6.1-terra",
+    "instruction": "instructions_v0_baseline.md",
+    "paper_id": "P04",
+    "output": "C:/Users/Victus/Desktop/folder_working/a purdue/aa reasearch/Gaurav Setup/ColumnSetup_gaurav/writing/.agent/intro_lit_benchmark/runs/P04/C",
+    "retrieval_contract": "1.2",
+    "taskId": "node:delegated-task:command%3Amcp%3A7200f382-b567-455c-b2b9-ce3226d70e76%3Adelegate-task%3A033aa566-4b12-4b9d-a011-12a6ff6a222f",
+    "childThreadId": "thread:delegated-task:command%3Amcp%3A7200f382-b567-455c-b2b9-ce3226d70e76%3Adelegate-task%3A033aa566-4b12-4b9d-a011-12a6ff6a222f",
+    "link": "<t3-thread://v2/f1910808-d5a1-4ae4-b2cd-089dbbae3058/thread:delegated-task:command%3Amcp%3A7200f382-b567-455c-b2b9-ce3226d70e76%3Adelegate-task%3A033aa566-4b12-4b9d-a011-12a6ff6a222f>",
+    "childRunId": "run:thread:thread%3Adelegated-task%3Acommand%253Amcp%253A7200f382-b567-455c-b2b9-ce3226d70e76%253Adelegate-task%253A033aa566-4b12-4b9d-a011-12a6ff6a222f:ordinal:1",
+    "childNodeId": "node:delegated-task:command%3Amcp%3A7200f382-b567-455c-b2b9-ce3226d70e76%3Adelegate-task%3A033aa566-4b12-4b9d-a011-12a6ff6a222f",
+    "status": "running",
+    "workState": "working",
+    "hasPendingChildRuns": false,
+    "latestTerminalRunId": null,
+    "latestTerminalStatus": null,
+    "latestTerminalSummary": null,
+    "latestTerminalResultContextTransferId": null,
+    "providerInstanceId": "codex",
+    "options": [
+      {
+        "id": "reasoningEffort",
+        "value": "high"
+      },
+      {
+        "id": "serviceTier",
+        "value": "default"
+      }
+    ],
+    "summary": null,
+    "resultContextTransferId": null,
+    "hasPendingQuestion": false,
+    "pendingApproval": null,
+    "waitTimedOut": false,
+    "next": "Completion wakes this thread, so end your turn. Do not wait on it or poll it."
+  }
+]

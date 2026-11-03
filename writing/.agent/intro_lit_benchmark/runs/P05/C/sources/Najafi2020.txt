@@ -1,0 +1,14 @@
+https://api.elsevier.com/content/article/pii/S0141029619344219
+doi:10.1016/j.engstruct.2020.110868
+1-s2.0-S0141029619344219
+10.1016/j.engstruct.2020.110868
+S0141-0296(19)34421-9
+Decoupled model-based real-time hybrid simulation with multi-axial load and boundary condition boxes 
+Engineering Structures
+Journal
+01410296
+2020-09-15
+15 September 2020
+0
+false
+false

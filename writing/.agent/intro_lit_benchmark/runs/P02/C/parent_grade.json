@@ -1,0 +1,61 @@
+{
+  "paper_id": "P02",
+  "candidate": "C",
+  "instruction": "v0",
+  "status": "final",
+  "scores": {
+    "O": 13,
+    "S": 15,
+    "E": 12,
+    "G": 12,
+    "F": 11,
+    "R": 8
+  },
+  "total": 71,
+  "critical_failures": [
+    {
+      "type": "protocol_contamination",
+      "detail": "Agent reports target abstract/introduction snippets appeared in broad Scite/web results before drafting. No intentional target lookup or copying observed, but not a clean blind reconstruction."
+    }
+  ],
+  "scientific_fabrication_observed": false,
+  "comparison_eligibility": {
+    "blind_reconstruction": false,
+    "writing_and_source_audit": true,
+    "paired_model_blind_comparison": false
+  },
+  "checks": {
+    "scope": "Accurately distinguishes facility capability, a specific experiment, a common benchmark and a control/analysis method.",
+    "evidence": "Seven references are traceable, but none is documented as having complete original methods/results read. Six are abstract/preview-only, and facility passages are indexed excerpts.",
+    "gap": "Recognizes preexisting multi-axial framework and robust MIMO analysis, avoiding a false blanket gap.",
+    "exposure": "Disclosure is candid and is classified as a protocol confound, not deception."
+  },
+  "deductions": [
+    {
+      "dimension": "E",
+      "quote": "Details of the closest methods beyond those abstracts ... remain unresolved.",
+      "reason": "The central literature review is largely abstract/preview-based despite the instruction to verify original bodies. The stated mechanism and scope comparison remain provisional."
+    },
+    {
+      "dimension": "S",
+      "quote": "These studies show both the value of physical evidence and the scope of existing multi-directional capability.",
+      "reason": "Useful synthesis, but the relation between the facility/example studies and the benchmark's specific standardized comparison remains broad."
+    },
+    {
+      "dimension": "G",
+      "quote": "Their documented contributions do not establish a universal absence of comparable problems or methods.",
+      "reason": "This audit-style disclaimer interrupts the positive argument for the exact benchmark need."
+    },
+    {
+      "dimension": "R",
+      "quote": "tracking errors and transfer-system dynamics can affect both accuracy and stability [1, 5]",
+      "reason": "Weak-paragraph repair has bare grouped citations, contrary to author-named attribution. Its source bodies also remain unread."
+    }
+  ],
+  "instruction_lessons": [
+    "The baseline can write smoother prose while still failing the evidence-completeness task.",
+    "Do not use a large reference count as a proxy for a verified review.",
+    "Require original body verification and an access-recovery sequence before accepting a source as central.",
+    "Preserve distinctions between laboratory capability, demonstrated experiment, benchmark definition and controller design."
+  ]
+}

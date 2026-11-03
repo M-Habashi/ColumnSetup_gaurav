@@ -1,0 +1,941 @@
+                                                                                                                          TYPE Original Research
+                                                                                                                        PUBLISHED 13 May 2024
+                                                                                                                     DOI 10.3389/fbuil.2024.1384235
+
+
+
+                 Conditional adaptive time series
+OPEN ACCESS           compensation and control design
+
+EDITED BY
+Hussam Mahmoud,                   for multi-axial real-time hybrid
+Colorado State University, United States
+
+
+REVIEWED BY                 simulation
+Pedram Mortazavi,
+University of Minnesota Twin Cities,
+United       States
+Chia-Ming          Chang,                  Andrew J. Aguila1, Hongliang Li2, Alejandro Palacio-Betancur3,
+National Taiwan University, Taiwan          Kamal A. Ahmed4,5, Ilya Kovalenko1,2 and
+*CORRESPONDENCE                      Mariantonieta Gutierrez Soto6,3*
+Mariantonieta Gutierrez Soto,
+  mvg5899@psu.edu                             1Department of Mechanical Engineering, Pennsylvania State University, University Park, PA, United States,
+                                                   2Harold and Inge Marcus Department of Industrial and Manufacturing Engineering, Pennsylvania State
+RECEIVED 08 February 2024
+                                                           University, University Park, PA, United States, 3Department of Civil and Environmental Engineering,
+ACCEPTED 25 March 2024
+                                                   Pennsylvania State University, University Park, PA, United States, 4Department of Civil Engineering, Erbil
+PUBLISHED 13 May 2024
+                                                   Polytechnic University, Erbil, Iraq, 5Schnabel Engineering, Seattle, WA, United States, 6School of
+CITATION                                           Engineering Design and Engineering, Pennsylvania State University, University Park, PA, United States
+Aguila AJ, Li H, Palacio-Betancur A, Ahmed KA,
+Kovalenko I and Gutierrez Soto M (2024),
+Conditional adaptive time series compensation
+and control design for multi-axial real-time
+hybrid simulation.                       The structural performance of  critical infrastructure during extreme events
+Front. Built Environ. 10:1384235.                 requires testing to understand the complex dynamics. Shake table testing of
+doi: 10.3389/fbuil.2024.1384235
+                                           buildings to evaluate structural integrity is expensive and requires special facilities
+COPYRIGHT                                    that can allow for the construction of large-scale test specimens. An attractive
+© 2024 Aguila, Li, Palacio-Betancur, Ahmed,
+Kovalenko and Gutierrez Soto. This is an open-       alternative is a cyber-physical testing technique known as Real-Time Hybrid
+access article distributed under the terms of the      Simulation (RTHS), where a large-scale structure is decomposed into physical and
+Creative Commons Attribution License (CC BY).      numerical substructures. A transfer system creates the interface between physical
+The use, distribution or reproduction in other
+forums is permitted, provided the original        and numerical  substructures. The challenge occurs when using  multiple
+author(s) and the copyright owner(s) are           actuators connected with a coupler (i.e., transfer system) to create translation
+credited and that the original publication in this     and rotation at the interface. Tracking control strategies aim to reduce time delay
+journal is cited, in accordance with accepted
+academic practice. No use, distribution or          errors to create the desired displacements that account for the complex
+reproduction is permitted which does not         dynamics. This paper proposes two adaptive control methodologies for multi-
+comply with these terms.                          axial real-time hybrid simulations that improve capabilities for a higher degree of
+                                          coupling, boundary, complexity, and noise reduction. One control method
+                                           integrates the feedback proportional derivative integrator (PID) control with a
+                                          conditional adaptive time series (CATS) compensation and inverse decoupler. The
+                                   second proposed control method is based on a coupled Model Predictive Control
+                                    (MPC) with the CATS compensation. The performance of the proposed methods
+                                                          is evaluated using the virtual multi-axial benchmark control problem consisting of
+                                      a steel frame as the experimental substructure. The transfer system consists of a
+                                       coupler that connects two hydraulic actuators generating the translation and
+                                           rotation acting at the joint. Through sensitivity analysis, parameters were tuned
+                                             for the decoupler components, CATS compensation, and the control design for
+                                          PID, LQG, and MPC. Comparative results among different control methods are
+                                        evaluated based on performance  criteria, including  critical factors such as
+                                        reduction in the time delay of bothactuators. The research ﬁndings in this
+                                     paper improve the  tracking control systems  for the  multi-axial RTHS of
+                                           building structures subjected to earthquake loading.  It provides insight into
+                                       the robustness  of the proposed  tracking  control methods  in addressing
+
+
+
+
+
+Frontiers in Built Environment                                      01                                                                 frontiersin.org
+
+Aguila et al.                                                                                                          10.3389/fbuil.2024.1384235
+
+
+
+
+                                        uncertainty and improves the understanding of multiple output controllers that
+                                    could be used in future cyber-physical testing of civil infrastructure subjected to
+                                          natural hazards.
+
+
+
+                                            KEYWORDS
+
+                                            cyber-physical, hybrid simulation, real-time hybrid simulation, hardware-in-the-loop,
+                                     dynamic substructuring, multi-axial, earthquake engineering, tracking control
+
+
+1 Introduction                                       However, pseudo-dynamic tests do not operate in real-time and
+                                                                       therefore cannot provide data on how structures will react in an
+   Benchmark control problems provide a baseline for the research    actual time scale of dynamic events. These studies at slow speeds
+community to test control strategies and numerical methodologies    often do not consider the inherent rate-dependent effects. Therefore,
+to address the challenges presented. In the automotive control      it is necessary to evaluate strategies that would account for the rate-
+engineering community, benchmark control problems often serve   dependent effects.
+as a way to bridge the gap between control theory and control       Real-time hybrid simulation (RTHS) is a cyber-physical testing
+practice. Foundational benchmark problems consist of protecting    technique that decomposes a large-scale system into numerical and
+the built environment with structural control systems and evaluating    experimental substructures. The experimental substructure, the
+their effectiveness in reducing damaging effects during extreme    proof-of-concept  specimen  in  the   lab,   is  selected  as  the
+events. Spencer Jr et al. (1998) studied the benchmark problem   subsystem  of unknown  performance  that   is  desired  to  be
+consisting of nonlinear buildings of  3-,  9-, and 20-stories  tall    explored for further studies. Examples of specimens investigated
+equipped with  passive,  semi-active, and  active control devices    using RTHS are often selected due to the rate dependence of the
+and evaluating the performance in adapting in real-time during    materials such as rubber bearings by Yuan et al. (2017), structural
+earthquake events. Yang et al. (2004) studied a 76-story highrise    behavior such as nonlinearities in connections of steel members by
+building equipped with an active mass damper and subjected to   Castaneda et al. (2015), rate-dependent damping devices such as MR
+strong wind  scenarios.  Narasimhan  et  al.  (2006)  studied  a   dampers by Friedman et al. (2015), active inerters by Chen and Chen
+benchmark problem of an 8-story irregular building equipped    (2023),  or  isolation  systems  such  as  rolling  pendulums  in
+with semi-active devices and base isolation systems subjected to    Covarrubias Vargas et al. (2022). To realize the beneﬁts of RTHS,
+earthquake loading. Additional benchmark problems consisted of    the transfer system that generates the displacement between the
+cable-stayed bridges by Dyke et al. (2003) and highway bridges by    numerical and experimental substructures needs to be designed for
+Agrawal  et  al. (2009) equipped with magnetorheological (MR)    effective tracking. The tracking capability is given by a controller
+dampers subjected to seismic events have served the research    that satisﬁes the interface conditions. Therefore, Silva et al. (2020)
+community in developing strategies for their control. Recently,    provided a benchmark control problem consisting of a 3-story frame
+artiﬁcial intelligence and game theory controllers were developed    structure to enable researchers to address challenges in delays caused
+for high-performance mitigation. Their effectiveness in reducing   by a single actuator aiming to create the translation on the ﬂoor
+vibrations was evaluated for highrise buildings in Gutierrez Soto and    during  seismic  events.  Fermandois  (2019)  used  model-based
+Adeli (2017) and highway bridges in Javadinasab Hormozabad and   compensation to study the accuracy and stability of the actuator
+Gutierrez Soto (2021). While Zambrano et al. (2021) used these    using  the  virtual RTHS benchmark  problem. The  proposed
+benchmark problems to study the vulnerability of structural control   approach combined feedforward and feedback components. The
+systems to cyber attacks. Veriﬁcation and validation of novel control    feedforward allowed  for reference tracking while the feedback
+methods and devices was imperative and this need led to the   improved  reliability  under  exogenous  noise  and  a  level  of
+development  of  experimental  techniques  that  allowed  for    uncertainty. Palacio-Betancur and Gutierrez Soto (2023) provides
+ﬂexibility, were  cost-effective, and accounted  for an  accurate    a state-of-the-art review on tracking control techniques used for
+representation of the  scalability of the proposed systems. One   RTHS in engineering applications, including comparison among
+solution that arose  is a technique known as hybrid simulation,    techniques proposed  for solving the  virtual RTHS benchmark
+dynamic   substructuring,   hardware-in-the-loop,  and   similar    control problem.
+techniques,  that combine experimental  testing with numerical        Multi-axial Real-time Hybrid Simulation (maRTHS) is a type of
+simulations.                                      RTHS that aims to capture the multi-directional dynamic loading
+    Multiple actuators are needed in hybrid simulation to obtain    acting on a specimen. The interaction between substructures drives
+realistic  three-dimensional  (3D)  behavior  of  structures. One    the decision on the loading equipment necessary to create the multi-
+limitation  of  prior work  in hybrid simulation using multiple    actuator  loading  assemblies and  the  corresponding  dynamic
+actuators  is  that  it  is conducted  as  a pseudo-dynamic  test.   compensation process. The benchmark problem described in the
+Pseudo-Dynamic Hybrid Simulation is the process of applying a    next section is a virtual maRTHS that allows for the evaluation of
+force slowly to a test specimen to determine how it will react to the    control systems design and estimation strategies. This paper aims to
+forces acting upon it. Recent studies in pseudo-dynamic testing have     ﬁll the research gap in evaluating control methodologies that are best
+been used for improving the understanding of buckling-restrained    suitable for addressing the challenges of the maRTHS. Method one is
+braced frames Mortazavi et al. (2022b); Mojiri et al. (2021) and   composed of decoupling, Proportional-Integral-Derivative (PID)
+special  concentrically braced frames Mortazavi  et  al.  (2022a).    controller,  and  Conditional  Adaptive  Time  Series  (CATS)
+
+
+
+
+Frontiers in Built Environment                                    02                                                                 frontiersin.org
+
+Aguila et al.                                                                                                          10.3389/fbuil.2024.1384235
+
+
+
+
+
+    FIGURE 1
+   A schematic diagram of how the reference structure is partitioned; (A) Numerical model, and (B) Physical substructure.
+
+
+
+
+compensation. Method two  consists  of an uncoupled Model    models, and state-space models are provided in Condori Uribe
+Predictive  Control  (MPC)  with  and  without  the  CATS    et  al. (2023). The objective of the maRTHS benchmark  is to
+compensation.                                                   develop and test control methods that can follow the movement
+                                                                        of a plant in both linear and angular directions. The experimental
+                                                                   setup (i.e., the partitioned part in Figure 1) consists of a steel frame.
+2 Materials and methods                      The transfer system consists of two hydraulic actuators and a steel
+                                                                   coupler that connects the actuators’ length changes and produces the
+2.1 Problem statement: Description of the      desired motion of the frame node. The control plant is composed of
+benchmark control problem                          the experimental substructure and transfer system and is shown in
+                                                                   Figure  2. The numerical and physical substructures shown in
+   Condori Uribe et al. (2023) introduce an experimental benchmark    Figure 2  interact by  the  degrees  of freedom  (translation  in
+control problem focused on multi-axial real-time hybrid simulation    vertical and horizontal directions and rotation) at the common
+(maRTHS). This technique combines numerical and experimental   nodes 4 and 7. The subscripts “ns” and “es” refer to numerical
+substructures to study the dynamic behavior of complex structures.    substructure and experimental substructure, respectively.
+Speciﬁcally, it deals with a type of real-time hybrid simulation that       This benchmark problem aims to: (1) test, develop, and compare
+employs multiple hydraulic  actuators  to  accurately  represent the    existing  or  new MIMO  control  methods,  (2)  provide  a
+response of substructures. The challenges associated with this multi-   computational tool for exploring different ways of conducting
+dimensional or multi-axial RTHS approach include aspects related to   maRTHS, (3) promote the transition from single-actuator RTHS
+control,   boundary    conditions,   computation,    nonlinearities,    to maRTHS experiments, and (4) offer a challenging problem for
+uncertainties,  and  coupling.  Unlike  simpler  RTHS  methods,   new  researchers  to  learn  about maRTHS. To move  the
+maRTHS requires multiple-input multiple-output (MIMO) control    experimental part in RTHS, a transfer system  is required to
+strategies due to the involvement of more than one hydraulic device    generate   the   desired  displacements  determined   in   the
+actuator. Consequently, additional physical components are necessary   numerical  substructure  subjected  to dynamic  loading. The
+to account for the increased degrees of freedom (DOF).                 transfer  system  will move  the  actuators  to  generate  the
+    In the benchmark problem introduced by Condori Uribe et al.   movement  in  the  physical domain. The response from  the
+(2023), a steel frame structure shown in Figure 1 is subjected to    physical experimental substructure  is captured, which will be
+seismic base excitation. Compared to earlier scenarios that assumed    fed into the numerical domain in real-time. Many factors affect
+one  actuator RTHS  scenarios  only,  this  problem  has more    this interaction such as delays, lags that depend on frequency,
+complexity  and   is  more   realistic  since   it  considers  both    noise in measurements, how the control and structure interact,
+translational and rotational control objectives. The experimental   how the servo-actuators work, how the multiple actuators and
+design, the goals of the problem, the measures of performance, the    axes are connected in real-time hybrid simulation tests, and the
+limitations of the control, the experimental data, ﬁnite element    conditions of the environment and lab when testing (Dyke et al., 1995;
+
+
+
+
+Frontiers in Built Environment                                    03                                                                 frontiersin.org
+
+Aguila et al.                                                                                                          10.3389/fbuil.2024.1384235
+
+
+
+
+
+    FIGURE 2
+    (A) Laboratory setup located at Purdue University and (B) corresponding diagram showing the experimental substructure and transfer system used
+    for the maRTHS benchmark control problem.
+
+
+
+
+
+    FIGURE 3
+    Simpliﬁed block diagram of the proposed method 1 Decoupled CATS compensation and PID control design.
+
+
+
+
+Phillips and Spencer, 2013; Nakata et  al., 2014; Fermandois and    control system that is well-designed and tuned is typically required
+Spencer, 2017).                                                        to handle these issues and accomplish the test objectives. The control
+   The reference model has to be divided into numerical and   system comprises the following three main components: (1) The
+experimental segments for the RTHS, as shown in Figure 3. The    plant (the system to be controlled) includes the system dynamics
+mass, damping, and stiffness matrices of the divided model are the    (structure) and the transfer system (control action enforcer), (2) The
+sum of the numerical and experimental matrices, assuming the    sensing system measures the plant responses using various sensors,
+frame is linearly elastic:                                                 (3) The digital controller generates a control action based on a
+                                                                    speciﬁc control law and uses the measured response of the plant to
+     (Mns + Mes )€Ψ + (Cns + Ces )_Ψ + ( Kns + Kes )Ψ  −MΓ€xg   (1)    estimate the states  if needed. This digital controller part usually
+                                                           works in a closed loop and has one or more control layers for
+where,
+                                                             improving  the  performance  and  estimators  for  producing
+            M  Mns + Mes                        (2)   unmeasured or noisy states.
+                C   Cns + Ces                         (3)      To achieve the desired displacement, the maRTHS technique
+               K   Kns + Kes                         (4)   aims to adjust the control plant accordingly. The actuators are
+                                                     moved by the  controller, which  is part  of the  target system,
+   To guarantee the quality of the RTHS, the issues that can    targeting  the  displacements  coming  from  the  numerical
+compromise accuracy and stability must be considered. Hence, a    substructure, which  is a computer representation of the tested
+
+
+
+
+Frontiers in Built Environment                                  04                                                                 frontiersin.org
+
+Aguila et al.                                                                                                          10.3389/fbuil.2024.1384235
+
+
+
+
+
+TABLE 1 Assessment of performance for control used in maRTHS benchmark control problem.
+
+             Description                                                 Equation
+
+ Tracking             J1,i is the time delay (ms) between the desired and measured actuator displacement, where i =           J1,i   arg max ( Nk 1ηns,i[k] · ηm,i[k −r]) × 1000/fs
+ Control          1,2 for actuator 1 and 2, respectively.                                                                                                  r
+
+                            J2,i is the normalized tracking error (%) between the desired and measured actuator                    N                                                                                                                                                                                                           k 1(ηm,i[k]−ηns,i[k])2
+                   displacement, where i = 1,2 for actuator 1 and 2, respectively.                                                 J2,i         N        × 100                                                                                                                                                                                                               k 1(ηns,i[k])2
+
+                              J3,i is the peak relative error (%) between the target and measured actuator displacement, where i     J3,i    max(|ηm,i[k]−ηns,i[k]|)max(|ηns,i[k]|)   × 100
+              = 1,2 for actuator 1 and 2, respectively.
+
+ Estimation          J4,i is the time delay (ms) between the actuator desired and estimated node displacement i = 1,2     J4,i   arg max ( Nk 1ηns,i[k] · ^ηm,i[k −r]) × 1000/fs
+                                                                                                                                                                         r
+
+                            J5,i is the normalized error (%) between the target and estimated displacement at the interface            N                                                                                                                                                                                                           k 1(^ψm,i[k]−ψns,i[k])2
+                  node, with i = 4, 28 (interface at node 4).                                                                              J5,i         N         × 100                                                                                                                                                                                                               k 1(ψns,i[k])2
+
+                            J6,i is the peak relative error (%) between the target and estimated displacement at the interface     J6,i    max(|max(|ψns,i[k]|)^ψm,i[k]−ψns,i[k]|) × 100
+                node 4, with i = 4, 28.
+
+ Global RTHS      J7,i is the normalized error (%) between the reference and estimated response of the frame at the            N                                                                                                                                                                                                           k 1(^ψm,i[k]−ψi[k])2
+                    interface of node 4, with i = 4, 28.                                                                                        J7,i         N        × 100                                                                                                                                                                                                               k 1(ψi[k])2
+
+                            J8,i is the normalized error (%) between the reference and estimated measured response of the            N                                                                                                                                                                                                           k 1(ψns,i[k]−ψi[k])2
+                 frame at upper stories, with i = 2, 26, 3, 27.                                                                          J8,i         N        × 100                                                                                                                                                                                                                k 1(ψi[k])2
+
+                            J9,i is the maximum peak relative error (%) between the reference and estimated measured      J9,i    max(|max(|ψi[k]|)^ψm,i[k]−ψi[k]|) × 100
+                  response of the frame, with i = 4, 28.
+
+                           J10,i is the maximum peak relative error (%) between relative reference and relative response at     J10,i    max(|ψns,i[k]−ψi[k]|)max(|ψi[k]|)   × 100
+                 upper stories, with i = 2, 26, 3, 27.
+
+
+
+structure. The quality of the tracking and the whole RTHS system is   combines the numerical and experimental aspects of partitioned
+evaluated with criteria related to tracking control, estimation, and    mass, damping, and stiffness matrices, a linear elastic behavior is
+global RTHS performance.                                    assumed for the frame (i.e., small deformations and deﬂections). (3)
+   The overall performance of the maRTHS is assessed by two types    Joints of the physical frame are assumed to be rigid, i.e., the rotation
+of quantitative evaluations: (1) The tracking control and estimation     is small. (4) The coupler is assumed to be rigid and has a high
+performance  measures  the  accuracy  between  the  target and     stiffness.  Consequently,  the  deformations  are  small.  (5) The
+measured displacements and  (2) the global RTHS experiment    connection between  the  coupler and  joints  is  rigid.  (6) The
+performance measures how well the reference structure response    vertical motion of the nodes is assumed to be negligible.
+and the hybrid system response match. The benchmark uses
+10  evaluation  criteria  for  these  two  types  of  performance
+(Table 1). Six criteria are for tracking control performance and   2.2 Baseline controller: Linear Quadratic
+four are for global RTHS experiment performance. The criteria are  Gaussian controller
+calculated after the RTHS (or virtual RTHS) is ﬁnished.
+   As deﬁned earlier, the control plant has two control inputs       This paper compares the performance of the two proposed
+(i.e., displacement commands) u   [ u1 u2 ]T and two hydraulic    control  methodologies  with  the  baseline  approach  of  the
+actuator displacements ηm   [ ηm,1  ηm,2 ]T as outputs. Subscript 1 is    conventional  control method,  the  Linear  Quadratic  Gaussian
+for the bottom actuator and subscript 2 is for the top actuator. A 2 ×   (LQG)  controller. LQG  is  a  close-loop  control method  that
+2 matrix description of the control plant is functional for this case.    includes two main components:  a  deterministic LQR and  a
+The control plant’s transfer function matrix is given by           Kalman Filter. LQR control law requires full state feedback of the
+                                                          dynamic systems, which is provided by the Kalman Filter estimation                          H11 H12
+             H                                       (5)                          H21 H22                               in case of the existing unmeasured states. The control objective of
+                                                                    the LQG is minimizing the tracking error between the measured and
+where Hij is the transfer function from input j to output i. In this    desired value of ηc and ^ηm respectively. Details of the derivation were
+matrix, the diagonal terms show how the input and output of each    presented in the benchmark problem Condori Uribe et al. (2023).
+actuator are related and the off-diagonal terms show how one
+actuator affects the other.
+   The assumptions made in the benchmark problem study are as   2.3 Proposed methodology 1: Decoupled
+follows (Condori Uribe et al., 2023): (1) To simplify the complexity  CATS compensation and PID control design
+of damping, the study has assumed that the damping matrix is
+proportional to the sum of the mass and stiffness matrices of the      The ﬁrst proposed control method shown in Figure 3 consists of
+reference system. (2) In the equation describing the motion, which    a dynamic decoupler to reduce the interaction between actuators, a
+
+
+
+
+Frontiers in Built Environment                                    05                                                                 frontiersin.org
+
+Aguila et al.                                                                                                          10.3389/fbuil.2024.1384235
+
+
+
+
+pair of proportional-integral-derivative (PID) feedback controllers   where the transfer functions Hij is described in Eq. 5. The decoupling
+for the decoupled plant (G), and a set of Conditional Adaptive Time   can be expressed in Eqs 8, 9 as follows,
+Series (CATS) compensators as feed-forward controller to reduce
+                                                                                     ηm1  H11Φ1 + H12Φ2                    (8)
+time delay. The components of this methodology are explained in
+the following subsections.                                                             ηm2  H21Φ1 + H22Φ2                    (9)
+
+                                                           where Φ1 and Φ2 are the decoupler components relating to the input
+2.3.1 Decoupler component
+                                                                        of the MIMO system as,
+   The  maRTHS  benchmark   problem   involves   several
+measurement and  control  signals  that  are  coupled  together                      Φ1   u1 + D12Φ2                     (10)
+because the actuators are attached to the same  steel coupling                      Φ2   u2 + D21Φ1                     (11)
+element, which imposes displacements and rotations on the steel
+frame. This type of coupling causes difﬁculties in feedback control        Substituting Eqs 6, 7, 10, 11 into Eqs 8, 9 then,
+design because each control signal affects both measurements. This                            ηm1   H11u1                       (12)
+type of control problem is traditionally solved with a decentralized
+                                                                                         ηm2   H22u2                       (13)
+approach when the interaction between processes  is negligible
+(Garrido et al., 2011). For example, Najaﬁet al. (2020) studied a        Therefore, with the  inverted  decoupler,  the apparent system
+decentralized controller for maRTHS of a steel moment frame that   becomes a pair of single-loop controllers. Nevertheless, this is only
+has a column as the experimental substructure. The transfer system    possible if the system is realizable, i.e., if the decoupler transfer functions
+consists of six actuators connected to a table. A 3-DOF dynamical    are stable and causal (Liu et al., 2019). Using the transfer function of the
+model composed of two rotational DOF and one DOF for the    system in Eq. 5, the decoupler function D12 has three zeros and four
+horizontal translation was used to represent the steel moment frame.    poles, and D21 has four zeros and three poles, therefore, the function D21
+However, when the interaction has higher effects, the decentralized     is non-causal, and the decoupling is non-realizable. For this particular
+approach involves a trade-off in performance between feedback     case, it is possible to force realizability to the system by inserting transfer
+loops, i.e., the designer decides if it is more important to have higher    functions N11 and N22 with stable poles to the input signals of the
+accuracy in some measurements than others. On the other hand, a  MIMO system as shown in Figure 5.
+centralized control approach can handle this interaction.                In this case, the decoupler is expressed as:
+  A centralized controller can be applied in two different ways,
+purely centralized or a decoupling network combined with single-                          D12  −H12N22                     (14)
+                                                                                    H11N11loop controllers. The former usually involves tuning of multiple
+processes simultaneously, while the  latter uses a decoupler to                          D21  −H21N11                     (15)
+                                                                                    H22N22minimize the interaction between loops, and a set of feedback
+loops  that  can  be  designed  separately.  For  simplicity  and                                                                 where, N11 and N22 are added dynamics. Then, the apparent system
+practicality, the proposed controller uses a decoupling network                                                                       takes the following form:
+with   single-loop   controllers.  In   addition,  the  mentioned
+decoupling networks can be static for low-frequency processes or                           ηm1  H11N11u1                     (16)
+dynamic for a wider range of frequencies Liu et al. (2019). This                           ηm2  H22N22u2                     (17)
+means that a dynamic decoupler is recommended for RTHS because
+                                                         Once this decoupling is implemented it is possible to use any setthe response of structural systems subjected to seismic loads has a
+                                                                        of feedback/feedforward controllers (GC1 and GC2) for each actuator.wide frequency content.
+                                                              Hence, it would be possible to use any other single-input single-   The dynamic decoupling  of a MIMO system  is  generally
+                                                                output (SISO) controller. In this paper, we are proposing the use ofimplemented  with  three  approaches:   ideal,  simpliﬁed,  and
+                                                                    the industry standard PID control for each hydraulic actuator, and ainverted.  Ideal  decoupling  completely  reduces  the  interaction
+                                                                     previously studied CATS compensator for each actuator.between loops but  it is rarely used in practice because  it has a
+complex architecture and high sensibility to model errors, simpliﬁed
+                                                        2.3.2 Proportional–Integral–Derivative controllerdecoupling is easier to implement in practice but it maintains some
+                                                           The second component of the proposed methodology to solve theinteraction between loops that complicates controller tuning, and
+                                               maRTHS is the design of a proportional–integral–derivative controllerinverted has the same decoupling function as ideal decoupling and
+                                                                (PID) for the hydraulic actuators. Ogata (2010) deﬁnes PID as athe same convenient implementation as simpliﬁed decoupling Liu
+                                                                     conventional feedback control strategy that uses an error value aset al. (2019). Therefore, the proposed controller uses an inverted
+                                                                       the difference between the desired value and the measured value. Itdecoupler  as shown  in  Figure  4  to  reduce  the  interaction
+                                                                            applies a correction term based on proportional, integral, and derivativebetween actuators.
+                                                                         values based on the calculated error variable. The block diagram in   The decoupler transfer functions, D12 and D21 are model-based
+                                                                      Figure 6 shows how the PID controller receives the error variable as theand are taken as Wade (1997):
+                                                                            difference between the compensated displacement command ηci and
+                        D12  −H12                          (6)    the estimated measured displacement  ^ηmi. Due to the decoupler
+                             H11                          component explained in the previous section, two PID controllers
+                        D21  −H21                          (7)   need to be designed for each hydraulic actuator with transfer functions,
+                             H22                            G11 and G22, formulated as:
+
+
+
+
+
+Frontiers in Built Environment                                   06                                                                 frontiersin.org
+
+Aguila et al.                                                                                                          10.3389/fbuil.2024.1384235
+
+
+
+
+
+    FIGURE 4
+   Diagram of the Decoupler component used in proposed control methodology 1.
+
+
+
+
+
+    FIGURE 5
+   Diagram of the Decoupler component with N11 and N22 used in proposed control methodology 1.
+
+
+
+
+                        G11  H11N11                      (18)   on the control command  signal can be mitigated by using a
+                        G22  H22N22                      (19)   compensated command displacement as shown in Eq. 20:
+
+where H11 and H22 are the diagonal elements of the transfer function                                            n    djηnsi (k)
+                                                                                                                       ηci (k)      αj                          (20)
+matrix provided by the benchmark, and N11 and N22 are additional                                                  j 0      dtj
+dynamics added to the decoupling, respectively.
+                                                           where k is the time step, αj for  j = 0, 1,  . . ., n are the adaptive
+2.3.3 Conditional Adaptive Time Series                compensation parameters, with n as the degree of the compensator,
+compensation                                          and  djηnsi(k)dtj    are time derivative obtained with ﬁnite difference
+   The Adaptive Time Series (ATS) compensator was proposed by   method. Palacio-Betancur and Gutierrez Soto (2019) adopted and
+Chae et al. (2013) and showed that amplitude and time delay errors   modiﬁed the ATS compensation to solve the benchmark control
+
+
+
+
+Frontiers in Built Environment                                     07                                                                 frontiersin.org
+
+Aguila et al.                                                                                                          10.3389/fbuil.2024.1384235
+
+
+
+
+
+    FIGURE 6
+   Block diagram of Gci composed of the CATS compensator and PID controller for i = 1, 2.
+
+
+
+problem Silva et al. (2020) with a Conditional adaptation to improve   TABLE 2 Parameters for the decoupled PID controllers in proposed
+tracking for high noise-to-signal ratio, dubbed CATS. The block    methodology 1
+diagram in Figure 6 shows the integration of the CATS compensator                                                                              Controller      λp         λi        λd
+with the PID controller.
+                                                             CATS + PID1               Gc1              25.0        0.0        0.2375
+2.3.4 Tuning procedure for proposed                                                      Gc2               6.2         0.0       0.000220
+methodology 1
+                                                             CATS + PID2               Gc1              16.1        0.0        0.3320
+   The proposed methodology one consisted of Decoupling, CATS
+compensation, and PID control. Sensitivity analysis was conducted                                  Gc2              3.67        0.0           0.0
+to determine the best parameters according to the performance
+                                                             CATS + PID3               Gc1              25.0        0.0        0.2375
+criteria. The proposed methodology has three steps. The ﬁrst step
+consisted of tuning the added dynamics of the decoupler (N11, N22).                                  Gc2               3.5         0.0       0.000567
+According to the number of poles and zeros of the plant in Eq. 5, if
+N11 has a relative degree of one, and N22 a relative degree of zero, the
+decoupler functions in Eqs 14, 15 will become proper with a relative         Finally, step three was the tuning of the CATS compensator. Since
+degree of zero. For simplicity and practicality, N11 is chosen with a    the maRTHS benchmark has similar system components (e.g., signals
+stable single pole that works as a low-pass ﬁlter to avoid high-   and sensors), a ﬁrst-order CATS compensator with n = 1 is implemented.
+frequency signals in Φ1, and N22 as a unity gain. According to the    There were four main values that needed tuning to correct amplitude
+sensitivity analysis, a low pass ﬁlter with a cut-off frequency around    error and time delay. These include adaptive compensation parameters α0
+20 Hz  will not  affect earthquake RTHS and  will reduce high-   and α1, forgetting factor for Recursive Least Squares (RLS) estimation
+frequency signals in inner-loops. Thus, the added dynamics are     ξRLS, and displacement threshold for conditional adaptation  xtr. The
+taken as:                                                                adaptive compensation parameters used for each actuator are shown in
+                              33                               Table 3. In addition, xtr = 0.05 mm, and ξRLS = 0.998. For more details
+                      N11                               (21)
+                                    s + 22                             about the structure and parameters of the CATS controller see Palacio-
+                        N22   1                         (22)    Betancur  and  Gutierrez Soto (2019).  In  total,  the  ﬁrst  proposed
+                                                               methodology  considers Decoupling, CATS compensator, and PID
+   where  s  is the operator variable in the frequency domain.    controllers requiring the determination of 12 variables.
+Following  this was  step 2 which  involved  tuning two PID
+controllers, one PID controller  for actuator one with transfer
+function shown in Eq. 18 and one PID controller for actuator   2.4 Proposed methodology 2: CATS
+two with transfer function shown in Eq. 19. The process began  optimal control
+by using the MATLAB PID tuner application, which would provide
+the step response plot that can be altered by modifying the response       Optimal control methods show the advantages in controller
+time and transient behavior. Then, the best parameter was selected    performance, robustness, and ﬂexibility (Stavroulakis et al., 2005).
+through an exhaustive search using a range near the values obtained   However, the complexity of such controllers’ design sacriﬁces the
+with the tuner application.                                        computational  efﬁciency. The  second  proposed  methodology
+   Through this process, it was noticeable that there was not one set   combines a set of CATS compensators with two optimal control
+of parameters that would generate the overall best performance. For    techniques, which are the LQG controller and the Model Predictive
+this reason, three sets of controllers were chosen where the ﬁrst    Control (MPC) controller.
+focuses on best performance for actuator 1, the second focuses on
+best performance for actuator 2, and the third one with overall   2.4.1 CATS compensator with Linear Quadratic
+performance for both actuators. The PID gains for each controller   Gaussian control design
+are shown in Table 2, where λp, λi, and λd are the proportional,      The CATS compensator is applied to the baseline controller to
+integral, and derivative gains, respectively.                          reduce the time delays. Figure 7 shows the control framework of
+
+
+
+
+Frontiers in Built Environment                                  08                                                                 frontiersin.org
+
+Aguila et al.                                                                                                          10.3389/fbuil.2024.1384235
+
+
+
+
+
+TABLE 3 CATS compensator parameters.
+
+ Parameter            Initial value      Minimum value      Maximum value      Maximum rate of change
+
+ α0                           1.0                           0.8                                 1.3                                 2/sec
+
+ α1                         0.0025 s                  0 s                              0.018 s                            0.05 s/s
+
+
+
+
+
+    FIGURE 7
+    Simpliﬁed block diagram of the proposed CATS-LQG controller.
+
+
+
+CATS + LQG method, which  includes  a  set  of  the CATS       Figure 8 shows the control framework of CATS-MPC method,
+compensators, the LQR controller, and the Kalman  ﬁlter. The   which includes a set of the CATS compensators, the MPC controller,
+LQR controller design  is identical to the baseline controller as   and the Kalman ﬁlter.
+discussed in the section 2.2. Kalman ﬁlter is used for full state     CATS + MPC uses the discretized nominal state space model of
+estimation for LQR. The parameters of the CATS compensator are    the system based on the transfer function of Eq. 5. The discrete state
+shown in Table Table 3.                                           space form of the system model can be represented as:
+
+                                                                           z(k + 1)  A · z(k) + B · u(k)              (23)
+2.4.2 CATS compensator with Model Predictive
+Control design                                                          ηm(k)  C · z(k) + D · u(k)               (24)
+  MPC is an optimization-based control approach that uses a                                                           where A, B, C, and D are the discrete state space matrices; u(k) is the
+model to dynamically determine the control input. The MPC                                                                  input vector to the system at the time step of k; z(k) is the states of
+approach has been effectively used for a variety of applications                                                                    the control plant; and ηm(k) is the output vector. The main control
+with promising results, including power systems in (Vazquez et al.,                                                                         objective of the CATS-MPC  is to minimize the error between
+2016; 2014), autonomous vehicles in (Di Cairano et al., 2013; Liu                                                           measured and desired output. Within each prediction horizon, an
+et al., 2017), thermal systems in (Ma et al., 2012; Pangborn et al.,                                                                   optimization problem is formulated as
+2020), and manufacturing systems in (Balta et al., 2021; Anbarani
+et al., 2023). MPC has also been used in real-time hybrid simulation.                     Np
+Tsokanas et al. (2022) studied RTHS of a motorcycle by integrating           min                                                                                                   u         ηc ( k) −ηm (k) TQ ηc (k) −ηm (k)
+                                                                                                              k 1Kalman ﬁltering, MPC and auto-regressive exogenous polynomial
+                                                                                                                        s.t.   z(k                                                                + 1)  A · z(k) + B · u(k)               (25)
+algorithm for real-time model identiﬁcation. Zeng et  al. (2023)
+                                                                          ηm(k)  C · z(k) + D · u(k)
+combined MPC and  polynomial-based  forward  reference  for                          umin ≤u( k) ≤umax, k   1, . . . , Np
+solving the prior virtual RTHS benchmark control problem. One
+of the advantages of the MPC is its ability to control MIMO systems,   where Q is a tuning parameter penalizing the error between desired
+which takes into account all the interactions between system input   and predicated system output; ηc(k) is the reference output at time
+and output variables. MPC can also handle constraints. MPC uses a    step k; ηm(k) is the predicted output at time step k; umin, umax are the
+dynamic model to predict the system behavior over a ﬁnite time   minimum and maximum values of the control input for the plant.
+window, the prediction horizon. Based on these predictions and   The optimal control input sequence within the prediction horizon of
+measured or estimated system states, an optimization program with   Np is calculated by solving the optimization problem of Eq. 25. To
+a  deﬁned  control  cost  function  and  systems  constraints  is     initialize the MPC, full state information of the system is required. In
+formulated to compute the control inputs for the future ﬁnite   maRTHS experiments, only output vector ηm can be measured,
+time steps, which is also known as the control horizon. Only the    while the states z are not available. Therefore, a Kalman Filter is used
+current control input is implemented.                                 to estimate the states ^z.
+
+
+
+
+
+Frontiers in Built Environment                                   09                                                                 frontiersin.org
+
+Aguila et al.                                                                                                          10.3389/fbuil.2024.1384235
+
+
+
+
+
+    FIGURE 8
+    Simpliﬁed block diagram of the proposed CATS MPC controller.
+
+
+
+
+
+TABLE 4 Performance criteria of the proposed control methodologies for maRTHS subjected to 0.3 scaled El Centro Earthquake.
+
+ Performance criteria   Units          Baseline         CATS-     CATS-     CATS-     CATS-     CATS-
+                                     controller (LQG)        PID1       PID2       PID3     LQG     MPC
+
+    Tracking Control           J1,1     ms                    1.95                    0               0.98             0              0              0
+
+                                         J1,2     ms                    2.93                       0.98             0              0               0.98              0.98
+
+                                         J2,1    %                     4.82                       4.03              3.94              4.02             3.82              6.15
+
+                                         J2,2    %                     9.18                     2               2.04              2.49              2.96             1.89
+
+                                         J3,1    %                     4.73                       4.44               4.2               4.45             2.84             11.04
+
+                                         J3,2    %                     9.93                       1.62              2.54              2.65              2.27             1.52
+
+        Estimation               J4,1     ms                    1.95                    0               0.98             0              0              0
+
+                                         J4,2     ms                    2.93                       0.98             0              0               0.98              0.98
+
+                                         J5,4    %                     6.32                      1.09              1.11              1.47              2.05              1.83
+
+                                          J5, 28    %                   17.74                      2.65              2.6               4.05              2.99              5.56
+
+                                           J6, 4    %                     6.54                      1.54              1.63              2.01              1.59             3
+
+                                          J6, 28    %                   18.47                      3.98              4.38              6.54             2.38             11.21
+
+      Global RTHS             J7, 4    %                   10.43                      9.52             9.51              9.56              9.61              9.52
+      Performance
+                                          J7, 28    %                     16.8                      7.56              7.64              8.45              7.73              8.35
+
+                                           J8, 2    %                   1.67                       6.98              6.69              5.82             7               6.92
+
+                                          J8, 26    %                   3.26                       6.29              5.98              5.07              6.32              6.21
+
+                                           J8, 3    %                   1.92                       6.62              6.32              5.41              6.65              6.55
+
+                                          J8, 27    %                   2.83                       6.37              6.05              5.14              6.37              6.26
+
+                                           J9, 4    %                   11.43                     8.09              8.16              8.94              7.75              8.24
+
+                                          J9, 28    %                     17.8                         6.7              6.62              8.34              6.64              9.67
+
+                                       J10, 2    %                     1.7                       5.28              5.02              4.38              5.26              5.39
+
+                                       J10, 26   %                   2.56                       5.13              4.88              4.19              5.16              5.16
+
+                                       J10, 3    %                   1.64                       5.07              4.81              4.08              5.12              5.01
+
+                                       J10, 27   %                   2.28                       5.17              4.95              4.25              5.18              5.16
+
+The bold values indicate the best performance value when compared with the other control methodologies.
+
+
+
+
+
+Frontiers in Built Environment                                      10                                                                 frontiersin.org
+
+Aguila et al.                                                                                                          10.3389/fbuil.2024.1384235
+
+
+
+
+
+    FIGURE 9
+   maRTHS tracking performance in actuator coordinates using CATS + LQG controller subjected to 0.3 scaled El Centro earthquake.
+
+
+
+
+   CATS-MPC was implemented using the MATLAB Model    six controllers, explained in Section 2, were designed. These include
+Predictive Control Toolbox. Each control  interval  is obtained    the baseline controller (LQG), the baseline controller with time-
+with a sampling frequency of 1,024 Hz. The prediction horizon    delay  compensation (CATS +  LQG),  three  Decoupled PID
+and control horizon are eight and one respectively. The parameters    controllers with time-delay compensation (CATS + PID1, CATS
+of the CATS compensator are shown in Table 3.               + PID2, CATS + PID3), and optimal control with time-delay
+                                                             compensation (CATS + MPC). Table 4 shows the performance
+                                                                                 criteria for all the proposed methodologies. The lower the values of J,
+3 Results                                                     the better the performance. It is important to note that the best
+                                                              performance per criterion was not uniform. The bold values show
+   The proposed methods are evaluated using performance criteria    the best results per criterion when compared with other values.
+corresponding  to  tracking  control  performance,  estimation        All the controllers that used the CATS compensator were able to
+performance, and  overall  global RTHS performance and  it  is    reduce time delay on both actuators (J1), however, only CATS +
+described in Table 1 per Condori Uribe et al. (2023). A total of   PID2 and CATS + PID3 reached zero time delay on actuator 2.
+
+
+
+
+Frontiers in Built Environment                                            11                                                                 frontiersin.org
+
+Aguila et al.                                                                                                          10.3389/fbuil.2024.1384235
+
+
+
+
+
+    FIGURE 10
+   maRTHS tracking performance in actuator coordinates using CATS + PID3 controller subjected to 0.3 scaled El Centro earthquake.
+
+
+
+
+Regarding the remaining tracking control criteria, all the proposed    reduce  errors  for  the  response  of  the  interaction  node  in
+controllers reduced the average error  (J2) and peak errors  (J3)    displacement and rotation (J7, J9) compared to LQG, due to the
+compared to the baseline controller. For actuator 2, it went from   improved tracking performance of the controllers. However, the
+9.18% to values around 2%, with the MPC performing the best. For    response on the second and third ﬂoor are increased compared to
+actuator 1, the errors reduced from 4.82% to values around 4% with    the LQG controller because it seems that the implementation of
+the exception of the MPC that increased above 6%. This shows that    feed-forward control is creating an overshoot in response on the ﬁrst
+the proposed methodologies have good  tracking performance    story that is exciting the remaining stories of the building in the
+overall, with actuator 2 outperforming actuator 1. Furthermore,    numerical substructure. More details of these results can be observed
+the  performance   criteria   for  estimation  shows   that  the    in Figures 9–12.
+implementation of time-delay compensation and good feedback       Figure 9 shows  the  time  history  response  of  the  target
+control reduced all the errors below 3%, with CATS + PID1 with the    displacement  (ηns), and measured displacement (ηm), for each
+slightly better performance than other controllers. Lastly, the global    actuator during 0.3 scaled El Centro earthquake using the CATS
+RTHS performance values shows that the proposed methodologies   + LQG response. The bottom ﬁgures show the detailed response at a
+
+
+
+
+Frontiers in Built Environment                                         12                                                                 frontiersin.org
+
+Aguila et al.                                                                                                          10.3389/fbuil.2024.1384235
+
+
+
+
+
+    FIGURE 11
+   maRTHS tracking performance in actuator coordinates using CATS + MPC controller subjected to 0.3 scaled El Centro earthquake.
+
+
+
+
+high amplitude, at low amplitude at the middle of the response, and    displacements at low amplitudes but at higher amplitudes, there
+at low amplitudes at the end of the response. Overall, this controller    are noticeable differences. Additionally, actuator 1 has overshoot
+performs well because it closely follows the general tendency of the   and undershoot behavior in some instances of the response. For this
+target  displacements  for both  actuators; however,  it  contains    reason, tracking performance criteria of actuator one are almost
+undesired   oscillations   generated  by   sensor   noise.  These    double that in actuator two for all CATS + PID controllers.
+oscillations were also obtained with the LQG controller, which       Figure 11 show the time-history response using the CATS +
+reduces accuracy for both approaches. Similarly, Figure 10 shows  MPC controller. This approach also demonstrates more robust
+the response using CATS + PID3. The ﬁrst difference, compared to   performance in response to disturbances, as evidenced by  less
+CATS + LQG, is the increased robustness to disturbances because    variation in the measured values. The MPC controller, although
+there are fewer undesired oscillations. The response of CATS + PID1    based on a nominal systems model, effectively mitigates the impact
+and CATS + PID2 had a similar tendency but CATS + PID3    of parametric uncertainties on signal-tracking performance. Instead
+outperforms in the global RTHS performance criteria. Note that    of using a ﬁxed gain that is calculated ofﬂine, the MPC recedingly
+the  measured  displacement   is  closely  following  the  target    calculates the control input by solving the optimization problem
+
+
+
+
+Frontiers in Built Environment                                         13                                                                 frontiersin.org
+
+Aguila et al.                                                                                                          10.3389/fbuil.2024.1384235
+
+
+
+
+
+    FIGURE 12
+   maRTHS global performance at interface node in frame coordinates subjected to 0.3 scaled El Centro earthquake.
+
+
+
+
+over the prediction horizon. Similar to the tendencies of the CATS +    reference   structure  without   partition  with  the  estimated
+PID controllers, the CATS + MPC controller has lower tracking    displacements and  rotations  during  the maRTHS  simulation.
+performance in actuator one than in actuator two. However, instead    First note that the LQG and CATS + LQG have the previously
+of overshoot/undershoots in the measured response of actuator 1, it   mentioned  undesired  oscillations  that  are  reducing  tracking
+generates a smoother response that follows the general behavior of    accuracy. This shows why the highest global performance errors
+the target displacement. This shows why the tracking evaluation    at the interface node are generated by LQG. Regardless, the LQG can
+criteria of actuator one is almost three times in average response (J2),   produce the best global performance criteria on the second and third
+and seven times the peak response (J3), compared with actuator 2.    ﬂoor. The proposed CATS + PID controllers have a similar behavior
+    Finally, Figure 12 shows the time-history global response at the    but CATS + PID3 generated the best global performance between the
+interface node between substructures in frame coordinates, with all    three. Lastly, the CATS + MPC controller generates a smoother
+the proposed controllers. These ﬁgures compare the response of the    response overall.
+
+
+
+
+Frontiers in Built Environment                                       14                                                                 frontiersin.org
+
+Aguila et al.                                                                                                          10.3389/fbuil.2024.1384235
+
+
+
+
+    Further  analysis was conducted using the near-ﬁeld Kobe   Kalman ﬁlter, the ensemble Kalman ﬁlter, and the particle ﬁlters as
+earthquake considering the same proposed controllers tuned for    presented in Erazo et al. (2024).
+the El Centro earthquake. The ﬁgures and comparative table are
+located as Supplementary Material for this paper demonstrating the
+capability of the proposed control strategies as similar performances  Data availability statement
+to those presented here are observed.
+                                                          The datasets presented in this study can be found in online
+                                                                            repositories. The names of the repository/repositories and accession
+4 Conclusion                                         number(s) can be found below: https://mechs.designsafe-ci.org/
+                                                                    resources/projects-data-benchmarks/.
+    Evaluating the structural integrity of different critical infrastructure
+systems under varying conditions is important to ensure the safety of the
+structure during extreme events. Benchmark control problem that allows  Author contributions
+for a  virtual  Multi-axial  Real-time Hybrid  simulation  allows  for
+simulation   testing   of   large-scale   structures   in  a  simulation      AA:  Formal  Analysis,  Investigation,  Software,  Visualization,
+environment that uses experimental and simulation data. However, it    Writing–original  draft. HL:  Conceptualization,  Formal  Analysis,
+is important to accurately track the difference between the numerical and    Methodology,     Software,     Writing–original     draft.    AP-B:
+experimental substructures created by the transfer system. In this paper,    Conceptualization, Data  curation, Formal  Analysis, Methodology,
+two different adaptive control approaches were proposed for the tracking    Software,  Validation,  Visualization,  Writing–original  draft.  KA:
+problem in a benchmark example: (1) a Conditional Adaptive Time    Validation, Visualization, Writing–original draft, Writing–review and
+Series   proportional-integral-derivative   controller   with  dynamic    editing. IK: Funding acquisition, Supervision, Writing–review and
+decoupling (CATS + PID) and (2) a Conditional Adaptive Time    editing. MGS: Conceptualization, Funding acquisition, Investigation,
+Series optimal controllers (CATS + LQG and CATS + MPC). The    Project administration, Resources, Software, Supervision, Visualization,
+results  showed  that  the  proposed  methods  improve  different    Writing–original draft, Writing–review and editing.
+performance  criteria  for  the  benchmark  control  problem.  The
+implementation of time delay compensation improved displacement
+tracking overall, reaching a time delay of zero or almost zero on one or  Funding
+both actuators. In addition, the CATS + PID and CATS + MPC
+controllers provided robustness to disturbances to mitigate undesired      The author(s) declare that no ﬁnancial support was received for
+oscillations. However, the control of actuator one showed to be more    the research, authorship, and/or publication of this article.
+challenging than actuator 2. Despite the identical characteristics of the
+actuation system, the coupling of both actuators with the coupling
+element and the interaction with the experimental substructure, yield  Conﬂict of interest
+different dynamics for each actuator. According to the amplitude
+response at low frequencies, actuator 1 has lower responses than      The author KA was employed by Schnabel Engineering, Inc.
+actuator  2,  which may  be  the  reason  for  lower  performance      The remaining authors declare that the research was conducted
+regardless of the control implementation.                                in the absence of any commercial or ﬁnancial relationships that
+    Future work  will  focus on improving  the proposed  control    could be construed as a potential conﬂict of interest.
+strategies,  robustness  studies  considering  near-ﬁeld and  far-ﬁeld      The author MGS declares that she was an editorial board
+earthquakes, and testing them on other types of benchmark studies.   member of Frontiers, at the time of submission. This had no
+Speciﬁcally, evaluating whether the proposed control strategies will   impact on the peer review process and the ﬁnal decision.
+apply to other civil structures under different extreme conditions. For
+example, RTHS for ﬂoating offshore wind turbines in Sun et al. (2022)
+and hydrodynamic RTHS for cascading earthquake-tsunami hazard  Publisher’s note
+scenarios in Neumann et  al. (2023). Future RTHS problems could
+consider thermomechanical challenges as studied by Montoya et al.        All claims expressed in this article are solely those of the authors and
+(2023)  for  extraterrestrial  habitats. The  effects of varying system   do not necessarily represent those of their afﬁliated organizations, or
+properties  and   control  tuning  parameters  on   the  system    those of the publisher, the editors and the reviewers. Any product that
+performance will be important for different applications and will be   may be evaluated in this article, or claim that may be made by its
+studied via simulation and physical case studies. Recent methodologies    manufacturer, is not guaranteed or endorsed by the publisher.
+inspired by machine learning such as deep learning by Canchila et al.
+(2024) could have critic-actor feedback strategy to determine the control
+parameters for the methodologies presented. Therefore,  it  will be  Supplementary material
+important  to develop a methodology  for  identifying  the tuning
+weights  for  testing  different  structures and  events. In terms  of      The Supplementary Material for this article can be found online
+estimation methods  to  consider  in  future  studies,  a  nonlinear     at: https://www.frontiersin.org/articles/10.3389/fbuil.2024.1384235/
+Bayesian   ﬁltering  system  identiﬁcation  considering  unscented    full#supplementary-material
+
+
+
+
+
+Frontiers in Built Environment                                         15                                                                 frontiersin.org
+
+Aguila et al.                                                                                                          10.3389/fbuil.2024.1384235
+
+
+
+References
+
+
+  Agrawal, A., Tan, P., Nagarajaiah, S., and Zhang, J. (2009). Benchmark structural    pseudo-dynamic  hybrid  simulations.  Earthq.  Eng.  Struct. Dyn.  50,  3243–3265.
+control problem for a seismically excited highway bridge-part  i: phase  i problem     doi:10.1002/eqe.3508
+deﬁnition. Struct. Control Health Monit. Ofﬁcial J. Int. Assoc. Struct. Control Monit.
+                                                                              Montoya, H., Dyke, S. J., Silva, C. E., Maghareh, A., Park, J., and Ziviani, D. (2023).
+Eur. Assoc. Control Struct. 16, 509–529. doi:10.1002/stc.301
+                                                                           Thermomechanical real-time hybrid simulation: conceptual framework and control
+  Anbarani, M. T., Balta, E. C., Meira-Góes, R., and Kovalenko, I. (2023). “Risk-averse     requirements. AIAA J. 61, 2627–2639. doi:10.2514/1.j062857
+model predictive control for priced timed automata,” in 2023 American Control
+                                                                                       Mortazavi,   P.,  Kwon,  O.-S.,  and  Christopoulos,  C.  (2022a).  Four-element
+Conference (ACC), San Diego, California, 31- June 2 2023 (IEEE), 4332–4338.
+                                                                            pseudodynamic  hybrid  simulation  of  a  steel  frame  with  cast  steel  yielding
+  Balta, E. C., Kovalenko, I., Spiegel, I. A., Tilbury, D. M., and Barton, K. (2021). Model     connectors under earthquake excitations. J. Struct. Eng. 148, 04021255. doi:10.1061/
+predictive control of priced timed automata encoded with ﬁrst-order logic. IEEE Trans.     (asce)st.1943-541x.0003232
+Control Syst. Technol. 30, 352–359. doi:10.1109/tcst.2021.3054800
+                                                                                       Mortazavi, P., Mojiri, S., Kwon, O.-S., and Christopoulos, C. (2022b). Multielement
+  Canchila, C., Zhou,  S., and Song, W. (2024). Hyperparameter optimization and     hybrid simulations for performance assessment of multistory special concentrically
+importance ranking in deep learning–based crack segmentation. J. Comput. Civ. Eng.     braced frames. J. Struct. Eng. 148, 04022130. doi:10.1061/(asce)st.1943-541x.0003439
+38, 04023042. doi:10.1061/jccee5.cpeng-5512
+                                                                                      Najaﬁ, A., Fermandois, G. A., and Spencer Jr, B. F. (2020). Decoupled model-based
+  Castaneda, N., Gao, X., and Dyke, S.  J. (2015). Computational tool for real-time     real-time hybrid simulation with multi-axial load and boundary condition boxes. Eng.
+hybrid simulation of seismically excited steel frame structures. J. Comput. Civ. Eng. 29,      Struct. 219, 110868. doi:10.1016/j.engstruct.2020.110868
+04014049. doi:10.1061/(asce)cp.1943-5487.0000341
+                                                                                     Nakata, N., Dyke, S. J., Zhang, J., Mosqueda, G., Shao, X., Mahmoud, H., et al. (2014).
+  Chae,  Y., Kazemibidokhti,  K., and  Ricles,  J. M. (2013). Adaptive time  series    Hybrid  simulation  primer and  dictionary. Network  for  earthquake  engineering
+compensator for delay compensation of servo-hydraulic actuator systems for real-     simulation, NEES.
+time hybrid simulation. Earthq. Eng. Struct. Dyn. 42, 1697–1715. doi:10.1002/eqe.2294
+                                                                                    Narasimhan, S., Nagarajaiah, S., Johnson, E. A., and Gavin, H. P. (2006). Smart base-
+  Chen, P.-C., and Chen, P.-C. (2023). Real-time hybrid simulation for seismic control      isolated benchmark building. part i: problem deﬁnition. Struct. Control Health Monit. Ofﬁcial
+performance evaluation of an active inerter damper system. Eng. Struct. 294, 116760.        J. Int. Assoc. Struct. Control Monit. Eur. Assoc. Control Struct. 13, 573–588. doi:10.1002/stc.99
+doi:10.1016/j.engstruct.2023.116760
+                                                                                       Neumann,C.,Simpson,B.,Schellenberg,A.,Lomonaco,P.,andYou,S.(2023).Hydrodynamic
+  Condori Uribe, J., Salmeron, M., Patino, E., Montoya, H., Dyke, S. J., Silva, C.,      real-time hybrid simulation demonstrated for cascading seismic and tsunami events. J. Waterw.
+et al. (2023). Experimental benchmark control problem for multi-axial real-time      Port, Coast. Ocean Eng. 149, 04022029. doi:10.1061/(asce)ww.1943-5460.0000733
+hybrid  simulation.  Front.  Built Environ.  9, 1270996.  doi:10.3389/fbuil.2023.
+                                                                                      Ogata, K. (2010). Modern control engineering. United Kingdom: Prentice Hall.
+1270996
+                                                                                           Palacio-Betancur, A., and Gutierrez Soto, M. (2019). Adaptive tracking control for
+  Covarrubias Vargas, B. A., Harvey Jr, P. S., Cao, L., Ricles, J. M., Al-Subaihawi, S., and
+                                                                                           real-time hybrid simulation of structures subjected to seismic loading. Mech. Syst. Signal
+Villalobos Vega, E. (2022). Characterization and real-time hybrid simulation testing of
+                                                                                                Process. 134, 106345. doi:10.1016/j.ymssp.2019.106345
+rolling pendulum isolation bearings with different surface treatments. Earthq. Eng.
+Struct. Dyn. 51, 2668–2689. doi:10.1002/eqe.3694                                             Palacio-Betancur, A., and Gutierrez Soto, M. (2023). Recent advances in computational
+                                                                                       methodologies for real-time hybrid simulation of engineering structures. Archives Comput.
+  Di Cairano,  S., Bernardini, D., Bemporad, A., and Kolmanovsky,  I. V. (2013).
+                                                                               Methods Eng. 30, 1637–1662. doi:10.1007/s11831-022-09848-y
+Stochastic mpc with learning for driver-predictive vehicle control and its application
+to hev energy management. IEEE Trans. Control Syst. Technol. 22, 1018–1031. doi:10.      Pangborn, H. C., Laird, C. E., and Alleyne, A. G. (2020). “Hierarchical hybrid mpc for
+1109/tcst.2013.2272179                                                     management of distributed phase change thermal energy storage,” in 2020 American
+                                                                                  Control Conference (ACC) (IEEE), Denver, CO, USA, July 1-3, 2020, 4147–4153.
+  Dyke, S. J., Caicedo, J. M., Turan, G., Bergman, L. A., and Hague, S. (2003). Phase i
+benchmark control problem for seismic response of cable-stayed bridges. J. Struct. Eng.         Phillips, B. M., and Spencer, B. F. (2013). Model-based multiactuator control for real-time
+129, 857–872. doi:10.1061/(asce)0733-9445(2003)129:7(857)                              hybrid simulation. J. Eng. Mech. 139, 219–228. doi:10.1061/(ASCE)EM.1943-7889.0000493
+
+  Dyke, S. J., Spencer, B. F., Quast, P., and Sain, M. K. (1995). Role of control-structure        Silva, C. E., Gomez, D., Maghareh, A., Dyke, S.  J., and Spencer Jr, B. F. (2020).
+interaction in protective system design. J. Eng. Mech. 121, 322–338. doi:10.1061/(ASCE)    Benchmark control problem for real-time hybrid simulation. Mech. Syst. Signal Process.
+0733-9399(1995)121:2(322)                                                              135, 106381. doi:10.1016/j.ymssp.2019.106381
+
+  Erazo, K., Di Matteo, A., and Spanos, P. (2024). Parameter estimation of stochastic       Spencer, B. F., Christenson, R. E., and Dyke, S. J. (1998). “Next generation benchmark control
+fractional dynamic systems using nonlinear bayesian ﬁltering system identiﬁcation     problem for seismically excited buildings,” in Proceedings of the second world conference on
+methods. J. Eng. Mech. 150, 04023117. doi:10.1061/jenmdt.emeng-7482                      structural control (Kyoto Japan), vol. 2, Kyoto, Japan, June 28 to July 2, 1998, 1135–1360.
+
+  Fermandois, G. A. (2019). Application of model-based compensation methods to        Stavroulakis, G. E., Foutsitzi, G., Hadjigeorgiou, E., Marinova, D., and Baniotopoulos, C.
+real-time hybrid simulation benchmark. Mech. Syst. Signal Process. 131, 394–416.     (2005). Design and robust optimal control of smart beams with application on vibrations
+doi:10.1016/j.ymssp.2019.05.041                                                             suppression. Adv. Eng. Softw. 36, 806–813. doi:10.1016/j.advengsoft.2005.03.024
+
+  Fermandois, G. A., and Spencer, B. F. (2017). Model-based framework for multi-axial       Sun, C., Song, W., and Jahangiri, V. (2022). A real-time hybrid simulation framework
+real-time hybrid simulation testing. Earthq. Eng. Eng. Vib. 16, 671–691. doi:10.1007/     for ﬂoating offshore wind turbines. Ocean. Eng. 265, 112529. doi:10.1016/j.oceaneng.
+s11803-017-0407-8                                                                2022.112529
+
+  Friedman, A., Dyke, S. J., Phillips, B., Ahn, R., Dong, B., Chae, Y., et al. (2015). Large-       Tsokanas, N., Pastorino, R., and Stojadinović, B. (2022). Adaptive model predictive
+scale  real-time  hybrid  simulation  for  evaluation  of advanced damping  system     control for actuation dynamics compensation in real-time hybrid simulation. Mech.
+performance. J. Struct. Eng. 141, 04014150. doi:10.1061/(asce)st.1943-541x.0001093      Mach. Theory 172, 104817. doi:10.1016/j.mechmachtheory.2022.104817
+
+  Garrido, J., Vázquez, F., Morilla, F., and Hägglund, T. (2011). Practical advantages of      Vazquez, S., Leon, J. I., Franquelo, L. G., Rodriguez, J., Young, H. A., Marquez, A.,
+inverted decoupling. Proc. Institution Mech. Eng. Part I  J. Syst. Control Eng. 225,      et al. (2014). Model predictive control: a review of its applications in power electronics.
+977–992. doi:10.1177/2041304110394556                                        IEEE Ind. Electron. Mag. 8, 16–31. doi:10.1109/mie.2013.2290138
+
+  Gutierrez Soto, M., and Adeli, H. (2017). Many-objective control optimization of      Vazquez, S., Rodriguez, J., Rivera, M., Franquelo, L. G., and Norambuena, M. (2016).
+high-rise building structures using replicator dynamics and neural dynamics model.    Model predictive control for power converters and drives: advances and trends. IEEE
+Struct. Multidiscip. Optim. 56, 1521–1537. doi:10.1007/s00158-017-1835-9                Trans. Industrial Electron. 64, 935–947. doi:10.1109/tie.2016.2625238
+
+  Javadinasab Hormozabad, S., and Gutierrez Soto, M. (2021). Load balancing and      Wade, H. L. (1997). Inverted decoupling: a neglected technique. ISA Trans. 36, 3–10.
+neural dynamic model to optimize replicator dynamics controllers for vibration     doi:10.1016/s0019-0578(97)00008-6
+reduction of highway bridge structures. Eng. Appl. Artif. Intell. 99, 104138. doi:10.
+                                                                                  Yang, J. N., Agrawal, A. K., Samali, B., and Wu, J.-C. (2004). Benchmark problem for
+1016/j.engappai.2020.104138
+                                                                                    response control of wind-excited tall buildings. J. Eng. Mech. 130, 437–446. doi:10.1061/
+  Liu, C., Lee, S., Varnhagen, S., and Tseng, H. E. (2017). “Path planning for autonomous     (asce)0733-9399(2004)130:4(437)
+vehicles using model predictive control,” in 2017 IEEE Intelligent Vehicles Symposium (IV)
+                                                                                Yuan, Y., Wei, W., Igarashi, A., Tan, P., Iemura, H., and Zhu, H. (2017). Experimental
+(IEEE), Los Angeles, California, USA, 11-14 June 2017, 174–179.
+                                                                         and analytical studies of seismic response of highway bridges isolated by rate-dependent
+  Liu, L., Tian, S., Xue, D., Zhang, T., Chen, Y., and Zhang, S. (2019). A review of     rubber bearings. Eng. Struct. 150, 288–299. doi:10.1016/j.engstruct.2017.06.020
+industrial mimo decoupling control. Int. J. Control, Automation Syst. 17, 1246–1254.
+                                                                             Zambrano, A., Palacio-Betancur, A., Burbano, L., Niño, A. F., Giraldo, L. F., Gutierrez Soto,
+doi:10.1007/s12555-018-0367-4
+                                                                                       M., et al. (2021). “You make me tremble: a ﬁrst look at attacks against structural control
+  Ma, Y., Borrelli, F., Hencey, B., Coffey, B., Bengea, S., and Haves, P. (2012). Model     systems,” in Proceedings of the 2021 ACM SIGSAC Conference on Computer and
+predictive control for the operation of building cooling systems. IEEE Trans. control    Communications Security, Republic of Korea, November 15-19, 2021, 1320–1337.
+Syst. Technol. 20 (3), 796–803. doi:10.1109/TCST.2011.2124461
+                                                                                    Zeng, C., Guo, W., and Shao, P. (2023). Performance study of model predictive
+  Mojiri, S., Mortazavi, P., Kwon, O.-S., and Christopoulos, C. (2021). Seismic response     control with reference prediction for real-time hybrid simulation. J. Vib. Control 30
+evaluation  of a ﬁve-story buckling-restrained braced frame using multi-element     (7–8), 1659–1673. doi:10.1177/10775463231167251
+
+
+
+
+Frontiers in Built Environment                                       16                                                                 frontiersin.org

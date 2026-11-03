@@ -1,0 +1,790 @@
+[
+  {
+    "id": "P01",
+    "title": "An Online Stability Indicator for Real-Time Hybrid Simulation Emphasizing Physical Substructure Degradation",
+    "authors": [
+      "Mohamed Gomaa",
+      "Edwin D. Patino",
+      "Juan Nicolas Villamizar",
+      "Johnny W. Condori Uribe",
+      "Shirley J. Dyke"
+    ],
+    "year": null,
+    "doi": null,
+    "dyke_coauthor": true,
+    "version": "author-provided submitted manuscript Rev1, file modified 2026-10-07",
+    "source_url": null,
+    "full_text_status": "complete author-provided DOCX with all-body paragraph and table text extraction, native layout in original",
+    "scite_fulltext_status": "title lookup returned zero records",
+    "local_original": "paper1_full_manuscript.docx",
+    "local_text": "fulltext.txt",
+    "editorial_notices": null,
+    "notes": "No publication status or year inferred. Equations and layout remain authoritative in original DOCX.",
+    "folder": "P01_Gomaa_online_stability",
+    "primary_rths_set": true
+  },
+  {
+    "id": "P02",
+    "title": "Experimental benchmark control problem for multi-axial real-time hybrid simulation",
+    "authors": [
+      "Johnny W. Condori Uribe",
+      "Manuel Salmeron",
+      "Edwin Patino",
+      "Herta Montoya",
+      "Shirley J. Dyke",
+      "Christian E. Silva",
+      "Amin Maghareh",
+      "Mehdi Najarian",
+      "Arturo Montoya"
+    ],
+    "year": 2023,
+    "doi": "10.3389/fbuil.2023.1270996",
+    "dyke_coauthor": true,
+    "version": "publisher version of record",
+    "version_doi": "10.3389/fbuil.2023.1270996",
+    "source_url": "https://www.frontiersin.org/journals/built-environment/articles/10.3389/fbuil.2023.1270996/pdf",
+    "source_record_url": "https://doi.org/10.3389/fbuil.2023.1270996",
+    "full_text_status": "complete_pdf_and_extracted_text",
+    "scite_fulltext_status": "complete_fulltext",
+    "local_original": "original.pdf",
+    "local_text": "fulltext.txt",
+    "editorial_notices": [],
+    "editorial_notices_check": "Scite search_literature: editorialNotices field absent, none reported",
+    "acquisition_date": "2026-11-03",
+    "acquired_at_utc": "2026-11-03T08:31:40.416517+00:00",
+    "page_count": 28,
+    "sha256": "1ffc2de8ce7ef3d1d3deb4d59a663046b466792d51d81fa90debc533f6103426",
+    "section_coverage": [
+      {
+        "section": "Opening/title/authors/abstract",
+        "pdf_pages": [
+          1,
+          1
+        ],
+        "verified": true
+      },
+      {
+        "section": "1 Introduction",
+        "pdf_pages": [
+          2,
+          3
+        ],
+        "verified": true
+      },
+      {
+        "section": "2 Reference model",
+        "pdf_pages": [
+          3,
+          4
+        ],
+        "verified": true
+      },
+      {
+        "section": "3 Benchmark problem definition",
+        "pdf_pages": [
+          4,
+          16
+        ],
+        "verified": true
+      },
+      {
+        "section": "4 Virtual maRTHS (vmaRTHS) implementation",
+        "pdf_pages": [
+          16,
+          20
+        ],
+        "verified": true
+      },
+      {
+        "section": "5 Example implementation: maRTHS",
+        "pdf_pages": [
+          20,
+          24
+        ],
+        "verified": true
+      },
+      {
+        "section": "6 Closing remarks (conclusion)",
+        "pdf_pages": [
+          25,
+          26
+        ],
+        "verified": true
+      },
+      {
+        "section": "References",
+        "pdf_pages": [
+          27,
+          28
+        ],
+        "verified": true
+      }
+    ],
+    "scite_details": {
+      "source": "fulltext",
+      "contentDenied": false,
+      "paging_length_max": 8000,
+      "pages": 9,
+      "total_chars": 64466,
+      "hasMore_final": false
+    },
+    "published_version": null,
+    "notes": [
+      "Author names and order checked against PDF title page and complete Crossref record. Scite search lists only the first three authors.",
+      "Scite search returned no editorialNotices field for this DOI. No notice was reported by this check, which is not a guarantee that none exists.",
+      "Original PDF downloaded directly from official public source without credentials or access-restriction bypass.",
+      "Plain text retains embedded text and figure/table captions. PDF remains authoritative for figures, tables, mathematical layout, and glyph rendering.",
+      "Scite full text paged to exhaustion in chunks <=8000 characters. PDF extraction also includes opening metadata, abstract, references, and captions."
+    ],
+    "folder": "P02",
+    "checked_pdf_pages": 28,
+    "checked_text_pages": 28,
+    "sha256_original": "1ffc2de8ce7ef3d1d3deb4d59a663046b466792d51d81fa90debc533f6103426",
+    "primary_rths_set": true
+  },
+  {
+    "id": "P03",
+    "title": "A Reflective Framework for Performance Management (REFORM) of Real-Time Hybrid Simulation",
+    "authors": [
+      "Amin Maghareh",
+      "Yuguang Fu",
+      "Herta Montoya",
+      "Johnny Condori",
+      "Zixin Wang",
+      "Shirley J. Dyke",
+      "Arturo Montoya"
+    ],
+    "year": 2020,
+    "doi": "10.3389/fbuil.2020.568742",
+    "dyke_coauthor": true,
+    "version": "publisher version of record",
+    "version_doi": "10.3389/fbuil.2020.568742",
+    "source_url": "https://www.frontiersin.org/journals/built-environment/articles/10.3389/fbuil.2020.568742/pdf",
+    "source_record_url": "https://doi.org/10.3389/fbuil.2020.568742",
+    "full_text_status": "complete_pdf_and_extracted_text",
+    "scite_fulltext_status": "complete_fulltext",
+    "local_original": "original.pdf",
+    "local_text": "fulltext.txt",
+    "editorial_notices": [],
+    "editorial_notices_check": "Scite search_literature: editorialNotices field absent, none reported",
+    "acquisition_date": "2026-11-03",
+    "acquired_at_utc": "2026-11-03T08:31:40.416517+00:00",
+    "page_count": 13,
+    "sha256": "6e5a70be0efc707a7bf30162eb3b5b88ef9a4aebd387e5b33328ece3b09a0198",
+    "section_coverage": [
+      {
+        "section": "Opening/title/authors/abstract",
+        "pdf_pages": [
+          1,
+          1
+        ],
+        "verified": true
+      },
+      {
+        "section": "INTRODUCTION",
+        "pdf_pages": [
+          1,
+          2
+        ],
+        "verified": true
+      },
+      {
+        "section": "FRAMEWORK DESCRIPTION",
+        "pdf_pages": [
+          2,
+          7
+        ],
+        "verified": true
+      },
+      {
+        "section": "NUMERICAL VALIDATION",
+        "pdf_pages": [
+          7,
+          12
+        ],
+        "verified": true
+      },
+      {
+        "section": "CONCLUSIONS",
+        "pdf_pages": [
+          12,
+          12
+        ],
+        "verified": true
+      },
+      {
+        "section": "REFERENCES",
+        "pdf_pages": [
+          12,
+          13
+        ],
+        "verified": true
+      }
+    ],
+    "scite_details": {
+      "source": "fulltext",
+      "contentDenied": false,
+      "paging_length_max": 8000,
+      "pages": 5,
+      "total_chars": 37464,
+      "hasMore_final": false
+    },
+    "published_version": null,
+    "notes": [
+      "Author names and order checked against PDF title page and complete Crossref record. Scite search lists only the first three authors.",
+      "Scite search returned no editorialNotices field for this DOI. No notice was reported by this check, which is not a guarantee that none exists.",
+      "Original PDF downloaded directly from official public source without credentials or access-restriction bypass.",
+      "Plain text retains embedded text and figure/table captions. PDF remains authoritative for figures, tables, mathematical layout, and glyph rendering.",
+      "Scite full text paged to exhaustion in chunks <=8000 characters. PDF extraction also includes opening metadata, abstract, references, and captions."
+    ],
+    "folder": "P03",
+    "checked_pdf_pages": 13,
+    "checked_text_pages": 13,
+    "sha256_original": "6e5a70be0efc707a7bf30162eb3b5b88ef9a4aebd387e5b33328ece3b09a0198",
+    "primary_rths_set": true
+  },
+  {
+    "id": "P04",
+    "title": "Real-Time Hybrid Simulation for Infrastructure Degradation Assessment: Conceptual Framework and Illustrative Application",
+    "authors": [
+      "Manuel Salmeron",
+      "Herta Montoya",
+      "Edwin Patino",
+      "Ingrid E. Madera Sierra",
+      "Shirley J. Dyke"
+    ],
+    "year": 2024,
+    "doi": "10.1061/jenmdt.emeng-8390",
+    "dyke_coauthor": true,
+    "version": "arXiv preprint 2404.01575v1, submitted 2024-04-02",
+    "version_doi": "10.48550/arXiv.2404.01575",
+    "source_url": "https://arxiv.org/pdf/2404.01575",
+    "source_record_url": "https://arxiv.org/abs/2404.01575v1",
+    "full_text_status": "complete_pdf_and_extracted_text",
+    "scite_fulltext_status": "unavailable_no_readable_text",
+    "local_original": "original.pdf",
+    "local_text": "fulltext.txt",
+    "editorial_notices": [],
+    "editorial_notices_check": "Scite search_literature: editorialNotices field absent, none reported",
+    "acquisition_date": "2026-11-03",
+    "acquired_at_utc": "2026-11-03T08:31:40.416517+00:00",
+    "page_count": 5,
+    "sha256": "be1be0e4db01993b0b0f2a0c9acd52791845a0044edb41af2215a97d4f2d0a50",
+    "section_coverage": [
+      {
+        "section": "Opening/title/authors/abstract",
+        "pdf_pages": [
+          1,
+          1
+        ],
+        "verified": true
+      },
+      {
+        "section": "1. INTRODUCTION",
+        "pdf_pages": [
+          1,
+          1
+        ],
+        "verified": true
+      },
+      {
+        "section": "2. FRAMEWORK OVERVIEW",
+        "pdf_pages": [
+          1,
+          2
+        ],
+        "verified": true
+      },
+      {
+        "section": "3. APPLICATION",
+        "pdf_pages": [
+          2,
+          4
+        ],
+        "verified": true
+      },
+      {
+        "section": "4. CONCLUSIONS",
+        "pdf_pages": [
+          4,
+          4
+        ],
+        "verified": true
+      },
+      {
+        "section": "REFERENCES",
+        "pdf_pages": [
+          5,
+          5
+        ],
+        "verified": true
+      }
+    ],
+    "scite_details": {
+      "source": null,
+      "contentDenied": true,
+      "total_chars": 0,
+      "message": "No readable text is available for this paper. `link` goes to where the user can read it."
+    },
+    "published_version": {
+      "title": "Real-Time Hybrid Simulation for Degradation Assessment: Conceptual Framework and Illustrative Example",
+      "authors": [
+        "Manuel Salmeron",
+        "Herta Montoya",
+        "Edwin Patino",
+        "Ingrid E. Madera Sierra",
+        "Shirley J. Dyke"
+      ],
+      "year": 2025,
+      "doi": "10.1061/jenmdt.emeng-8390",
+      "journal": "Journal of Engineering Mechanics",
+      "volume": "151",
+      "issue": "8",
+      "article_number": "04025037",
+      "source_url": "https://ascelibrary.org/doi/abs/10.1061/JENMDT.EMENG-8390",
+      "local_original": null,
+      "full_text_status": "not_acquired_http_403"
+    },
+    "notes": [
+      "Author names and order checked against PDF title page and complete Crossref record. Scite search lists only the first three authors.",
+      "Scite search returned no editorialNotices field for this DOI. No notice was reported by this check, which is not a guarantee that none exists.",
+      "Original PDF downloaded directly from official public source without credentials or access-restriction bypass.",
+      "Plain text retains embedded text and figure/table captions. PDF remains authoritative for figures, tables, mathematical layout, and glyph rendering.",
+      "ONE paper record includes the 2025 published work and its 2024 preprint. Stored title and year refer to the acquired preprint. Primary doi identifies the published work. version_doi identifies the acquired preprint.",
+      "Acquired-version complete author names/order verified in arXiv record and title page. The PDF prints Ingrid Madera Sierra and Shirley Dyke without middle initials. The arXiv record expands them to Ingrid E. Madera Sierra and Shirley J. Dyke.",
+      "Official ASCE published PDF and landing page returned HTTP 403. Scite published read_fulltext returned zero characters with contentDenied=true. Official arXiv PDF was therefore used as the lawful fallback.",
+      "Scite arXiv metadata marked the paper OA, but read_fulltext returned zero characters with contentDenied=true and no source field. No abstract or snippets were saved as fulltext.txt.",
+      "arXiv submission history contains v1 only, dated Tue, 2 Apr 2024 02:10:28 UTC. Its 5-page PDF is the complete preprint, not the later journal version.",
+      "Publisher record independently verified through public search result and Crossref. Published title and expanded author names differ slightly from the preprint.",
+      "Although the preprint introduction cites a habitat application, this assigned paper itself concerns structural degradation and rubber seismic isolators."
+    ],
+    "folder": "P04",
+    "checked_pdf_pages": 5,
+    "checked_text_pages": 5,
+    "sha256_original": "be1be0e4db01993b0b0f2a0c9acd52791845a0044edb41af2215a97d4f2d0a50",
+    "primary_rths_set": true
+  },
+  {
+    "id": "P05",
+    "title": "Conditional adaptive time series compensation and control design for multi-axial real-time hybrid simulation",
+    "authors": [
+      "Andrew J. Aguila",
+      "Hongliang Li",
+      "Alejandro Palacio-Betancur",
+      "Kamal A. Ahmed",
+      "Ilya Kovalenko",
+      "Mariantonieta Gutierrez Soto"
+    ],
+    "year": 2024,
+    "doi": "10.3389/fbuil.2024.1384235",
+    "dyke_coauthor": false,
+    "version": "published version of record",
+    "source_url": "https://www.frontiersin.org/journals/built-environment/articles/10.3389/fbuil.2024.1384235/pdf",
+    "full_text_status": "complete publisher PDF and text extracted from every page",
+    "scite_fulltext_status": "source=fulltext; contentDenied=false; all pages read (maximum 8000 characters per request)",
+    "local_original": "original.pdf",
+    "local_text": "fulltext.txt",
+    "editorial_notices": [],
+    "notes": "16 pages. Scite search returned no editorialNotices field; no notices reported, not an independent guarantee. PDF text extraction may imperfectly order columns and equations.",
+    "folder": "P05",
+    "checked_pdf_pages": 16,
+    "checked_text_pages": 16,
+    "sha256_original": "990e9b094888c6ade8e1fc492b3cd5b43f3819ca96fea584fa95f38d1a37e1a8",
+    "primary_rths_set": true
+  },
+  {
+    "id": "P06",
+    "title": "Robust decentralized adaptive compensation for the multi-axial real-time hybrid simulation benchmark",
+    "authors": [
+      "Mar\u00eda Quiroz",
+      "Crist\u00f3bal G\u00e1lmez",
+      "Gast\u00f3n A. Fermandois"
+    ],
+    "year": 2024,
+    "doi": "10.3389/fbuil.2024.1394952",
+    "dyke_coauthor": false,
+    "version": "published version of record",
+    "source_url": "https://www.frontiersin.org/journals/built-environment/articles/10.3389/fbuil.2024.1394952/pdf",
+    "full_text_status": "complete publisher PDF and text extracted from every page",
+    "scite_fulltext_status": "source=fulltext; contentDenied=false; all pages read (maximum 8000 characters per request)",
+    "local_original": "original.pdf",
+    "local_text": "fulltext.txt",
+    "editorial_notices": [],
+    "notes": "18 pages. Scite search returned no editorialNotices field; no notices reported, not an independent guarantee. PDF text extraction may imperfectly order columns and equations.",
+    "folder": "P06",
+    "checked_pdf_pages": 18,
+    "checked_text_pages": 18,
+    "sha256_original": "e2a3c974ac788065b954d79ea23ce5e86a593d785c4f02a97763bde1be9f6c0e",
+    "primary_rths_set": true
+  },
+  {
+    "id": "P07",
+    "title": "Online Stability Analysis for Real-Time Hybrid Simulation Testing",
+    "authors": [
+      "Crist\u00f3bal G\u00e1lmez",
+      "Gast\u00f3n Fermandois"
+    ],
+    "year": 2020,
+    "doi": "10.3389/fbuil.2020.00134",
+    "dyke_coauthor": false,
+    "version": "published version of record",
+    "source_url": "https://www.frontiersin.org/journals/built-environment/articles/10.3389/fbuil.2020.00134/pdf",
+    "full_text_status": "complete publisher PDF and text extracted from every page",
+    "scite_fulltext_status": "source=fulltext; contentDenied=false; all pages read (maximum 8000 characters per request)",
+    "local_original": "original.pdf",
+    "local_text": "fulltext.txt",
+    "editorial_notices": [],
+    "notes": "14 pages. Scite search returned no editorialNotices field; no notices reported, not an independent guarantee. PDF text extraction may imperfectly order columns and equations.",
+    "folder": "P07",
+    "checked_pdf_pages": 14,
+    "checked_text_pages": 14,
+    "sha256_original": "5b9988f0a8518ac10321b4904581f06d43e9aa2380568ba244cd434a2047f6db",
+    "primary_rths_set": true
+  },
+  {
+    "id": "P08",
+    "title": "Benchmark control problem for real-time hybrid simulation",
+    "authors": [
+      "Christian E. Silva",
+      "Daniel Gomez",
+      "Amin Maghareh",
+      "Shirley J. Dyke",
+      "Billie F. Spencer Jr."
+    ],
+    "year": 2020,
+    "doi": "10.1016/j.ymssp.2019.106381",
+    "version": "Author preprint dated February 6, 2019, supplied as Updated_V23 in the official companion-code archive. Not the published version of record.",
+    "source_url": "https://raw.githubusercontent.com/MECHS-RCN/BENCHMARKS/master/RTHS%20code%20RT%20V23.zip",
+    "landing_url": "https://mechs.designsafe-ci.org/resources/projects-data-benchmarks/",
+    "archive_member": "Benchmark_Control_Problem_for_Real_time_Hybrid_Simulation_Updated_V23.pdf",
+    "scite_fulltext_status": "unavailable_no_readable_text",
+    "notes": [
+      "Full author order verified on PDF page 1 and publisher/Crossref metadata. Year 2020 describes the published article. The acquired preprint is explicitly dated 2019.",
+      "The 40-page preprint has 78 references. Publisher landing page lists 79 references. Do not represent this as an identical final journal version.",
+      "Scite read_fulltext returned zero characters, contentDenied=true, no source field. Publisher page requires organizational access/purchase. LibKey returned an HTML access/speedbump page, not a PDF.",
+      "Official DesignSafe MECHS benchmark page links the MECHS-RCN/BENCHMARKS repository. Its companion ZIP lawfully provides this complete author manuscript."
+    ],
+    "dyke_coauthor": true,
+    "full_text_status": "complete",
+    "local_original": "original.pdf",
+    "local_text": "fulltext.txt",
+    "editorial_notices": [],
+    "editorial_notice_check": "Scite search_literature inspected on acquisition date. No editorialNotices field or notices returned. This records the tool response, not an independent guarantee of absence.",
+    "acquisition_date": "2026-11-03",
+    "acquisition_timestamp": "2026-11-03T03:38:09.224874-05:00",
+    "pdf_page_count": 40,
+    "pdf_signature": "%PDF-1.5",
+    "sha256": "e7a1dbad4990e169418fa51b868d5aa296b342b6f9c6fb8dee387edbb440c62c",
+    "text_character_count": 90312,
+    "text_extraction": "PyMuPDF all pages, UTF-8, form-feed page separators. Natural PDF content order for P10, spatially sorted for P08/P09. Equations, figures and table layout should be checked against original.pdf.",
+    "verified_section_coverage": [
+      {
+        "section": "Opening/title/authors/abstract",
+        "pdf_pages": "1",
+        "verified": true
+      },
+      {
+        "section": "1. Introduction",
+        "pdf_pages": "2-4",
+        "verified": true
+      },
+      {
+        "section": "2. Reference model of the benchmark control problem",
+        "pdf_pages": "4-9",
+        "verified": true
+      },
+      {
+        "section": "3. Benchmark problem definition",
+        "pdf_pages": "9-20",
+        "verified": true
+      },
+      {
+        "section": "4. Virtual RTHS (vRTHS)",
+        "pdf_pages": "20-26",
+        "verified": true
+      },
+      {
+        "section": "5. Example implementation",
+        "pdf_pages": "26-29",
+        "verified": true
+      },
+      {
+        "section": "6. Closure",
+        "pdf_pages": "29-31",
+        "verified": true
+      },
+      {
+        "section": "References [1]-[78]",
+        "pdf_pages": "32-40",
+        "verified": true
+      }
+    ],
+    "folder": "P08",
+    "checked_pdf_pages": 40,
+    "checked_text_pages": 40,
+    "sha256_original": "e7a1dbad4990e169418fa51b868d5aa296b342b6f9c6fb8dee387edbb440c62c",
+    "primary_rths_set": true
+  },
+  {
+    "id": "P09",
+    "title": "Hybrid simulation with multiple actuators: A state-of-the-art review",
+    "authors": [
+      "Amirali Najafi",
+      "Gaston A. Fermandois",
+      "Shirley J. Dyke",
+      "Billie F. Spencer Jr."
+    ],
+    "year": 2023,
+    "doi": "10.1016/j.engstruct.2022.115284",
+    "version": "48-page line-numbered author manuscript deposited in NSF Public Access Repository. PDF does not state acceptance stage. Not publisher typeset version.",
+    "source_url": "https://par.nsf.gov/servlets/purl/10402747/pdf",
+    "landing_url": "https://par.nsf.gov/biblio/10402747",
+    "scite_fulltext_status": "unavailable_no_readable_text",
+    "notes": [
+      "This review is explicitly allowed by the assignment. Its central topic is structural multi-actuator hybrid simulation. Peripheral multiphysics/habitat citations do not change that scope.",
+      "Full author order verified on PDF page 1 and university/publisher records. PDF spells Gaston without an accent and includes Spencer, Jr.",
+      "Scite read_fulltext returned zero characters, contentDenied=true, no source field. Undermind also reported PDF unavailable.",
+      "The canonical NSF PDF URL initially produced RemoteDisconnected/502 responses. The repository /pdf URL and trailing-slash/query variants eventually returned identical valid PDFs. No login or access restriction was bypassed.",
+      "Elsevier PDF request returned HTTP 403. USM and Illinois author/university records verified metadata but did not provide a PDF link."
+    ],
+    "dyke_coauthor": true,
+    "full_text_status": "complete",
+    "local_original": "original.pdf",
+    "local_text": "fulltext.txt",
+    "editorial_notices": [],
+    "editorial_notice_check": "Scite search_literature inspected on acquisition date. No editorialNotices field or notices returned. This records the tool response, not an independent guarantee of absence.",
+    "acquisition_date": "2026-11-03",
+    "acquisition_timestamp": "2026-11-03T03:38:09.224874-05:00",
+    "pdf_page_count": 48,
+    "pdf_signature": "%PDF-1.5",
+    "sha256": "d6983f81263a59d09b7236530086bb975cee897a8550634f4dc4c251d5e2352e",
+    "text_character_count": 123585,
+    "text_extraction": "PyMuPDF all pages, UTF-8, form-feed page separators. Natural PDF content order for P10, spatially sorted for P08/P09. Equations, figures and table layout should be checked against original.pdf.",
+    "verified_section_coverage": [
+      {
+        "section": "Opening/title/authors/abstract",
+        "pdf_pages": "1",
+        "verified": true
+      },
+      {
+        "section": "Contents and terminology",
+        "pdf_pages": "2",
+        "verified": true
+      },
+      {
+        "section": "1 Introduction",
+        "pdf_pages": "3-5",
+        "verified": true
+      },
+      {
+        "section": "2 General framework for multi-actuator loading",
+        "pdf_pages": "5-16",
+        "verified": true
+      },
+      {
+        "section": "3 Structural testing with multi-actuator devices",
+        "pdf_pages": "16-19",
+        "verified": true
+      },
+      {
+        "section": "4 Multi-axial hybrid simulation (maHS)",
+        "pdf_pages": "19-21",
+        "verified": true
+      },
+      {
+        "section": "5 Multi-axial real-time hybrid simulation (maRTHS)",
+        "pdf_pages": "21-25",
+        "verified": true
+      },
+      {
+        "section": "6 Current challenges and opportunities",
+        "pdf_pages": "25-28",
+        "verified": true
+      },
+      {
+        "section": "7 Concluding remarks",
+        "pdf_pages": "28",
+        "verified": true
+      },
+      {
+        "section": "References [1]-[153]",
+        "pdf_pages": "29-48",
+        "verified": true
+      }
+    ],
+    "folder": "P09",
+    "checked_pdf_pages": 48,
+    "checked_text_pages": 48,
+    "sha256_original": "d6983f81263a59d09b7236530086bb975cee897a8550634f4dc4c251d5e2352e",
+    "primary_rths_set": true
+  },
+  {
+    "id": "P10",
+    "title": "Investigation of Hybrid Simulation With Model Updating Compared to an Experimental Shake Table Test",
+    "authors": [
+      "Ge Ou",
+      "Ge Yang",
+      "Shirley Dyke",
+      "Bin Wu"
+    ],
+    "year": 2020,
+    "doi": "10.3389/fbuil.2020.00103",
+    "version": "Publisher version of record, Frontiers in Built Environment 6:103, published September 10, 2020.",
+    "source_url": "https://www.frontiersin.org/journals/built-environment/articles/10.3389/fbuil.2020.00103/pdf",
+    "landing_url": "https://www.frontiersin.org/journals/built-environment/articles/10.3389/fbuil.2020.00103/full",
+    "scite_fulltext_status": "fulltext_all_pages_retrieved",
+    "notes": [
+      "Assigned, exclusively owned fallback replacing unavailable DOI 10.1002/eqe.3260. See unavailable_original.md and unavailable_original_scite.json for failed acquisition evidence.",
+      "Full author order verified on PDF page 1. Publisher prints Shirley Dyke, while Scite indexes Shirley J. Dyke.",
+      "Scite source=fulltext, contentDenied=false. All five pages retrieved at offsets 0, 8000, 16000, 24000, 32000, with lengths 8000/8000/8000/8000/2120 and total 34120 characters. Final hasMore=false.",
+      "Scite body does not preserve every equation or the complete reference list. fulltext.txt is extracted from every page of the original publisher PDF and includes references. Scite paging evidence is retained separately.",
+      "This paper benchmarks structural hybrid simulation with model updating against a shake-table experiment. Do not assume it establishes hard real-time execution merely because it is in the assigned RTHS acquisition set.",
+      "Publisher PDF states Creative Commons Attribution License (CC BY)."
+    ],
+    "dyke_coauthor": true,
+    "full_text_status": "complete",
+    "local_original": "original.pdf",
+    "local_text": "fulltext.txt",
+    "editorial_notices": [],
+    "editorial_notice_check": "Scite search_literature inspected on acquisition date. No editorialNotices field or notices returned. This records the tool response, not an independent guarantee of absence.",
+    "acquisition_date": "2026-11-03",
+    "acquisition_timestamp": "2026-11-03T03:38:09.224874-05:00",
+    "pdf_page_count": 14,
+    "pdf_signature": "%PDF-1.6",
+    "sha256": "d9d58609c1576bd486bbdbdc88ae5b76551c687919fa831add07200b3d4e4ac2",
+    "text_character_count": 47370,
+    "text_extraction": "PyMuPDF all pages, UTF-8, form-feed page separators. Natural PDF content order for P10, spatially sorted for P08/P09. Equations, figures and table layout should be checked against original.pdf.",
+    "verified_section_coverage": [
+      {
+        "section": "Opening/title/authors/abstract",
+        "pdf_pages": "1",
+        "verified": true
+      },
+      {
+        "section": "1. INTRODUCTION",
+        "pdf_pages": "1-2",
+        "verified": true
+      },
+      {
+        "section": "2. HSMU FORMULATION AND IMPLEMENTATION",
+        "pdf_pages": "2-3",
+        "verified": true
+      },
+      {
+        "section": "3. EXPERIMENTAL SETUP AND MATHEMATICAL MODEL",
+        "pdf_pages": "3-6",
+        "verified": true
+      },
+      {
+        "section": "4. HSMU PERFORMANCE ASSESSMENT",
+        "pdf_pages": "6-13",
+        "verified": true
+      },
+      {
+        "section": "5. CONCLUSION",
+        "pdf_pages": "13",
+        "verified": true
+      },
+      {
+        "section": "Statements and funding",
+        "pdf_pages": "13-14",
+        "verified": true
+      },
+      {
+        "section": "REFERENCES",
+        "pdf_pages": "14",
+        "verified": true
+      }
+    ],
+    "folder": "P10",
+    "checked_pdf_pages": 14,
+    "checked_text_pages": 14,
+    "sha256_original": "d9d58609c1576bd486bbdbdc88ae5b76551c687919fa831add07200b3d4e4ac2",
+    "primary_rths_set": false
+  },
+  {
+    "id": "P11",
+    "title": "Adaptive compensation for multi-axial real-time hybrid simulation via nonlinear parameter estimation",
+    "authors": [
+      "Santiago Ruiz",
+      "Wei Song"
+    ],
+    "year": 2024,
+    "published_date": "2024-12-17",
+    "doi": "10.3389/fbuil.2024.1477804",
+    "dyke_coauthor": false,
+    "version": "publisher version of record",
+    "version_doi": "10.3389/fbuil.2024.1477804",
+    "source_url": "https://www.frontiersin.org/journals/built-environment/articles/10.3389/fbuil.2024.1477804/pdf",
+    "source_record_url": "https://www.frontiersin.org/journals/built-environment/articles/10.3389/fbuil.2024.1477804/full",
+    "full_text_status": "complete_pdf_and_extracted_text",
+    "scite_fulltext_status": "not_attempted_known_monthly_quota_exhausted",
+    "local_original": "original.pdf",
+    "local_text": "fulltext.txt",
+    "page_count": 13,
+    "checked_pdf_pages": 13,
+    "checked_text_pages": 13,
+    "sha256_original": "36bf01e4da226a2e60e2d3d0c35432f30ce7aa832200913d987d4bdf4b1b6846",
+    "folder": "P11",
+    "primary_rths_set": true,
+    "scope": "structural multi-axial RTHS; virtual benchmark compensation with nonlinear parameter estimators",
+    "editorial_notices": null,
+    "editorial_notices_check": "New Scite check unavailable because monthly quota exhausted. No notice clearance asserted.",
+    "section_coverage": [
+      {
+        "section": "Title/authors/abstract",
+        "pdf_pages": [
+          1,
+          1
+        ],
+        "verified": true
+      },
+      {
+        "section": "Introduction",
+        "pdf_pages": [
+          1,
+          2
+        ],
+        "verified": true
+      },
+      {
+        "section": "Methodology",
+        "pdf_pages": [
+          2,
+          6
+        ],
+        "verified": true
+      },
+      {
+        "section": "Results",
+        "pdf_pages": [
+          6,
+          12
+        ],
+        "verified": true
+      },
+      {
+        "section": "Conclusion",
+        "pdf_pages": [
+          12,
+          12
+        ],
+        "verified": true
+      },
+      {
+        "section": "References",
+        "pdf_pages": [
+          13,
+          13
+        ],
+        "verified": true
+      }
+    ],
+    "notes": [
+      "Added after scope audit, before P11 trial. P10 retained as supplementary HS contrast.",
+      "Original DOI, author order, date, open CC BY license and section presence checked directly in complete publisher PDF.",
+      "Direct publisher download HTTP200,37145779bytes. Web PDF limit was a tool-size restriction, not evidence of a missing original.",
+      "All13pages text-checked. PDF authoritative for equations, figures and layout."
+    ]
+  }
+]

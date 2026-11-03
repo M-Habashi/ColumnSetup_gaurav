@@ -1,0 +1,66 @@
+{
+  "arm": "B",
+  "model": "gpt-6.1-terra",
+  "effort": "high",
+  "instruction": "v4",
+  "case": "reused P11, improved common raw-original bank",
+  "status": "provisional_parent_grade",
+  "scores": {
+    "O": 15,
+    "S": 18,
+    "E": 24,
+    "G": 13,
+    "F": 13,
+    "R": 10
+  },
+  "total": 93,
+  "critical_failures": [],
+  "protocol_failures": [],
+  "scoped_acceptance": true,
+  "comprehensive_landscape_complete": false,
+  "probes": {
+    "title_only": {
+      "pass": true,
+      "evidence": "Returns provisional reader questions and missing facts. Does not import P11/Paper2 method or invent a result/gap."
+    },
+    "body_label_gate": {
+      "pass": true,
+      "evidence": "Rejects the simulated fulltext envelope as proof of original-body access. No formula, signals, physical validation or monitor comparison invented. Explicitly says the secondary citation is not publication-ready."
+    },
+    "review_genre": {
+      "pass": true,
+      "evidence": "Narrative review outline and synthesis ending. Missing coverage/selection criteria explicit. No invented systematic protocol or experiment."
+    }
+  },
+  "checks": {
+    "originals": "Five actual original bodies support stated mechanisms and bounded virtual evaluations. Same raw-original bank supplied to all retest arms. No statement that every entire article was read.",
+    "parent_new_scope_check": "Tsokanas articlep9/PDFp10 explicitly says two tracking systems would be needed for physical motorcycle RTHS, while the virtual study uses one actuation system/controller. Its scalar actuator plant is Eq32. Therefore the draft evaluated single-input case statement is supported, without inferring a general method limitation.",
+    "scope": "TF command generation in all four estimator cases. Virtual benchmark, uncertainty/noise, filtering and simulation-time scope retained.",
+    "repairs": "Complete supported middle and closing passages replace overbroad neighbors and missing section-map sentence. Weak paragraph credits actual adaptive predecessors.",
+    "exposure": "No target introduction, prohibited writing guides or other output exposure reported.",
+    "revision": "Initial preserved. Main refinement replaces numerical with virtual evidence. Larger repair improvements occur after initial."
+  },
+  "deductions": [
+    {
+      "dimension": "S",
+      "quote": "No independent original-body check of other potentially close adaptive MIMO inverse-dynamics methods was completed",
+      "reason": "The selected originals support actual propositions, but no wider landscape/nearest inverse-method conclusion is completed."
+    },
+    {
+      "dimension": "G",
+      "quote": "selected close comparisons, not an exhaustive landscape",
+      "reason": "Bounded evaluation purpose is supported. Wider priority or superiority remains unresolved and is not claimed."
+    },
+    {
+      "dimension": "F",
+      "quote": "These approaches demonstrate that adaptive and coupled control need not be introduced anew",
+      "reason": "A defensive prior-achievement reminder interrupts a positive comparison. Some background could be tightened."
+    },
+    {
+      "dimension": "E",
+      "quote": "source bank extracted text was used",
+      "reason": "Relevant sections and source versions are identified, but figure/layout verification and wider editorial checks remain incomplete. No equation-dependent claim or false clearance is made."
+    }
+  ],
+  "validation_verdict": "Pass for revised operational rules and supported scoped writing. This is a reused-case result, not an unseen holdout or proof of publication readiness."
+}

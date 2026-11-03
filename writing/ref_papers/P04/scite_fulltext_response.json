@@ -1,0 +1,9 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"doi\": \"10.1061/jenmdt.emeng-8390\",\n  \"title\": \"Real-Time Hybrid Simulation for Degradation Assessment: Conceptual Framework and Illustrative Example\",\n  \"text\": \"\",\n  \"offset\": 0,\n  \"returnedChars\": 0,\n  \"totalChars\": 0,\n  \"hasMore\": false,\n  \"contentDenied\": true,\n  \"link\": \"https://doi.org/10.1061/jenmdt.emeng-8390\",\n  \"message\": \"No readable text is available for this paper. `link` goes to where the user can read it.\"\n}"
+    }
+  ],
+  "isError": false
+}

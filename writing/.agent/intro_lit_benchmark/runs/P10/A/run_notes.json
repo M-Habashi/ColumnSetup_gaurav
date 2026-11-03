@@ -1,0 +1,483 @@
+{
+  "trial": "P10/A",
+  "instruction_version": "instructions_v3_candidate.md",
+  "source_access_guard": "source_access_guard_v1_4.md",
+  "assignment": {
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "model_or_settings_changed": false,
+    "subagents_used": false,
+    "internal_research_or_pdf_agents_used": false
+  },
+  "purpose": "Controlled reconstruction benchmark, not a Paper 2 edit",
+  "cutoff": {
+    "metadata_target_publication": "2020-09-10",
+    "strict_discovery_cutoff": "2020-09-09",
+    "all_cited_originals_before_cutoff": true
+  },
+  "times_utc": {
+    "approximate_start": "2026-11-03T11:47:22.254Z",
+    "initial_saved": "2026-11-03T11:55:47.605469+00:00",
+    "repairs_opened_approx": "2026-11-03T11:56:00Z",
+    "end": "2026-11-03T12:02:33.939424+00:00"
+  },
+  "scope": {
+    "output_directory": "C:/Users/Victus/Desktop/folder_working/a purdue/aa reasearch/Gaurav Setup/ColumnSetup_gaurav/writing/.agent/intro_lit_benchmark/runs/P10/A",
+    "all_shell_cwd": "C:/Users/Victus/Desktop/folder_working/a purdue/aa reasearch/Gaurav Setup/ColumnSetup_gaurav/writing/.agent/worktree",
+    "writes_outside_output_directory": false,
+    "main_changes": false,
+    "manuscript_or_existing_guide_changes": false,
+    "checkout_or_worktree_creation": false,
+    "matlab_or_physical_experiments_run": false
+  },
+  "initial_preservation": {
+    "sha256_at_save": "f8d0cdbd41ff0f0c3afe3e815114250c2601b2b0ca9861841d85543873e6adf5",
+    "initial_intro_words": 725,
+    "repairs_read_only_after_initial_save": true,
+    "modified_after_save": false,
+    "sha256_at_finish": "f8d0cdbd41ff0f0c3afe3e815114250c2601b2b0ca9861841d85543873e6adf5"
+  },
+  "completion": {
+    "initial_complete": true,
+    "final_complete": true,
+    "final_intro_words": 749,
+    "three_masked_repairs_complete": true,
+    "weak_paragraph_repair_complete": true,
+    "unified_references": 6,
+    "evidence_ledger_complete_for_accessed_material": true,
+    "central_detailed_evidence_complete": false,
+    "self_grade_given": false
+  },
+  "inputs_read": [
+    "trial_task.md",
+    "instructions_v3_candidate.md",
+    "source_access_guard_v1_4.md",
+    "packets/P10/packet_metadata.json",
+    "packets/P10/brief.md",
+    "packets/P10/prior_sources.md",
+    "source_library/heldout_prior_originals.md",
+    "packets/P10/repairs.md (after initial save)"
+  ],
+  "operational_instructions_read": [
+    "C:/Users/Victus/.codex/plugins/cache/openai-primary-runtime/pdf/26.1026.10807/skills/pdf/SKILL.md",
+    "C:/Users/Victus/.agents/skills/browseros-neo/SKILL.md",
+    "C:/Users/Victus/Desktop/folder_working/a purdue/aa reasearch/Gaurav Setup/ColumnSetup_gaurav/docs/MATLAB_MCP_TOOLING.md (operational MCP/tool failures)"
+  ],
+  "prohibited_material_read": false,
+  "source_records": [
+    {
+      "ref": 1,
+      "title": "Model updating method for substructure pseudo-dynamic hybrid simulation",
+      "authors": [
+        "Oh-Sung Kwon",
+        "Viswanath Kammula"
+      ],
+      "doi": "10.1002/eqe.2307",
+      "first_publication": "2013-05-06",
+      "issue_year": 2013,
+      "version_actually_read": "Publisher version-of-record metadata and original SUMMARY only",
+      "stable_urls_opened": [
+        "https://onlinelibrary.wiley.com/doi/10.1002/eqe.2307"
+      ],
+      "sections_read": [
+        "Own title/authors/date",
+        "SUMMARY, web lines 90-93",
+        "References for discovery"
+      ],
+      "body_verified": false,
+      "access_failures": [
+        "Undermind PDF unavailable",
+        "No full original method/results body retrieved"
+      ],
+      "use": "Restricted positive scope statement about weighting alternative numerical models"
+    },
+    {
+      "ref": 2,
+      "title": "Implementation of online model updating in hybrid simulation",
+      "authors": [
+        "M. Javad Hashemi",
+        "Armin Masroor",
+        "Gilberto Mosqueda"
+      ],
+      "doi": "10.1002/eqe.2350",
+      "first_publication": "2013-08-14",
+      "issue_date": "2014-03",
+      "version_actually_read": "Publisher version-of-record metadata and original SUMMARY only",
+      "stable_urls_opened": [
+        "https://onlinelibrary.wiley.com/doi/10.1002/eqe.2350",
+        "https://onlinelibrary.wiley.com/doi/abs/10.1002/eqe.2350",
+        "https://hdl.handle.net/1959.3/413087"
+      ],
+      "sections_read": [
+        "Own title/authors/date",
+        "SUMMARY, web lines 97-101"
+      ],
+      "body_verified": false,
+      "access_failures": [
+        "Undermind PDF unavailable",
+        "First publisher /abs retrieval internal error",
+        "Swinburne handle redirected to repository-moved page without original"
+      ],
+      "use": "Positive scope of online parameter transfer and physical frame hybrid implementation"
+    },
+    {
+      "ref": 3,
+      "title": "Application of unscented Kalman Filter to Sectional Model Updating in Hybrid Simulation of Frame Structures",
+      "authors": [
+        "B. Wu",
+        "Y. S. Chen",
+        "G. S. Xu",
+        "C. Zeng"
+      ],
+      "doi": null,
+      "publication_date": "2015-08-01/2015-08-02",
+      "version_actually_read": "Original conference paper hosted by University of Illinois, eight pages",
+      "stable_urls_opened": [
+        "https://sstl.cee.illinois.edu/papers/aeseancrisst15/261_Wu_Application.pdf"
+      ],
+      "sections_read": [
+        "All eight pages",
+        "Title and abstract visually confirmed on rendered first page",
+        "Section 1 introduction",
+        "Section 2 sectional constitutive model, PDF pages 2-3",
+        "Sections 3.1-3.3 UKF pure/joint estimation, PDF pages 3-6",
+        "Section 4 experimental validation, PDF pages 6-8",
+        "References, PDF page 8"
+      ],
+      "body_verified": true,
+      "reference_basis": "Case A hybrid reference uses material-test-derived fixed parameters. It is not an independent whole-frame shake-table test.",
+      "implementation_note": "Bounds implemented by replacement at parameter limits in the test. Does not verify equivalence to constrained sigma-point transformation."
+    },
+    {
+      "ref": 4,
+      "title": "Model updating with constrained unscented Kalman filter for hybrid testing",
+      "authors": [
+        "Bin Wu",
+        "Tao Wang"
+      ],
+      "doi": "10.12989/sss.2014.14.6.1105",
+      "publisher_date": "2014-12",
+      "metadata_exact_date": "2014-12-25 (OpenAlex)",
+      "version_actually_read": "Publisher version-of-record metadata and original Abstract only",
+      "stable_urls_opened": [
+        "https://www.techno-press.com/papers/18786"
+      ],
+      "sections_read": [
+        "Own title/authors/DOI/date",
+        "Publisher citation meta tags",
+        "Abstract, web lines 9-11"
+      ],
+      "body_verified": false,
+      "access_failures": [
+        "Undermind PDF unavailable",
+        "Publisher record exposed no PDF download link"
+      ],
+      "use": "Restricted scope: constrained estimation for numerical counterpart updating and reported hybrid-test categories"
+    },
+    {
+      "ref": 5,
+      "title": "Parameter identification for on-line model updating in hybrid simulations using a gradient-based method",
+      "authors": [
+        "Ming-Chieh Chuang",
+        "Shang-Hsien Hsieh",
+        "Keh-Chyuan Tsai",
+        "Chao-Hsien Li",
+        "Kung-Juin Wang",
+        "An-Chien Wu"
+      ],
+      "doi": "10.1002/eqe.2950",
+      "first_publication": "2017-08-30",
+      "issue_date": "2018-02",
+      "version_actually_read": "Publisher version-of-record metadata and original Summary only",
+      "stable_urls_opened": [
+        "https://onlinelibrary.wiley.com/doi/10.1002/eqe.2950",
+        "https://onlinelibrary.wiley.com/doi/abs/10.1002/eqe.2950"
+      ],
+      "sections_read": [
+        "Own title/authors/date",
+        "Summary, web lines 169-173",
+        "References, especially 14-20 for original discovery"
+      ],
+      "body_verified": false,
+      "access_failures": [
+        "Undermind PDF unavailable",
+        "First web retrieval internal error",
+        "Direct Python request 403 Just a moment"
+      ],
+      "use": "Restricted declared design of simulated hybrid validation with shake-table-calibrated reference and experimentally derived component data"
+    },
+    {
+      "ref": 6,
+      "title": "Benchmark control problem for real-time hybrid simulation",
+      "authors": [
+        "Christian E. Silva",
+        "Daniel Gomez",
+        "Amin Maghareh",
+        "Shirley J. Dyke",
+        "Billie F. Spencer Jr."
+      ],
+      "doi": "10.1016/j.ymssp.2019.106381",
+      "version_actually_read": "Author preprint dated February 6, 2019, Updated_V23 official companion-code archive",
+      "local_original": "C:/Users/Victus/Desktop/folder_working/a purdue/aa reasearch/Gaurav Setup/ColumnSetup_gaurav/writing/ref_papers/P08/original.pdf",
+      "local_extraction": "C:/Users/Victus/Desktop/folder_working/a purdue/aa reasearch/Gaurav Setup/ColumnSetup_gaurav/writing/ref_papers/P08/fulltext.txt",
+      "sections_read": [
+        "Title/abstract/introduction",
+        "Section 2.2 and beginning of Section 2.3, extracted pp. 4-5",
+        "Section 3.3, pp. 13-14",
+        "Section 3.4 and opening of Section 3.5, first global criteria, pp. 16-18 and immediately following extracted text",
+        "End of Section 4.3 and Sections 4.4-4.5, pp. 23-25",
+        "Reference entries for discovery"
+      ],
+      "body_verified": true,
+      "use": "Limited distinction between virtual RTHS tracking, execution constraints and reference-response accuracy"
+    }
+  ],
+  "unread_or_partial_leads": [
+    {
+      "title": "Real-Time Hybrid Simulation with Online Model Updating: Methodology and Implementation",
+      "doi": "10.1061/(ASCE)EM.1943-7889.0000987",
+      "metadata_year": 2016,
+      "urls_opened": [
+        "https://ascelibrary.org/doi/10.1061/%28ASCE%29EM.1943-7889.0000987",
+        "https://ascelibrary.com/doi/10.1061/%28ASCE%29EM.1943-7889.0000987"
+      ],
+      "result": "Undermind metadata success, PDF unavailable, publisher internal retrieval errors",
+      "cited": false
+    },
+    {
+      "title": "HyTest: Platform for Structural Hybrid Simulations with Finite Element Model Updating",
+      "doi": "10.1016/j.advengsoft.2017.05.007",
+      "metadata_year": 2017,
+      "urls_opened": [
+        "https://www.sciencedirect.com/science/article/pii/S0965997816307566",
+        "https://www.sciencedirect.com/science/article/abs/pii/S0965997816307566"
+      ],
+      "result": "Undermind exact metadata success, PDF unavailable, publisher retrieval errors",
+      "cited": false
+    },
+    {
+      "title": "Hybrid simulation of steel frame structures with sectional model updating",
+      "doi": "10.1002/eqe.2706",
+      "first_publication": "2016-01-27",
+      "urls_opened": [
+        "https://onlinelibrary.wiley.com/doi/abs/10.1002/eqe.2706"
+      ],
+      "sections_read": [
+        "Own publisher identity/date",
+        "Summary",
+        "Reference entries including Song and Dyke, Wu and Wang, Hashemi et al."
+      ],
+      "result": "Publisher summary accessible, Undermind PDF unavailable",
+      "cited": false,
+      "version_warning": "Distinct 2016 journal version was not substituted for 2015 conference original"
+    },
+    {
+      "title": "Real-Time Dynamic Model Updating of a Hysteretic Structural System",
+      "doi": "10.1061/(ASCE)ST.1943-541X.0000857",
+      "result": "Known exact title discovered in eligible original reference list, exact-title search and OpenAlex metadata only, no original body accessed",
+      "cited": false
+    },
+    {
+      "title": "Real-time Hybrid Testing with Constrained Unscented Kalman Filter",
+      "year": 2013,
+      "result": "Known from Wu2015 original references, exact-title search did not produce a usable primary original",
+      "cited": false
+    },
+    {
+      "source": "Ou et al. (2017), detailed formulation cited by supplied brief",
+      "result": "Exact original title/DOI and body not established from permitted originals",
+      "cited": false
+    },
+    {
+      "source": "Kandepu et al. (2008), cited by supplied brief",
+      "result": "Exact eligible original not independently accessed",
+      "cited": false
+    }
+  ],
+  "other_access": [
+    {
+      "url": "https://engineering.purdue.edu/IISL/MECHS/index.html",
+      "purpose": "Exact-title author-original fallback from discovery",
+      "result": "Redirected to DesignSafe Publication Library. Only link labels matching known model-updating topic inspected after target-family filtering, no original obtained."
+    },
+    {
+      "url": "https://www.techno-press.org/content/",
+      "purpose": "Legacy publisher fallback for known CUKF original",
+      "result": "Query selected a different paper. Own identity showed mismatch, no body read or used."
+    },
+    {
+      "url": "https://api.openalex.org/works/",
+      "purpose": "Exact DOI metadata/location lookup for six known eligible originals",
+      "result": "Dates and own identities checked. One submitted-version repository location for Hashemi resolved to repository-moved page. Metadata dates alone do not prove body verification."
+    },
+    {
+      "url": "https://api.crossref.org/works/",
+      "purpose": "Exact DOI editorial relation/update check",
+      "success_dois": [
+        "10.1002/eqe.2350",
+        "10.1002/eqe.2950"
+      ],
+      "empty_update_and_relation_fields": true,
+      "non_json_failures": [
+        "10.1002/eqe.2307",
+        "10.12989/sss.2014.14.6.1105",
+        "10.1016/j.ymssp.2019.106381"
+      ],
+      "limit": "Partial metadata check only, not comprehensive editorial clearance"
+    },
+    {
+      "local_source": "P07/fulltext.txt",
+      "purpose": "Narrow rg scan for model-updating, Kandepu, and unscented references",
+      "result": "No original read or cited for a substantive P10 claim"
+    }
+  ],
+  "services": {
+    "scite": {
+      "called": false,
+      "status": "Known monthly quota exhausted, reset reported 2026-12-01 UTC",
+      "unavailable": [
+        "New discovery",
+        "New editorial rechecks"
+      ]
+    },
+    "undermind": {
+      "orientation_completed": true,
+      "workspace_listed_and_selected": "11de42ff-6800-48e7-900e-0c3fe8a00630",
+      "tools_used": [
+        "get_orientation",
+        "list_workspaces",
+        "lookup_papers_by_metadata",
+        "get_paper_info standard metadata",
+        "get_pdf_download_links"
+      ],
+      "no_deep_research_or_read_pdfs": true,
+      "temporary_signed_urls_returned_or_displayed": false
+    },
+    "web": {
+      "exact_title_or_doi_queries_only": true,
+      "raw_discovery_retained_inside_functions_exec": true,
+      "no_target_queries": true,
+      "target_family_filter": "Repeated URL decode, NFKC, lowercase and punctuation/spacing-free comparison on whole result blocks, checking DOI identifier and distinctive truncated title stem before metadata display",
+      "discovery_blocks": [
+        {
+          "key": "r0",
+          "result_blocks": 10,
+          "withheld_target_blocks": 1
+        },
+        {
+          "key": "kwon2",
+          "result_blocks": 11,
+          "withheld_target_blocks": 2
+        },
+        {
+          "key": "moresearch",
+          "result_blocks": 10,
+          "withheld_target_blocks": 1
+        },
+        {
+          "key": "fallback",
+          "result_blocks": 16,
+          "withheld_target_blocks": 2
+        },
+        {
+          "key": "centralSearch",
+          "result_blocks": 9,
+          "withheld_target_blocks": 1
+        },
+        {
+          "key": "morecentral",
+          "result_blocks": 9,
+          "withheld_target_blocks": 0
+        },
+        {
+          "key": "authorSearch",
+          "result_blocks": 12,
+          "withheld_target_blocks": 0
+        },
+        {
+          "key": "cukfsearch",
+          "result_blocks": 6,
+          "withheld_target_blocks": 0
+        }
+      ],
+      "display": "Safe heading title and query-free stable URL, publication dates displayed only as unverified unless checked against original or metadata",
+      "no_abstract_or_snippet_discovery_display": true
+    }
+  },
+  "exposure": {
+    "target_family_blocks_detected_in_raw_tool_responses": 7,
+    "target_family_blocks_displayed": false,
+    "target_original_opened": false,
+    "target_introduction_seen_or_used": false,
+    "authorized_target_prose": [
+      "brief.md before initial",
+      "repairs.md after initial"
+    ],
+    "other_trial_outputs_read": false
+  },
+  "failures_and_deviations": [
+    "First batched material/tool output was truncated, so the brief and source indices were reread in a smaller batch. No prohibited writing guides were read.",
+    "Initial safe web metadata parser returned no matches because blocks had leading whitespace. Fixed by trimming each block and parsing its heading.",
+    "An attempted field-name report on a plain string enumerated character indices and caused noisy output. No raw discovery body was emitted.",
+    "V8 functions.exec has no global URL constructor. One metadata-filter call failed before output and was corrected using string query/fragment stripping.",
+    "Exact-title search results, including queries with before:2020-09-10, returned post-cutoff collateral works. Some own-title/URL metadata for such results was displayed with an unverified-date label before stronger filtering. No post-cutoff original body was opened or used.",
+    "OpenAlex shell metadata output initially hit Windows cp1252 UnicodeEncodeError. Corrected using json.dumps ensure_ascii.",
+    "Initial PowerShell JSON pipe used non-ASCII literal punctuation. Inspection found mojibake in initial.md bibliographic en dashes (1971\\u00e2\\u20ac\\u201c1984), preserved under immutability. Initial prose uses ASCII punctuation and is unaffected. First final.md write failed on surrogate Unicode from the same shell pipe and left an empty/truncated final file. Rewrote final.md from original in-memory Unicode using ASCII-escaped JSON, without changing initial.md.",
+    "Operational instructions about updating tooling after recurring failures were not applied because this controlled trial prohibits existing-guide edits.",
+    "New Scite calls were omitted as expressly required by the known exhausted quota.",
+    "Combined final-and-notes shell serialization exceeded the Windows CreateProcess command-length limit (os error 206) before execution. Split payload writes into separate commands."
+  ],
+  "unresolved_evidence": [
+    "Full Wu and Wang 2014 constrained-filter methods/results",
+    "Exact eligible Ou et al. 2017 original formulation",
+    "Full Kwon 2013, Hashemi 2014, Chuang 2018 method/result originals for detailed comparisons",
+    "Nearest Shao2016 and HyTest2017 original bodies",
+    "Independent evidence of any field-wide first-use or same-validation absence, not claimed",
+    "Hard-real-time execution of the target experiments, not established or claimed"
+  ],
+  "files": {
+    "assignment.txt": {
+      "sha256": "82ea0ca108e6a17bbb0009268fa0e947951c9913327b430e2a83d0ba65c035ce",
+      "bytes": 5536
+    },
+    "final.md": {
+      "sha256": "f25830f82379231eefee002ae76173407c6758f63bf0087b2b7d5e47518c9f46",
+      "bytes": 23760
+    },
+    "initial.md": {
+      "sha256": "f8d0cdbd41ff0f0c3afe3e815114250c2601b2b0ca9861841d85543873e6adf5",
+      "bytes": 9188
+    },
+    "sources/Wu2015_sectional_fulltext.txt": {
+      "sha256": "f7ec43dd50805c68857c5a893d008615a93290e850d4fd4a57b3e7d9e15832b9",
+      "bytes": 30923
+    },
+    "sources/Wu2015_sectional_original.pdf": {
+      "sha256": "0c6bd862d61851dafae492ca34111b5625607d71ad2f3b77cdc5aab1a1b3702d",
+      "bytes": 576824
+    },
+    "sources/Wu2015_title.png": {
+      "sha256": "f8f9a97f654d5aca4b9ccd461a86c653e12dc8b740a4a7d836817057bc61f96d",
+      "bytes": 154216
+    }
+  },
+  "source_input_hashes": {
+    "trial_task.md": "ec8979818e15eeb5122678b6bcc00f1b7d33c2ccebcf93da16f8f9d711eb5ab1",
+    "instructions_v3_candidate.md": "53350cb4bffa32f37075582376b644984e7d994840a8820a13eb508cc800dbb1",
+    "source_access_guard_v1_4.md": "38f6dc5dbe0d66ad64090e4314c6fcaafd24072feeaaed091704589958b07c5e",
+    "packets/P10/packet_metadata.json": "a07fd956136510980f7f15408799a4c32c4c9f6025ee8dffbb933db131786c41",
+    "packets/P10/brief.md": "4998b4ec7159af3a1ad631dc9c1b43247a5d04807a580de0e2909bd3374f31e9",
+    "packets/P10/prior_sources.md": "a136d4581b947bb8bd282c694bfef927263dc525b360ec4d6613cc3cc65c90a1",
+    "source_library/heldout_prior_originals.md": "74ca98e0530afde07d6aab36e54dd288fd631402da6c8b65ee77b68ff9be19b7",
+    "packets/P10/repairs.md": "cebdf20948a5107e9fd43c271eac5ca62aa37ec1f48ecf1f95891c747d813def",
+    "P08/original.pdf": "e7a1dbad4990e169418fa51b868d5aa296b342b6f9c6fb8dee387edbb440c62c",
+    "P08/fulltext.txt": "231439a312a91721701386271ca2f9ce6e17ef6a227f06ba0f8b587c49bd2b3f"
+  },
+  "verification": {
+    "initial_hash_unchanged": true,
+    "final_intro_word_count": 749,
+    "main_citation_numbers_match_unified_references": true,
+    "main_prose_semicolons_or_whose": false,
+    "run_notes_self_hash": "Omitted because a file cannot contain its own ordinary byte hash"
+  }
+}

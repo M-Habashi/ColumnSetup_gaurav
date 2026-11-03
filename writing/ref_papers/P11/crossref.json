@@ -1,0 +1,565 @@
+{
+  "status": "ok",
+  "message-type": "work",
+  "message-version": "1.0.0",
+  "message": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          7,
+          18
+        ]
+      ],
+      "date-time": "2026-07-18T18:00:44Z",
+      "timestamp": 1784397644389,
+      "version": "3.55.0"
+    },
+    "reference-count": 38,
+    "publisher": "Frontiers Media SA",
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              2024,
+              12,
+              17
+            ]
+          ],
+          "date-time": "2024-12-17T00:00:00Z",
+          "timestamp": 1734393600000
+        },
+        "content-version": "vor",
+        "delay-in-days": 0,
+        "URL": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
+    "content-domain": {
+      "domain": [
+        "frontiersin.org"
+      ],
+      "crossmark-restriction": true
+    },
+    "short-container-title": [
+      "Front. Built Environ."
+    ],
+    "abstract": "<jats:p>For Real-time hybrid simulation (RTHS) to be stable and accurate, it is essential to address the time desynchronization issue between the numerical and physical substructures. Desynchronization is primarily caused by time delays, inherent dynamics of the control plant, system uncertainties, and noises. While existing adaptive compensators have shown effective tracking performance in single-input single-output (SISO) RTHS, their effectiveness in multi-input multi-output (MIMO) RTHS has not been fully demonstrated. MIMO-RTHS presents additional challenges due to its larger solution space, and significant dynamic coupling between actuators. To address these challenges, this study introduces an adaptive compensation framework for MIMO-RTHS. The proposed framework utilizes a control law based on the inverse dynamics of the control plant, incorporating real-time adaptive parameter updates through Extended Kalman Filter (EKF) and Unscented Kalman Filter (UKF) methods. Both the transfer function (TF) and discrete-time state-space (SS) models of the plant are employed in distinct parameter estimation cases. The performance of the proposed compensation is validated through a multi-axial RTHS (maRTHS) benchmark problem. Extensive simulations on the maRTHS incorporating various earthquake inputs, sensor noise, and model uncertainties, demonstrated an excellent tracking performance and strong robustness across four parameter estimation cases (EKF-TF, UKF-TF, EKF-SS, and UKF-SS). The use of UKF with SS model (UKF-SS) achieved superior performance, effectively managing nonlinearities and noise without requiring low-pass filtering.</jats:p>",
+    "DOI": "10.3389/fbuil.2024.1477804",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2024,
+          12,
+          17
+        ]
+      ],
+      "date-time": "2024-12-17T06:23:12Z",
+      "timestamp": 1734416592000
+    },
+    "update-policy": "https://doi.org/10.3389/crossmark-policy",
+    "source": "Crossref",
+    "is-referenced-by-count": 3,
+    "title": [
+      "Adaptive compensation for multi-axial real-time hybrid simulation via nonlinear parameter estimation"
+    ],
+    "prefix": "10.3389",
+    "volume": "10",
+    "author": [
+      {
+        "given": "Santiago",
+        "family": "Ruiz",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Wei",
+        "family": "Song",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "1965",
+    "published-online": {
+      "date-parts": [
+        [
+          2024,
+          12,
+          17
+        ]
+      ]
+    },
+    "reference": [
+      {
+        "key": "B1",
+        "doi-asserted-by": "publisher",
+        "first-page": "481",
+        "DOI": "10.1007/s11803-009-9122-4",
+        "article-title": "Real-time hybrid simulation for structural control performance assessment",
+        "volume": "8",
+        "author": "Carrion",
+        "year": "2009",
+        "journal-title": "Earthq. Eng. Eng. Vib."
+      },
+      {
+        "key": "B2",
+        "doi-asserted-by": "publisher",
+        "first-page": "1697",
+        "DOI": "10.1002/eqe.2294",
+        "article-title": "Adaptive time series compensator for delay compensation of servo\u2010hydraulic actuator systems for real\u2010time hybrid simulation",
+        "volume": "42",
+        "author": "Chae",
+        "year": "2013",
+        "journal-title": "Earthq. Eng. Struct. Dyn."
+      },
+      {
+        "key": "B3",
+        "doi-asserted-by": "publisher",
+        "first-page": "2643",
+        "DOI": "10.1016/j.engstruct.2009.06.012",
+        "article-title": "Analysis of actuator delay compensation methods for real-time testing",
+        "volume": "31",
+        "author": "Chen",
+        "year": "2009",
+        "journal-title": "Eng. Struct."
+      },
+      {
+        "key": "B4",
+        "doi-asserted-by": "publisher",
+        "first-page": "23",
+        "DOI": "10.1002/eqe.838",
+        "article-title": "Real-time hybrid testing using the unconditionally stable explicit CR integration algorithm",
+        "volume": "38",
+        "author": "Chen",
+        "year": "2009",
+        "journal-title": "Earthq. Eng. Struct. Dyn."
+      },
+      {
+        "key": "B5",
+        "doi-asserted-by": "publisher",
+        "first-page": "1633",
+        "DOI": "10.1007/s10518-014-9681-2",
+        "article-title": "Adaptive model-based tracking control for real-time hybrid simulation",
+        "volume": "13",
+        "author": "Chen",
+        "year": "2015",
+        "journal-title": "Bull. Earthq. Eng."
+      },
+      {
+        "key": "B6",
+        "doi-asserted-by": "publisher",
+        "first-page": "1270996",
+        "DOI": "10.3389/fbuil.2023.1270996",
+        "article-title": "Experimental benchmark control problem for multi-axial real-time hybrid simulation",
+        "volume": "9",
+        "author": "Condori Uribe",
+        "year": "2023",
+        "journal-title": "Front. Built Environ."
+      },
+      {
+        "key": "B7",
+        "doi-asserted-by": "publisher",
+        "first-page": "1133",
+        "DOI": "10.1061/(ASCE)0733-9399(1999)125:10(1133)",
+        "article-title": "Real-time substructure tests using hydraulic actuator",
+        "volume": "125",
+        "author": "Darby",
+        "year": "1999",
+        "journal-title": "J. Eng. Mech."
+      },
+      {
+        "key": "B8",
+        "doi-asserted-by": "publisher",
+        "first-page": "1276",
+        "DOI": "10.1061/(ASCE)0733-9399(2002)128:12(1276)",
+        "article-title": "Stability and delay compensation for real-time substructure testing",
+        "volume": "128",
+        "author": "Darby",
+        "year": "2002",
+        "journal-title": "J. Eng. Mech."
+      },
+      {
+        "key": "B9",
+        "doi-asserted-by": "publisher",
+        "first-page": "322",
+        "DOI": "10.1061/(ASCE)0733-9399(1995)121:2(322)",
+        "article-title": "Role of control-structure interaction in protective system design",
+        "volume": "121",
+        "author": "Dyke",
+        "year": "1995",
+        "journal-title": "J. Eng. Mech."
+      },
+      {
+        "key": "B10",
+        "volume-title": "Enabling role of hybrid simulation within the NEES infrastructure in advancing earthquake engineering practice and research",
+        "author": "Gomez",
+        "year": "2014"
+      },
+      {
+        "key": "B11",
+        "doi-asserted-by": "publisher",
+        "first-page": "483",
+        "DOI": "10.12989/SSS.2017.20.4.483",
+        "article-title": "An optimal discrete-time feedforward compensator for real-time hybrid simulation",
+        "volume": "20",
+        "author": "Hayati",
+        "year": "2017",
+        "journal-title": "Smart Struct. Syst."
+      },
+      {
+        "key": "B12",
+        "doi-asserted-by": "publisher",
+        "first-page": "04017163",
+        "DOI": "10.1061/(ASCE)EM.1943-7889.0001399",
+        "article-title": "Design and performance evaluation of an optimal discrete-time feedforward controller for servo-hydraulic compensation",
+        "volume": "144",
+        "author": "Hayati",
+        "year": "2018",
+        "journal-title": "J. Eng. Mech."
+      },
+      {
+        "key": "B13",
+        "doi-asserted-by": "publisher",
+        "first-page": "1121",
+        "DOI": "10.1002/(SICI)1096-9845(199910)28:10<1121::AID-EQE858>3.0.CO;2-O",
+        "article-title": "Real-time hybrid experimental system with actuator delay compensation and its application to a piping system with energy absorber",
+        "volume": "28",
+        "author": "Horiuchi",
+        "year": "1999",
+        "journal-title": "Earthq. Eng. Struct. Dyn."
+      },
+      {
+        "key": "B14",
+        "doi-asserted-by": "publisher",
+        "first-page": "2350107",
+        "DOI": "10.1142/S0219455423501079",
+        "article-title": "A novel actuation dynamics adaptive compensation strategy for real-time hybrid simulation based on unscented kalman filter",
+        "volume": "23",
+        "author": "Huang",
+        "year": "2023",
+        "journal-title": "Int. J. Struct. Stab. Dyn."
+      },
+      {
+        "key": "B15",
+        "first-page": "4555",
+        "article-title": "The scaled unscented transformation",
+        "author": "Julier",
+        "year": "2002"
+      },
+      {
+        "key": "B16",
+        "doi-asserted-by": "publisher",
+        "first-page": "1785",
+        "DOI": "10.1002/eqe.722",
+        "article-title": "Performance of a real-time pseudodynamic test system considering nonlinear structural response",
+        "volume": "36",
+        "author": "Jung",
+        "year": "2007",
+        "journal-title": "Earthq. Eng. Struct. Dyn."
+      },
+      {
+        "key": "B17",
+        "unstructured": "MATLAB\n          \n          \n          2024"
+      },
+      {
+        "key": "B18",
+        "doi-asserted-by": "publisher",
+        "first-page": "1093",
+        "DOI": "10.1002/eqe.886",
+        "article-title": "Kinematic transformations for planar multi\u2010directional pseudodynamic testing",
+        "volume": "38",
+        "author": "Mercan",
+        "year": "2009",
+        "journal-title": "Earthq. Eng. Struct. Dyn."
+      },
+      {
+        "key": "B19",
+        "doi-asserted-by": "publisher",
+        "first-page": "115284",
+        "DOI": "10.1016/j.engstruct.2022.115284",
+        "article-title": "Hybrid simulation with multiple actuators: a state-of-the-art review",
+        "volume": "276",
+        "author": "Najafi",
+        "year": "2023",
+        "journal-title": "Eng. Struct."
+      },
+      {
+        "key": "B20",
+        "doi-asserted-by": "publisher",
+        "first-page": "79",
+        "DOI": "10.1002/eqe.4290210106",
+        "article-title": "Development of real\u2010time pseudo dynamic testing",
+        "volume": "21",
+        "author": "Nakashima",
+        "year": "1992",
+        "journal-title": "Earthq. Eng. Struct. Dyn."
+      },
+      {
+        "key": "B21",
+        "doi-asserted-by": "publisher",
+        "first-page": "393",
+        "DOI": "10.1002/(SICI)1096-9845(199904)28:4<393::AID-EQE823>3.0.CO;2-C",
+        "article-title": "Real-time on-line test for MDOF systems",
+        "volume": "28",
+        "author": "Nakashima",
+        "year": "1999",
+        "journal-title": "Earthq. Eng. Struct. Dyn."
+      },
+      {
+        "key": "B22",
+        "doi-asserted-by": "publisher",
+        "first-page": "3841",
+        "DOI": "10.1080/13632469.2020.1823912",
+        "article-title": "Adaptive feedforward and feedback compensation method for real-time hybrid simulation based on a discrete physical testing system model",
+        "volume": "26",
+        "author": "Ning",
+        "year": "2022",
+        "journal-title": "J. Earthq. Eng."
+      },
+      {
+        "key": "B23",
+        "doi-asserted-by": "publisher",
+        "first-page": "7101",
+        "DOI": "10.3390/app10207101",
+        "article-title": "Kalman filter-based adaptive delay compensation for benchmark problem in real-time hybrid simulation",
+        "volume": "10",
+        "author": "Ning",
+        "year": "2020",
+        "journal-title": "Appl. Sci."
+      },
+      {
+        "key": "B24",
+        "doi-asserted-by": "publisher",
+        "first-page": "732",
+        "DOI": "10.1016/j.ymssp.2019.05.042",
+        "article-title": "Backstepping adaptive control for real-time hybrid simulation including servo-hydraulic dynamics",
+        "volume": "130",
+        "author": "Ouyang",
+        "year": "2019",
+        "journal-title": "Mech. Syst. Signal Process."
+      },
+      {
+        "key": "B25",
+        "doi-asserted-by": "publisher",
+        "first-page": "106345",
+        "DOI": "10.1016/j.ymssp.2019.106345",
+        "article-title": "Adaptive tracking control for real-time hybrid simulation of structures subjected to seismic loading",
+        "volume": "134",
+        "author": "Palacio-Betancur",
+        "year": "2019",
+        "journal-title": "Mech. Syst. Signal Process."
+      },
+      {
+        "key": "B26",
+        "doi-asserted-by": "publisher",
+        "first-page": "1081",
+        "DOI": "10.12989/sss.2014.14.6.1081",
+        "article-title": "Feedforward actuator controller development using the backward-difference method for real-time hybrid simulation",
+        "volume": "14",
+        "author": "Phillips",
+        "year": "2014",
+        "journal-title": "Smart Struct. Syst."
+      },
+      {
+        "key": "B27",
+        "doi-asserted-by": "publisher",
+        "first-page": "106381",
+        "DOI": "10.1016/j.ymssp.2019.106381",
+        "article-title": "Benchmark control problem for real-time hybrid simulation",
+        "volume": "135",
+        "author": "Silva",
+        "year": "2020",
+        "journal-title": "Mech. Syst. Signal Process."
+      },
+      {
+        "key": "B28",
+        "volume-title": "Dynamic model updating with applications in structural and damping systems: from linear to nonlinear, from off-line to real-time",
+        "author": "Song",
+        "year": "2011"
+      },
+      {
+        "key": "B29",
+        "doi-asserted-by": "publisher",
+        "first-page": "886",
+        "DOI": "10.1016/j.ymssp.2017.06.032",
+        "article-title": "Generalized minimum variance unbiased joint input-state estimation and its unscented scheme for dynamic systems with direct feedthrough",
+        "volume": "99",
+        "author": "Song",
+        "year": "2018",
+        "journal-title": "Mech. Syst. Signal Process."
+      },
+      {
+        "key": "B30",
+        "doi-asserted-by": "publisher",
+        "first-page": "388",
+        "DOI": "10.1016/j.ymssp.2012.12.007",
+        "article-title": "Development of a cyber-physical experimental platform for real-time dynamic model updating",
+        "volume": "37",
+        "author": "Song",
+        "year": "2013",
+        "journal-title": "Mech. Syst. Signal Process."
+      },
+      {
+        "key": "B31",
+        "doi-asserted-by": "publisher",
+        "first-page": "04013082",
+        "DOI": "10.1061/(ASCE)ST.1943-541X.0000857",
+        "article-title": "Real-time dynamic model updating of a hysteretic structural system",
+        "volume": "140",
+        "author": "Song",
+        "year": "2014",
+        "journal-title": "J. Struct. Eng."
+      },
+      {
+        "key": "B32",
+        "doi-asserted-by": "publisher",
+        "first-page": "619",
+        "DOI": "10.12989/SSS.2017.20.5.619",
+        "article-title": "Real-time model updating for magnetorheological damper identification: an experimental study",
+        "volume": "20",
+        "author": "Song",
+        "year": "2017",
+        "journal-title": "Smart Struct. Syst."
+      },
+      {
+        "key": "B33",
+        "doi-asserted-by": "publisher",
+        "first-page": "129",
+        "DOI": "10.3389/fbuil.2020.00129",
+        "article-title": "Conceptual study of a real-time hybrid simulation framework for monopile offshore wind turbines under wind and wave loads",
+        "volume": "6",
+        "author": "Song",
+        "year": "2020",
+        "journal-title": "Front. Built Environ."
+      },
+      {
+        "key": "B34",
+        "doi-asserted-by": "publisher",
+        "first-page": "2353",
+        "DOI": "10.1007/s11071-016-2831-0",
+        "article-title": "Actuator dynamics compensation for real-time hybrid simulation: an adaptive approach by means of a nonlinear estimator",
+        "volume": "85",
+        "author": "Strano",
+        "year": "2016",
+        "journal-title": "Nonlinear Dyn."
+      },
+      {
+        "key": "B35",
+        "first-page": "153",
+        "article-title": "The unscented Kalman filter for nonlinear estimation",
+        "author": "Wan",
+        "year": "2000"
+      },
+      {
+        "key": "B36",
+        "doi-asserted-by": "publisher",
+        "first-page": "3221",
+        "DOI": "10.1080/13632469.2024.2335346",
+        "article-title": "Unscented kalman filter-based two-stage adaptive compensation method for real-time hybrid simulation",
+        "volume": "28",
+        "author": "Wang",
+        "year": "2024",
+        "journal-title": "J. Earthq. Eng."
+      },
+      {
+        "key": "B37",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.12989/sss.2020.25.5.569",
+        "article-title": "An adaptive delay compensation method based on a discrete system model for real-time hybrid simulation",
+        "author": "Wang",
+        "year": "2020",
+        "journal-title": "SMART Struct. Syst"
+      },
+      {
+        "key": "B38",
+        "doi-asserted-by": "publisher",
+        "first-page": "1773",
+        "DOI": "10.1002/eqe.301",
+        "article-title": "Considerations for the development of real-time dynamic testing using servo-hydraulic actuation",
+        "volume": "32",
+        "author": "Zhao",
+        "year": "2003",
+        "journal-title": "Earthq. Eng. Struct. Dyn."
+      }
+    ],
+    "container-title": [
+      "Frontiers in Built Environment"
+    ],
+    "original-title": [],
+    "link": [
+      {
+        "URL": "https://www.frontiersin.org/articles/10.3389/fbuil.2024.1477804/full",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2025,
+          1,
+          7
+        ]
+      ],
+      "date-time": "2025-01-07T09:19:46Z",
+      "timestamp": 1736241586000
+    },
+    "score": 1,
+    "resource": {
+      "primary": {
+        "URL": "https://www.frontiersin.org/articles/10.3389/fbuil.2024.1477804/full"
+      }
+    },
+    "subtitle": [],
+    "short-title": [],
+    "issued": {
+      "date-parts": [
+        [
+          2024,
+          12,
+          17
+        ]
+      ]
+    },
+    "references-count": 38,
+    "alternative-id": [
+      "10.3389/fbuil.2024.1477804"
+    ],
+    "URL": "https://doi.org/10.3389/fbuil.2024.1477804",
+    "relation": {},
+    "ISSN": [
+      "2297-3362"
+    ],
+    "issn-type": [
+      {
+        "value": "2297-3362",
+        "type": "electronic"
+      }
+    ],
+    "subject": [],
+    "published": {
+      "date-parts": [
+        [
+          2024,
+          12,
+          17
+        ]
+      ]
+    },
+    "article-number": "1477804"
+  }
+}

@@ -1,0 +1,44 @@
+SP2 TEST 2 - NOMINAL STANDALONE VHS COMPARISON
+
+Inputs: El Centro, intensity 1, time scale 10, sample rate 2048 Hz,
+duration 411.8003 s (earthquake duration 41.18 s), stiffness_scale = 1.
+Same FEMs, damping, PID, phase lead plus notch, spring and input in both runs.
+Only the transfer-system model is replaced for the parametric comparison.
+
+Channel      RMS difference    RMS difference / black-box RMS (%)
+dd           0.012975 mm       1.3437
+dd_lead      0.014498 mm       1.4644
+dc           0.048934 mm       5.5593
+dm           0.013556 mm       1.4600
+fm           72.941 N         1.4600
+Floor 1      0.018727 mm       0.98388
+Floor 2      0.033781 mm       1.0094
+Floor 3      0.043210 mm       1.0317
+
+Peak |dm|: parametric 5.8791 mm; black-box 5.9357 mm.
+Maximum instantaneous |dm(parametric)-dm(black-box)|: 0.082281 mm.
+Peak |fm|: parametric 31.634 kN; black-box 31.938 kN.
+Maximum instantaneous force difference: 442.74 N.
+
+REPLICATION OF CURRENT VHS RESPONSE ENGINE
+The standalone lsim black-box run was compared with the exact original
+sample-stepping functions copied into vhs_reference.m. The largest relative
+RMS difference across all channels was 0.0013367% (dc). Measured-displacement
+RMS difference was 4.2108e-7 mm (0.000045351%). Floor-response RMS differences
+were at most 5.6525e-7 mm. This is much smaller than the model-swap effect.
+
+Both coupled loops are stable:
+  Black-box maximum discrete pole magnitude:   0.999868736773
+  Parametric maximum discrete pole magnitude: 0.999869398307
+All returned control/force signals were finite.
+
+The full simulation completed with MATLAB's default path restored and only
+this folder added. The nine MAT blocks contain portable numeric/text structs.
+The reference snapshot matches the current VHS functions exactly apart from
+its entry-point name and a provenance comment. No original model code changed.
+
+This compares the current linear VHS algorithms with SP2 test 2 inputs, not
+the recorded physical response. Current vHS.m hardcodes intensity 0.025;
+the package defaults to the saved test intensity 1. Setting 0.025 scales
+linear responses and absolute differences by 1/40; relative differences stay
+the same. See README.txt for the distinct saved specimen parameter roles.

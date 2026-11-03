@@ -1,0 +1,435 @@
+{
+  "trial_id": "P03",
+  "arm": "A",
+  "role": "research sub-agent; performed all work directly",
+  "children_spawned": 0,
+  "instruction_version": "instructions_v1_candidate.md / Candidate v1: build the argument from verified propositions",
+  "source_access_guard_version": "1.1",
+  "governing_files_read": [
+    "AGENTS.md",
+    "docs/MATLAB_MCP_TOOLING.md",
+    "writing/.agent/intro_lit_benchmark/trial_task.md",
+    "writing/.agent/intro_lit_benchmark/source_access_guard_v1_1.md",
+    "writing/.agent/intro_lit_benchmark/instructions_v1_candidate.md",
+    "writing/.agent/intro_lit_benchmark/packets/P03/brief.md",
+    "writing/.agent/intro_lit_benchmark/packets/P03/prior_sources.md",
+    "writing/.agent/intro_lit_benchmark/packets/P03/repairs.md (after initial saved)"
+  ],
+  "other_skill_read": "PDF skill, read-only extraction guidance; no writing guides were read",
+  "authorization": "Author expressly authorized writing inside runs/P03/A; no manuscript, existing-guide or main/ edits",
+  "times_utc": {
+    "approximate_start": "2026-11-03T09:24:00Z",
+    "start_precision": "Approximate; first explicit clock reading was 2026-11-03T09:25:42Z",
+    "initial_saved": "2026-11-03T09:32:51.155605Z",
+    "repairs_opened_approximately": "2026-11-03T09:32:56Z",
+    "end": "2026-11-03T09:41:51.174630+00:00"
+  },
+  "historical_cutoff": "2020-09-25",
+  "scite_discovery_date_to": "2020-09-24",
+  "discovery_safeguards": {
+    "raw_scite_discovery_printed": false,
+    "displayed_fields": [
+      "doi",
+      "title",
+      "authors",
+      "year/date",
+      "access URL metadata",
+      "editorialNotices if returned"
+    ],
+    "excluded_target_doi": "10.3389/fbuil.2020.568742",
+    "excluded_title": "A Reflective Framework for Performance Management (REFORM) of Real-Time Hybrid Simulation",
+    "no_broad_unfiltered_web_search": true,
+    "prior_metadata_selected_before_body_retrieval": true,
+    "citation_graph_traversal": false,
+    "reason_for_no_graph_traversal": "Source-access guard prohibits citation branches/generic related pages that may expose the target.",
+    "web_filter_initial_failure": "Exact DOI/title check missed a generic-heading result with URL-encoded title.",
+    "web_filter_revision": "Split web response into result blocks; inspect URL-decoded text for 568742 or reflective.{0,40}framework; withhold matching block."
+  },
+  "scite_topic_queries": [
+    "\"real-time hybrid simulation\" AND (stability OR \"performance management\")",
+    "\"real-time hybrid simulation\" AND (\"multi-rate\" OR \"robust control\")",
+    "\"hybrid simulation\" AND (\"model updating\" OR \"state estimation\")",
+    "author:Condori AND \"hybrid simulation\"",
+    "\"hybrid simulation\" AND (\"nonlinear Bayesian\" OR \"performance assessment\")",
+    "\"Condori\" AND \"real-time\"",
+    "\"hybrid simulation\" AND \"Bayesian\"",
+    "\"real-time hybrid simulation\" AND \"framework\""
+  ],
+  "exact_web_queries": [
+    "\"Adaptive multi-rate interface\" Maghareh pdf",
+    "\"A Self-tuning Robust Control System\" pdf",
+    "\"Real time hybrid simulation: from dynamic system, motion control to experimental error\" pdf",
+    "\"10.1002/eqe.3260\" site:engineering.purdue.edu",
+    "\"A Self-tuning Robust Control System for nonlinear\" Maghareh manuscript",
+    "\"Exploiting Parallel Computing to Control Uncertain Nonlinear Systems in Real-Time\" pdf",
+    "\"Adaptive multi-rate interface\" filetype:pdf -site:ntrs.nasa.gov -site:frontiersin.org",
+    "\"A Self-tuning Robust Control System\" site:purdue.edu",
+    "\"Exploiting Parallel Computing\" \"Condori\" pdf site:cse.wustl.edu",
+    "\"10.1002/eqe.3260\" manuscript pdf"
+  ],
+  "cited_originals_actually_read": [
+    {
+      "ref": 1,
+      "doi": "10.1016/j.ymssp.2019.106381",
+      "local_path": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\ref_papers\\P08\\fulltext.txt",
+      "version": "Author preprint 2019-02-06 / Updated_V23, not version of record",
+      "sections_read": [
+        "title page/abstract",
+        "Introduction",
+        "selected Reference Model and Benchmark Problem Definition passages",
+        "Implementation Constraints",
+        "Evaluation Criteria",
+        "selected Virtual RTHS passages",
+        "Virtual RTHS Results with Sample Controller",
+        "Closure"
+      ],
+      "line_ranges_requested": [
+        [
+          1,
+          90
+        ],
+        [
+          90,
+          141
+        ],
+        [
+          140,
+          194
+        ],
+        [
+          385,
+          426
+        ],
+        [
+          570,
+          610
+        ],
+        [
+          630,
+          721
+        ],
+        [
+          750,
+          868
+        ],
+        [
+          1240,
+          1296
+        ],
+        [
+          1296,
+          1335
+        ]
+      ],
+      "reading_limit": "One large combined local read was truncated by the tool; specific important constraint, metric and conclusion ranges were then read separately. No claim that every line requested was visible.",
+      "pdf_opened_directly": false,
+      "metadata_checked": "Local title page, Scite bibliography, Crossref journal metadata"
+    },
+    {
+      "ref": 2,
+      "doi": "10.3389/fbuil.2020.00127",
+      "canonical_url": "https://doi.org/10.3389/fbuil.2020.00127",
+      "access_method": "Scite read_fulltext",
+      "source": "fulltext",
+      "contentDenied": false,
+      "offsets_read": [
+        0,
+        8000,
+        16000,
+        24000,
+        32000,
+        40000
+      ],
+      "sections_read": [
+        "Introduction",
+        "The Tracking Controller",
+        "Model Predictive Control",
+        "Kalman Filter",
+        "Polynomial Extrapolation",
+        "Case Studies",
+        "CS1 formulation, design and results",
+        "CS2 formulation, design and results",
+        "Conclusions"
+      ],
+      "total_body_chars_read": 44437,
+      "abstract_limit": "The body starts at Introduction. A final selected-DOI abstract retrieval produced no usable hit; a separate original abstract was not successfully displayed. Claims rely on the opened method/results/conclusion.",
+      "metadata_checked": "Scite bibliography and Crossref"
+    },
+    {
+      "ref": 3,
+      "doi": "10.3389/fbuil.2020.00134",
+      "local_path": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\ref_papers\\P07\\fulltext.txt",
+      "version": "Published version of record, narrative extraction",
+      "sections_read": [
+        "title page/abstract",
+        "Introduction",
+        "Methodology 2.1-2.3",
+        "Numerical Application selected passages",
+        "selected Results passages",
+        "Conclusions"
+      ],
+      "line_ranges_requested": [
+        [
+          1,
+          90
+        ],
+        [
+          90,
+          110
+        ],
+        [
+          110,
+          337
+        ],
+        [
+          340,
+          410
+        ],
+        [
+          575,
+          640
+        ],
+        [
+          260,
+          337
+        ],
+        [
+          585,
+          632
+        ]
+      ],
+      "reading_limit": "A large combined read was truncated; method and conclusion passages actually used were available in direct output or subsequent focused reads. Not all results figures were inspected.",
+      "pdf_opened_directly": false,
+      "metadata_checked": "Local title page, Scite bibliography, Crossref"
+    },
+    {
+      "ref": 4,
+      "doi": "10.3389/fbuil.2020.00103",
+      "local_path": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\ref_papers\\P10\\fulltext.txt",
+      "version": "Published version of record, narrative extraction",
+      "sections_read": [
+        "title page/abstract",
+        "Introduction",
+        "HSMU Formulation and Implementation",
+        "Experimental Setup and Substructuring",
+        "HSMU Performance Assessment / Local Performance Assessment",
+        "Conclusion"
+      ],
+      "line_ranges_requested": [
+        [
+          1,
+          90
+        ],
+        [
+          90,
+          125
+        ],
+        [
+          124,
+          243
+        ],
+        [
+          243,
+          280
+        ],
+        [
+          461,
+          525
+        ],
+        [
+          965,
+          1020
+        ]
+      ],
+      "pdf_opened_directly": false,
+      "metadata_checked": "Local title page, Scite bibliography, Crossref"
+    },
+    {
+      "ref": 5,
+      "doi": "10.3390/app9214495",
+      "canonical_url": "https://doi.org/10.3390/app9214495",
+      "access_method": "Scite read_fulltext; publisher-deposited abstract via Crossref",
+      "source": "fulltext",
+      "contentDenied": false,
+      "offsets_successfully_read": [
+        0,
+        8000,
+        16000,
+        40000,
+        48000
+      ],
+      "sections_read": [
+        "Introduction",
+        "Materials and Methods",
+        "Results opening and first numerical-example description",
+        "Discussion",
+        "Conclusions"
+      ],
+      "not_read": "Middle of numerical/experimental Results, including detailed experimental setup. A later offset=32000 request failed INVALID_ARGUMENT. No quantitative speedup or laboratory accuracy claim used.",
+      "version_caveat": "Indexed fulltext has duplicated passages and residual peer-review page furniture. Publisher PDF/version check unavailable; limited claims checked in method/discussion.",
+      "metadata_checked": "Scite bibliography and Crossref; Crossref abstract read after initial saved"
+    }
+  ],
+  "uncited_dois_queried_for_metadata": [
+    "10.1002/eqe.2448",
+    "10.1002/eqe.2775",
+    "10.12989/sss.2014.14.6.1221",
+    "10.1016/j.engstruct.2015.07.040",
+    "10.1002/eqe.2713",
+    "10.1002/eqe.3260",
+    "10.1002/eqe.2246",
+    "10.1016/j.ymssp.2019.106261",
+    "10.1002/eqe.2294",
+    "10.1007/s10518-014-9681-2",
+    "10.1007/s40799-020-00373-w",
+    "10.1007/s11803-017-0407-8",
+    "10.1007/978-3-319-29713-2",
+    "10.1061/(ASCE)0733-9399(1995)121:2(322)"
+  ],
+  "uncited_read_fulltext_attempts": [
+    {
+      "doi": "10.1002/eqe.2713",
+      "source": "abstract",
+      "contentDenied": true,
+      "result": "Abstract fallback (includes body-like tail), not accepted as original-body verification"
+    },
+    {
+      "doi": "10.1002/eqe.3260",
+      "source": "abstract",
+      "contentDenied": true,
+      "result": "Abstract fallback only"
+    },
+    {
+      "doi": "10.1002/eqe.2246",
+      "source": "abstract",
+      "contentDenied": true,
+      "result": "Abstract fallback only"
+    },
+    {
+      "doi": "10.1007/s40799-020-00373-w",
+      "source": null,
+      "contentDenied": true,
+      "result": "No readable text"
+    },
+    {
+      "doi": "10.1007/s11803-017-0407-8",
+      "source": null,
+      "contentDenied": true,
+      "result": "No readable text"
+    }
+  ],
+  "web_original_urls_actually_attempted": [
+    {
+      "url": "https://backend.orbit.dtu.dk/ws/portalfiles/portal/216854292/Orbit_354.pdf",
+      "methods": [
+        "web.open",
+        "urllib"
+      ],
+      "result": "Web tool exceeded content-size cap; urllib HTTP 403; full PDF not read"
+    },
+    {
+      "url": "https://orbit.dtu.dk/files/216854292/Orbit_354.pdf",
+      "method": "urllib",
+      "result": "HTTP 403; not read"
+    },
+    {
+      "url": "https://orbit.dtu.dk/en/publications/adaptive-multi-rate-interface-development-and-experimental-verifi/",
+      "method": "web.open",
+      "result": "Metadata and abstract read; no body; not substantive original-body evidence"
+    },
+    {
+      "url": "https://onlinelibrary.wiley.com/doi/full/10.1002/eqe.3260",
+      "method": "web.open",
+      "result": "Not accessible via tool"
+    },
+    {
+      "url": "https://link.springer.com/article/10.1007/s40799-020-00373-w",
+      "method": "web.open",
+      "result": "Subscription preview/abstract and bibliographic information read; no original body"
+    },
+    {
+      "url": "https://www.cse.wustl.edu/~james.orr/orr_publications.html",
+      "method": "web.open",
+      "result": "Timeout; author-list search result was discovery only"
+    },
+    {
+      "url": "https://www.mdpi.com/2076-3417/9/21/4495",
+      "method": "web.open",
+      "result": "HTTP 429; no publisher body/version check"
+    }
+  ],
+  "crossref_metadata_endpoints_opened": [
+    "https://api.crossref.org/works/10.1002/eqe.3260",
+    "https://api.crossref.org/works/10.1002/eqe.2713",
+    "https://api.crossref.org/works/10.1016/j.ymssp.2019.106381",
+    "https://api.crossref.org/works/10.3390/app9214495",
+    "https://api.crossref.org/works/10.3389/fbuil.2020.00127",
+    "https://api.crossref.org/works/10.3389/fbuil.2020.00134",
+    "https://api.crossref.org/works/10.3389/fbuil.2020.00103",
+    "https://api.crossref.org/works/10.1007/978-3-319-29713-2",
+    "https://api.crossref.org/works/10.1061/%28ASCE%290733-9399%281995%29121%3A2%28322%29"
+  ],
+  "editorial_notice_check": {
+    "scite_cited_papers": "No editorialNotices field returned in displayed metadata; not a certified absence",
+    "crossref_cited_papers": "No update-to entry returned",
+    "discovered_overview_not_cited": {
+      "doi": "10.1007/s40799-020-00400-w",
+      "notice_doi": "10.1007/s40799-020-00424-2",
+      "notice_date": "2020-12-9",
+      "status": "has correction"
+    }
+  },
+  "accidental_target_exposure": {
+    "occurred": true,
+    "before_initial_saved": true,
+    "source": "First exact-prior-source web search response; NASA target PDF result under generic ORIGINAL RESEARCH heading, internal result turn0search13",
+    "direct_target_original_retrieved": false,
+    "target_url_opened": false,
+    "target_fulltext_opened": false,
+    "possible_intro_fragment_displayed": true,
+    "approximate_intro_fragment_words": "20-25; possible tail of introduction, not enough context to assign section with certainty",
+    "approximate_other_target_body_words": "170-200; framework and multi-rate passage",
+    "filter_failure": "Target full title was URL-encoded; no target DOI or full plain-text title in the result text",
+    "use": "Not used as evidence; overlapping target architecture facts taken only from authorized brief",
+    "subsequent_target_blocks": "Withheld by broader decoded-URL/result-block filter",
+    "clean_reconstruction_claim": false
+  },
+  "later_context_not_used": [
+    "Exact web results included post-cutoff works such as a 2024 adaptive sliding-mode article and the 2026 Array review with DOI 10.1016/j.array.2025.100661. These were neither supporting originals nor used to establish a historical gap."
+  ],
+  "missing_target_body_evidence": [
+    "Complete numerical validation cases and quantitative results",
+    "Exact uncertainty distributions and quantitative coverage",
+    "Detailed run-time indicator derivations/thresholds",
+    "Decision-rule implementation",
+    "Detailed signal wiring and resource allocation",
+    "Integrated physical validation"
+  ],
+  "failures_and_limits": [
+    "Initial runbook path under main/docs was wrong; repository docs path succeeded",
+    "Local stdout cp1252 UnicodeEncodeError; focused reads used UTF-8",
+    "Large combined tool reads were truncated; important claims checked in focused reads",
+    "Mucha offset=32000 length=8000 returned INVALID_ARGUMENT; not counted as read",
+    "Final selected-DOI Scite abstract check for Tsokanas returned no usable hit",
+    "No guide updated because controlled trial forbids existing-guide edits"
+  ],
+  "outputs": {
+    "initial": "initial.md",
+    "final": "final.md",
+    "notes": "run_notes.json",
+    "source_archives": [
+      "sources/Tsokanas_2020_opened_body.txt",
+      "sources/Mucha_2019_opened_body.txt"
+    ],
+    "archive_limit": "Only retained successfully stored body segments are archived. Tsokanas final offset=40000 was read in tool output but not retained in the local source snapshot. Source section locators and tool access history remain the audit."
+  },
+  "initial_sha256": "b5dd53d170d3aa5a4292805d8663d6ba80aab7632917e8c2cfaa0159a11af0ac",
+  "initial_words": 760,
+  "final_words": 746,
+  "manuscript_edited": false,
+  "main_files_edited": false,
+  "existing_guides_edited": false,
+  "target_answer_key_read": false,
+  "other_run_outputs_read": false,
+  "self_grade": null
+}

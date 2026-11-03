@@ -565,8 +565,54 @@ P("Figure 11 shows the measured force $f_m$ against the measured displacement $y
 RAW('<figure id="fig_hs_hyst"><img src="figures/fig_hs_hysteresis.png" alt="Force-displacement response of the specimen" style="width:50%;max-width:100%;display:block;margin:0 auto;background:#fff"/><figcaption><b>Figure 11.</b> Measured force <i>f</i><sub>m</sub> against the measured displacement <i>y</i> of the specimen in the hybrid simulation with the adaptive outer controller.</figcaption></figure>')
 
 H2("4.5", "Comparison with the reference structure", "s45")
-RAW('<figure id="fig_hs_reference"><img src="figures/fig_hs_reference.png" alt="Floor displacements of the hybrid simulation and the reference structure" style="width:100%;max-width:100%;display:block;margin:0 auto;background:#fff"/><figcaption><b>Figure 12.</b> Floor displacements <i>x</i><sub>1</sub>, <i>x</i><sub>2</sub> and <i>x</i><sub>3</sub> of the hybrid simulation with the adaptive outer controller and of the reference structure under the same ground motion.</figcaption></figure>')
-P("The floor displacements of the hybrid simulation are compared in Figure 12 with those of the reference structure under the same ground motion. The hybrid simulation follows the reference response at all three floors, with a correlation coefficient of 0.98. These results show that the NCF OSI framework keeps the hybrid simulation stable while the floor responses remain strongly correlated with the reference.")
+P("A numerical representation of the specimen is required to compute the reference response after the anchorage becomes nonlinear. The force formulation used by {citet:gomaa} is calibrated to the measured force–displacement response in Figure 11. The model combines specimen inertia, an effective viscous term and the Bouc–Wen restoring force:")
+E("bwforce", r"f_{\mathrm{mod}}=m_s\ddot y+c_s\dot y+f_{\mathrm{BW}}.",
+  'f_("mod")=m_s ÿ+c_s ẏ+f_("BW").')
+P("Here $m_s$ is the equivalent specimen mass and $c_s$ is the effective viscous coefficient. The fitted viscous term accounts for most of the width of the measured loops. The column remains elastic, and its base provides the nonlinear restoring force. The equivalent base deformation $w$ excludes the elastic cantilever deflection:")
+E("bwseries", r"w=y-c_e f_{\mathrm{BW}},\qquad f_{\mathrm{BW}}=k_{\mathrm{BW}}[\rho w+(1-\rho)z].",
+  'w=y−c_e f_("BW"),  f_("BW")=k_("BW") [ρw+(1−ρ)z].')
+P("The elastic compliance is $c_e=L^3/(3EI)$, where $L$ is the specimen height and $EI$ is its flexural rigidity. The internal displacement $z$ follows the nondegrading Bouc–Wen equation:")
+E("bwstate", r"\dot z=\dot w-\beta_b|\dot w|z|z|^{n-1}-\gamma_b\dot w|z|^n.",
+  'ż=ẇ−β_b |ẇ|z|z|^(n−1)−γ_b ẇ|z|^n.')
+P("Here $k_{\\mathrm{BW}}$ is the initial stiffness with respect to $w$, $\\rho$ is the residual stiffness ratio, $\\beta_b$ and $\\gamma_b$ control the loop shape, and $n$ controls the transition from the initial to the residual stiffness. Table 3 gives the model parameters. The mass is fixed from the pre-test identification and the elastic compliance is calculated from the column geometry. The Bouc–Wen coefficients and effective viscous coefficient are fitted to the measured force–displacement history. Energy-dependent strength and stiffness degradation are omitted. Calibration uses baseline-corrected displacement and force after a 10 Hz zero-phase low-pass filter, sampled at 64 Hz. The fitted parameters are fixed before calculating any comparison criterion.")
+RAW('<figure class="table" id="tab_bw_parameters"><figcaption><b>Table 3.</b> Calibrated specimen model.</figcaption><table>'
+    + '<thead>' + trow(['Parameter', 'Value', 'Unit', 'Description'], 'th') + '</thead><tbody>'
+    + ''.join(trow(r) for r in [
+        ('$k_{\\mathrm{BW}}$', '5.008', 'MN/m', 'Initial stiffness of the equivalent base deformation'),
+        ('$\\rho$', '0.2323', '—', 'Residual stiffness ratio'),
+        ('$n$', '1', '—', 'Transition exponent'),
+        ('$\\beta_b$', '0.01129', 'm⁻¹', 'Bouc–Wen shape coefficient'),
+        ('$\\gamma_b$', '1128.6', 'm⁻¹', 'Bouc–Wen shape coefficient'),
+        ('$m_s$', '34.77', 'kg', 'Equivalent specimen mass from prior identification'),
+        ('$c_s$', '35.95', 'kN·s/m', 'Effective viscous damping'),
+        ('$c_e$', '4.285 × 10⁻⁸', 'm/N', 'Elastic cantilever compliance'),
+    ]) + '</tbody></table></figure>')
+P("Figure 12 compares the measured force, shown by the purple line, with the model prediction, shown by the dashed green line. The left subplot shows the force–displacement loops and the right subplot shows the force histories. Evaluating the fixed model on the original 2048 Hz sampling grid gives a force RMSE of 0.270 kN and $R^2=0.991$. The model gives 223.17 J of work over the record, compared with 223.18 J measured.")
+RAW('<figure id="fig_boucwen_fit"><img src="figures/fig_boucwen_fit.png" alt="Measured and modeled specimen hysteresis and force histories" style="width:100%;max-width:100%;display:block;margin:0 auto;background:#fff"/><figcaption><b>Figure 12.</b> Filtered measured specimen force–displacement response and calibrated model prediction.</figcaption></figure>')
+P("In the reference frame, the calibrated restoring force acts through the base moment $M_b=L f_{\\mathrm{BW}}$ and base rotation $\\theta_b=w/L$. The identified mass and damping act at the actuator control point. The other frame members and base connections retain their values from Section 4.1. The complete reference frame is driven by the same ground motion with these parameters fixed.")
+P("The comparison uses the nine criteria of {citet:gomaa}, adapting the floor-response criteria to the present substructuring. $J_1$ is the actuator tracking delay obtained from cross-correlation between the desired displacement $d$ and measured displacement $y$, with a positive value indicating that $y$ lags $d$. The normalized RMS and peak tracking errors are")
+E("jtracking", r"J_2=100\frac{\|y-d\|_2}{\|d\|_2},\qquad J_3=100\frac{\max|y-d|}{\max|d|}.",
+  'J_2=100 (‖y−d‖_2)/(‖d‖_2),  J_3=100 ("max" |y−d|)/("max" |d|).')
+P("The measured displacement is at the mid-column interface. The floor-response criteria therefore compare the numerical-substructure response at all three floors with the reference, replacing the measured first-floor response used in {citet:gomaa}. For floor $i=1,2,3$, the normalized RMS and peak response errors are")
+E("jfloor", r"J_{i+3}=100\frac{\|x_{i,n}-x_{i,r}\|_2}{\|x_{i,r}\|_2},\qquad J_{i+6}=100\frac{\max|x_{i,n}-x_{i,r}|}{\max|x_{i,r}|}.",
+  'J_(i+3)=100 (‖x_(i,n)−x_(i,r)‖_2)/(‖x_(i,r)‖_2),  J_(i+6)=100 ("max" |x_(i,n)−x_(i,r)|)/("max" |x_(i,r)|).')
+P("Here $x_{i,n}$ is the numerical-substructure floor response and $x_{i,r}$ is the corresponding reference response. The errors are evaluated on the original common time grid without shifting either response. Table 4 reports all nine criteria.")
+RAW('<figure class="table" id="tab_comparison_metrics"><figcaption><b>Table 4.</b> Tracking and reference-response criteria.</figcaption><table>'
+    + '<thead>' + trow(['Criterion', 'Description', 'Value', 'Unit'], 'th') + '</thead><tbody>'
+    + ''.join(trow(r) for r in [
+        ('$J_1$', 'Actuator tracking delay', '93.26', 'ms'),
+        ('$J_2$', 'Actuator RMS tracking error', '47.31', '%'),
+        ('$J_3$', 'Actuator peak tracking error', '76.83', '%'),
+        ('$J_4$', 'Floor 1 RMS error', '14.09', '%'),
+        ('$J_5$', 'Floor 2 RMS error', '13.95', '%'),
+        ('$J_6$', 'Floor 3 RMS error', '14.14', '%'),
+        ('$J_7$', 'Floor 1 peak error', '12.32', '%'),
+        ('$J_8$', 'Floor 2 peak error', '10.26', '%'),
+        ('$J_9$', 'Floor 3 peak error', '9.97', '%'),
+    ]) + '</tbody></table></figure>')
+P("Figure 13 compares the hybrid simulation, shown by the solid blue line, with the reference frame, shown by the dashed green line. The three subplots show the first, second and third floor displacements. The floor-response correlations are 0.992, 0.991 and 0.991. The normalized RMS errors range from 13.95% to 14.14%, and the peak errors range from 9.97% to 12.32%.")
+RAW('<figure id="fig_hs_reference"><img src="figures/fig_hs_reference_boucwen.png" alt="Floor displacements of the hybrid simulation and calibrated Bouc–Wen reference structure" style="width:100%;max-width:100%;display:block;margin:0 auto;background:#fff"/><figcaption><b>Figure 13.</b> Hybrid simulation and calibrated full-frame reference floor displacements.</figcaption></figure>')
+P("The measured actuator displacement lags the desired displacement by 93.3 ms. Its normalized RMS and peak tracking errors are 47.3% and 76.8%. The framework enabled completion of the planned nonlinear hybrid simulation without a growing oscillation, with floor-response RMS errors below 14.2%.")
 
 H1("", "Appendix A. Assumptions and limitations", "appA")
 P("The estimator and its calibration rely on the following assumptions, and each one limits how the reported indicator should be interpreted.")

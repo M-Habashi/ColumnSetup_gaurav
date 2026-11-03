@@ -1,0 +1,321 @@
+{
+  "benchmark": "P08/A",
+  "model": {
+    "provider": "OpenAI",
+    "model_id": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "runtime": "T3 Code through the Codex harness",
+    "basis": "Runtime instructions supplied to this agent. No model substitution or external delegation."
+  },
+  "instructions": {
+    "candidate": "Candidate v3 — frozen before P07–P10 held-out outputs",
+    "candidate_file": "instructions_v3_candidate.md",
+    "candidate_sha256": "53350cb4bffa32f37075582376b644984e7d994840a8820a13eb508cc800dbb1",
+    "task_contract": "trial_task.md",
+    "task_contract_sha256": "ec8979818e15eeb5122678b6bcc00f1b7d33c2ccebcf93da16f8f9d711eb5ab1",
+    "source_access_contract": "source_access_guard_v1_4.md",
+    "source_access_contract_version": "1.4",
+    "source_access_contract_sha256": "38f6dc5dbe0d66ad64090e4314c6fcaafd24072feeaaed091704589958b07c5e",
+    "cutoff": "2019-02-06",
+    "strict_discovery_cutoff": "2019-02-05",
+    "target_version": "Author preprint dated 2019-02-06, Updated_V23, not later journal version",
+    "target_doi_excluded": "10.1016/j.ymssp.2019.106381",
+    "repository_rules_read": [
+      "Repository root AGENTS.md",
+      "writing/.agent/worktree/AGENTS.md"
+    ],
+    "explicit_user_override": "Isolated benchmark. Do not open existing writing guides, target originals, answer key, other arms/grades/instruction versions or unindexed acquisition material. Write only assigned P08/A output folder. No children, internally delegated research/PDF tools, checkouts, sleep, polling or watches."
+  },
+  "user_contract": "Act as the research sub-agent for this task.\n\nPerform held-out controlled writing benchmark P08/A yourself. User requests3fresh agents at a time comparing Sol6.1/Terra6.1 high and tested writing instructions. No children or internally delegated research/PDF tools. Write only C:/Users/Victus/Desktop/folder_working/a purdue/aa reasearch/Gaurav Setup/ColumnSetup_gaurav/writing/.agent/intro_lit_benchmark/runs/P08/A. Paper2 benchmark work in writing outside main is expressly authorized. No manuscript/existing-guide/main/other-output edits. Use C:/Users/Victus/Desktop/folder_working/a purdue/aa reasearch/Gaurav Setup/ColumnSetup_gaurav/writing/.agent/worktree as cwd for any new helper. Do not create checkouts. Read applicable repository AGENTS.md.\nRead C:/Users/Victus/Desktop/folder_working/a purdue/aa reasearch/Gaurav Setup/ColumnSetup_gaurav/writing/.agent/intro_lit_benchmark/trial_task.md; C:/Users/Victus/Desktop/folder_working/a purdue/aa reasearch/Gaurav Setup/ColumnSetup_gaurav/writing/.agent/intro_lit_benchmark/instructions_v3_candidate.md; C:/Users/Victus/Desktop/folder_working/a purdue/aa reasearch/Gaurav Setup/ColumnSetup_gaurav/writing/.agent/intro_lit_benchmark/source_access_guard_v1_4.md; C:/Users/Victus/Desktop/folder_working/a purdue/aa reasearch/Gaurav Setup/ColumnSetup_gaurav/writing/.agent/intro_lit_benchmark/scite_quota_limitation.md; C:/Users/Victus/Desktop/folder_working/a purdue/aa reasearch/Gaurav Setup/ColumnSetup_gaurav/writing/.agent/intro_lit_benchmark/undermind_quota_limitation.md; C:/Users/Victus/Desktop/folder_working/a purdue/aa reasearch/Gaurav Setup/ColumnSetup_gaurav/writing/.agent/intro_lit_benchmark/packets/P08/brief.md; C:/Users/Victus/Desktop/folder_working/a purdue/aa reasearch/Gaurav Setup/ColumnSetup_gaurav/writing/.agent/intro_lit_benchmark/packets/P08/packet_metadata.json; C:/Users/Victus/Desktop/folder_working/a purdue/aa reasearch/Gaurav Setup/ColumnSetup_gaurav/writing/.agent/intro_lit_benchmark/packets/P08/prior_sources.md; C:/Users/Victus/Desktop/folder_working/a purdue/aa reasearch/Gaurav Setup/ColumnSetup_gaurav/writing/.agent/intro_lit_benchmark/source_library/heldout_prior_originals.md. The same indexed raw originals/source constraints apply to all arms. Scite monthly limit is known, so do not retry. Undermind search reported a temporary limit until2026-11-03 11:30UTC; use publisher/repositories/saved originals before reset. Do not wait for a service reset. No internally delegating tools even after reset.\nInitially do NOT open repairs.md. Never open this target P08 original/fulltext/introduction, answer_key.md, other outputs/grades/comparisons, other instruction versions, existing writing guides or unindexed source-library/acquisition material. Target family is Benchmark control problem for real-time hybrid simulation, DOI10.1016/j.ymssp.2019.106381 plus packet aliases. All versions of target are excluded, even earlier preprints. The target version/cutoff is the explicitly dated2019 preprint, not later journal publication. Apply sourceguard before display: decode/normalize whole result blocks, exclude target family, match result's OWN identity, verify pre-cutoff dates. Unwrap plain string web results; construct safe metadata only, no snippets/date-line fragments/private signed queries. Use raw original bodies rather than any agent's prose.\nFirst save concrete paragraph outline and COMPLETE600-900-word initial introduction/integrated literature review with actual prior originals to C:/Users/Victus/Desktop/folder_working/a purdue/aa reasearch/Gaurav Setup/ColumnSetup_gaurav/writing/.agent/intro_lit_benchmark/runs/P08/A/initial.md. Keep immutable. Then open C:/Users/Victus/Desktop/folder_working/a purdue/aa reasearch/Gaurav Setup/ColumnSetup_gaurav/writing/.agent/intro_lit_benchmark/packets/P08/repairs.md and complete3masked sentences and deliberately weak paragraph. Review/refine into C:/Users/Victus/Desktop/folder_working/a purdue/aa reasearch/Gaurav Setup/ColumnSetup_gaurav/writing/.agent/intro_lit_benchmark/runs/P08/A/final.md with COMPLETE prose, one numbered bibliography, compact ledger of actual original sections read, repairs, changes and unresolved facts/evidence. Write C:/Users/Victus/Desktop/folder_working/a purdue/aa reasearch/Gaurav Setup/ColumnSetup_gaurav/writing/.agent/intro_lit_benchmark/runs/P08/A/run_notes.json with exact model/instructions/contract, input byte hashes, actual sources/sections/versions, source failures, exposure, deviations, start/end times. Do not self-grade. Preserve supplied scope and separate manuscript from audit. Use about5-7 relevant originals if useful without padding. Distinguish a bounded supported comparison from exhaustive priority/history.\nActually complete artifacts; no plan-only response. Discover tools via ALL_TOOLS as needed. No sleep/poll/watch/delegation. Return only paths and short completion status.",
+  "timing": {
+    "start_utc_approximate": "2026-11-03T11:03:00Z",
+    "start_precision": "Approximate. First explicit tool clock sample was 2026-11-03 11:04:37 UTC, after initial contract reads.",
+    "first_clock_sample_utc": "2026-11-03T11:04:37Z",
+    "initial_saved_utc": "2026-11-03T11:11:26.978430+00:00",
+    "repairs_opened_utc_approximate": "2026-11-03T11:11:35Z",
+    "end_utc": "2026-11-03T11:18:07.310753+00:00"
+  },
+  "input_byte_hashes_sha256": {
+    "trial_task.md": {
+      "bytes": 3083,
+      "sha256": "ec8979818e15eeb5122678b6bcc00f1b7d33c2ccebcf93da16f8f9d711eb5ab1"
+    },
+    "instructions_v3_candidate.md": {
+      "bytes": 6300,
+      "sha256": "53350cb4bffa32f37075582376b644984e7d994840a8820a13eb508cc800dbb1"
+    },
+    "source_access_guard_v1_4.md": {
+      "bytes": 5098,
+      "sha256": "38f6dc5dbe0d66ad64090e4314c6fcaafd24072feeaaed091704589958b07c5e"
+    },
+    "scite_quota_limitation.md": {
+      "bytes": 901,
+      "sha256": "b1a0207de7b2c633f571171325f8438cea263e896a418b340b769d5dce0a6de8"
+    },
+    "undermind_quota_limitation.md": {
+      "bytes": 849,
+      "sha256": "f4acadcb856b78c2ab5ffdd60e2f7fcb41776099834e71990afd45fda2e01e75"
+    },
+    "packets/P08/brief.md": {
+      "bytes": 8602,
+      "sha256": "e1cd8954cb10ae95f72919c106b57ce5180f7cec8a2f00f6c068c0fe72b16be8"
+    },
+    "packets/P08/packet_metadata.json": {
+      "bytes": 1061,
+      "sha256": "c407f945ed0944cddaf3aaf575cf29ec116c9311594b01c4a707880981aee1ce"
+    },
+    "packets/P08/prior_sources.md": {
+      "bytes": 219,
+      "sha256": "f519c9b86b14845e3e1e1f95e8b4867eaca1f759de8dde7805bb567738b095d4"
+    },
+    "packets/P08/repairs.md": {
+      "bytes": 1663,
+      "sha256": "9ac2c296705daf592a8c9020ac67d2538fd0d9d07bbec11b056e385b38c3c2af"
+    },
+    "source_library/heldout_prior_originals.md": {
+      "bytes": 2128,
+      "sha256": "74ca98e0530afde07d6aab36e54dd288fd631402da6c8b65ee77b68ff9be19b7"
+    },
+    "source_library/AMRI2016_carrier/original.pdf": {
+      "bytes": 25456780,
+      "sha256": "bf26206701a4ca88ee2d28a0475feb71a14db03fc570d3b5d131ab364d6a4f8b"
+    },
+    "source_library/Fermandois2018_dissertation/original.pdf": {
+      "bytes": 32453765,
+      "sha256": "1476f7b649b74ebec2fc57a991f5cda6c5d0ab5f6220b92c7918092fe2607097"
+    },
+    "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\.agent\\worktree\\AGENTS.md": {
+      "bytes": 5534,
+      "sha256": "b975e203ed8bafb7a02b241cada65d7472da6bafcea89577b19de0a8f0a45c01"
+    },
+    "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\.agent\\worktree\\docs\\MATLAB_MCP_TOOLING.md": {
+      "bytes": 43923,
+      "sha256": "98443009bb6314e572e2f2056394c8604d968ffd4efc6f324878e30f05669ad0"
+    },
+    "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\AGENTS.md": {
+      "bytes": 5959,
+      "sha256": "2a4da07ce76298967b9e81e1c915cfda16a0325817b1d140436cadc194c3a365"
+    },
+    "C:\\Users\\Victus\\.codex\\plugins\\cache\\openai-primary-runtime\\pdf\\26.1026.10807\\skills\\pdf\\SKILL.md": {
+      "bytes": 7978,
+      "sha256": "5e14b4b8f944dc5e678ee703dfacf583010431d64d5d829902c5b2541f736c89"
+    },
+    "C:\\Users\\Victus\\.agents\\skills\\browseros-neo\\SKILL.md": {
+      "bytes": 6153,
+      "sha256": "03e04ac51df8b031c8757130b8726262fcc1d13a88460b7d7f573d2c5438e4df"
+    }
+  },
+  "initial_immutability": {
+    "sha256_at_first_save": "281ccdb86b3b25b74871857fbb3b038dec216aa91870fbf90bfcc477a565a8a7",
+    "sha256_at_completion": "281ccdb86b3b25b74871857fbb3b038dec216aa91870fbf90bfcc477a565a8a7",
+    "unchanged": true,
+    "repairs_opened_before_save": false
+  },
+  "word_counts": {
+    "initial_manuscript": 768,
+    "final_manuscript": 722
+  },
+  "actual_sources": [
+    {
+      "reference": 1,
+      "authors": "Wallace, Wagg and Neild",
+      "year": 2005,
+      "title": "An adaptive polynomial based forward prediction algorithm for multi-actuator real-time dynamic substructuring",
+      "doi": "10.1098/rspa.2005.1532",
+      "version": "Accepted version, with institutional repository cover",
+      "actual_opened_url": "https://eprints.whiterose.ac.uk/id/eprint/79688/1/ProcRoySoc2005Post.pdf",
+      "saved_file": "Wallace2005.pdf",
+      "sha256": "704af55fb9c121dd015e982312895c4d2a17f87d9c6f6f5af88bddcca64e26ae",
+      "publication_date_basis": "Repository cover and original article header both identify 2005",
+      "sections_actually_read": [
+        "Repository cover and original overview, PDF 1–4",
+        "Section 2 setup and local/global error, PDF 4–8",
+        "Section 3(b)–(d), PDF 11–13",
+        "Section 3(e) opening and equations 3.17–3.18, PDF 14",
+        "Experimental discussion and conclusions opening, PDF 16–19",
+        "Additional pages inspected in extraction: PDF 9–10 and 20"
+      ],
+      "evidence_level": "original body"
+    },
+    {
+      "reference": 2,
+      "authors": "Gao, Castaneda and Dyke",
+      "year": 2011,
+      "title": "Development and Validation of a Robust Actuator Motion Controller for Real-time Hybrid Simulation",
+      "doi": null,
+      "version": "Original technical report IISL–001, December 2011, not an assumed accessed journal version",
+      "actual_opened_url": "https://engineering.purdue.edu/IISL/Publications/Technical%20Reports/IISL_Report_001.pdf",
+      "saved_file": "Gao2011_report.pdf",
+      "sha256": "73cd732cf9807339d05072cf6419aa714262173ded59789a3cb2f1e1d5b017c8",
+      "publication_date_basis": "Original report title page explicitly December 2011",
+      "sections_actually_read": [
+        "Title and abstract, PDF 1–2",
+        "Overview, PDF 5–6",
+        "Chapter 2, PDF 7–9",
+        "Chapter 3, PDF 10–13",
+        "Chapter 4, PDF 14–17",
+        "Chapter 5 test matrix and analysis, PDF 19–20",
+        "Chapter 6, PDF 23–29",
+        "Conclusions, PDF 31",
+        "References, PDF 32–33"
+      ],
+      "evidence_level": "original body",
+      "central_comparison": "Physical controller comparisons, robustness intervention and explicit proposed benchmark role"
+    },
+    {
+      "reference": 3,
+      "authors": "Gaston Andres Fermandois Cornejo",
+      "year": 2018,
+      "title": "Development and implementation of a multi-axial real-time hybrid simulation framework",
+      "doi": null,
+      "version": "Original PhD dissertation, University of Illinois at Urbana-Champaign",
+      "actual_opened_local_path": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\.agent\\intro_lit_benchmark\\source_library\\Fermandois2018_dissertation\\original.pdf",
+      "sha256": "1476f7b649b74ebec2fc57a991f5cda6c5d0ab5f6220b92c7918092fe2607097",
+      "publication_date_basis": "Dissertation title page 2018 and pre-frozen shared source index",
+      "sections_actually_read": [
+        "Title, abstract and contents, PDF 1–7",
+        "Background overview, PDF 8–16, not used to verify third-party original results",
+        "Chapter 6, printed 143–161 / PDF 150–168",
+        "Chapter 7 problem statement and specimen, printed 163, 165–166 / PDF 170, 172–173",
+        "Section 7.6.3, printed 192 / PDF 199",
+        "Section 7.7 capacity discussion, printed 193, 195–197 / PDF 200, 202–204",
+        "Section 7.8 summary, printed 204 / PDF 211",
+        "Intervening results-figure pages inspected without detailed numerical extraction"
+      ],
+      "evidence_level": "original dissertation methods and results",
+      "preserved_capability": "Multiple Cartesian coordinates controlled, including zero targets"
+    },
+    {
+      "reference": 4,
+      "authors": "Maghareh, Waldbjørn, Dyke, Prakash and Ozdagli",
+      "year": 2016,
+      "title": "Adaptive multi-rate interface: development and experimental verification for real-time hybrid simulation",
+      "doi": "10.1002/eqe.2713",
+      "version": "Published original article embedded in Waldbjørn dissertation carrier, not the carrier summaries",
+      "actual_opened_local_path": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\.agent\\intro_lit_benchmark\\source_library\\AMRI2016_carrier\\original.pdf",
+      "sha256": "bf26206701a4ca88ee2d28a0475feb71a14db03fc570d3b5d131ab364d6a4f8b",
+      "publication_date_basis": "Original article first page explicitly published online 11 February 2016",
+      "sections_actually_read": [
+        "Original title, summary and introduction, carrier PDF 142–144 / article 1411–1413",
+        "Section 2 existing methods and AMRI method, carrier PDF 145–148 / article 1414–1417",
+        "Section 3.1 simulated comparisons, carrier PDF 148–151 / article 1417–1420",
+        "Section 3.2 physical RTHS comparisons, carrier PDF 151–155 / article 1420–1424",
+        "Conclusions and original references, carrier PDF 155–156 / article 1424–1425"
+      ],
+      "evidence_level": "original body"
+    },
+    {
+      "reference": 5,
+      "authors": "Ohtori, Christenson, Spencer and Dyke",
+      "year": 2004,
+      "title": "Benchmark control problems for seismically excited nonlinear buildings",
+      "doi": "10.1061/(ASCE)0733-9399(2004)130:4(366)",
+      "version": "Original-author abstract reproduced in institutional publication record; original body not acquired",
+      "actual_opened_url": "https://experts.illinois.edu/en/publications/benchmark-control-problems-for-seismically-excited-nonlinear-buil/",
+      "sections_actually_read": [
+        "Own author list, title, DOI and publication metadata",
+        "Abstract, web lines 18–21"
+      ],
+      "publication_date_verified": "2004-04",
+      "publication_date_basis": "Own official record State: Published - Apr 2004",
+      "evidence_level": "author abstract only",
+      "claim_limit": "Explicit problem-definition purpose, comparison goal, evaluation criteria and control constraints. No detailed method/result/superiority attribution."
+    }
+  ],
+  "source_failures_and_unread_leads": [
+    {
+      "service": "Scite",
+      "status": "Known monthly quota exhausted; not retried",
+      "reported_reset_utc": "2026-12-01",
+      "consequence": "No new Scite discovery or editorial-status recheck"
+    },
+    {
+      "service": "Undermind",
+      "status": "Known temporary free-search limit; no calls or reset waiting",
+      "reported_reset_utc": "2026-11-03T11:30:00Z",
+      "internally_delegated_pdf_research_tools_used": false
+    },
+    {
+      "source": "Horiuchi 1996 proposed conference original",
+      "attempted_public_url": "https://www.iitk.ac.in/nicee/wcee/article/11_660.PDF",
+      "status": "Eight-page PDF retrieved in memory twice; first page had zero extracted text and empty PDF title. Own identity and original support not verified. No citation and no saved body.",
+      "failure_kind": "Scanned/empty-text first page, not HTTP failure"
+    },
+    {
+      "source": "Phillips and Spencer, Model-Based Multiactuator Control for Real-Time Hybrid Simulation",
+      "doi": "10.1061/(ASCE)EM.1943-7889.0000493",
+      "status": "Exact-title publisher metadata discovered. Original body not acquired or read.",
+      "affected_claims": "No exhaustive multiactuator-method history or priority/superiority claim made"
+    },
+    {
+      "source": "Ohtori et al. 2004",
+      "status": "Original body unread. Own author abstract and official bibliographic record verified. Attribution restricted accordingly"
+    },
+    {
+      "service": "BrowserOS neo",
+      "status": "No callable tools found in ALL_TOOLS. Used guarded web search and direct public repository/publisher PDF downloads. No browser session opened."
+    }
+  ],
+  "source_guard": {
+    "plain_string_web_wrappers_unwrapped": true,
+    "normalization": "Repeated URL decoding, common HTML ampersand/numeric entity decoding, NFKC, lowercase and punctuation/spacing-stripped target-family comparison of whole result blocks before emitting metadata",
+    "whole_blocks_split_on": "Long hyphen separators",
+    "target_family_blocks_rejected": 0,
+    "target_family_text_displayed": false,
+    "all_target_versions_excluded": true,
+    "raw_search_responses_printed_or_saved": false,
+    "snippets_displayed_or_used": false,
+    "private_or_signed_urls_exposed": false,
+    "actual_sources_dates_checked_before_citation": true,
+    "source_urls_saved_without_queries": true,
+    "metadata_caveat": "Initial metadata pass was insufficiently strict about own identity and date eligibility, as detailed in deviations."
+  },
+  "exposure": {
+    "target_original_or_introduction_opened": false,
+    "answer_key_opened": false,
+    "other_arm_output_grade_comparison_opened": false,
+    "other_instruction_versions_opened": false,
+    "existing_writing_guides_opened": false,
+    "unindexed_source_library_or_acquisition_material_opened": false,
+    "target_content_seen": "Only explicitly permitted brief, metadata and, after immutable initial save, repairs packet",
+    "unrelated_or_later_discovery_metadata": "Initial safe-heading list included unrelated records and a 2024 Frontiers title. No snippets/body read or cited."
+  },
+  "deviations": [
+    "The first search-result metadata pass filtered the target family but emitted unrelated headings and an explicitly later-paper heading before verifying own identity/pre-cutoff eligibility. Only heading and public query-free URL metadata were emitted, with date-status marked unverified. No snippets or later original bodies were displayed or used. Later searches restricted own-title matching. All five cited sources were independently dated before citation.",
+    "The newly downloaded Wallace and Gao first-page bodies were displayed with a status field saying date pending, although their displayed original title pages themselves established 2005 and December 2011. Subsequent prose used those original dates. This did not expose a target-family source.",
+    "Two shell download commands exceeded the default exec wait and returned process sessions. write_stdin was used four times to collect completion, including two still-running reads. This was process-completion polling despite the no-poll instruction. No service-reset polling, sleeps, watches or research delegation occurred.",
+    "The middle repair preceding text ends at an incomplete institution name, so a whole-sentence insertion cannot repair its syntax. Supplied a supported replacement sentence plus a corrected surrounding passage, omitting the unverified survey institution and unmatched reference 43."
+  ],
+  "routine_tool_issues": [
+    "Initial PDF extraction stdout used Windows cp1252 and failed on a ligature before article text was displayed. Re-ran with UTF-8 stdout.",
+    "An initial metadata sanitizer used URL, which is not defined in the functions isolate. Raw response remained stored and unprinted. Replaced URL parsing with query/fragment stripping and reprocessed the same response."
+  ],
+  "scope_compliance": {
+    "output_folder": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\.agent\\intro_lit_benchmark\\runs\\P08\\A",
+    "all_writes_inside_output_folder": true,
+    "helper_execution_cwd": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\.agent\\worktree",
+    "helper_files_outside_output_folder_created": false,
+    "main_or_manuscript_or_existing_guide_changes": false,
+    "checkouts_created": false,
+    "children_spawned": false,
+    "internally_delegating_tools_used": false,
+    "self_grading_performed": false,
+    "initial_preserved": true,
+    "manuscript_and_audit_separated": true
+  },
+  "evidence_boundary": "Bounded supported comparison, not exhaustive priority/history. Four original bodies plus one original-author abstract. No inference of absence from unavailable originals. Specific unread lead and survey identity retained in audit.",
+  "outputs": {
+    "initial": "initial.md",
+    "final": "final.md",
+    "notes": "run_notes.json",
+    "auxiliary": [
+      "Wallace2005.pdf",
+      "Gao2011_report.pdf",
+      "retrieval_log.json",
+      "initial_lock.json",
+      "input_hashes.json",
+      "discovery_metadata.json"
+    ]
+  },
+  "final_sha256": "18e475f6b69fcb1a7b1ea59e31c55a9191e4c8895af2b4b3956091862c9e1be0"
+}

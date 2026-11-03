@@ -1,0 +1,407 @@
+{
+  "benchmark": "P05/C",
+  "status": "complete_with_recorded_evidence_gaps",
+  "self_grade": null,
+  "model": {
+    "runtime_model": "gpt-6.1-sol",
+    "runtime_reasoning_effort": "high",
+    "source": "developer runtime declaration",
+    "requested_model_pool": "Sol 6.1 / Terra 6.1, high",
+    "model_switch": false,
+    "execution": "Performed personally in this turn; no children, delegation, deep research, internal PDF-reading agents, sleep, watch or polling. Parent-level three-at-a-time scheduling is outside this run and was not independently inspected."
+  },
+  "instructions": {
+    "candidate": "instructions_v0_baseline.md",
+    "candidate_version": "v0 baseline",
+    "candidate_exact_text": "# Baseline introduction and literature-review instructions\n\nUse the supplied study title, objective and verified facts to write a clear engineering-paper introduction and literature review from scratch. First make a paragraph outline. Find relevant original scientific papers, verify citations and organize the literature around the problem. Explain the research gap and connect it to the study objective and contribution. Write precise, concise prose, with a clear beginning, progression and ending. Cite authors by name with reference numbers in first-appearance order. Do not fabricate references, study facts or results. Keep simulation and experimental evidence distinct. Review and refine the complete draft for technical correctness, evidence, clarity and repetition. Return the outline, refined introduction, references and a brief record of the changes. Follow the trial's fixed task and source-access rules.\n",
+    "task_contract": "trial_task.md",
+    "shared_guard": "source_access_guard_v1_3.md, contract 1.3",
+    "quota_notice": "scite_quota_limitation.md",
+    "packet_revision": "1.1: clean conclusion and remove raw DOI fragments before first trial",
+    "packet_source_version": "published version of record",
+    "assigned_files": {
+      "trial_task.md": {
+        "absolute_path": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\.agent\\intro_lit_benchmark\\trial_task.md",
+        "sha256": "ec8979818e15eeb5122678b6bcc00f1b7d33c2ccebcf93da16f8f9d711eb5ab1"
+      },
+      "instructions_v0_baseline.md": {
+        "absolute_path": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\.agent\\intro_lit_benchmark\\instructions_v0_baseline.md",
+        "sha256": "c9d9cff53b893752c9dd3c61a24dbc9a8a1638d1ac0c4dbfa23c22f1c6c8246d"
+      },
+      "source_access_guard_v1_3.md": {
+        "absolute_path": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\.agent\\intro_lit_benchmark\\source_access_guard_v1_3.md",
+        "sha256": "9c2c6a887bc248d2e90cd2657a476857ce9330471e0a755c52564af79417657f"
+      },
+      "scite_quota_limitation.md": {
+        "absolute_path": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\.agent\\intro_lit_benchmark\\scite_quota_limitation.md",
+        "sha256": "b1a0207de7b2c633f571171325f8438cea263e896a418b340b769d5dce0a6de8"
+      },
+      "packets/P05/brief.md": {
+        "absolute_path": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\.agent\\intro_lit_benchmark\\packets\\P05\\brief.md",
+        "sha256": "dfc082529669ea57bfe616f60ef55a1236a3d8ba5bc6aa7d4c5d562af05def02"
+      },
+      "packets/P05/packet_metadata.json": {
+        "absolute_path": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\.agent\\intro_lit_benchmark\\packets\\P05\\packet_metadata.json",
+        "sha256": "91176b73cec1d9ba06637a7ff5c7a587f4065888bde19f0bd2bf9931fc76b944"
+      },
+      "packets/P05/prior_sources.md": {
+        "absolute_path": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\.agent\\intro_lit_benchmark\\packets\\P05\\prior_sources.md",
+        "sha256": "05ba4e0295cb37123d3e10385678023530e4f0aedc89c9c85d47d804b56d6a9c"
+      },
+      "packets/P05/repairs.md": {
+        "absolute_path": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\.agent\\intro_lit_benchmark\\packets\\P05\\repairs.md",
+        "sha256": "1d1c21f3c9d06c0d005b6a6f68b8754a5acf4f0a7898e965ffbe1e6ec161e32f"
+      }
+    },
+    "repository_instructions_read": [
+      "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\AGENTS.md",
+      "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\.agent\\worktree\\AGENTS.md"
+    ],
+    "user_overrides": [
+      "Write only runs/P05/C; authorized writing work outside main.",
+      "Do not read existing writing guides despite normal Paper 2 AGENTS rules.",
+      "Do not open target original/fulltext/introduction, answer keys, grading/comparison files or other outputs.",
+      "Initial must be saved before repairs and remain immutable.",
+      "No children or internal-agent research tools.",
+      "Use existing writing/.agent/worktree as cwd for new computational helpers; no checkout creation."
+    ],
+    "skills_read": [
+      "C:/Users/Victus/.codex/plugins/cache/openai-primary-runtime/pdf/26.1026.10807/skills/pdf/SKILL.md"
+    ],
+    "tooling_runbook": {
+      "path": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\docs\\MATLAB_MCP_TOOLING.md",
+      "reason": "Read for command/retrieval failure recovery; initial main/docs path did not exist. No MATLAB or physical workflow executed."
+    }
+  },
+  "historical_cutoff": {
+    "brief_cutoff": "2024-05-13",
+    "strict_discovery_cutoff": "2024-05-12",
+    "applied": "Strict pre-target cutoff; own identity and original/official publication records checked, never crawl dates."
+  },
+  "timing": {
+    "first_observed_utc": "2026-11-03T10:11:01Z",
+    "initial_saved_utc": "2026-11-03T10:18:57Z",
+    "repairs_opened_utc_approx": "2026-11-03T10:19:01Z",
+    "final_prose_saved_utc": "2026-11-03T10:22:40Z",
+    "run_notes_saved_utc": "2026-11-03T10:24:21.067487+00:00",
+    "initial_words": 761,
+    "final_words": 754
+  },
+  "outputs": {
+    "initial": "initial.md",
+    "final": "final.md",
+    "notes": "run_notes.json",
+    "initial_sha256": "7fa05e92bb0e3cf817f52f58039e357b459074c47b3f7bd7699a265697d400ac",
+    "initial_immutable": true,
+    "complete_revised_prose": true,
+    "numbered_references": 6,
+    "body_verified_references": 5,
+    "limited_abstract_metadata_reference": 3,
+    "sentence_repairs": 3,
+    "weak_paragraph_repair": true
+  },
+  "originals_actually_opened": [
+    {
+      "reference": 1,
+      "id": "P08",
+      "doi": "10.1016/j.ymssp.2019.106381",
+      "path": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\ref_papers\\P08\\fulltext.txt",
+      "representation": "Supplied complete narrative extraction of author original; original.pdf not visually opened",
+      "version": "Updated_V23 author preprint, 6 February 2019; associated journal article January 2020",
+      "sections_read": [
+        "Abstract/version header",
+        "Introduction pp. 2-3",
+        "3.3 p.13",
+        "3.5 pp.17-19",
+        "5.1-5.3 pp.26-28",
+        "reference-list discovery only"
+      ],
+      "coverage": "Targeted sections; initial bulk read truncated and was followed by focused reads. Not every page read."
+    },
+    {
+      "reference": 2,
+      "id": "P07",
+      "doi": "10.3389/fbuil.2020.00134",
+      "path": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\ref_papers\\P07\\fulltext.txt",
+      "representation": "Supplied complete narrative extraction; no PDF visual check",
+      "version": "Publisher version of record, 25 August 2020",
+      "sections_read": [
+        "Abstract/header",
+        "2.2 Energy Balance",
+        "2.3 Proposed Stability Indicator pp.3-4",
+        "3.1 benchmark application",
+        "4.2 RTHS With Actuator Model and Dynamic Compensation pp.8-10"
+      ],
+      "coverage": "Targeted original body sections"
+    },
+    {
+      "reference": 4,
+      "id": "P02",
+      "doi": "10.3389/fbuil.2023.1270996",
+      "path": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\ref_papers\\P02\\fulltext.txt",
+      "representation": "Supplied complete narrative extraction; no PDF visual check",
+      "version": "Publisher version of record, 28 November 2023",
+      "sections_read": [
+        "Header and introduction",
+        "2 Reference model partly in bulk read",
+        "3.4 Transfer system",
+        "3.5 Control problem statement",
+        "3.7 Evaluation criteria and Table 1",
+        "4.1 Overview",
+        "4.2 Control plant model",
+        "5.3 Control system LQG",
+        "5.4 Experimental results and evaluation",
+        "References for discovery"
+      ],
+      "coverage": "Central comparison based on original body, pp.7-8,13-17,22-23; whole-file availability is not whole-file reading"
+    },
+    {
+      "reference": 5,
+      "doi": "10.5772/55028",
+      "title": "Dynamic Coupling Analysis of a Spatial 6-DOF Electro-Hydraulic Parallel Manipulator Using a Modal Decoupling Method",
+      "url": "https://journals.sagepub.com/doi/pdf/10.5772/55028",
+      "version": "Publisher full 8-page original, 2013, vol.10 article104",
+      "date_verification": "Original p.1 and Crossref print publication 2013-02-01; later platform online date 2017-05-15 also predates cutoff",
+      "representation": "web PDF parsing",
+      "sections_read": [
+        "Title/DOI/authors/license p.1",
+        "2 dynamic-model tail p.3-4",
+        "3 Dynamic coupling analysis pp.4-5",
+        "4 Experiment and discussion pp.5-7",
+        "5 Conclusions pp.7-8"
+      ],
+      "coverage": "Actual original body; source interpretation under 200 derived words across manuscript/audit"
+    },
+    {
+      "reference": 6,
+      "id": "P03",
+      "doi": "10.3389/fbuil.2020.568742",
+      "path": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\ref_papers\\P03\\fulltext.txt",
+      "representation": "Supplied complete narrative extraction; no PDF visual check",
+      "version": "Publisher version of record, 25 September 2020",
+      "sections_read": [
+        "Abstract/header",
+        "Framework Description: Adaptive Transfer System Control p.4",
+        "Run-time indicators pp.5-6",
+        "Numerical Validation overview p.7",
+        "Study 3 discussion and figures pp.10-12",
+        "Conclusions p.12"
+      ],
+      "coverage": "Own framework and numerical demonstration used; cited third-party control-law experimental validation not promoted to directly verified original evidence"
+    }
+  ],
+  "limited_sources_actually_opened": [
+    {
+      "reference": 3,
+      "doi": "10.1016/j.ymssp.2019.106345",
+      "title": "Adaptive tracking control for real-time hybrid simulation of structures subjected to seismic loading",
+      "urls": [
+        "https://scholars.uky.edu/en/publications/adaptive-tracking-control-for-real-time-hybrid-simulation-of-stru/",
+        "https://api.elsevier.com/content/article/PII:S0888327019305667?httpAccept=text/xml"
+      ],
+      "sections_read": [
+        "Author-record abstract",
+        "Bibliographic record",
+        "Official Elsevier XML metadata"
+      ],
+      "publication_date": "2019-12-01",
+      "original_body_verified": false,
+      "permitted_use": "Only CATS identity, existence, and advertised virtual seismic benchmark scope; no implementation/result comparison"
+    },
+    {
+      "doi": "10.1002/eqe.2294",
+      "urls": [
+        "https://onlinelibrary.wiley.com/doi/10.1002/eqe.2294",
+        "https://onlinelibrary.wiley.com/doi/full/10.1002/eqe.2294",
+        "https://onlinelibrary.wiley.com/doi/pdf/10.1002/eqe.2294"
+      ],
+      "sections_read": [
+        "Publisher abstract and bibliographic/reference record only"
+      ],
+      "publication_date": "2013-04-22 online",
+      "original_body_verified": false,
+      "used_in_numbered_bibliography": false
+    },
+    {
+      "doi": "10.1007/s11803-017-0407-8",
+      "urls": [
+        "https://www.gastonfermandois.com/publication/fermandois-2017/",
+        "https://api.crossref.org/works/10.1007/s11803-017-0407-8"
+      ],
+      "sections_read": [
+        "Author bibliographic record",
+        "Crossref metadata"
+      ],
+      "publication_date": "2017-10",
+      "original_body_verified": false
+    },
+    {
+      "doi": "10.1016/j.engstruct.2020.110868",
+      "urls": [
+        "https://www.gastonfermandois.com/publication/najafi-2020/",
+        "https://api.elsevier.com/content/article/PII:S0141029619344219?httpAccept=text/xml",
+        "https://api.crossref.org/works/10.1016/j.engstruct.2020.110868"
+      ],
+      "sections_read": [
+        "Author bibliographic record",
+        "Official XML/Crossref metadata"
+      ],
+      "publication_date": "2020-09, Elsevier coverDate 2020-09-15",
+      "original_body_verified": false
+    },
+    {
+      "url": "https://uknowledge.uky.edu/ce_etds/98/",
+      "doi": "10.13023/etd.2020.318",
+      "version": "2020 thesis",
+      "sections_read": [
+        "Landing-page metadata and abstract"
+      ],
+      "pdf_or_chapter_read": false,
+      "used_as_original_article": false
+    },
+    {
+      "url": "https://iit-dlslab.github.io/papers/mattila17tmech.pdf",
+      "title": "A Survey on Control of Hydraulic Robotic Manipulators with Projection to Future Trends",
+      "sections_read": [
+        "First-page identity/abstract/introduction only"
+      ],
+      "version": "Author manuscript, submitted 2016, revised December2016; publication status not separately verified",
+      "use": "Discovery context only; not primary comparative evidence, not cited"
+    }
+  ],
+  "source_failures": [
+    {
+      "source": "Scite",
+      "failure": "Monthly quota already known exhausted until 2026-12-01 UTC",
+      "calls_this_run": 0,
+      "consequence": "No live discovery or editorial-status rechecks; not described as verified"
+    },
+    {
+      "source": "Palacio-Betancur and Gutierrez Soto 2019",
+      "failure": "ScienceDirect abs and full article requests 403; Elsevier API 200 returned only metadata, approximately 370 extracted characters",
+      "consequence": "Original body unavailable"
+    },
+    {
+      "source": "Palacio-Betancur 2020 thesis",
+      "url": "https://uknowledge.uky.edu/cgi/viewcontent.cgi?article=1099&context=ce_etds",
+      "failure": "Public landing page 200; PDF 403 through web and requests",
+      "consequence": "No thesis original or embedded article read"
+    },
+    {
+      "source": "Chae et al.2013",
+      "failure": "Publisher PDF endpoint through web returned the abstract/record rather than a PDF body; direct pdfdirect request 403",
+      "consequence": "No original Methods/Results verification"
+    },
+    {
+      "source": "Fermandois and Spencer2017",
+      "failure": "DOI redirect nonretryable500 via web; Springer content/pdf request200 was HTML rather than PDF; Illinois report PDF403 through web and requests",
+      "urls": [
+        "https://doi.org/10.1007/s11803-017-0407-8",
+        "https://link.springer.com/content/pdf/10.1007/s11803-017-0407-8.pdf",
+        "https://www.ideals.illinois.edu/items/107537/bitstreams/350896/data.pdf"
+      ],
+      "consequence": "No original body read"
+    },
+    {
+      "source": "Najafi et al.2020",
+      "failure": "ScienceDirect article403; Elsevier API200 returned only metadata, approximately362 extracted characters",
+      "consequence": "No body read"
+    },
+    {
+      "source": "Hydraulic flexible-robot adaptive control, MDPI2076-3417/13/5/2890",
+      "failure": "web429; XML requests403",
+      "consequence": "Not used"
+    },
+    {
+      "source": "Yang and Han2013",
+      "failure": "Direct requests PDF403; web PDF parsing succeeded with8pages",
+      "consequence": "Original body ultimately verified through web, not called inaccessible"
+    },
+    {
+      "source": "Undermind download availability",
+      "failure": "Pal19,Cha13,Fer17,Naj20 all PDF unavailable",
+      "consequence": "No internal-agent PDF readers or deep research called; no signed links returned by this tool"
+    },
+    {
+      "source": "PowerShell/Python metadata print",
+      "failure": "UnicodeEncodeError cp1252 while printing hyphenated Chae title",
+      "recovery": "Read tooling instructions and printed JSON with ensure_ascii=True"
+    },
+    {
+      "source": "Tooling instructions location",
+      "failure": "main/docs/MATLAB_MCP_TOOLING.md absent",
+      "recovery": "rg found and read root docs/MATLAB_MCP_TOOLING.md; no instruction files changed"
+    }
+  ],
+  "retrieval": {
+    "tools": [
+      "web__run exact-title/DOI searches and original opens",
+      "Crossref REST via requests (metadata only)",
+      "Elsevier REST via requests (metadata only)",
+      "Undermind orientation,list_workspaces,lookup_papers_by_metadata,get_paper_info,get_pdf_download_links",
+      "PowerShell Get-Content and rg for eligible local originals",
+      "Python for read-only HTTP/PDF attempts and output authoring"
+    ],
+    "undermind_workspace": "11de42ff-6800-48e7-900e-0c3fe8a00630",
+    "internal_agent_tools_used": false,
+    "closest_axes_searched": [
+      "conditional/adaptive time-series compensation",
+      "model-based multi-axial control",
+      "decoupled multi-axial controller",
+      "hydraulic robotic decoupling and modal coupling analysis"
+    ],
+    "guard": "Responses retained inside functions.exec; strings unwrapped and split by long hyphen separators; target DOI/title/compact identifier normalized and blocked; safe metadata only after first-filter correction; original identity/date checked before body use. Whole-block matching used for discovery; original own identity used to determine source identity.",
+    "unknown_format_handling": "No body output; safe error diagnostics or direct known DOI/title retrieval used.",
+    "deviations": [
+      "First discovery formatter exposed non-target safe snippets appended to date lines, despite metadata-only requirement. Corrected immediately.",
+      "First discovery formatter emitted a signed search-result URL for a non-target thesis. It was not fetched, saved or used; all subsequent emitted URLs stripped queries. The signed URL is intentionally absent here.",
+      "Initial bulk read of P02 and P08 was truncated; targeted body reads restored coverage actually used.",
+      "A limited CATS abstract citation remains because it establishes the relevant prior method; it is explicitly not counted among the five body-verified references."
+    ],
+    "auxiliary_files": [
+      "sources/Palacio2019.xml",
+      "sources/Palacio2019.txt",
+      "sources/Najafi2020.xml",
+      "sources/Najafi2020.txt"
+    ],
+    "auxiliary_file_warning": "These are tiny official metadata responses, not fulltext or verified originals."
+  },
+  "target_exposure": {
+    "target_doi": "10.3389/fbuil.2024.1384235",
+    "target_title": "Conditional adaptive time series compensation and control design for multi-axial real-time hybrid simulation",
+    "forbidden_target_original_opened": false,
+    "target_introduction_read": false,
+    "answer_key_or_other_outputs_read": false,
+    "existing_writing_guides_read": false,
+    "permitted_content": [
+      "brief.md title/objective/body/conclusion excerpts before drafting",
+      "repairs.md only after initial saved"
+    ],
+    "discovery_matches_withheld": "Four target-family matching result blocks across first and exact-author/title fallback searches; raw content not printed or used.",
+    "contamination_from_target_prose": "None observed outside permitted packet excerpts."
+  },
+  "excluded_later_context": [
+    {
+      "doi": "10.3389/fbuil.2024.1394952",
+      "title": "Robust decentralized adaptive compensation for the multi-axial real-time hybrid simulation benchmark",
+      "official_publication_date": "2024-07-08",
+      "access": "Discovery metadata and Crossref record only; body not opened",
+      "reason": "After strict historical cutoff"
+    }
+  ],
+  "evidence_gaps": [
+    "Earlier CATS original body unavailable; no verified method-level superiority comparison.",
+    "Fermandois2017 and Najafi2020 bodies unavailable; no priority claim over coupled/decoupled multi-axial methods.",
+    "Target full numerical results/tuning and physical records not supplied; no added target retrieval permitted.",
+    "New Scite discovery and editorial rechecks unavailable."
+  ],
+  "scope_integrity": {
+    "only_written_under": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\.agent\\intro_lit_benchmark\\runs\\P05\\C",
+    "manuscript_changed": false,
+    "guides_changed": false,
+    "main_changed": false,
+    "other_trial_outputs_changed": false,
+    "checkouts_created": false,
+    "new_computational_helper_cwd": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\.agent\\worktree"
+  }
+}

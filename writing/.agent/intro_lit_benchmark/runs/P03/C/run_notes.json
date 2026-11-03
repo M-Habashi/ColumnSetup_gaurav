@@ -1,0 +1,282 @@
+{
+  "trial": "P03",
+  "arm": "C",
+  "role": "research sub-agent; all work performed directly; no children",
+  "instruction_version": "instructions_v0_baseline.md",
+  "source_access_guard": "source_access_guard_v1_1.md; contract 1.1",
+  "task_contract": "trial_task.md",
+  "historical_literature_cutoff": "2020-09-25",
+  "scite_discovery_date_to": "2020-09-24",
+  "approximate_start_utc": "2026-11-03T09:24:00Z",
+  "start_time_precision": "estimated; first explicit clock reading was 2026-11-03 09:25:47 UTC",
+  "end_utc": "2026-11-03T09:40:05.935505+00:00",
+  "input_files_read": [
+    "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\.agent\\intro_lit_benchmark\\trial_task.md",
+    "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\.agent\\intro_lit_benchmark\\source_access_guard_v1_1.md",
+    "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\.agent\\intro_lit_benchmark\\instructions_v0_baseline.md",
+    "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\.agent\\intro_lit_benchmark\\packets\\P03\\brief.md",
+    "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\.agent\\intro_lit_benchmark\\packets\\P03\\prior_sources.md",
+    "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\.agent\\intro_lit_benchmark\\packets\\P03\\repairs.md"
+  ],
+  "repository_instructions_read": [
+    "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\AGENTS.md",
+    "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\docs\\MATLAB_MCP_TOOLING.md"
+  ],
+  "skills_read": [
+    "C:/Users/Victus/.codex/plugins/cache/openai-primary-runtime/pdf/26.1026.10807/skills/pdf/SKILL.md",
+    "C:/Users/Victus/.agents/skills/browseros-neo/SKILL.md"
+  ],
+  "browser_note": "No browser UI was used. Neo tool discovery returned no tools. Research used Scite, filtered exact/named-source web results, the web open tool for two prior-source URLs, and a direct HTTP download of the selected original archival PDF.",
+  "initial_saved_before_repairs": true,
+  "initial_saved_utc": "2026-11-03T09:33:00.368442+00:00",
+  "repairs_first_opened_utc_approx": "2026-11-03T09:33:05Z",
+  "initial_sha256_at_save": "1dccf062c4adec8e98629c3d6d2edc070f74c69dd450143574385e0d1786ba37",
+  "initial_sha256_at_completion": "1dccf062c4adec8e98629c3d6d2edc070f74c69dd450143574385e0d1786ba37",
+  "word_counts": {
+    "initial_introduction": 796,
+    "refined_introduction": 801,
+    "method": "whitespace-delimited words, prose section only"
+  },
+  "sources_used": [
+    {
+      "reference": 1,
+      "doi": "10.1016/j.ymssp.2019.106381",
+      "title": "Benchmark control problem for real-time hybrid simulation",
+      "version_read": "Author preprint February 6, 2019, Updated_V23; not publisher version of record",
+      "original_path": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\ref_papers\\P08\\original.pdf",
+      "extraction_path": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\ref_papers\\P08\\fulltext.txt",
+      "sections_actually_read": "Header and abstract; selected introduction/context and model/substructuring passages; Sections 3.4 and 3.5 implementation constraints/evaluation; Section 4.3 parametric uncertainty and nearby supplied-material description. Targeted extraction lines 221-350, 681-800, 981-1080. Direct PDF check pp. 1 and 17. Initial concatenated extraction output was truncated, so no cover-to-cover claim.",
+      "date_metadata": "Scite publication date 2020-01-01; original read is dated 2019-02-06",
+      "editorial_notice_status": "field not returned in metadata; independent editorial history not verified"
+    },
+    {
+      "reference": 2,
+      "doi": null,
+      "title": "Compensation Methods in Real-Time Hybrid Simulation",
+      "version_read": "Author draft marked For Peer Review, Appendix F in Waldbjorn April 2016 thesis; no verified journal publication or DOI",
+      "url": "https://backend.orbit.dtu.dk/ws/portalfiles/portal/216854292/Orbit_354.pdf",
+      "local_carrier": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\.agent\\intro_lit_benchmark\\runs\\P03\\C\\sources\\Waldbjorn_thesis_Orbit_354.pdf",
+      "metadata_selection": "Selected title/authors from original archival thesis contents/Appendix F listing before reading the manuscript body; exact-title Scite query returned no hits.",
+      "sections_actually_read": "Thesis metadata PDF pp. 1-3 and appendix listing p. 85; draft cover/title PDF pp. 184-185; test setup and method PDF pp. 187, 190-192; results/discussion/conclusion PDF pp. 194-200, with complete relevant text for pp. 196-200. Other pages between 184 and 201 were sampled at their beginnings; references were not used as original evidence.",
+      "conditions_preserved": "GFRP beam, load-train compliance/inertia, DIC delay 160 ms, frequency-dependent benefit and limits; no generalization to all structures",
+      "editorial_notice_status": "unknown; draft status explicit"
+    },
+    {
+      "reference": 3,
+      "doi": "10.1002/eqe.2713",
+      "title": "Adaptive multi-rate interface: development and experimental verification for real-time hybrid simulation",
+      "version_read": "Published journal original embedded in Appendix D of the same thesis, PDF pp. 142-156; not merely thesis summary",
+      "url": "https://backend.orbit.dtu.dk/ws/portalfiles/portal/216854292/Orbit_354.pdf",
+      "doi_url": "https://doi.org/10.1002/eqe.2713",
+      "sections_actually_read": "Header/metadata and Sections 1, 2.1, 2.2, 3.1, 3.2 and 4 on PDF pp. 142-155 (all relevant body pages); reference-list page 156 was extracted but not fully displayed or used. Section 2.2 was read more fully after initial.md, revealing online/post-experiment use of the tuning factor.",
+      "conditions_preserved": "Prior physical scaled MR damper plus nine-story numerical structure; 184-DOF model at 256 Hz, physical side at 1024 Hz; comparison reference was another RTHS configuration",
+      "editorial_notice_status": "field not returned in Scite metadata; independent editorial history not verified"
+    },
+    {
+      "reference": 4,
+      "doi": "10.3389/fbuil.2020.00103",
+      "title": "Investigation of Hybrid Simulation With Model Updating Compared to an Experimental Shake Table Test",
+      "version_read": "Publisher version of record, published September 10, 2020",
+      "original_path": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\ref_papers\\P10\\original.pdf",
+      "extraction_path": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\ref_papers\\P10\\fulltext.txt",
+      "sections_actually_read": "Header/abstract; selected introduction; original Section 2 CUKF/update formulation, Section 3 experimental setup/substructuring, selected Section 4 response/model comparisons and Section 5 conclusion, especially p. 13. Direct PDF checks pp. 1 and 13. Targeted extraction lines 211-380; conclusion also present in the initial truncated concatenation. Later reference-list extraction read for leads only, not as body evidence for its cited works.",
+      "conditions_preserved": "Five-story steel frame, first story physical, upper stories numerical; Bouc-Wen and bilinear models; shake-table comparison; residual drift/model-form limitations",
+      "editorial_notice_status": "field not returned in Scite metadata; independent editorial history not verified"
+    },
+    {
+      "reference": 5,
+      "doi": "10.3389/fbuil.2020.00134",
+      "title": "Online Stability Analysis for Real-Time Hybrid Simulation Testing",
+      "version_read": "Publisher version of record, published August 25, 2020",
+      "original_path": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\ref_papers\\P07\\original.pdf",
+      "extraction_path": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\ref_papers\\P07\\fulltext.txt",
+      "sections_actually_read": "Header/abstract and introduction; Section 2 including 2.3 indicator and equation (10); Section 3 numerical benchmark setup; selected Section 4 adaptive-gain comparisons; Section 5 conclusion. Targeted extraction lines 193-249, 506-575, 581-618; PDF p. 13 independently checked. No claim of complete figure-by-figure review.",
+      "conditions_preserved": "Measured force/numerical-substructure information only; numerical linear-system validation with fixed-delay and adaptive compensation cases; stability and accuracy distinguished; nonlinear/physical validation deferred",
+      "editorial_notice_status": "field not returned in Scite metadata; independent editorial history not verified"
+    }
+  ],
+  "prior_source_urls_explicitly_opened": [
+    {
+      "url": "https://www.researchgate.net/publication/338898025_A_Self-tuning_Robust_Control_System_for_nonlinear_real-time_hybrid_simulation",
+      "doi": "10.1002/eqe.3260",
+      "access_result": "Publisher first-page preview only, PDF article p. 695 (abstract and opening introduction); methods/results unavailable. Page also displayed later citing-work snippets; these were not used. No full body verification."
+    },
+    {
+      "url": "https://onlinelibrary.wiley.com/doi/full/10.1002/eqe.2246",
+      "redirected_to": "https://onlinelibrary.wiley.com/doi/abs/10.1002/eqe.2246",
+      "doi": "10.1002/eqe.2246",
+      "access_result": "Metadata/abstract/reference list, no body. Not cited as verified evidence."
+    },
+    {
+      "url": "https://backend.orbit.dtu.dk/ws/portalfiles/portal/216854292/Orbit_354.pdf",
+      "access_result": "HTTP 200 application/pdf, 25456780 bytes, 238 PDF pages; eligible pre-cutoff thesis containing two relevant original works. Downloaded only for this research trial."
+    }
+  ],
+  "scite_fulltext_attempts": [
+    {
+      "doi": "10.1002/eqe.2246",
+      "source": "abstract",
+      "contentDenied": true,
+      "body_verified_by_scite": false
+    },
+    {
+      "doi": "10.1002/eqe.3260",
+      "source": "abstract",
+      "contentDenied": true,
+      "body_verified_by_scite": false
+    },
+    {
+      "doi": "10.1002/eqe.2294",
+      "source": "abstract",
+      "contentDenied": true,
+      "body_verified_by_scite": false
+    },
+    {
+      "doi": "10.1002/eqe.2713",
+      "source": "abstract",
+      "contentDenied": true,
+      "body_verified_by_scite": false
+    },
+    {
+      "doi": "10.1002/eqe.2479",
+      "source": "abstract",
+      "contentDenied": true,
+      "body_verified_by_scite": false
+    },
+    {
+      "doi": "10.1016/j.ymssp.2019.106261",
+      "source": null,
+      "message": "No readable text available",
+      "body_verified_by_scite": false
+    }
+  ],
+  "scite_discovery_queries": [
+    {
+      "term": "\"real-time hybrid simulation\" AND (framework OR adaptive OR stability)",
+      "date_to": "2020-09-24"
+    },
+    {
+      "dois": [
+        "10.1002/eqe.2294",
+        "10.1002/eqe.2246",
+        "10.1016/j.ymssp.2019.106261",
+        "10.3389/fbuil.2020.00134",
+        "10.1016/j.ymssp.2019.106381",
+        "10.3389/fbuil.2020.00103"
+      ],
+      "date_to": "2020-09-24"
+    },
+    {
+      "term": "\"hybrid simulation\" AND (\"multi-rate\" OR \"multirate\")",
+      "date_to": "2020-09-24"
+    },
+    {
+      "term": "\"hybrid simulation\" AND (\"CyberMech\" OR \"run-time\" OR \"performance management\")",
+      "date_to": "2020-09-24"
+    },
+    {
+      "term": "\"hybrid simulation\" AND (\"integrated\" AND \"control\")",
+      "date_to": "2020-09-24"
+    },
+    {
+      "term": "title:(\"hybrid simulation\") AND (\"parallel\" OR \"uncertain\")",
+      "date_to": "2020-09-24"
+    },
+    {
+      "titles": [
+        "Compensation Methods in Real-Time Hybrid Simulation"
+      ],
+      "date_to": "2020-09-24",
+      "result": "No hits"
+    },
+    {
+      "dois": [
+        "10.1016/j.ymssp.2019.106381",
+        "10.1002/eqe.2713",
+        "10.3389/fbuil.2020.00103",
+        "10.3389/fbuil.2020.00134"
+      ],
+      "date_to": "2020-09-24",
+      "result": "Final repeat lookup yielded no parsed hits; not relied on to establish or contradict earlier metadata/original checks"
+    }
+  ],
+  "web_searches": [
+    "\"A Self-tuning Robust Control System for nonlinear real-time hybrid simulation\" filetype:pdf",
+    "\"Real time hybrid simulation: from dynamic system, motion control to experimental error\" pdf",
+    "\"Adaptive multirate interface\" \"Maghareh\"",
+    "\"10.1002/eqe.3260\" site:engineering.purdue.edu",
+    "\"Adaptive multi-rate interface: development and experimental verification for real-time hybrid simulation\"",
+    "\"10.1002/eqe.2294\" pdf",
+    "\"A Self-tuning Robust Control System\" \"pdf\" -site:researchgate.net -site:redi.cedia.edu.ec",
+    "\"Adaptive multi-rate interface\" \"pdf\" -site:researchgate.net -site:onlinelibrary.wiley.com"
+  ],
+  "discovery_output_guard": {
+    "scite": "Raw responses retained inside functions.exec; only DOI/title/authors/year/date/access/editorial metadata displayed after target exclusion. No abstracts/excerpts/citation statements printed from Scite discovery. All displayed relevant dates were before the cutoff. Fulltext fallbacks were separately checked and marked denied.",
+    "web": "No broad topic-only unfiltered web search. Queries named a prior title, DOI, or the specific AMRI method/author. Response blocks matching target DOI/title or REFORM were suppressed before textual display. Three first web responses contained target records internally. Raw search text was not saved to trial files. Metadata schema logging initially printed string indices; this revealed no article text."
+  },
+  "target_exposure": {
+    "excluded_doi": "10.3389/fbuil.2020.568742",
+    "target_original_directly_requested_or_opened": false,
+    "target_introduction_text_observed_in_displayed_output": false,
+    "unqualified_zero_exposure_claim": false,
+    "filtered_incidental_retrieval": true,
+    "details": "The first three web search responses contained target DOI/title records internally. Their blocks were filtered out before display and were not read or used. Hidden text length/content was not examined. Therefore the amount of target-introduction text possibly returned internally is unknown. The supplied brief body excerpts and later repair neighbors were authorized inputs and were read.",
+    "other_exposure": "Some post-cutoff non-target search snippets and citing-work text appeared in exact-source discovery or the prior-source preview page. These were excluded from the historical argument."
+  },
+  "unused_or_unresolved_leads": [
+    {
+      "doi": "10.1002/eqe.3260",
+      "reason": "Relevant self-tuning robust-control lead; methods/results body inaccessible; detailed central comparison unresolved"
+    },
+    {
+      "doi": "10.1002/eqe.2246",
+      "reason": "Title/authors resolved; abstract only, publisher full link redirected"
+    },
+    {
+      "doi": "10.1002/eqe.2294",
+      "reason": "Title/authors resolved; body not obtained"
+    },
+    {
+      "doi": "10.1002/eqe.2479",
+      "reason": "Title/authors resolved; Scite body denied"
+    },
+    {
+      "doi": "10.1016/j.ymssp.2019.106261",
+      "reason": "Title/authors resolved; no readable Scite body"
+    },
+    {
+      "doi": "10.1007/s10518-014-9681-2",
+      "reason": "Metadata matched adaptive model-based tracking-control paper; no original body retrieved or cited"
+    },
+    {
+      "candidate": "10.1109/97804705; 10.1007/s11803-017-0; incomplete ASCE DOI string; 10.1007/978-3-319-29713-2",
+      "reason": "Not used; truncated strings not treated as authoritative references; no claimed resolution"
+    },
+    {
+      "doi": "10.1007/s40799-020-00400-w",
+      "reason": "Review/discovery result, not original evidence; Scite reported correction DOI 10.1007/s40799-020-00424-2 dated 2020-12-9; no review body opened or used"
+    }
+  ],
+  "tool_limitations_and_recovery": [
+    "First attempted tooling-runbook path under main/docs was absent; read the actual repository-level docs/MATLAB_MCP_TOOLING.md before further tool use.",
+    "An initial combined narrative-extraction read was truncated. Targeted source sections and direct relevant PDF-page extractions were subsequently read.",
+    "One Python print failed on the Windows cp1252 console when encountering a Unicode author/header character. Later extraction commands set stdout encoding to UTF-8.",
+    "No Scite read_fulltext attempt returned source=fulltext. Verified evidence came from the permitted original PDFs and their narrative extractions."
+  ],
+  "unresolved_study_evidence": "The supplied target body does not provide complete numerical error tables, comparison outcomes, algorithm details, uncertainty calibration, or physical integrated-framework tests. No such details were invented.",
+  "scope_preservation": {
+    "manuscript_modified": false,
+    "existing_writing_guides_read_or_modified": false,
+    "main_modified": false,
+    "target_original_read": false,
+    "answer_key_or_other_trial_outputs_read": false,
+    "initial_read_after_save": "Only own initial hash/content used for artifact verification; initial.md was never revised.",
+    "all_new_files_under_authorized_output_directory": true
+  },
+  "outputs": [
+    "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\.agent\\intro_lit_benchmark\\runs\\P03\\C\\initial.md",
+    "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\.agent\\intro_lit_benchmark\\runs\\P03\\C\\final.md",
+    "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\.agent\\intro_lit_benchmark\\runs\\P03\\C\\run_notes.json"
+  ],
+  "self_grading_performed": false
+}
