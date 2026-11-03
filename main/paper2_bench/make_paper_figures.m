@@ -1,7 +1,8 @@
-function make_paper_figures(target)
+function make_paper_figures(target, parts)
 %MAKE_PAPER_FIGURES Journal figures for Paper 2 Sections 2 and 3.2.
 %   Writes to writing/figures of the main checkout (white background).
 if nargin < 1, target = 0.4; end
+if nargin < 2, parts = {'open', 'cal'}; end   % 'cal' alone redraws Figures 6 and 7
 here = fileparts(mfilename('fullpath'));
 main = fileparts(here);
 out = fullfile(main, '..', '..', '..', 'figures');   % worktree -> writing/figures
@@ -12,6 +13,7 @@ set(groot, 'defaultAxesFontName', 'Times New Roman', 'defaultTextFontName', 'Tim
 copper = '#AC6420'; blue = '#007CA8'; green = '#39BF5E'; red = '#901500'; gray = [0.55 0.55 0.55];
 
 %% open- and closed-loop frequency responses (Section 2.4)
+if any(strcmp(parts, 'open'))
 dt = 1/2048;
 E0 = load(fullfile(main, 'saved_results', 'exp_tf', 'tf_sp1_7000_20260627_210411.mat'));
 Ed = load(fullfile(main, 'saved_results', 'exp_tf', 'tf_sp1_5000_20260627_233333.mat'));
@@ -43,10 +45,10 @@ set(ax, 'XScale', 'log', 'XTickLabel', []); ylabel('\angleL (deg)'); grid on
 ax = nexttile(tl); hold on
 for j = 1:2, plot(fm{j}, chord(Lm{j}), mk{j}, 'Color', col{j}, 'MarkerSize', 1.5, 'HandleVisibility', 'off'); semilogx(f, kap(:, j), st{j}, 'Color', col{j}, 'LineWidth', 1, 'HandleVisibility', 'off'); end
 yline(0.4, ':', 'Color', gray, 'LineWidth', 1, 'HandleVisibility', 'off')
-set(ax, 'XScale', 'log'); ylim([0.2 0.8]); ylabel('Chordal distance'); xlabel('Frequency (Hz)'); grid on
+set(ax, 'XScale', 'log'); ylim([0.2 0.8]); ylabel('\chi'); xlabel('Frequency (Hz)'); grid on
 [m, i] = min(kap); plot(f(i), m, 'o', 'MarkerFaceColor', blue, 'MarkerEdgeColor', 'w', 'MarkerSize', 5)
 legend('NCF margin', 'Location', 'southwest', 'Box', 'off')
-print(fig, fullfile(out, 'fig_open_loop.svg'), '-dsvg'); print(fig, fullfile(tempdir, 'fig_open_loop.png'), '-dpng', '-r150'); close(fig)
+print(fig, fullfile(out, 'fig_open_loop.svg'), '-dsvg'); print(fig, fullfile(out, 'fig_open_loop.png'), '-dpng', '-r300'); close(fig)
 
 fig = newFig(3.5, 3.0);
 tl = tiledlayout(fig, 2, 1, 'TileSpacing', 'compact', 'Padding', 'compact');
@@ -58,8 +60,10 @@ ax = nexttile(tl); hold on
 for j = 1:2, semilogx(f, unwrap(angle(T(:, j)))*180/pi, st{j}, 'Color', col{j}, 'LineWidth', 1); end
 set(ax, 'XScale', 'log'); ylabel('\angleT (deg)'); xlabel('Frequency (Hz)'); grid on
 close(fig)
+end
 
 %% calibration cases (Section 3.2)
+if ~any(strcmp(parts, 'cal')), return, end
 S = load(fullfile(here, sprintf('paper_benchmark_target_%03d.mat', round(100*target))));
 R = S.R;
 for g = 1:2
@@ -80,19 +84,21 @@ for g = 1:2
         if k == 1, ylabel('\delta'); end
         ax = nexttile(tl, k + 8); hold on
         if c.adaptive, yyaxis(ax, 'left'), end
-        h3 = plot(c.tc, c.b_true, 'k-', 'LineWidth', 1);
-        h4 = plot(c.tc, c.b_est, '-', 'Color', green, 'LineWidth', 1);
+        h4 = plot(c.tc, c.b_est, '-', 'Color', green, 'LineWidth', 0.9);
+        h3 = plot(c.tc, c.b_true, 'k-', 'LineWidth', 1.3);   % on top of the estimate
         h5 = plot([0 120], [target target], '--', 'Color', gray, 'LineWidth', 0.8);
         ylim([0.15 0.75]); ax.YColor = 'k';
         if k == 1, ylabel('NCF margin'); end
         if c.adaptive
             yyaxis(ax, 'right')
-            h6 = plot(c.tc, c.lambda, '-', 'Color', red, 'LineWidth', 1);
+            h6 = plot(c.tc, c.lambda, '-.', 'Color', red, 'LineWidth', 1.2);   % dash-dot: separable from b_NCF in grayscale
             ylim([0 1.1]); ax.YColor = red;
             if k == 4, ylabel('\lambda'); end
         end
         xlim([0 120]); xlabel('Time (s)'); grid on
     end
+    h1 = plot(ax, NaN, NaN, '-', 'Color', copper, 'LineWidth', 1.5);   % thicker legend samples
+    h2 = plot(ax, NaN, NaN, '-', 'Color', blue, 'LineWidth', 1.5);
     hs = [h1 h2 h3 h4 h5]; nm = {'Command', 'Measured', 'True margin b_{NCF}', 'Estimate b_{OSI}', 'Target b_{tar}'};
     if g == 2, hs(end+1) = h6; nm{end+1} = 'Adaptive factor \lambda'; end
     lg = legend(hs, nm, 'Orientation', 'horizontal', 'Box', 'off');
