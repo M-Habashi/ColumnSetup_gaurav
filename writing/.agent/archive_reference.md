@@ -310,3 +310,167 @@ This index records the sources used for the new Abstract and Section 1. Earlier 
 **Evidence anchor:** “the effective specimen stiffness is estimated using a moving least-squares fit”.
 
 **Supported use and limit:** Degradation-related outer-loop gain amplification, separate-factor NCF, stiffness-updated plant and virtually evaluated switching. No transfer of its proof to present adaptation.
+
+
+## Expanded introduction, version 179, verified 2026-11-03
+
+The author authorized abstracts and trusted citing-paper accounts where full originals are unavailable. This record distinguishes those bases. All 22 introduction sources are covered by this supplement and the earlier version 178 records. Current numbering follows first appearance. The supplied EEI2009 original resolves its former access gap. See [monitoring audit](paper2_front_matter/expansion/monitoring_sources.md), [adaptive audit](paper2_front_matter/expansion/adaptive_sources.md), [EEI original reading](paper2_front_matter/expansion/EEI2009_original_read.md) and [context review](paper2_front_matter/expansion/context_review.md). The existing Dyke identity is reused without duplication.
+
+### Expanded source wallace2005stability
+
+**Source:** Wallace, M. I., Sieber, J., Neild, S. A., Wagg, D. J., and Krauskopf, B. (2005), “Stability analysis of real-time dynamic substructuring using delay differential equation models,” *Earthquake Engineering & Structural Dynamics*, 34(15), 1817–1832. DOI: 10.1002/eqe.513
+
+**Evidence and location:** Primary author-manuscript body, Sections 2–3 and4–5, PDF pp. 3–4 and14–15. Correct DDE article. See monitoring_sources.md Section 2 and evidence/Wallace2005_DDE_author_repository.pdf.
+
+**Short evidence anchor:** “techniques to determine the critical delay beyond which the substructured system is unstable.”.
+
+### Expanded source maghareh2014switch
+
+**Source:** Maghareh, A., Dyke, S. J., Prakash, A., and Rhoads, J. F. (2014), “Establishing a stability switch criterion for effective implementation of real-time hybrid simulation,” *Smart Structures and Systems*, 14(6), 1221–1245. DOI: 10.12989/sss.2014.14.6.1221
+
+**Evidence and location:** Primary body, Sections 2–3,5.1 and conclusions, printed pp. 1224–1230,1238–1242. Delay stability boundary, not controller switching. See monitoring_sources.md Section 3 and local Maghareh2014.pdf.
+
+**Short evidence anchor:** “serves as an experimental design guideline associated”.
+
+### Expanded source maghareh2017psi
+
+**Source:** Maghareh, A., Dyke, S., Rabieniaharatbar, S., and Prakash, A. (2017), “Predictive stability indicator: a novel approach to configuring a real-time hybrid simulation,” *Earthquake Engineering & Structural Dynamics*, 46(1), 95–116. DOI: 10.1002/eqe.2775
+
+**Evidence and location:** Primary publisher Summary, linear MDOF extension. Body not read.2017 issue,2016 online. See monitoring_sources.md Section 4.
+
+**Short evidence anchor:** “In this study, PSI is extended to any linear multi-degree-of-freedom (MDOF) system.”.
+
+### Expanded source gao2019stability
+
+**Source:** Gao, X. S., and You, S. (2019), “Dynamical stability analysis of MDOF real-time hybrid system,” *Mechanical Systems and Signal Processing*, 133, 106261. DOI: 10.1016/j.ymssp.2019.106261
+
+**Evidence and location:** Primary publisher abstract/highlights. Negative damping and partition dependence, virtual evaluation. Body not read. See monitoring_sources.md Section 5.
+
+**Short evidence anchor:** “The negative damping due to delay is quantified for any substructure partition.”.
+
+### Expanded source guo2014fei
+
+**Source:** Guo, T., Chen, C., Xu, W., and Sanchez, F. (2014), “A frequency response analysis approach for quantitative assessment of actuator tracking for real-time hybrid simulation,” *Smart Materials and Structures*, 23(4), 045042. DOI: 10.1088/0964-1726/23/4/045042
+
+**Evidence and location:** Trusted citing original Gálmez/Fermandois2020 Introduction p.2, plus reproduced author abstract. Frequency-domain tracking assessment. Guo body not read. See monitoring_sources.md Section 6.
+
+**Short evidence anchor:** “evaluate the tracking performance of an actuator in the frequency domain”.
+
+### Expanded source ahmadizadeh2009eei
+
+**Source:** Ahmadizadeh, M., and Mosqueda, G. (2009), “Online energy-based error indicator for the assessment of numerical and experimental errors in a hybrid simulation,” *Engineering Structures*, 31(9), 1987–1996. DOI: 10.1016/j.engstruct.2009.03.002
+
+**Evidence and location:** Author-supplied complete publisher original, Sections 4.1–4.2 and6–8, pp. 1989–1995. Combined numerical/experimental error, nonlinear virtual cases and warnings in physical test records. Test-specific limits. Previous inaccessible-body reports are superseded. See EEI2009_original_read.md and writing/ref_papers/supporting/EEI2009/original.pdf.
+
+**Short evidence anchor:** “Preliminary numerical simulations may be necessary to adjust these accuracy and stability limits for specific applications.”.
+
+### Expanded source chae2013
+
+**Source:** Chae, Y., Kazemibidokhti, K., and Ricles, J. M. (2013), “Adaptive time series compensator for delay compensation of servo-hydraulic actuator systems for real-time hybrid simulation,” *Earthquake Engineering & Structural Dynamics*, 42(11), 1697–1715. DOI: 10.1002/eqe.2294
+
+**Evidence and location:** Primary Summary and trusted citing body, Ruiz/Song2024 Introduction p.2. Online regression-based transfer-function updating. Original body not read. See adaptive_sources.md Section 1.
+
+**Short evidence anchor:** “The ATS compensator continuously updates the coefficients of the system transfer function during a real-time hybrid simulation”.
+
+### Expanded source chen2015
+
+**Source:** Chen, P.-C., Chang, C.-M., Spencer, B. F., Jr., and Tsai, K.-C. (2015), “Adaptive model-based tracking control for real-time hybrid simulation,” *Bulletin of Earthquake Engineering*, 13(6), 1633–1653. DOI: 10.1007/s10518-014-9681-2
+
+**Evidence and location:** Primary author/publisher abstract. Online parameter estimation and physical MR-damper/numerical-building hybrid tests. Original body not read. No proof transferred. See adaptive_sources.md Section 2.
+
+**Short evidence anchor:** “This adaptive strategy is used to estimate the system parameters for the feedforward controller online during a test.”.
+
+### Expanded source palacio2019
+
+**Source:** Palacio-Betancur, A., and Gutierrez Soto, M. (2019), “Adaptive tracking control for real-time hybrid simulation of structures subjected to seismic loading,” *Mechanical Systems and Signal Processing*, 134, 106345. DOI: 10.1016/j.ymssp.2019.106345
+
+**Evidence and location:** Primary abstract for RLS/CATS, later coauthored Aguila2024 body Section 2.3.3 pp. 7–8 for conditional-noise rationale. Original2019 body not read. See adaptive_sources.md Section 3.
+
+**Short evidence anchor:** “A recursive least square (RLS) algorithm is adopted for the parameter estimation of the controller”.
+
+### Expanded source ning2020
+
+**Source:** Ning, X., Wang, Z., and Wu, B. (2020), “Kalman filter-based adaptive delay compensation for benchmark problem in real-time hybrid simulation,” *Applied Sciences*, 10(20), 7101. DOI: 10.3390/app10207101
+
+**Evidence and location:** Primary complete publisher original, Sections 3.1–3.3 pp. 7–9, Section 5 and conclusion. Virtual evaluation with prior model orders/slow variation. See adaptive_sources.md Section 5 and source_library/retest_bank/Ning2020.pdf.
+
+**Short evidence anchor:** “the RTHS system is assumed to be a slow time-varying system”.
+
+### Expanded source tsokanas2022
+
+**Source:** Tsokanas, N., Pastorino, R., and Stojadinović, B. (2022), “Adaptive model predictive control for actuation dynamics compensation in real-time hybrid simulation,” *Mechanism and Machine Theory*, 172, 104817. DOI: 10.1016/j.mechmachtheory.2022.104817
+
+**Evidence and location:** Primary complete repository original, Sections 2.1–2.3 printed pp. 2–7 and case study/conclusion. Identification updates constrained MPC prediction, virtual electric-actuation example. See adaptive_sources.md Section 6 and source_library/retest_bank/Tsokanas2022.pdf.
+
+**Short evidence anchor:** “an ARX polynomial model of the plant is identified and used to adapt the prediction model of MPC”.
+
+### Expanded source ruiz2024
+
+**Source:** Ruiz, S., and Song, W. (2024), “Adaptive compensation for multi-axial real-time hybrid simulation via nonlinear parameter estimation,” *Frontiers in Built Environment*, 10, 1477804. DOI: 10.3389/fbuil.2024.1477804
+
+**Evidence and location:** Primary publisher body, Sections 2.1–2.3 PDF pp. 2–6 and virtual results pp. 6–12. Coupled EKF/UKF parameter updates, not physical nonlinear validation. See adaptive_sources.md Section 8 and writing/ref_papers/P11/original.pdf.
+
+**Short evidence anchor:** “only the transfer function model is used during the command generation (control law).”.
+
+## Opening motivation, version 180 draft, verified 2026-11-03
+
+### Opening source najafi2023
+
+**Source:** Amirali Najafi, Gaston A. Fermandois, Shirley J. Dyke, and Billie F. Spencer Jr. (2023), “Hybrid simulation with multiple actuators: A state-of-the-art review.” Engineering Structures 276, 115284. [DOI](https://doi.org/10.1016/j.engstruct.2022.115284) · [NSF PAR author manuscript](https://par.nsf.gov/servlets/purl/10402747/pdf) · local `writing/ref_papers/P09/original.pdf`.
+
+**Sections checked:** Section 1 Introduction, author manuscript p. 3, lines 67–88. Author manuscript, not the publisher typeset version.
+
+**Exact supporting excerpts — Section 1, p. 3:**
+
+> Experimental testing is a fundamental step in the development of innovative, sustainable, and reliable materials and structural systems.
+
+> Shake tables have size and payload limitations, and often the consequence is testing of scaled structures.
+
+> With HS, only the structural elements of interest are experimentally tested […] a wider range of experiments are possible in a wider range of labs.
+
+**Claim supported:** introduction paragraph 1 and abstract opening. Experimental testing is fundamental, shake-table size and payload limits lead to scaled tests, and hybrid simulation widens the range of possible experiments by testing only part of the structure.
+
+**Limits:** the review also states that size and capacity limits continue to exist with HS. The draft therefore says hybrid simulation "addresses" the limitation, not that it removes it.
+
+### Opening source ou2020 (motivation use)
+
+**Sections checked:** Section 1 Introduction, printed p. 1–2.
+
+**Exact supporting excerpt — Section 1, p. 1:**
+
+> structural components are (1) expected to experience significant nonlinearity or (2) difficult to model accurately and are thus tested physically and are known as the experimental substructure.
+
+**Claim supported:** the components tested physically form the experimental substructure, chosen because they are significantly nonlinear or difficult to model. The same paragraph calls them the "physical specimen".
+
+
+## Section 4.5 specimen model and criteria, version 181, verified 2026-11-03
+
+Checked by a Sol research agent. Originals of Bouc (1967) and Wen (1976) could not be opened. Their attribution follows the conventional credit in subsequent literature and Paper 1, Section 6.3.
+
+### Section 4.5 source `bouc`
+
+**Source:** Bouc, R. (1967), “Forced vibrations of mechanical systems with hysteresis,” *Proceedings of the Fourth Conference on Nonlinear Oscillations*, Prague. No DOI. Pagination unresolved (later references give p. 315, pp. 315–318 or pp. 315–321).
+
+**Original:** not opened. Bibliographic records only.
+
+**Evidence anchor (secondary):** Clarke (2004), 13th WCEE paper 1810, Introduction, p. 1: “Bouc [1] model which was subsequently modified by Wen [2] and others”. Paper 1, Section 6.3: “The Bouc–Wen formulation originates from the hysteresis model introduced by Bouc [48].”
+
+**Supported use and limit:** “the Bouc–Wen model introduced by Bouc”. Unverified against the original. Do not claim Bouc used the present notation.
+
+### Section 4.5 source `wen`
+
+**Source:** Wen, Y.-K. (1976), “Method for random vibration of hysteretic systems,” *Journal of the Engineering Mechanics Division*, 102(EM2), 249–263. DOI: 10.1061/JMCEA3.0002106
+
+**Original:** not opened. Publisher abstract only: “a new method of modeling and solution of a large class of hysteretic systems” (Abstract).
+
+**Supported use and limit:** “extended by Wen”. The β, γ, n evolution equation in Equation (48) is not verified in this original. It is verified exactly in Song, W. (2011), *Dynamic Model Updating with Applications in Structural and Damping Systems*, Ph.D. dissertation, Purdue University, Section 5.1, Equation (5.2), printed p. 127, which is not cited.
+
+### Section 4.5 use of `silva`
+
+**Evidence anchor:** P08 Section 3.5, text lines 732–734: “nine evaluation criteria are to be computed. The first three evaluation criteria consider the performance of the tracking controller.” Lines 781–784: “For the first floor in this benchmark problem this is computed based on the measurement at the interface between the numerical and experimental substructures [72]. However, for the upper floors the response of the numerical substructure must be used”.
+
+**Supported use and limit:** names of J1–J9 and the first-floor interface rule. Here the numerical-substructure response is used for all three floors because the interface lies within the first-story column.
+
+### Sources considered and not cited
+
+Baber and Noori (1985, 1986) add degradation and pinching, which the nondegrading model omits. Song and Dyke (2014, DOI 10.1061/(ASCE)ST.1943-541X.0000857) could not be opened beyond the abstract (“A recently proposed modified Bouc-Wen model is used”).

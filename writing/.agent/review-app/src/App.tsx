@@ -847,13 +847,13 @@ export function App() {
         aria-hidden={!outlineOpen}
         inert={!outlineOpen}
         className={cn(
-          "absolute top-[4.25rem] left-3 z-20 flex max-h-[calc(100%-5.5rem)] w-[calc(100%-1.5rem)] flex-col sm:w-[360px] transition-[opacity,translate] duration-300 ease-out print:hidden",
+          "absolute top-[4.25rem] inset-x-3 bottom-3 z-20 flex flex-col sm:inset-x-auto sm:left-3 sm:w-[360px] transition-[opacity,translate] duration-300 ease-out print:hidden",
           outlineOpen ? "translate-x-0 opacity-100" : "pointer-events-none -translate-x-6 opacity-0"
         )}
       >
-        <div className="flex min-h-0 flex-col overflow-hidden rounded-2xl border bg-popover/95 shadow-xl backdrop-blur-md">
+        <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl border bg-popover/95 shadow-xl backdrop-blur-md">
           <div className="flex h-12 shrink-0 items-center border-b px-4 text-sm font-medium">Sections</div>
-          <ScrollArea className="min-h-0">
+          <ScrollArea className="min-h-0 flex-1">
             <ol className="flex flex-col gap-0.5 p-2">
               {outline.map((o) => (
                 <li key={o.id}>

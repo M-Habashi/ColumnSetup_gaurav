@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TAO Block Diagram</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --paper: #ffffff; --ink: #1d1d1f; --muted: #6b6b70;
+    --line: #d9d9dd; --block: #ffffff; --block-edge: #2b2b2e; --select: #007CA8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #161618; --paper: #1e1e21; --ink: #ececee; --muted: #9a9aa2;
+            --line: #34343a; --block: #26262a; --block-edge: #c9c9cf; --select: #3fb3dc; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  header { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 12px 16px; }
+  header h1 { font-size: 16px; margin: 0 12px 0 0; }
+  button { font: inherit; padding: 5px 10px; border: 1px solid var(--line); border-radius: 6px;
+           background: var(--paper); color: var(--ink); cursor: pointer; }
+  button.on { border-color: var(--select); color: var(--select); }
+  #hint { color: var(--muted); font-size: 13px; }
+  #wrap { overflow: auto; padding: 0 16px 16px; }
+  #canvas { position: relative; width: 1260px; height: 560px; background: var(--paper);
+            border: 1px solid var(--line); border-radius: 8px;
+            background-image: radial-gradient(var(--line) 1px, transparent 1px);
+            background-size: 20px 20px; }
+  svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .block { position: absolute; display: flex; flex-direction: column; justify-content: center;
+           align-items: center; text-align: center; padding: 6px 10px; background: var(--block);
+           border: 1.5px solid var(--block-edge); border-radius: 6px; cursor: grab; user-select: none; }
+  .block .name { font-weight: 600; }
+  .block .mat { font: 12px ui-monospace, Consolas, monospace; color: var(--muted); }
+  .block.sum { border-radius: 50%; padding: 0; font-size: 20px; font-weight: 600; }
+  .block.selected, .wire.selected .vis { outline: none; }
+  .block.selected { border-color: var(--select); box-shadow: 0 0 0 3px color-mix(in srgb, var(--select) 25%, transparent); }
+  .wire .hit { stroke: transparent; stroke-width: 12; fill: none; cursor: pointer; }
+  .wire.selected .vis { stroke-width: 3.5; }
+  .wire text { font-size: 13px; font-style: italic; }
+  .sign { font-size: 14px; font-weight: 700; }
+  footer { color: var(--muted); font-size: 13px; padding: 0 16px 16px; }
+  code { font-family: ui-monospace, Consolas, monospace; }
+</style>
+</head>
+<body>
+<header>
+  <h1>TAO virtual hybrid simulation</h1>
+  <button id="connect">Connect</button>
+  <button id="add">Add block</button>
+  <button id="del">Delete selected</button>
+  <button id="copy">Copy config</button>
+  <button id="reset">Reset</button>
+  <span id="hint">Drag blocks. Double-click to rename. Connect: click source, then target.</span>
+</header>
+<div id="wrap"><div id="canvas"><svg id="wires"></svg></div></div>
+<footer><code>simulation_config.mat</code>: dt, time scale and force sign, used by all blocks.
+Edit <code>BLOCKS</code> and <code>WIRES</code> in this file, or edit here and paste <b>Copy config</b> over them.</footer>
+
+<script>
+// ---- Diagram definition --------------------------------------------------
+// Block: id, name, mat (shown under the name), x, y (top-left, px), w, h, sum (circle).
+const BLOCKS = [
+  { id: 'eq',     name: 'Earthquake',         mat: 'earthquake.mat',          x: 20,  y: 100, w: 140, h: 64 },
+  { id: 'fem',    name: 'Numerical FEM',      mat: 'fem_numerical.mat',       x: 220, y: 100, w: 160, h: 64 },
+  { id: 'lead',   name: 'Phase lead',         mat: 'phase_lead.mat',          x: 440, y: 100, w: 150, h: 64 },
+  { id: 'sum',    name: 'Σ', sum: true,                                       x: 680, y: 114, w: 36,  h: 36 },
+  { id: 'pid',    name: 'Outer PID',          mat: 'outer_controller.mat',    x: 770, y: 100, w: 170, h: 64 },
+  { id: 'plant',  name: 'Transfer system H',  mat: 'parametric_transfer.mat<br>specimen.mat (transfer)', x: 990, y: 92, w: 190, h: 80 },
+  { id: 'spring', name: 'Specimen spring k',  mat: 'specimen.mat (feedback)', x: 600, y: 300, w: 180, h: 64 },
+  { id: 'ref',    name: 'Full / reference FEM', mat: 'fem_reference.mat',     x: 220, y: 440, w: 180, h: 64 },
+  { id: 'j',      name: 'J metrics + NCF',    mat: 'tao_model.m',             x: 970, y: 440, w: 170, h: 64 },
+];
+// Wire: from, to, label, fromSide/toSide (l r t b), sign at arrowhead,
+// optional x and/or y to route through a vertical / horizontal lane.
+const WIRES = [
+  { from: 'eq',     to: 'fem',    label: 'ag',      fromSide: 'r', toSide: 'l' },
+  { from: 'fem',    to: 'lead',   label: 'dd',      fromSide: 'r', toSide: 'l' },
+  { from: 'lead',   to: 'sum',    label: 'dd_lead', fromSide: 'r', toSide: 'l', sign: '+' },
+  { from: 'sum',    to: 'pid',    label: 'e',       fromSide: 'r', toSide: 'l' },
+  { from: 'pid',    to: 'plant',  label: 'dc',      fromSide: 'r', toSide: 'l' },
+  { from: 'plant',  to: 'sum',    label: 'dm',      fromSide: 'r', toSide: 'b', sign: '−', x: 1220, y: 230 },
+  { from: 'plant',  to: 'spring', label: 'dm',      fromSide: 'r', toSide: 'r', x: 1220 },
+  { from: 'spring', to: 'fem',    label: 'fm',      fromSide: 'l', toSide: 'b' },
+  { from: 'eq',     to: 'ref',    label: 'ag',      fromSide: 'b', toSide: 'l' },
+  { from: 'ref',    to: 'j',      label: 'x_r, d_r', fromSide: 'r', toSide: 'l' },
+  { from: 'plant',  to: 'j',      label: 'dm',      fromSide: 'r', toSide: 'r', x: 1220 },
+];
+// Signal colors follow the repository plot palette; unlisted signals use the text color.
+const COLORS = { dc: '#AC6420', dm: '#007CA8', fm: '#74058A', 'x_r, d_r': '#901500' };
+const DASHED = { dd: true };
+// --------------------------------------------------------------------------
+
+// Browser edits are kept until BLOCKS/WIRES in this file change, or Reset.
+const KEY = 'tao-block-diagram', BASE = JSON.stringify([BLOCKS, WIRES]);
+let blocks, wires, selected = null, connectFrom = null, connecting = false;
+const canvas = document.getElementById('canvas'), svg = document.getElementById('wires');
+const NS = 'http://www.w3.org/2000/svg', STUB = 16, SNAP = 10;
+
+function load() {
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+  if (!saved || saved.base !== BASE) saved = { blocks: BLOCKS, wires: WIRES };
+  blocks = structuredClone(saved.blocks);
+  wires = structuredClone(saved.wires);
+}
+function save() { try { localStorage.setItem(KEY, JSON.stringify({ base: BASE, blocks, wires })); } catch (e) {} }
+const byId = id => blocks.find(b => b.id === id);
+const ink = () => getComputedStyle(document.body).color;
+
+function port(b, side) {
+  const cx = b.x + b.w / 2, cy = b.y + b.h / 2;
+  return { l: [b.x, cy, -1, 0], r: [b.x + b.w, cy, 1, 0], t: [cx, b.y, 0, -1], b: [cx, b.y + b.h, 0, 1] }[side];
+}
+function autoSides(a, b) {
+  const dx = (b.x + b.w / 2) - (a.x + a.w / 2), dy = (b.y + b.h / 2) - (a.y + a.h / 2);
+  return Math.abs(dx) >= Math.abs(dy) ? (dx > 0 ? ['r', 'l'] : ['l', 'r']) : (dy > 0 ? ['b', 't'] : ['t', 'b']);
+}
+function route(w) {
+  const a = byId(w.from), b = byId(w.to);
+  const [ps, pe] = [port(a, w.fromSide), port(b, w.toSide)];
+  const S = [ps[0], ps[1]], E = [pe[0], pe[1]];
+  const s = [S[0] + ps[2] * STUB, S[1] + ps[3] * STUB], e = [E[0] + pe[2] * STUB, E[1] + pe[3] * STUB];
+  const hOut = ps[2] !== 0, hIn = pe[2] !== 0, pts = [S, s];
+  if (w.x != null && w.y != null) pts.push([w.x, s[1]], [w.x, w.y], [e[0], w.y]);
+  else if (w.x != null) pts.push([w.x, s[1]], [w.x, e[1]]);
+  else if (w.y != null) pts.push([s[0], w.y], [e[0], w.y]);
+  else if (hOut && hIn) { const m = (s[0] + e[0]) / 2; pts.push([m, s[1]], [m, e[1]]); }
+  else if (!hOut && !hIn) { const m = (s[1] + e[1]) / 2; pts.push([s[0], m], [e[0], m]); }
+  else if (hOut) pts.push([e[0], s[1]]);
+  else pts.push([s[0], e[1]]);
+  pts.push(e, E);
+  return pts;
+}
+
+function el(tag, attrs, parent) {
+  const n = document.createElementNS(NS, tag);
+  for (const k in attrs) n.setAttribute(k, attrs[k]);
+  return parent.appendChild(n);
+}
+function draw() {
+  canvas.querySelectorAll('.block').forEach(n => n.remove());
+  svg.innerHTML = '';
+  for (const b of blocks) {
+    const d = document.createElement('div');
+    d.className = 'block' + (b.sum ? ' sum' : '') + (selected === b ? ' selected' : '');
+    Object.assign(d.style, { left: b.x + 'px', top: b.y + 'px', width: b.w + 'px', height: b.h + 'px' });
+    d.innerHTML = b.sum ? b.name : `<span class="name">${b.name}</span>` + (b.mat ? `<span class="mat">${b.mat}</span>` : '');
+    d.onpointerdown = ev => dragStart(ev, b);
+    d.ondblclick = () => { const n = prompt('Name', b.name); if (n !== null) { b.name = n;
+      if (!b.sum) { const m = prompt('MAT file', b.mat || ''); if (m !== null) b.mat = m; } save(); draw(); } };
+    canvas.appendChild(d);
+  }
+  for (const w of wires) {
+    const pts = route(w), color = COLORS[w.label] || ink();
+    const g = el('g', { class: 'wire' + (selected === w ? ' selected' : '') }, svg);
+    const d = 'M' + pts.map(p => p.join(',')).join(' L');
+    el('path', { d, class: 'vis', fill: 'none', stroke: color, 'stroke-width': DASHED[w.label] ? 2.4 : 1.8,
+                 'stroke-dasharray': DASHED[w.label] ? '7 4' : 'none' }, g);
+    const [p, q] = [pts[pts.length - 2], pts[pts.length - 1]];
+    const ux = Math.sign(q[0] - p[0]), uy = Math.sign(q[1] - p[1]);
+    el('polygon', { fill: color, points: [q, [q[0] - 9 * ux + 4.5 * uy, q[1] - 9 * uy - 4.5 * ux],
+                                             [q[0] - 9 * ux - 4.5 * uy, q[1] - 9 * uy + 4.5 * ux]].map(v => v.join(',')).join(' ') }, g);
+    let best = 0, mid = pts[0];   // label on the longest segment
+    for (let i = 1; i < pts.length; i++) {
+      const L = Math.abs(pts[i][0] - pts[i - 1][0]) + Math.abs(pts[i][1] - pts[i - 1][1]);
+      if (L > best) { best = L; mid = [(pts[i][0] + pts[i - 1][0]) / 2, (pts[i][1] + pts[i - 1][1]) / 2, pts[i][1] === pts[i - 1][1]]; }
+    }
+    if (w.label) el('text', { x: mid[0] + (mid[2] ? 0 : 6), y: mid[1] - (mid[2] ? 6 : 0), fill: color,
+                              'text-anchor': mid[2] ? 'middle' : 'start' }, g).textContent = w.label;
+    if (w.sign) el('text', { class: 'sign', x: q[0] - 14 * ux + (uy ? 8 : 0), y: q[1] - 14 * uy - (ux ? 6 : 0) + 4,
+                             fill: ink(), 'text-anchor': 'middle' }, g).textContent = w.sign;
+    el('path', { d, class: 'hit' }, g).onclick = ev => { ev.stopPropagation(); selected = w; draw(); };
+    g.ondblclick = () => { const n = prompt('Signal label', w.label || ''); if (n !== null) { w.label = n; save(); draw(); } };
+  }
+}
+
+function dragStart(ev, b) {
+  ev.stopPropagation();
+  if (connecting) return pickConnect(b);
+  selected = b; draw();
+  const ox = ev.clientX - b.x, oy = ev.clientY - b.y;
+  const move = e => { b.x = Math.round((e.clientX - ox) / SNAP) * SNAP; b.y = Math.round((e.clientY - oy) / SNAP) * SNAP; draw(); };
+  const up = () => { removeEventListener('pointermove', move); removeEventListener('pointerup', up); save(); };
+  addEventListener('pointermove', move); addEventListener('pointerup', up);
+}
+function pickConnect(b) {
+  if (!connectFrom) { connectFrom = b; selected = b; return draw(); }
+  if (b !== connectFrom) {
+    const [fromSide, toSide] = autoSides(connectFrom, b);
+    wires.push({ from: connectFrom.id, to: b.id, label: prompt('Signal label', '') || '', fromSide, toSide });
+    save();
+  }
+  connectFrom = null; selected = null; draw();
+}
+
+const connectBtn = document.getElementById('connect');
+connectBtn.onclick = () => { connecting = !connecting; connectFrom = null; connectBtn.classList.toggle('on', connecting); };
+document.getElementById('add').onclick = () => {
+  const name = prompt('Block name'); if (!name) return;
+  blocks.push({ id: 'b' + Date.now(), name, mat: prompt('MAT file', '') || '', x: 40, y: 20, w: 160, h: 64 });
+  save(); draw();
+};
+function deleteSelected() {
+  if (!selected) return;
+  if (wires.includes(selected)) wires = wires.filter(w => w !== selected);
+  else { blocks = blocks.filter(b => b !== selected); wires = wires.filter(w => w.from !== selected.id && w.to !== selected.id); }
+  selected = null; save(); draw();
+}
+document.getElementById('del').onclick = deleteSelected;
+addEventListener('keydown', e => { if ((e.key === 'Delete' || e.key === 'Backspace') && document.activeElement === document.body) deleteSelected(); });
+document.getElementById('copy').onclick = () => {
+  const text = 'const BLOCKS = ' + JSON.stringify(blocks, null, 2) + ';\nconst WIRES = ' + JSON.stringify(wires, null, 2) + ';\n';
+  navigator.clipboard.writeText(text).then(() => alert('Copied. Paste over BLOCKS and WIRES in this file.'),
+                                           () => prompt('Copy this:', text));
+};
+document.getElementById('reset').onclick = () => { try { localStorage.removeItem(KEY); } catch (e) {} load(); selected = null; draw(); };
+canvas.onpointerdown = ev => { if (ev.target === canvas || ev.target === svg) { selected = null; connectFrom = null; draw(); } };
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', draw);
+load(); draw();
+</script>
+</body>
+</html>

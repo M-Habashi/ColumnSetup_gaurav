@@ -1,0 +1,43 @@
+{
+  "blender_version": "4.5.4 LTS",
+  "engine": "Cycles",
+  "devices": [
+    "NVIDIA GeForce RTX 3050 Ti Laptop GPU"
+  ],
+  "resolution": [
+    6000,
+    4000
+  ],
+  "samples_max": 160,
+  "adaptive_threshold": 0.012000000104308128,
+  "denoiser": "OpenImageDenoise CPU",
+  "tile_size": 512,
+  "camera": "orthographic actuator-side",
+  "ortho_scale_m": 4.183610916137695,
+  "view_transform": "AgX / Medium High Contrast",
+  "film_transparent": true,
+  "seed": 18,
+  "quality": "final",
+  "cropped_to_border": false,
+  "column_center_x_m": 0.9,
+  "specimen_block_center_x_m": 0.9,
+  "reaction_and_actuator_shift_x_m": 0.21999999999999997,
+  "records": [
+    {
+      "variant": "blue",
+      "material_srgb_hex": "#587D9B",
+      "transparent": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\.agent\\worktree\\main\\paper2_bench\\blender\\output\\setup_blue_transparent.png",
+      "white": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\.agent\\worktree\\main\\paper2_bench\\blender\\output\\setup_blue_white.png",
+      "render_seconds": 197.59
+    }
+  ],
+  "total_seconds": 207.77,
+  "estimated_geometry": [
+    "Column I-section dimensions and flange/web thickness, nominal 1.000 m clear height.",
+    "Concrete block dimensions, stepped specimen toe and spacing between blocks.",
+    "Reaction plate thickness, slot extent, four stiffener positions and fixture anchorage.",
+    "Actuator envelope, piston extension, clevis dimensions, load-cell disc and servo-valve details.",
+    "Hold-down channel sections, threaded rod sizes, anchor spacing and small floor sockets."
+  ],
+  "reference_scope": "Clean CAD assembly governs included equipment. Photo-only surrounding frames, hoses, labels and adjacent tests are omitted."
+}

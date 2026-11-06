@@ -1,0 +1,79 @@
+{
+  "page": "manuscript2_journal.html",
+  "version": 197,
+  "saved": "2026-11-05T20:25:03.072Z",
+  "comments": [
+    {
+      "id": "c1793909574988",
+      "section": "4.1Reference structure and substructuring",
+      "quote": "The blue part is the specimen representing the lower 1 m of the right exterior first-story column in the dashed box at the right of Figur",
+      "prefix": "a physical substructure, drawn in blue. ",
+      "suffix": "e 8. The rest of this column remains in ",
+      "text": "As shown in the figure, the physical substructure is selected to represent 1m of the exterior column on the right",
+      "created": "2026-11-05T20:12:54.988Z"
+    },
+    {
+      "id": "c1793909777836",
+      "section": "4.1Reference structure and substructuring",
+      "quote": "in Figure 8.",
+      "prefix": "en by fm and the ground acceleration ag ",
+      "suffix": "\nFigure 8. Reference structure and its s",
+      "text": "Remove this",
+      "created": "2026-11-05T20:16:17.836Z"
+    },
+    {
+      "id": "c1793909795371",
+      "section": "4.1Reference structure and substructuring",
+      "quote": "substructuring",
+      "prefix": ".\nFigure 8. Reference structure and its ",
+      "suffix": ". The black lines form the numerical sub",
+      "text": "Into numerical and phyciql models",
+      "created": "2026-11-05T20:16:35.372Z"
+    },
+    {
+      "id": "c1793909964444",
+      "section": "4.1Reference structure and substructuring",
+      "quote": "ground shaking",
+      "prefix": "ent time, counted from the start of the ",
+      "suffix": ".\nFrom this shaking and the measured for",
+      "text": "Ground acceleration \nThis is general no ground shaking it is ground acceleration",
+      "created": "2026-11-05T20:19:24.444Z"
+    },
+    {
+      "id": "c1793910019136",
+      "section": "4.1Reference structure and substructuring",
+      "quote": "From this shaking and the measured force fm, the numerical substructure computes the desired displacement d(t). This displacement is turned into the reference u(t) by the phase-lead compensator, which has the transfer function\nGT(s)=11.48s3+1309s2+6.992×105s+1.551×107s3+932.4s2+2.351×105s+1.551×107.(46)",
+      "prefix": "d from the start of the ground shaking.\n",
+      "suffix": "\nThe reference u(t) is then tracked by t",
+      "text": "Lets remove this and replace it with one sentence. The numerical substructure co.putes the desired displacement based on the measurement force and the ground accelrataion each time step. The reference .. \nNo need to mention the delay compensator or phase lead at all here",
+      "created": "2026-11-05T20:20:19.136Z"
+    },
+    {
+      "id": "c1793910172888",
+      "section": "4.1Reference structure and substructuring",
+      "quote": "OSI at 2048 H",
+      "prefix": "mparing the margin estimated by the NCF ",
+      "suffix": "z with the target margin btar=0.4. The N",
+      "text": "Remove frequency",
+      "created": "2026-11-05T20:22:52.888Z"
+    },
+    {
+      "id": "c1793910279876",
+      "section": "4.2Test with the fixed outer controller",
+      "quote": "4.2Test with the fixed outer controller",
+      "prefix": "r controller, λ therefore stays at one.\n",
+      "suffix": "\nThis test applies the ground motion wit",
+      "text": "Test 1: with..",
+      "created": "2026-11-05T20:24:39.876Z"
+    },
+    {
+      "id": "c1793910295688",
+      "section": "4.3Test with the adaptive outer controller",
+      "quote": "4.3Test",
+      "prefix": "plot. The gray dotted line marks 4.3 s.\n",
+      "suffix": " with the adaptive outer controller\nThis",
+      "text": "Test 2: with",
+      "created": "2026-11-05T20:24:55.689Z"
+    }
+  ]
+}

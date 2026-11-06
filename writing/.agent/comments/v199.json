@@ -1,0 +1,52 @@
+{
+  "page": "manuscript2_journal.html",
+  "version": 199,
+  "saved": "2026-11-05T21:38:49.905Z",
+  "comments": [
+    {
+      "id": "c1793914434334",
+      "section": "4.3Test 2: Using the adaptive outer controller",
+      "quote": "using the lines of Figure 9. D",
+      "prefix": "ed with the displacements in Figure 10, ",
+      "suffix": "uring the experiment, λ varies between 0",
+      "text": "This is very stupid sentence",
+      "created": "2026-11-05T21:33:54.334Z"
+    },
+    {
+      "id": "c1793914541054",
+      "section": "4.3Test 2: Using the adaptive outer controller",
+      "quote": "drops from about 0.8 to",
+      "prefix": "estimate falls to 0.27 at about 87 s, λ ",
+      "suffix": " 0.3. After such a reduction, λ rises ag",
+      "text": "Add a sentence about this drop in lambda allowed the margin to stay..",
+      "created": "2026-11-05T21:35:41.054Z"
+    },
+    {
+      "id": "c1793914601638",
+      "section": "4.3Test 2: Using the adaptive outer controller",
+      "quote": "Figure 10. H",
+      "prefix": ", so the planned loading was completed.\n",
+      "suffix": "ybrid simulation with the adaptive outer",
+      "text": "This is a general comment\nAll legend should be boxed legend inside the subplot each in a separate line. It is the common matlab style.\nEach legend inside its own subplot.",
+      "created": "2026-11-05T21:36:41.638Z"
+    },
+    {
+      "id": "c1793914683821",
+      "section": "4.3Test 2: Using the adaptive outer controller",
+      "quote": ": desired",
+      "prefix": "ation with the adaptive outer controller",
+      "suffix": " displacement d and measured displacemen",
+      "text": ". Desired...",
+      "created": "2026-11-05T21:38:03.821Z"
+    },
+    {
+      "id": "c1793914716287",
+      "section": "4.3Test 2: Using the adaptive outer controller",
+      "quote": "which ",
+      "prefix": "ases to about 1.4 kN/mm beyond ±2.5 mm, ",
+      "suffix": "changes the dynamics of the outer contro",
+      "text": "Which significantly affects the dynamics..",
+      "created": "2026-11-05T21:38:36.288Z"
+    }
+  ]
+}

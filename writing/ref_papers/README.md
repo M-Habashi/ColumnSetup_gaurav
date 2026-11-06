@@ -33,3 +33,8 @@ Detailed provenance and access attempts are in each paper folder and ../.agent/i
 ## Writing-workflow results
 
 The [final introduction/literature guide](../md/writing_introduction_and_literature.md) and [benchmark report](../.agent/intro_lit_benchmark/benchmark_report.md) document 36 full writing trials, three independent source reviews and the final targeted checks. Original 33-trial scores and revised-workflow retests are reported separately.
+
+
+## Supporting technical originals
+
+[Ahmadizadeh and Mosqueda (2009), EEI](supporting/EEI2009/original.pdf) was supplied by the author on 2026-11-03. Complete 10-page publisher PDF, with [text and provenance](supporting/EEI2009/source.md). It supports the technical literature review and is additional to the eleven writing-benchmark works above.

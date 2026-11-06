@@ -1,0 +1,52 @@
+{
+  "page": "manuscript2_journal.html",
+  "version": 194,
+  "saved": "2026-11-05T13:17:13.404Z",
+  "comments": [
+    {
+      "id": "c1793883764150",
+      "section": "4.2Test with the fixed outer controller",
+      "quote": "while the outer controller keeps its initial tuni",
+      "prefix": "this test, the ground motion is applied ",
+      "suffix": "ng. As the response grows, the concrete ",
+      "text": "Adaptive factor is held at 1",
+      "created": "2026-11-05T13:02:44.151Z"
+    },
+    {
+      "id": "c1793883822841",
+      "section": "4.2Test with the fixed outer controller",
+      "quote": "the response grows, the concrete around the anchors is expected to crack, as in the identification tests of Section 2.2, and the base of the specimen to lose part of its rotational stiffness.",
+      "prefix": "controller keeps its initial tuning. As ",
+      "suffix": "\nFigure 9 shows the test with the fixed ",
+      "text": "Thissentence needs enhancing clarity",
+      "created": "2026-11-05T13:03:42.841Z"
+    },
+    {
+      "id": "c1793883859956",
+      "section": "4.2Test with the fixed outer controller",
+      "quote": "shows the test ",
+      "prefix": "t of its rotational stiffness.\nFigure 9 ",
+      "suffix": "with the fixed outer controller. The bla",
+      "text": "Shows the test what? Results? Recording? What?",
+      "created": "2026-11-05T13:04:19.957Z"
+    },
+    {
+      "id": "c1793883905526",
+      "section": "4.2Test with the fixed outer controller",
+      "quote": "the fixed outer controller. ",
+      "prefix": "stiffness.\nFigure 9 shows the test with ",
+      "suffix": "The black dashed line is the desired dis",
+      "text": "We already said it is fixed?",
+      "created": "2026-11-05T13:05:05.526Z"
+    },
+    {
+      "id": "c1793883985147",
+      "section": "4.2Test with the fixed outer controller",
+      "quote": "Figure",
+      "prefix": "planned loading could not be completed.\n",
+      "suffix": " 9. Hybrid simulation with the fixed out",
+      "text": "Remove previous tuning feom the figure keep only the dashed red one the legend says NCF OSI",
+      "created": "2026-11-05T13:06:25.147Z"
+    }
+  ]
+}

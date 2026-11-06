@@ -6,20 +6,37 @@ This file is the single working context for Paper 2: what the paper is about, th
 
 - **Working title:** TBD
 - **Target journal:** TBD
-- **Status:** Planning
-- **Last updated:** 2026-09-30
+- **Status:** Drafting. Front matter rewritten in v180, conclusions not yet written
+- **Last updated:** 2026-11-03
 - **Manuscript:** `writing/manuscript2_journal.html` (built by `writing/.agent/build_manuscript2_journal.py`) and `writing/manuscript2.docx`
 
 ## Central contribution
 
-TBD. State the paper's main contribution in one or two precise sentences.
+Author-stated message, 2026-11-03. Paper 2 experimentally verifies the gain-amplification mechanism that Paper 1 showed in virtual tests, on a physical, nonlinear and degrading specimen. It also presents an experimental implementation of the NCF OSI as a stability indicator that drives an adaptive controller, so the hybrid simulation can be completed as the specimen degrades.
 
 ## Research question and scope
 
-- **Research question:** TBD
-- **Specific objectives:** TBD
-- **In scope:** TBD
-- **Out of scope:** TBD
+- **Research question:** Does specimen degradation threaten the outer controller loop through gain amplification in a physical experiment, and can the NCF OSI be implemented from measured signals to adapt the outer controller so the planned hybrid simulation is completed?
+- **Gap to state in the introduction:** among the reviewed studies, online estimation of the outer controller loop margin coupled to controller adaptation has not been verified experimentally while a physical specimen loses stiffness. Do not claim "first" or "never". Bartl et al. 2020 stabilized physical tests of a nonlinear spring through power-flow supervision while adaptation continued, so the gap is bounded to the margin of the outer controller loop and a degrading specimen. Paper 1 showed the mechanism and the indicator in virtual tests only, with a stiffness estimate and controller switching. Delay-based analyses assess the numerical substructure loop and miss gain amplification. Online indicators warn or decouple the substructures, which ends the test. Adaptive compensation targets tracking rather than the margin of the outer controller loop.
+- **Specific objectives:**
+  1. Identify the plant before and after anchorage damage with the same outer controller, and show gain amplification with little phase change (Section 2.3).
+  2. Estimate the NCF margin of the outer controller loop online from the reference u and the measured displacement y, without an online stiffness estimate (Section 3.1).
+  3. Scale the outer controller output by the continuous adaptive factor λ instead of switching controllers (Section 3.1.4), calibrated in numerical cases with a known margin (Section 3.2).
+  4. Compare a fixed and the adaptive outer controller in physical hybrid simulations and compare the completed test with a calibrated reference frame (Section 4).
+- **In scope:** single-actuator column specimen anchored to a concrete block, anchorage damage, three-story steel frame numerical substructure, El Centro record slowed by a factor of 10, target margin 0.4.
+- **Out of scope:** multi-actuator tests, delay compensation design, nonlinear specimen behavior in the calibration cases (Appendix A).
+
+## Key results for the front matter
+
+| Result | Value | Location |
+| --- | --- | --- |
+| Lateral stiffness loss after anchorage damage | 7.20 → 5.38 MN/m, 25% | Section 2.3 |
+| Loop-gain amplification | about 2.4, with little phase change | Section 2.3, Figure 3 |
+| NCF margin | 0.59 at 35 Hz → 0.34 at 39 Hz, below the 0.4 guideline | Section 2.3 |
+| Fixed outer controller | growing oscillation from 4.3 s, stopped at about 4.7 s | Section 4.3, Figure 9 |
+| Adaptive outer controller | λ between 0.24 and 1.0, planned loading completed | Section 4.4, Figure 10 |
+| Specimen nonlinearity in the adaptive test | about 3.4 kN/mm within ±1 mm, about 1.4 kN/mm beyond ±2.5 mm | Section 4.4, Figure 11 |
+| Floor-response agreement with the reference frame | RMS errors 13.95–14.14%, peak errors 9.97–12.32% | Section 4.5, Table 4 |
 
 ## The system (learn this before writing)
 
@@ -78,11 +95,15 @@ Before editing a manuscript HTML file, search it for `<meta name="review-workflo
 
 ## Manuscript outline
 
-1. Introduction — TBD
-2. Problem formulation / methods — TBD
-3. Results — TBD
-4. Discussion — TBD
-5. Conclusions — TBD
+Current headings (v180). Conclusions are not yet written.
+
+1. Introduction: 1.1 Literature review, 1.2 Scope and objectives
+   - Introduction order (v180): importance of experimental testing → limitation of full-scale shake-table tests (Najafi et al. 2023) → hybrid simulation and the physically tested components (Ou et al. 2020) → displacement-controlled arrangement and the outer controller loop (Silva et al., Dyke et al.) → degradation threatens that loop (Gálmez and Fermandois, Ahmadizadeh and Mosqueda, Gomaa et al.) → what verification needs → literature in four groups (predictive analyses, online indicators, adaptive compensation, stability-directed interventions) → gap and two experimental questions → three contributions.
+   - The abstract follows the same order in 13 sentences, about 280 words.
+2. Problem formulation: 2.1 Motivation, 2.2 Experimental setup, 2.3 Effect of degradation on stability, 2.4 Problem statement
+3. Online NCF stability indicator framework for adaptive control: 3.1 Framework architecture (3.1.1 direct identification, 3.1.2 output-power inference, 3.1.3 per-frequency fusion, 3.1.4 adaptive controller update), 3.2 Calibration
+4. Experimental verification: 4.1 Reference structure and substructuring, 4.2 Ground motion and test implementation, 4.3 Fixed outer controller, 4.4 Adaptive outer controller, 4.5 Comparison with the reference structure
+5. Appendix A: Assumptions and limitations
 
 ## Claims and evidence
 
@@ -123,3 +144,5 @@ Record the purpose of each figure or table, not just its filename.
 | 2026-09-21 | Set the simplified SOL-OSI page as the primary HTML | Clarified the default page |
 | 2026-09-22 | Reserved `λ` for the adaptive factor and `γ²` for coherence | Avoided a notation conflict between controller adaptation and estimator confidence |
 | 2026-09-30 | Merged writing.md into this file and renamed it from journal_paper.md | One Paper 2 context file |
+| 2026-11-03 | Filled central contribution, research question, gap, objectives, key results and outline | The author stated the paper's message for the front-matter rewrite |
+| 2026-11-03 | v180 front matter applied. The opening motivates hybrid simulation, the gap is bounded to the reviewed studies, and najafi2023, ou2020, bartl2020 and maghareh2020srcsys are added. condori and guo2014fei are no longer cited | Author approved the v180 draft |

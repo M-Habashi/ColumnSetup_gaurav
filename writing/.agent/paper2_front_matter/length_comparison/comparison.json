@@ -6,12 +6,19 @@
     "P04": "Five-page short preprint, not comparable full-length journal introduction.",
     "P08": "2019 author preprint of2020 journal work.",
     "P09": "Counts introduction only, not the full state-of-art review body. Whole bibliography153 entries.",
-    "Paper2": "Version178 has19 references across full manuscript."
+    "Paper2": "Version179:22 introduction sources and31 full-manuscript references. Version178 baseline had9 and19."
   },
   "rows": [
     {
       "id": "Paper2",
-      "label": "Paper 2 · current draft",
+      "label": "Paper 2 · v179",
+      "words": 1190,
+      "cited_sources": 22,
+      "approx_citation_count": false
+    },
+    {
+      "id": "Paper2_v178",
+      "label": "Paper 2 · v178",
       "words": 1128,
       "cited_sources": 9,
       "approx_citation_count": false

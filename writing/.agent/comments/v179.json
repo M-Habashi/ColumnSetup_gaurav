@@ -1,0 +1,43 @@
+{
+  "page": "manuscript2_journal.html",
+  "version": 179,
+  "saved": "2026-11-03T18:57:58.437Z",
+  "comments": [
+    {
+      "id": "c1793732081111",
+      "section": "4.5Comparison with the reference structure",
+      "quote": "A numerical representation of the specimen is required to compute the reference response after the anchorage becomes nonlinear. ",
+      "prefix": "Comparison with the reference structure\n",
+      "suffix": "The force formulation used by Gomaa et a",
+      "text": "Start with the goal to provide … a … is needed",
+      "created": "2026-11-03T18:54:41.111Z"
+    },
+    {
+      "id": "c1793732120443",
+      "section": "4.5Comparison with the reference structure",
+      "quote": "force formulation used by Gomaa et al. [22] is calibrated to the measured force–displacement response in Figure 11",
+      "prefix": "er the anchorage becomes nonlinear. The ",
+      "suffix": ". The model combines specimen inertia, a",
+      "text": "What is this !!\nThere is no thing called force formulation it is a bouc wen model and it is not by gomaa in gomaas paper you will find the actual true reference to cite his bouc wen model !!",
+      "created": "2026-11-03T18:55:20.443Z"
+    },
+    {
+      "id": "c1793732192383",
+      "section": "4.5Comparison with the reference structure",
+      "quote": "The model combines specimen inertia, an effective viscous term and the Bouc–Wen restoring force:\n",
+      "prefix": "rce–displacement response in Figure 11. ",
+      "suffix": "fmod=msy¨+csy˙+fBW.(47)\nHere ms is the e",
+      "text": "Completely wierd way to introduce bouc wen model. Look how other papers introduced it. It vey common well known no need to add much details",
+      "created": "2026-11-03T18:56:32.383Z"
+    },
+    {
+      "id": "c1793732252112",
+      "section": "4.5Comparison with the reference structure",
+      "quote": "the effective viscous",
+      "prefix": " the equivalent specimen mass and cs is ",
+      "suffix": " coefficient. The fitted viscous term ac",
+      "text": "Very wierd termonology used here !! It is not called viscous it is called damping !!",
+      "created": "2026-11-03T18:57:32.113Z"
+    }
+  ]
+}
