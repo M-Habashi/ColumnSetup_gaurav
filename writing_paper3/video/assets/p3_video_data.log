@@ -1,0 +1,10 @@
+Fronts at J1 <= 32/36/40/45 ms: lead [0 0 0.0368 0.116], lead+notch [0.167 0.24 0.24 0.304]
+C1 diverges at 6.809 s; notch 30.35 Hz, tau 4.00 ms; k 7.20 -> 5.38 MN/m
+J1_ms     initial C1 31.2500 C2 31.7383 | damaged C1 NaN C2 6.3477
+J2_pct    initial C1 46.2665 C2 46.2260 | damaged C1 NaN C2 67.1525
+J3_pct    initial C1 43.7437 C2 43.0366 | damaged C1 NaN C2 64.3260
+NCF_num   initial C1 0.4049 C2 0.3147 | damaged C1 0.0789 C2 0.1813
+NCF_outer initial C1 0.5900 C2 0.5900 | damaged C1 0.3510 C2 0.3510
+Stable    initial C1 1.0000 C2 1.0000 | damaged C1 0.0000 C2 1.0000
+c1 num [4.98416 36.7443] den [1 36.7443]
+c2 num [5.71571 107.818 208238 1.29308e+06] den [1 193.625 41975.8 1.29308e+06]
