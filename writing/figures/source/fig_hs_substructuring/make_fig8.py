@@ -1,6 +1,6 @@
 """Paper 2 Figure 8: vector frame with SI dimensions and the Blender render inset (build_setup_render.py).
 Run: python make_fig8.py  -> writes ../../fig_hs_substructuring.svg (writing/figures)."""
-import base64, io, os, sys
+import base64, io, math, os, sys
 from PIL import Image
 Image.MAX_IMAGE_PIXELS = None
 here = os.path.dirname(os.path.abspath(__file__))
@@ -56,13 +56,28 @@ def svg(href):
     for i in range(1, 4):  # floor DOFs
         xm = (X[1] + X[2]) / 2
         g.append(f'<line x1="{xm-28}" y1="{Y[i]-14}" x2="{xm+30}" y2="{Y[i]-14}" stroke="{blue}" stroke-width="1.6" marker-end="url(#arb)"/>'
-                 f'<text x="{xm-30}" y="{Y[i]-20}" fill="{blue}" font-size="27" font-style="italic" text-anchor="end">x<tspan font-size="18" dy="6">{i}</tspan></text>')
+                 f'<text x="{xm-30}" y="{Y[i]-20}" fill="{blue}" font-size="27" font-style="italic" text-anchor="end">x<tspan font-size="18" dy="6" font-style="normal">{i}</tspan></text>')
+    # joint rotational DOFs: CCW 3/4-circle arrows around each joint, head centred on the upper-right diagonal,
+    # theta_1..theta_12 bottom-to-top, left-to-right
+    R, L = 22, 11.2                                    # circle radius, head length = width (matches #arb)
+    hd = math.degrees(2 * math.asin(L / 2 / R))        # head span on the circle (deg)
+    a1 = -45 - hd / 2; a0, ab = a1 + 270, a1 + hd      # screen angles of tip, start, head base; CCW = decreasing
+    for i in range(1, 4):
+        for j, x in enumerate(X):
+            y, k, rgt = Y[i], 4 * (i - 1) + j + 1, j < 2   # labels: lower-right for the left two columns, lower-left for the right two
+            P = lambda a, r=R: (x + r * math.cos(math.radians(a)), y + r * math.sin(math.radians(a)))
+            (sx, sy), (ex, ey), (tx, ty), (bx, by) = P(a0), P(ab - 2), P(a1), P(ab)
+            ux, uy = (tx - bx) / L, (ty - by) / L
+            g.append(f'<path d="M{sx:.2f},{sy:.2f} A{R},{R} 0 1 0 {ex:.2f},{ey:.2f}" fill="none" stroke="{blue}" stroke-width="1.6"/>'
+                     f'<path d="M{tx:.2f},{ty:.2f} L{bx - uy*L/2:.2f},{by + ux*L/2:.2f} L{bx + uy*L/2:.2f},{by - ux*L/2:.2f} z" fill="{blue}"/>'
+                     f'<text x="{x + 28 if rgt else x - 28}" y="{y + 46}" fill="{blue}" font-size="27" font-style="italic" '
+                     f'text-anchor="{"start" if rgt else "end"}">θ<tspan font-size="18" dy="6" font-style="normal">{k}</tspan></text>')
     g.append(''.join(dim_h(X[j], X[j+1], yg + 38, '3 m') for j in range(3)))
     g.append(''.join(dim_v(X[0] - 34, Y[i], Y[i+1], '2.1 m') for i in range(3)))
     g.append(dim_v(X[3] + 30, yg, ys, '1 m', 'start', 7))
     # ground acceleration
     g.append(f'<line x1="{X[0]}" y1="{yg+70}" x2="{X[0]+70}" y2="{yg+70}" stroke="#000" stroke-width="1.6" marker-end="url(#ark)"/>'
-             f'<text x="{X[0]-6}" y="{yg+76}" text-anchor="end" font-size="26" font-style="italic">a<tspan font-size="18" dy="6">g</tspan></text>')
+             f'<text x="{X[0]-6}" y="{yg+76}" text-anchor="end" font-size="26" font-style="italic">a<tspan font-size="18" dy="6" font-style="normal">g</tspan></text>')
     # callout box, zoom lines and inset
     bx0, bx1, by0, by1 = X[3] - 22, X[3] + 22, ys - 12, yg + 20
     g.append(f'<rect x="{bx0}" y="{by0}" width="{bx1-bx0}" height="{by1-by0}" fill="none" stroke="{red}" stroke-width="1.6" stroke-dasharray="6 4"/>'
@@ -76,7 +91,7 @@ def svg(href):
              f'<text x="{lx+54}" y="{ly+8}" font-size="24">Numerical substructure</text>'
              f'<line x1="{lx+330}" y1="{ly}" x2="{lx+374}" y2="{ly}" stroke="{red}" stroke-width="3.4"/>'
              f'<text x="{lx+384}" y="{ly+8}" font-size="24">Physical substructure</text>'
-             f'<text x="{ix+iw/2}" y="{iy-12}" text-anchor="middle" font-size="24" fill="{red}">Experimental setup of Section 2.2</text>')
+             f'<text x="{ix+iw/2}" y="{iy-12}" text-anchor="middle" font-size="24" fill="{red}">Experimental setup of Section 2.1</text>')
     defs = ('<defs>'
             f'<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9" fill="none" stroke="{gray}" stroke-width="1.4"/></marker>'
             f'<marker id="arb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="{blue}"/></marker>'

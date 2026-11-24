@@ -94,7 +94,7 @@
 .paper mark.cmt.active { background: var(--highlight-strong); }
 .paper .cmt-box { outline: 2px solid var(--highlight-strong); outline-offset: 2px; }
 /* the author's own highlights, blue */
-.paper mark.hl { background: var(--hl-blue); color: inherit; }
+.paper mark.hl { background: var(--hl-blue); color: inherit; cursor: pointer; }
 .paper .hl-box { outline: 2px solid var(--hl-blue); outline-offset: 2px; }
 
 @media print {

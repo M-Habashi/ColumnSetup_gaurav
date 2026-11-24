@@ -12,7 +12,7 @@ Agents must **not** substitute any of the following for the required HTML track-
 - **Comment mapping tables** — rows listing comment id, quote, author note, and proposed wording. Tables are for internal use only, not for author review.
 - **Bullet lists of edits** without a rendered paragraph the author can read in manuscript typography.
 
-The author reviews **full changed paragraphs** in **serif `.paper` styling**, with **red strikethrough deletions** (`#901500`) and **blue underlined insertions** (`#007CA8`), and **click toggles** between tracked and clean text — same behavior as the review app.
+The author reviews **full changed paragraphs** in **serif `.paper` styling**, with **red strikethrough deletions** (`#901500`) and **blue underlined insertions** (`#007CA8`), and a **double-click toggle** between tracked and clean text. The clean view hides only the red deletions. Insertions keep their blue styling so the new words stay visible (author, 2026-11-18). Keep one marked-up text per paragraph and switch views with CSS, never a second hand-copied clean span.
 
 ## Workflow: JSON comments (`writing/.agent/comments/v{N}.json`)
 
@@ -24,7 +24,7 @@ Each entry has `id`, `section`, `quote`, `prefix`, `suffix`, and `text` (author 
 4. **Draft the revised paragraph in full** (connected prose, same standards as any manuscript edit).
 5. **Mark up one HTML block per changed paragraph** — if several comments affect the same paragraph, merge into **one** full paragraph with all `<ins>` / `<del>` in place.
 6. **Build self-contained HTML** using the skeleton below.
-7. **Publish in chat** with T3 **`html_render`** so the author gets a clickable page in the thread.
+7. **Publish in chat** with T3 **`html_render`** so the author gets a clickable page in the thread. Render the paragraph before and the paragraph after each changed paragraph as unchanged, greyed context (`<p class="context">`), and give the active review link from `writing/.agent/share_review.ps1` in the reply (author, 2026-11-18).
 8. **Do not** edit `build_manuscript2_journal.py` or save a new manuscript version until the author **explicitly confirms** the draft in the thread.
 9. If the author says **“no pipeline”**, skip [connected_paragraphs.md](connected_paragraphs.md); still present fixes as full-paragraph HTML track changes, not markdown diffs.
 
@@ -64,12 +64,9 @@ Each entry has `id`, `section`, `quote`, `prefix`, `suffix`, and `text` (author 
     text-align: left;
     cursor: default;
   }
-  .paper .tracked, .paper .clean-text { color: var(--paper-ink); }
   .paper ins { color: var(--ins); text-decoration: underline; text-decoration-thickness: 1px; }
   .paper del { color: var(--del); text-decoration: line-through; }
-  .clean-text { display: none; }
-  .clean .tracked { display: none; }
-  .clean .clean-text { display: inline; }
+  .paper .clean del { display: none; }
   button {
     font: 14px var(--font-sans, system-ui, sans-serif);
     margin-bottom: 12px;
@@ -84,12 +81,15 @@ Each entry has `id`, `section`, `quote`, `prefix`, `suffix`, and `text` (author 
 <body>
 <button type="button" onclick="document.querySelectorAll('.paper p[data-toggle]').forEach(p=>p.classList.toggle('clean'))">Toggle all: tracked / clean</button>
 <div class="paper">
-<p class="meta">v196 comment draft — click a paragraph to toggle tracked / clean.</p>
-<p data-toggle onclick="this.classList.toggle('clean')">
-  <span class="tracked">…full paragraph with <del>removed</del><ins>added</ins>…</span>
-  <span class="clean-text">…accepted text…</span>
-</p>
+<p class="meta">v196 comment draft — double-click a paragraph to toggle tracked / clean.</p>
+<p data-toggle>…full paragraph with <del>removed</del><ins>added</ins>…</p>
 </div>
+<script>
+document.querySelectorAll('.paper p[data-toggle]').forEach(p => p.addEventListener('dblclick', () => {
+  p.classList.toggle('clean');
+  window.getSelection().removeAllRanges();
+}));
+</script>
 </body>
 </html>
 ```
@@ -101,10 +101,7 @@ Each entry has `id`, `section`, `quote`, `prefix`, `suffix`, and `text` (author 
 One full Section 4 opening paragraph; only the first “true margin” changes:
 
 ```html
-<p data-toggle onclick="this.classList.toggle('clean')">
-<span class="tracked">In the calibration of Section 3.2, it is shown that the proposed framework is able to keep the true <del>margin</del><ins>stability margin</ins> near or above the target. …rest of paragraph unchanged…</span>
-<span class="clean-text">In the calibration of Section 3.2, it is shown that the proposed framework is able to keep the true stability margin near or above the target. …</span>
-</p>
+<p data-toggle>In the calibration of Section 3.2, it is shown that the proposed framework is able to keep the true <del>margin</del><ins>stability margin</ins> near or above the target. …rest of paragraph unchanged…</p>
 ```
 
 Embed inside the skeleton and pass the complete document to **`html_render`**. In chat, add a short note (version, section); do not replace the HTML with a comment table.

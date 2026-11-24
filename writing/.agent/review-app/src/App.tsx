@@ -101,6 +101,10 @@ function selectionWords(sel: Selection | null) {
   return countWords(r.cloneContents())
 }
 
+// Touch screens get a bottom action bar instead of margin buttons; phones show one overlay at a time.
+const coarse = matchMedia("(pointer: coarse)").matches
+const narrow = () => window.innerWidth < 640
+
 function Hint({ text, children }: { text: string; children: React.ReactElement }) {
   return (
     <Tooltip>
@@ -385,6 +389,7 @@ export function App() {
         setCompareWith(null)
         setSelected(-1)
         setPanel("history")
+        if (narrow()) setOutlineOpen(false)
       }
       setManuscriptNotice(action === "draft" ? "Paragraph saved" : action === "restore"
         ? `Reverted to v${restoreVersion}. Working copy saved.`
@@ -458,7 +463,7 @@ export function App() {
       setSelectedWords(selectionWords(sel))
       if (!sel || sel.isCollapsed) setAddTop(null)
       // Touch selection fires no mouseup, so place the add button as the selection changes.
-      else if (matchMedia("(pointer: coarse)").matches) onDocMouseUp()
+      else if (coarse) onDocMouseUp()
     }
     document.addEventListener("selectionchange", onSelection)
     return () => document.removeEventListener("selectionchange", onSelection)
@@ -549,6 +554,7 @@ export function App() {
 
   function focusComment(id: string) {
     setActiveId(id)
+    if (narrow() && editingId !== id) setPanel(null)
     docRef.current!
       .querySelector(`[data-comment="${id}"]`)
       ?.scrollIntoView({ block: "center", behavior: "smooth" })
@@ -573,9 +579,23 @@ export function App() {
       return
     }
     const hit = (e.target as Element).closest("[data-comment]")
+    // Clicking a blue highlight selects it, which offers Unhighlight (and Comment).
+    const hl = (e.target as Element).closest("[data-highlight]")
+    const sel = getSelection()!
+    if (hl && !hit && reviewing && sel.isCollapsed) {
+      const marks = docRef.current!.querySelectorAll(`[data-highlight="${hl.getAttribute("data-highlight")}"]`)
+      const r = document.createRange()
+      r.setStartBefore(marks[0])
+      r.setEndAfter(marks[marks.length - 1])
+      sel.removeAllRanges()
+      sel.addRange(r)
+      onDocMouseUp()
+      return
+    }
     if (!hit || !reviewing) return
     const id = hit.getAttribute("data-comment")!
     setPanel("comments")
+    if (narrow()) setOutlineOpen(false)
     setActiveId(id)
     requestAnimationFrame(() =>
       cardRefs.current.get(id)?.scrollIntoView({ block: "nearest", behavior: "smooth" })
@@ -604,7 +624,10 @@ export function App() {
     setChangeAt(k)
   }
 
-  const togglePanel = (p: Panel) => setPanel((cur) => (cur === p ? null : p))
+  const togglePanel = (p: Panel) => {
+    setPanel((cur) => (cur === p ? null : p))
+    if (narrow()) setOutlineOpen(false)
+  }
   // Copies every version's comments as JSON, using the open version's live list instead of the saved file.
   // Copies the open version's comments as JSON. They are already loaded, so the write happens
   // directly in the tap, which phones require.
@@ -691,7 +714,23 @@ export function App() {
   const lastPanel = useRef<Panel>("comments")
   if (panel) lastPanel.current = panel
   const shown = panel ?? lastPanel.current
-  const pill = selectedWords > 0 || manuscriptNotice !== ""
+  const pill = selectedWords > 0 || manuscriptNotice !== "" || (coarse && addTop !== null)
+  const selectionActions = addTop === null ? [] : [
+    ...(highlights === null ? [] : [{
+      label: hlHits.length ? "Unhighlight" : "Highlight",
+      icon: hlHits.length ? <EraserIcon /> : <HighlighterIcon />,
+      run: toggleHighlight,
+      className: "text-[#007CA8]",
+    }]),
+    { label: "Comment", icon: <MessageSquarePlusIcon />, run: addComment, className: "" },
+  ]
+  // A tap would clear the selection before click fires, so touch acts on touchend and cancels the click.
+  // After a swipe touchend is not cancelable, so scrolling across the bar does nothing.
+  const keepSelection = (run: () => void) => ({
+    onMouseDown: (e: React.MouseEvent) => e.preventDefault(),
+    onTouchEnd: (e: React.TouchEvent) => { if (e.cancelable) { e.preventDefault(); run() } },
+    onClick: run,
+  })
 
   return (
     <div className="relative flex h-svh flex-col overflow-hidden text-foreground print:h-auto print:overflow-visible">
@@ -719,51 +758,28 @@ export function App() {
                 dangerouslySetInnerHTML={{ __html: citePop.html }}
               />
             )}
-            {addTop !== null && (
-              <Hint text="Add comment">
+            {!coarse && selectionActions.map((a, k) => (
+              <Hint key={a.label} text={a.label === "Comment" ? "Add comment" : a.label}>
                 <Button
                   variant="outline"
                   size="icon"
-                  aria-label="Add comment"
-                  className="absolute right-4"
-                  style={{ top: addTop }}
-                  onMouseDown={(e) => e.preventDefault()}
-                  onPointerDown={(e) => {
-                    // A tap would clear the selection (and this button) before click fires.
-                    if (e.pointerType !== "mouse") { e.preventDefault(); addComment() }
-                  }}
-                  onClick={addComment}
+                  aria-label={a.label === "Comment" ? "Add comment" : a.label}
+                  className={cn("absolute", a.className)}
+                  style={{ top: addTop!, right: 16 + 44 * (selectionActions.length - 1 - k) }}
+                  {...keepSelection(a.run)}
                 >
-                  <MessageSquarePlusIcon />
+                  {a.icon}
                 </Button>
               </Hint>
-            )}
-            {addTop !== null && highlights !== null && (
-              <Hint text={hlHits.length ? "Remove highlight" : "Highlight"}>
-                <Button
-                  variant="outline"
-                  size="icon"
-                  aria-label={hlHits.length ? "Remove highlight" : "Highlight"}
-                  className="absolute right-15 text-[#007CA8]"
-                  style={{ top: addTop }}
-                  onMouseDown={(e) => e.preventDefault()}
-                  onPointerDown={(e) => {
-                    if (e.pointerType !== "mouse") { e.preventDefault(); toggleHighlight() }
-                  }}
-                  onClick={toggleHighlight}
-                >
-                  {hlHits.length ? <EraserIcon /> : <HighlighterIcon />}
-                </Button>
-              </Hint>
-            )}
+            ))}
           </div>
         </div>
       </ScrollArea>
 
-      <header className="relative z-30 order-first flex h-14 shrink-0 items-center gap-3 border-b bg-background px-3 print:hidden">
-        <div className="flex min-w-0 items-center gap-3">
+      <header className="relative z-30 order-first flex h-14 shrink-0 items-center gap-2 border-b bg-background px-2 sm:gap-3 sm:px-3 print:hidden">
+        <div className="flex min-w-0 items-center gap-2 sm:gap-3">
           <Hint text="Sections">
-            <Toggle aria-label="Sections" pressed={outlineOpen} onPressedChange={setOutlineOpen}>
+            <Toggle aria-label="Sections" pressed={outlineOpen} onPressedChange={(on) => { setOutlineOpen(on); if (on && narrow()) setPanel(null) }}>
               <ListTreeIcon />
             </Toggle>
           </Hint>
@@ -777,13 +793,15 @@ export function App() {
             <span className="truncate text-xs text-muted-foreground">Paper 2 · Methodology draft</span>
           </div>
           {version && (
-            <Badge variant={comparing ? "secondary" : "outline"} className="shrink-0">
-              {compareWith !== null ? `${vName(compareWith)} → ${vName(selected)}` : vName(selected)}
-              {!comparing && selected === last && " · latest saved"}
+            <Badge variant={comparing ? "secondary" : "outline"} className="min-w-0 justify-start max-sm:shrink pointer-coarse:h-7 pointer-coarse:px-2.5 pointer-coarse:text-sm">
+              <span className="truncate">
+                {compareWith !== null ? `${vName(compareWith)} → ${vName(selected)}` : vName(selected)}
+                {!comparing && selected === last && <span className="max-sm:hidden"> · latest saved</span>}
+              </span>
             </Badge>
           )}
         </div>
-        <div className="ml-auto flex items-center gap-1">
+        <div className="ml-auto flex shrink-0 items-center gap-1 max-sm:gap-0">
           <Hint
             text={
               save === "local"
@@ -794,14 +812,14 @@ export function App() {
             }
           >
             <span
-              className="flex size-8 items-center justify-center text-muted-foreground"
+              className="flex size-8 items-center justify-center text-muted-foreground max-sm:w-6 max-sm:[&_svg]:size-4"
               aria-label="Save status"
               tabIndex={0}
             >
               {save === "local" ? <CloudOffIcon /> : save === "saving" ? <LoaderIcon /> : <CloudCheckIcon />}
             </span>
           </Hint>
-          <Separator orientation="vertical" className="mx-1 h-5" />
+          <Separator orientation="vertical" className="mx-1 h-5 max-sm:hidden" />
           {selected === -1 && disk && (
             <Hint text={busy ? "Saving…" : "Save the working copy as a new version"}>
               <Button variant="ghost" size="icon" aria-label="Save as a new version" disabled={!canEdit} onClick={saveEdits}>
@@ -859,9 +877,12 @@ export function App() {
                 <li key={o.id}>
                   <button
                     type="button"
-                    onClick={() => document.getElementById(o.id)?.scrollIntoView({ behavior: "smooth", block: "start" })}
+                    onClick={() => {
+                      document.getElementById(o.id)?.scrollIntoView({ behavior: "smooth", block: "start" })
+                      if (narrow()) setOutlineOpen(false)
+                    }}
                     className={cn(
-                      "relative flex w-full items-baseline gap-2 rounded-lg px-2.5 py-1.5 text-left text-[13px] leading-snug text-muted-foreground transition-colors hover:bg-muted hover:text-foreground",
+                      "relative flex w-full items-baseline gap-2 rounded-lg px-2.5 py-1.5 pointer-coarse:py-3 text-left text-[13px] leading-snug text-muted-foreground transition-colors hover:bg-muted hover:text-foreground",
                       o.level === 1 && "font-title text-[14px] text-foreground",
                       activeSection === o.id && "bg-accent text-accent-foreground"
                     )}
@@ -888,7 +909,7 @@ export function App() {
       >
         <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl border bg-popover/95 shadow-xl backdrop-blur-md">
           <div className="flex h-12 shrink-0 items-center gap-2 border-b px-4">
-            <span className="text-sm font-medium">
+            <span className="min-w-0 truncate text-sm font-medium">
               {shown === "history" ? "Version history" : `Comments on ${vName(selected)}`}
             </span>
             {shown === "comments" && comments.length > 0 && (
@@ -990,7 +1011,7 @@ export function App() {
                   </EmptyMedia>
                   <EmptyTitle>No comments on {vName(selected)}</EmptyTitle>
                   <EmptyDescription>
-                    Select text in the manuscript, then use the comment button in the margin.
+                    Select text in the manuscript, then tap {coarse ? "Comment at the bottom" : "the comment button in the margin"}.
                   </EmptyDescription>
                 </EmptyHeader>
               </Empty>
@@ -1033,10 +1054,16 @@ export function App() {
           pill ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"
         )}
       >
-        <div className="flex items-center gap-3 rounded-full border bg-popover/90 px-4 py-1.5 text-xs text-muted-foreground shadow-md backdrop-blur-md tabular-nums">
-          {selectedWords > 0 && <span>{selectedWords.toLocaleString()} words selected</span>}
-          {selectedWords > 0 && manuscriptNotice && <span className="h-3 w-px bg-border" />}
-          {manuscriptNotice && <span className="text-foreground">{manuscriptNotice}</span>}
+        <div className={cn("flex items-center gap-3 rounded-full border bg-popover/90 px-4 py-1.5 text-xs text-muted-foreground shadow-md backdrop-blur-md tabular-nums",
+          coarse && selectionActions.length > 0 && "pointer-events-auto gap-0 pr-1 pl-3 text-sm")}>
+          {selectedWords > 0 && <span className="whitespace-nowrap">{selectedWords.toLocaleString()} words{coarse && selectionActions.length ? "" : " selected"}</span>}
+          {coarse && selectionActions.map((a) => (
+            <Button key={a.label} variant="ghost" className={cn("rounded-full", a.className)} {...keepSelection(a.run)}>
+              {a.icon}{a.label}
+            </Button>
+          ))}
+          {selectedWords > 0 && manuscriptNotice && !(coarse && selectionActions.length) && <span className="h-3 w-px bg-border" />}
+          {manuscriptNotice && !(coarse && selectionActions.length) && <span className="text-foreground">{manuscriptNotice}</span>}
         </div>
       </div>
 
@@ -1133,11 +1160,11 @@ function VersionRow(props: {
           <span className="ml-auto pl-2 text-xs text-muted-foreground tabular-nums">{words.toLocaleString()} w</span>
         </div>
       </ItemContent>
-      <ItemActions className="justify-center">
+      <ItemActions className={cn("justify-center", coarse && (role === "active" ? "order-last basis-full justify-end empty:hidden" : "hidden"))}>
         {props.onRestore && (
           <Hint text={`Revert the working copy to ${name}`}>
             <Button variant="ghost" size="icon-sm" aria-label={`Revert to ${name}`} disabled={!props.canRestore}
-              className="opacity-0 group-hover/version:opacity-100 focus-visible:opacity-100"
+              className="opacity-0 group-hover/version:opacity-100 focus-visible:opacity-100 pointer-coarse:opacity-100"
               onClick={(e) => { e.stopPropagation(); props.onRestore!() }}>
               <RotateCcwIcon />
             </Button>
@@ -1146,21 +1173,23 @@ function VersionRow(props: {
         {props.onDelete && (
           <Hint text={`Delete ${name}`}>
             <Button variant="ghost" size="icon-sm" aria-label={`Delete ${name}`} disabled={!props.canDelete}
-              className="opacity-0 group-hover/version:opacity-100 focus-visible:opacity-100"
+              className="opacity-0 group-hover/version:opacity-100 focus-visible:opacity-100 pointer-coarse:opacity-100"
               onClick={(e) => { e.stopPropagation(); props.onDelete!() }}>
               <Trash2Icon />
             </Button>
           </Hint>
         )}
+      </ItemActions>
+      <ItemActions className="justify-center">
         {role === "active" ? (
-          <Badge className="w-20 justify-center">Active</Badge>
+          <Badge className="w-20 justify-center pointer-coarse:h-10 pointer-coarse:w-24">Active</Badge>
         ) : (
           <Button
             variant={role === "compared" ? "default" : "outline"}
             size="xs"
             disabled={locked}
             aria-pressed={role === "compared"}
-            className={cn("w-20", role === "compared" && "bg-sky-500 text-white hover:bg-sky-600")}
+            className={cn("w-20 pointer-coarse:w-24", role === "compared" && "bg-sky-500 text-white hover:bg-sky-600")}
             onClick={(e) => { e.stopPropagation(); props.onCompare() }}
           >
             {role === "compared" ? "Compared" : "Compare"}
@@ -1328,7 +1357,7 @@ function CommentCard(props: {
           {s.status !== "running" && (
             <>
               <Textarea value={prompt} onChange={(e) => setPrompt(e.target.value)} aria-label="Prompt for the agent" />
-              <div className="flex justify-end gap-1">
+              <div className="flex flex-wrap justify-end gap-1">
                 <Button variant="ghost" size="sm" onClick={props.onDiscard}>
                   <XIcon /> Cancel
                 </Button>

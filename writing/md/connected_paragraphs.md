@@ -8,6 +8,7 @@ Applies automatically to every Paper 2 manuscript draft, revision and comment fi
 2. **Drafter.** A Claude Opus subagent reads this file, the brief and the guides, then follows the protocol below.
 3. **Independent checker.** A fresh Claude Opus subagent that did not write the draft applies the checker steps below and revises the draft.
 4. **Manager review.** The main agent checks the revision against the facts before showing it to the author as a tracked-changes draft.
+5. **Benchmark council (introduction and literature).** For introduction and literature paragraphs, the council in [council.md](council.md) rates the reviewed draft against the benchmark papers. Fix the supported findings before showing the draft, and report both ratings.
 
 ## Protocol
 

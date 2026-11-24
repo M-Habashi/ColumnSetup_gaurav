@@ -1,6 +1,6 @@
 {
   "page": "manuscript2_journal.html",
-  "saved": "2026-11-05T23:23:08.017Z",
+  "saved": "2026-11-23T22:39:52.365Z",
   "highlights": [
     {
       "id": "h1793636350062",
@@ -9,22 +9,6 @@
       "suffix": "\ng~n(ω)=1+cn(g^n(ω)−1).(30)\nWith full co",
       "created": "2026-11-02T16:19:10.062Z",
       "v": 153
-    },
-    {
-      "id": "h1793647712324",
-      "quote": "gains",
-      "prefix": "and κrec are the reduction and recovery ",
-      "suffix": ", and a smaller recovery gain makes reco",
-      "created": "2026-11-02T19:28:32.324Z",
-      "v": 161
-    },
-    {
-      "id": "h1793920987565",
-      "quote": "shake",
-      "prefix": "ems, but the size and payload limits of ",
-      "suffix": " tables often lead to scaled rather than",
-      "created": "2026-11-05T23:23:07.566Z",
-      "v": 201
     }
   ]
 }

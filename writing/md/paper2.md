@@ -78,6 +78,7 @@ Use the project-level RTHS notation in the repository instructions unless this p
 - State causes correctly. Degradation does not "act on" anything. The specimen degrades, its stiffness decreases, and the dynamics of the outer controller loop change.
 - Before introducing a method, quantity, setting, or equation, establish why it is needed if the reader cannot already infer that need. Let the reason lead into the specific quantities or operations used, and keep the explanation within what the subsection delivers.
 - Check every technical statement against Paper 1 and the code in main/ before writing it. If unsure, ask rather than guess.
+- Treat every statement in Paper 1 as correct (author, 2026-11-19). Do not narrow or re-verify a Paper 2 sentence that Paper 1 already supports, for example its classification of delay-margin studies as using a lumped pure time delay.
 
 ## Paper 2 wording
 
@@ -98,7 +99,7 @@ Before editing a manuscript HTML file, search it for `<meta name="review-workflo
 Current headings (v180). Conclusions are not yet written.
 
 1. Introduction: 1.1 Literature review, 1.2 Scope and objectives
-   - Introduction order (v180): importance of experimental testing → limitation of full-scale shake-table tests (Najafi et al. 2023) → hybrid simulation and the physically tested components (Ou et al. 2020) → displacement-controlled arrangement and the outer controller loop (Silva et al., Dyke et al.) → degradation threatens that loop (Gálmez and Fermandois, Ahmadizadeh and Mosqueda, Gomaa et al.) → what verification needs → literature in four groups (predictive analyses, online indicators, adaptive compensation, stability-directed interventions) → gap and two experimental questions → three contributions.
+   - Introduction order (v212): experiments and shake-table limits (Shing and Mahin 1984) → history of hybrid simulation (Hakuno et al. 1969, Takanashi et al. 1975) → substructuring and real time (Dermitzakis and Mahin 1985, Shing and Mahin 1983, Nakashima et al. 1992, Horiuchi et al. 1995) → actuator modeling and the outer controller loop in lineage order (Dyke et al. 1995 control–structure interaction → Carrion and Spencer 2007 parametric transfer-system model and outer controller → Silva et al. 2020 benchmark built on these) → degradation and instability, uncited general statement, then Ahmadizadeh and Mosqueda and the numerical mechanism of Gomaa et al. → high-level needs (safety through stability, more complex and highly nonlinear experiments) → literature in four groups (predictive analyses, online indicators, adaptive compensation, stability-directed interventions) → gap and two experimental questions → three contributions.
    - The abstract follows the same order in 13 sentences, about 280 words.
 2. Problem formulation: 2.1 Motivation, 2.2 Experimental setup, 2.3 Effect of degradation on stability, 2.4 Problem statement
 3. Online NCF stability indicator framework for adaptive control: 3.1 Framework architecture (3.1.1 direct identification, 3.1.2 output-power inference, 3.1.3 per-frequency fusion, 3.1.4 adaptive controller update), 3.2 Calibration
@@ -146,3 +147,5 @@ Record the purpose of each figure or table, not just its filename.
 | 2026-09-30 | Merged writing.md into this file and renamed it from journal_paper.md | One Paper 2 context file |
 | 2026-11-03 | Filled central contribution, research question, gap, objectives, key results and outline | The author stated the paper's message for the front-matter rewrite |
 | 2026-11-03 | v180 front matter applied. The opening motivates hybrid simulation, the gap is bounded to the reviewed studies, and najafi2023, ou2020, bartl2020 and maghareh2020srcsys are added. condori and guo2014fei are no longer cited | Author approved the v180 draft |
+| 2026-11-18 | Introduction order updated to v212. najafi2023 and ou2020 replaced by the historical originals (v211), carrion2007 added, Gálmez and Fermandois no longer cited in the introduction opening | Author comments on v210 and v211 |
+| 2026-11-19 | v213–v214: literature paragraphs 1 and 2 rephrased by Sol 6.2. Paragraph 1 states the lumped pure time delay, and paragraph 2 states that the indicator demonstrations covered delay-caused instability, not gain amplification. Appendix B reproduces the Paper 1 indicator table (Z1–Z15) | Author requests on v212 and v213 |

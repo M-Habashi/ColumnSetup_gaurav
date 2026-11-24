@@ -17,7 +17,7 @@ VERSIONS = os.path.join(HERE, "manuscript2_journal_versions.js")
 DRAFT = os.path.join(HERE, "manuscript2_journal_draft.json")
 COMMENTS = os.path.join(HERE, "comments")
 HEAD = "window.MANUSCRIPT_VERSIONS = "
-SERVER = "http://127.0.0.1:8765/api/draft"
+SERVER = "http://127.0.0.1:8766/api/draft"
 
 
 def load_versions():

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Comment draft — Paper 2 v213</title>
+<style>
+  :root { --ins: #007ca8; --del: #901500; --paper-ink: var(--foreground); }
+  @media (prefers-color-scheme: dark) { :root { --ins: #5cc3e6; --del: #ef7b6a; } }
+  html, body { margin: 0; color: var(--foreground); }
+  body { padding: 16px 20px 32px; }
+  .paper { font-family: "STIX Two Text", Cambria, "Times New Roman", serif; font-size: 10pt; line-height: 1.45; max-width: 42em; color: var(--paper-ink); }
+  .paper p { margin: 0 0 6pt; text-align: justify; hyphens: auto; }
+  .paper p[data-toggle] { cursor: pointer; }
+  .paper p.context { color: var(--muted-foreground); }
+  .paper h2 { font-size: 11pt; font-weight: 700; margin: 14pt 0 6pt; color: var(--foreground); }
+  .paper .tag { font: 8pt var(--font-sans, system-ui, sans-serif); color: var(--muted-foreground); margin: 10pt 0 2pt; }
+  .paper .meta { font: 9pt/1.4 var(--font-sans, system-ui, sans-serif); color: var(--muted-foreground); margin-bottom: 14px; text-align: left; }
+  .paper ins { color: var(--ins); text-decoration: underline; text-decoration-thickness: 1px; }
+  .paper del { color: var(--del); text-decoration: line-through; }
+  .paper .clean del { display: none; }
+  button { font: 14px var(--font-sans, system-ui, sans-serif); margin-bottom: 12px; padding: 6px 10px; color: var(--foreground); background: var(--secondary, #eee); border: 1px solid var(--border, #ccc); border-radius: var(--radius, 6px); }
+</style>
+</head>
+<body>
+<button type="button" onclick="document.querySelectorAll('.paper p[data-toggle]').forEach(p=>p.classList.toggle('clean'))">Toggle all: tracked / clean</button>
+<div class="paper">
+<p class="meta">Section 1.1 paragraph 1 against v217: adds Huang et al. [9], Tang et al. [10] and Zhou et al. [11] from Paper 1 Table 1 (later references renumber by +3). Double-click a changed paragraph to toggle. Grey paragraphs are unchanged context.</p>
+
+<p class="tag">Context: last introduction paragraph (unchanged)</p>
+<p class="context">When the degrading specimen is physical, the stability concerns identified in virtual simulations become a matter of laboratory safety. Maintaining stability as the specimen response evolves helps protect both the specimen and laboratory equipment during loading. The ability to sustain stable loading under these conditions would also enable more complex experiments involving highly nonlinear specimen behavior. The following review examines what existing analyses, indicators and controllers provide toward these needs.</p>
+
+<h2>1.1 Literature review</h2>
+<p class="tag">Draft A: Opus (pipeline: drafter, checker, manager review)</p>
+<p data-toggle>One step toward stable loading is to predict whether the chosen configuration will be stable before the experiment begins. Wallace et al. [5] modeled delayed force feedback with delay differential equations to determine critical delays and assessed compensation experimentally. Maghareh et al. [6] used numerically and physically verified stability-boundary diagrams to relate the critical delay to the properties of the partitioned structure. Maghareh et al. [7] extended predictive stability assessment to linear systems with multiple degrees of freedom. For such systems, Gao and You [8] proposed a hybrid-system equation of motion that accounts for both amplitude and delay errors. <ins>Huang et al. [9] also analyzed the stability of hybrid simulation under coupled actuator delay and nonlinear behavior. </ins>Across these studies, the transfer system dynamics were represented by a lumped pure time delay, with an additional amplitude error in Gao and You's model. <del>These</del><ins>Tang</ins> <del>analyses</del><ins>et</ins> <del>guide</del><ins>al. [10] showed this representation holds only at low frequencies and proposed a gain-margin-based stability boundary predictor accounting for high-order transfer system dynamics. Zhou et al. [11] later proposed a relative stability indicator based on two robustness measures,</ins> the <del>selection</del><ins>critical</ins> <del>of</del><ins>delay and the critical gain. Both methods, however, evaluate the numerical substructure loop from</ins> a <del>stable</del><ins>pre-identified</ins> <del>configuration</del><ins>model</ins> <del>primarily</del><ins>that</ins> <del>through</del><ins>is</ins> <del>its</del><ins>not</ins> <del>critical</del><ins>updated</ins> <del>delay.</del><ins>online as the specimen properties change.</ins> The online stability margin of the outer controller loop as the specimen response evolves remains outside the scope of these pretest predictions.</p>
+
+<p class="tag">Draft B: Antigravity Neon (high)</p>
+<p data-toggle>One step toward stable loading is to predict whether the chosen configuration will be stable before the experiment begins.<ins> Toward this goal,</ins> Wallace et al. [5] modeled delayed force feedback with delay differential equations to determine critical delays and assessed compensation experimentally. <ins>To relate that critical delay to the properties of the partitioned structure, </ins>Maghareh et al. [6] used numerically and physically verified stability-boundary <del>diagrams to relate the critical delay to the properties of the partitioned structure.</del><ins>diagrams.</ins> Maghareh et al. [7] <ins>then </ins>extended<ins> this</ins> predictive stability assessment to linear systems with multiple degrees of freedom. For such systems, Gao and You [8] proposed a hybrid-system equation of motion that accounts for both amplitude and delay errors. <ins>Beyond linear systems, Huang et al. [9] performed a delay-margin stability analysis of hybrid simulation under coupled actuator delay and nonlinear behavior. </ins>Across these studies, the transfer system dynamics were represented by a lumped pure time delay, with an additional amplitude error in Gao and You's model. <del>These</del><ins>However, Tang et al. [10] showed that this pure-delay assumption has a low-frequency validity limit and presented a gain-margin predictor for high-order servo-hydraulic transfer systems. Pairing critical gain with critical delay (phase tolerance), Zhou et al. [11] defined a relative stability indicator validated by numerical and physical single-degree-of-freedom tests. Both methods still rely on a pre-identified loop model without online updates, even though specimen parameters are not constant during an experiment. Because all these pretest</ins> analyses <del>guide</del><ins>assess</ins> the <del>selection</del><ins>numerical</ins> <del>of</del><ins>substructure</ins> <del>a</del><ins>loop,</ins> <del>stable configuration primarily through its critical delay. The</del><ins>the</ins> online<del> stability</del> margin of the outer controller loop <ins>remains unaddressed </ins>as the specimen response <del>evolves remains outside the scope of these pretest predictions.</del><ins>evolves.</ins></p>
+
+<p class="tag">Context: paragraph 2 (unchanged)</p>
+<p class="context">As the specimen response evolves, online indicators can be used to monitor the experiment. Ahmadizadeh and Mosqueda [12] introduced an energy error indicator that combines measured specimen work with numerical energy terms. They evaluated this indicator in nonlinear virtual studies and using records from physical tests. …</p>
+</div>
+<script>
+document.querySelectorAll('.paper p[data-toggle]').forEach(p => p.addEventListener('dblclick', () => {
+  p.classList.toggle('clean');
+  window.getSelection().removeAllRanges();
+}));
+</script>
+</body>
+</html>

@@ -29,7 +29,7 @@ VERSIONS = os.path.join(HERE, "manuscript2_journal_versions.js")
 DRAFT = os.path.join(HERE, "manuscript2_journal_draft.json")
 WRITE_LOCK = threading.RLock()
 HEAD = "window.MANUSCRIPT_VERSIONS = "
-PORT = 8765
+PORT = 8766
 ROUTE = re.compile(r"^/api/comments/(\d+)$")
 
 

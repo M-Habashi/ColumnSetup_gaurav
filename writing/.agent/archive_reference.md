@@ -474,3 +474,37 @@ Checked by a Sol research agent. Originals of Bouc (1967) and Wen (1976) could n
 ### Sources considered and not cited
 
 Baber and Noori (1985, 1986) add degradation and pinching, which the nondegrading model omits. Song and Dyke (2014, DOI 10.1061/(ASCE)ST.1943-541X.0000857) could not be opened beyond the abstract (“A recently proposed modified Bouc-Wen model is used”).
+
+
+## Introduction I3, version 212, verified 2026-11-18
+
+### Source `carrion2007`
+
+**Source:** Carrion, J. E., and Spencer, B. F., Jr. (2007), “Model-based strategies for real-time hybrid testing,” NSEL Report Series No. NSEL-006, University of Illinois at Urbana-Champaign. [IDEALS](https://hdl.handle.net/2142/3629)
+
+**Sections read (Sol 6.2, report body):** Chapters 6–7. Section 6.2.2, p. 85: “The servovalve dynamics in this model have been represented using the first order model”. Section 7.3, p. 122: the feedback term “works to reduce the error between desired and measured signals.”
+
+**Supported use and limit:** parametric model of the inner servo-controller, servo-valve, actuator and specimen with natural velocity feedback (Ch. 6). A fitted plant transfer function is used to design inverse feedforward and to bound proportional tracking-error feedback (Ch. 7). No “first” claim. Its earthquake RTHS runs used feedforward alone. Full evidence: [spencer_ledger.md](paper2_front_matter/history_research/spencer_ledger.md).
+
+### Dyke1995 body reading (update)
+
+Author full text read: “Notice the presence of the ‘natural’ velocity feedback in the open-loop system.” Equations (5)–(12) give the linearized valve-flow and actuator transfer functions. Supports “modeling a factored feedback of the structural velocity can represent the interaction between the actuator and the specimen”.
+
+
+## Literature review paragraph 4, version 216, verified 2026-11-19
+
+### Source `li2022asmc`
+
+**Source:** Li, H., Maghareh, A., Condori Uribe, J. W., Montoya, H., Dyke, S. J., and Xu, Z. (2022), “An adaptive sliding mode control system and its application to real-time hybrid simulation,” *Structural Control and Health Monitoring*, 29(1), e2851. [DOI](https://doi.org/10.1002/stc.2851)
+
+**Sections read (Sol 6.2, full Wiley PDF):** Sections 2–4, damage case on p. 22, conclusion on p. 25. Exact excerpt, p. 25, Section 4: “Experimental validation will be pursued in the future”.
+
+**Supported use and limit:** Combines a bounded-gain forgetting least-squares plant estimator with an adaptive sliding-mode controller (ASMC) that updates its correction gain and boundary-layer thickness online. Evaluated in virtual RTHS on the single-actuator three-story steel-frame benchmark, including a simulated 90% loss of specimen stiffness and damping at 14 s. Updates act on plant parameters and tracking error rather than an online estimate of the outer controller loop stability margin, and no physical hardware was tested.
+
+### Source `maghareh2020srcsys` (abstract update)
+
+**Source:** Maghareh, A., Dyke, S. J., and Silva, C. E. (2020), “A self-tuning robust control system for nonlinear real-time hybrid simulation,” *Earthquake Engineering & Structural Dynamics*, 49(7), 695–715. [DOI](https://doi.org/10.1002/eqe.3260)
+
+**Access:** Wiley publisher abstract and Crossref metadata (full body paywalled); supported by Maghareh (2017) Ph.D. dissertation full PDF (Purdue University, Ch. 4).
+
+**Supported use and limit:** Confirms a self-tuning robust control system combining a nonlinear sliding-mode robustness layer with an online adaptation layer. Do not cite unverified journal-body experiment details directly to this paper without opening its full text.

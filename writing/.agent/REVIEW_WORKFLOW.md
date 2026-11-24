@@ -11,7 +11,7 @@ The workflow is active when `manuscript2_journal.html` contains `<meta name="rev
 | `comments/v<N>.json` | The user's comments on version N (quote, prefix, suffix, text). | the page |
 | `comments/highlights.json` | The user's blue highlights, one list for all versions. Each shows on its version `v` and later ones wherever its quote still matches. | the page |
 | `../manuscript2_journal.html` | The review page, kept in `writing/`. Built from `review-app/` (`pnpm build`) only for UI changes. | never by hand |
-| `review_server.py`, `open_review.cmd` | Local server at http://127.0.0.1:8765/manuscript2_journal.html. It saves comments and edits. | — |
+| `review_server.py`, `open_review.cmd` | Local server at http://127.0.0.1:8766/manuscript2_journal.html. It saves comments and edits. | — |
 
 ## Every task starts with
 `python writing/.agent/review_status.py`

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Comment draft — Paper 2 v213</title>
+<style>
+  :root { --ins: #007ca8; --del: #901500; --paper-ink: var(--foreground); }
+  @media (prefers-color-scheme: dark) { :root { --ins: #5cc3e6; --del: #ef7b6a; } }
+  html, body { margin: 0; color: var(--foreground); }
+  body { padding: 16px 20px 32px; }
+  .paper { font-family: "STIX Two Text", Cambria, "Times New Roman", serif; font-size: 10pt; line-height: 1.45; max-width: 42em; color: var(--paper-ink); }
+  .paper p { margin: 0 0 6pt; text-align: justify; hyphens: auto; }
+  .paper p[data-toggle] { cursor: pointer; }
+  .paper p.context { color: var(--muted-foreground); }
+  .paper h2 { font-size: 11pt; font-weight: 700; margin: 14pt 0 6pt; color: var(--foreground); }
+  .paper .tag { font: 8pt var(--font-sans, system-ui, sans-serif); color: var(--muted-foreground); margin: 10pt 0 2pt; }
+  .paper .meta { font: 9pt/1.4 var(--font-sans, system-ui, sans-serif); color: var(--muted-foreground); margin-bottom: 14px; text-align: left; }
+  .paper ins { color: var(--ins); text-decoration: underline; text-decoration-thickness: 1px; }
+  .paper del { color: var(--del); text-decoration: line-through; }
+  .paper .clean del { display: none; }
+  button { font: 14px var(--font-sans, system-ui, sans-serif); margin-bottom: 12px; padding: 6px 10px; color: var(--foreground); background: var(--secondary, #eee); border: 1px solid var(--border, #ccc); border-radius: var(--radius, 6px); }
+</style>
+</head>
+<body>
+<button type="button" onclick="document.querySelectorAll('.paper p[data-toggle]').forEach(p=>p.classList.toggle('clean'))">Toggle all: tracked / clean</button>
+<div class="paper">
+<p class="meta">Fix against v213, Section 1.1 paragraph 1: the delay-model sentence narrowed to what the papers verify. Double-click the changed paragraph to toggle. Grey paragraphs are unchanged context.</p>
+
+<p class="tag">Context: last paragraph of the Introduction (unchanged)</p>
+<p class="context">When the degrading specimen is physical, the stability concerns identified in virtual simulations become a matter of laboratory safety. Maintaining stability as the specimen response evolves helps protect both the specimen and laboratory equipment during loading. The ability to sustain stable loading under these conditions would also enable more complex experiments involving highly nonlinear specimen behavior. The following review examines what existing analyses, indicators and controllers provide toward these needs.</p>
+
+<h2>1.1 Literature review</h2>
+<p class="tag">Changed: paragraph 1</p>
+<p data-toggle>One step toward stable loading is to predict whether the chosen configuration will be stable before the experiment begins. Wallace et al. [13] modeled delayed force feedback with delay differential equations to determine critical delays and assessed compensation experimentally. Maghareh et al. [14] used numerically and physically verified stability-boundary diagrams to relate the critical delay to the properties of the partitioned structure. Maghareh et al. [15] extended predictive stability assessment to linear systems with multiple degrees of freedom. For such systems, Gao and You [16] proposed a hybrid-system equation of motion that accounts for both amplitude and delay errors. <del>Across these studies, the transfer system dynamics were represented by a lumped pure time delay, with an additional amplitude error in Gao and You’s model.</del><ins>The stability analyses in [13, 14] lumped the transfer system dynamics into a constant delay of the feedback force.</ins> These analyses guide the selection of a stable configuration primarily through its critical delay. The online stability margin of the outer controller loop as the specimen response evolves remains outside the scope of these pretest predictions.</p>
+
+<p class="tag">Context: paragraph 2 (unchanged)</p>
+<p class="context">Indicators evaluated online during the experiment follow the running test instead. Ahmadizadeh and Mosqueda [11] introduced an energy error indicator that combines measured specimen work with numerical energy terms. They evaluated it in nonlinear virtual studies and in physical test records. Gálmez and Fermandois [17] based a stability warning indicator on a similar energy comparison. It compares the work of the feedback force with the energy dissipated by the numerical substructure. Their linear virtual studies showed warnings before large displacements developed. These indicators rely on measured signals and need no complete-structure response. In their demonstrations, however, a warning informs the decision to stop the test instead of updating the controller.</p>
+</div>
+<script>
+document.querySelectorAll('.paper p[data-toggle]').forEach(p => p.addEventListener('dblclick', () => {
+  p.classList.toggle('clean');
+  window.getSelection().removeAllRanges();
+}));
+</script>
+</body>
+</html>
