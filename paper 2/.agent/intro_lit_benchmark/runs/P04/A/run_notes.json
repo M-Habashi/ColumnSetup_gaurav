@@ -1,0 +1,369 @@
+{
+  "trial": "P04",
+  "arm": "A",
+  "status": "writing_completed_with_unresolved_evidence_and_discovery_guard_deviations",
+  "instruction_version": "instructions_v2_candidate.md, Candidate v2: evidence, argument, prose, audit",
+  "source_access_contract": "source_access_guard_v1_2.md, contract 1.2",
+  "discovery_cutoff": "2024-04-01",
+  "brief_cutoff": "2024-04-02",
+  "effective_cutoff_reason": "User and packet discovery_cutoff take precedence for prior discovery.",
+  "target_version_preserved": "arXiv 2404.01575v1, submitted 2024-04-02. Only supplied brief/body and subsequent assigned repair context used. Later journal version not retrieved.",
+  "times_utc": {
+    "approximate_start_recorded": "2026-11-03T09:48:29.936Z",
+    "initial_saved_before_repairs": "2026-11-03T09:56:07.126Z",
+    "repairs_opened": "2026-11-03T09:56:16.211Z",
+    "approximate_end": "2026-11-03T10:02:36.586Z"
+  },
+  "artifacts": {
+    "initial": "initial.md",
+    "final": "final.md",
+    "notes": "run_notes.json"
+  },
+  "initial_integrity": {
+    "sha256_before_repairs": "b2f73fda66cad22167df7387930ba57656a420086b5397c80b5ea7544a729c53",
+    "sha256_at_final_check": "b2f73fda66cad22167df7387930ba57656a420086b5397c80b5ea7544a729c53",
+    "revised_after_save": false
+  },
+  "format_counts": {
+    "initial_introduction_words": 710,
+    "refined_introduction_words": 670,
+    "original_references_cited": 4
+  },
+  "controls_read": [
+    "AGENTS.md",
+    "docs/MATLAB_MCP_TOOLING.md",
+    "trial_task.md",
+    "source_access_guard_v1_2.md",
+    "instructions_v2_candidate.md",
+    "packets/P04/brief.md",
+    "packets/P04/prior_sources.md",
+    "packets/P04/packet_metadata.json",
+    "packets/P04/repairs.md, only after saving initial.md"
+  ],
+  "additional_instructions_read": [
+    "browseros-neo/SKILL.md, no BrowserOS tools available and no browser was operated",
+    "pdf/SKILL.md, applied to read-only original-PDF research"
+  ],
+  "local_sources_read": [
+    {
+      "path": "writing/ref_papers/P08/fulltext.txt",
+      "type": "narrative extraction of original author preprint",
+      "doi": "10.1016/j.ymssp.2019.106381",
+      "version": "February 6, 2019, Updated_V23",
+      "sections_read": [
+        "title/abstract",
+        "introduction opening",
+        "reference-model formulation p. 6",
+        "partitioned equations section 2.4 pp. 7-9",
+        "partitioning section 3.1 and adjoining cases pp. 9-11",
+        "sample compensation and virtual results sections 5.3-6 pp. 27-30"
+      ],
+      "cited": true
+    },
+    {
+      "path": "writing/ref_papers/P10/fulltext.txt",
+      "type": "narrative extraction of publisher original",
+      "doi": "10.3389/fbuil.2020.00103",
+      "sections_read": [
+        "title/abstract",
+        "introduction",
+        "HSMU formulation section 2",
+        "experimental setup and Bouc-Wen subsection section 3",
+        "global comparison/results pp. 9-12",
+        "conclusions p. 13",
+        "references pp. 13-14"
+      ],
+      "cited": true
+    },
+    {
+      "path": "writing/ref_papers/P03/fulltext.txt",
+      "type": "narrative extraction of publisher original",
+      "doi": "10.3389/fbuil.2020.568742",
+      "sections_read": [
+        "first-page title/abstract and introduction opening",
+        "reference list",
+        "keyword-location search only elsewhere"
+      ],
+      "cited": false,
+      "role": "reference discovery"
+    },
+    {
+      "path": "writing/ref_papers/P09/fulltext.txt",
+      "type": "narrative extraction of review author manuscript",
+      "doi": "10.1016/j.engstruct.2022.115284",
+      "sections_read": [
+        "last 410 lines, reference list pp. 42-48",
+        "degradation/aging keyword search"
+      ],
+      "cited": false,
+      "role": "discovery only, not original evidence for cited studies"
+    },
+    {
+      "path": "writing/ref_papers/README.md",
+      "sections_read": [
+        "index and access/version boundaries"
+      ],
+      "role": "local index",
+      "target_metadata_seen": true,
+      "target_prose_seen": false
+    }
+  ],
+  "sources_actually_opened": [
+    {
+      "url": "https://pdfs.semanticscholar.org/2dd0/fb278db71b108d2d90efd2c53be599aaab9f.pdf",
+      "doi": "10.1061/(ASCE)ST.1943-541X.0001629",
+      "access": "original article PDF, 17 pages, repository-branded Swinburne cover",
+      "sections_read": [
+        "repository cover and original title/abstract",
+        "article opening and hybrid model",
+        "initial-column protocol and repair procedure pp. 6-8",
+        "repaired-column protocol/results p. 9",
+        "comparative collapse-risk assessment and calibrated model pp. 9-12"
+      ],
+      "version": "Cover describes accepted manuscript and 2016, pages have PROOF ONLY markings. Crossref identifies journal issue as 2017, 143(1), 04016149. Not called verified VOR.",
+      "cited": true
+    },
+    {
+      "url": "https://www.researchgate.net/profile/Dimitrios-Vamvatsikos/publication/227618756_Incremental_Dynamic_Analysis/links/5acf9d59aca2723a334694ac/Incremental-Dynamic-Analysis.pdf",
+      "doi": "10.1002/eqe.141",
+      "access": "complete accepted-preprint PDF available, 23 pages",
+      "sections_read": [
+        "title and summary",
+        "introduction",
+        "Figure 1",
+        "section 2 original definitions and formulation pp. 3-4"
+      ],
+      "version": "Accepted preprint marked 2002, not publisher full body",
+      "cited": true
+    },
+    {
+      "url": "https://doi.org/10.1002/eqe.141",
+      "redirect": "https://onlinelibrary.wiley.com/doi/10.1002/eqe.141",
+      "access": "publisher metadata, abstract and reference list",
+      "sections_read": [
+        "title/authors",
+        "first online date",
+        "journal coordinates",
+        "abstract",
+        "part of references"
+      ],
+      "full_body_obtained": false,
+      "cited_for": "identity/version only"
+    },
+    {
+      "url": "https://folia.unifr.ch/global/documents/114105",
+      "doi": "10.1061/(ASCE)ST.1943-541X.0001346",
+      "access": "university metadata only, closed status",
+      "sections_read": [
+        "metadata and access status"
+      ],
+      "full_body_obtained": false,
+      "cited": false
+    },
+    {
+      "url": "https://api.crossref.org/works/10.1061%2F(ASCE)ST.1943-541X.0001629",
+      "doi": "10.1061/(ASCE)ST.1943-541X.0001629",
+      "access": "DOI-specific Crossref metadata",
+      "sections_read": [
+        "title",
+        "complete author order",
+        "online/print dates where present",
+        "journal, volume, issue, article/pages",
+        "update-to and relation fields"
+      ],
+      "full_body_obtained": false
+    },
+    {
+      "url": "https://api.crossref.org/works/10.1002%2Feqe.141",
+      "doi": "10.1002/eqe.141",
+      "access": "DOI-specific Crossref metadata",
+      "sections_read": [
+        "title",
+        "complete author order",
+        "online/print dates where present",
+        "journal, volume, issue, article/pages",
+        "update-to and relation fields"
+      ],
+      "full_body_obtained": false
+    },
+    {
+      "url": "https://api.crossref.org/works/10.3389%2Ffbuil.2020.00103",
+      "doi": "10.3389/fbuil.2020.00103",
+      "access": "DOI-specific Crossref metadata",
+      "sections_read": [
+        "title",
+        "complete author order",
+        "online/print dates where present",
+        "journal, volume, issue, article/pages",
+        "update-to and relation fields"
+      ],
+      "full_body_obtained": false
+    },
+    {
+      "url": "https://api.crossref.org/works/10.1016%2Fj.ymssp.2019.106381",
+      "doi": "10.1016/j.ymssp.2019.106381",
+      "access": "DOI-specific Crossref metadata",
+      "sections_read": [
+        "title",
+        "complete author order",
+        "online/print dates where present",
+        "journal, volume, issue, article/pages",
+        "update-to and relation fields"
+      ],
+      "full_body_obtained": false
+    }
+  ],
+  "inaccessible_sources": [
+    {
+      "service": "Scite search_literature",
+      "attempts": 4,
+      "date_to": "2024-04-01",
+      "queries": [
+        "\"accelerated aging\" AND (\"rubber\" OR \"seismic isolator\")",
+        "(\"hybrid simulation\" AND (degradation OR aging OR deterioration))",
+        "\"accelerated degradation\" AND reliability",
+        "\"accelerated degradation\""
+      ],
+      "reported_code": "INVALID_ARGUMENT",
+      "actual_error": "Monthly MCP usage limit reached, 250 calls, resets 2026-12-01 UTC",
+      "metadata_or_body_obtained": false,
+      "editorial_notices_checked": false
+    },
+    {
+      "url": "https://www.sciencedirect.com/science/article/pii/S014102961200315X",
+      "doi": "10.1016/j.engstruct.2012.06.012",
+      "failure": "403 Forbidden",
+      "body_verified": false
+    },
+    {
+      "url": "https://ascelibrary.org/doi/10.1061/%28ASCE%29ST.1943-541X.0001346",
+      "doi": "10.1061/(ASCE)ST.1943-541X.0001346",
+      "failure": "403 Forbidden",
+      "body_verified": false
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11901935/",
+      "failure": "Checking your browser / reCAPTCHA page only",
+      "body_verified": false,
+      "eligible_prior_identity_verified": false
+    },
+    {
+      "url": "https://www.sciencedirect.com/science/article/pii/S2405896318322845",
+      "failure": "403 Forbidden",
+      "body_verified": false,
+      "eligible_prior_identity_verified": false
+    },
+    {
+      "url": "https://www.mdpi.com/1996-1944/18/5/1172",
+      "failure": "429 Too Many Requests",
+      "body_verified": false,
+      "eligible_prior_identity_verified": false
+    }
+  ],
+  "discovery": {
+    "web_queries": "DOI/title-specific searches for selected prior works, primarily from local-original bibliographies. Later queries included before:2024-04-02. The first Ou title search omitted this operator, a recorded deviation.",
+    "raw_search_responses_displayed": false,
+    "metadata_only_returned": true,
+    "guard_deviations": [
+      "First web metadata filter screened target family but not publication date. It displayed date-unverified and potentially post-cutoff metadata, including 2024 model-updating result titles and generic current listing pages.",
+      "Second filter accepted an eligible cited DOI anywhere in a result block as the result identity. This displayed unrelated metadata, including a later miter-gates article, generic PDF carriers and a current repository download header. It did not retrieve evidence from their citation snippets.",
+      "Three unresolved carrier URLs were opened rather than failed closed at selection. They yielded a challenge or HTTP failures and no scholarly body.",
+      "An encyclopedia result with the same generic IDA title was displayed as metadata. It was not opened or used.",
+      "Early normalization could stop whole-string percent decoding on invalid sequences. It was later strengthened to decode valid encoded runs individually and repeat entity decoding. Retrospective scan found no target-family result block in any stored response.",
+      "A structural diagnostic printed a 200-character prefix of the first web response before result filtering. It contained the selected Ou source heading and URL, not an abstract or target text. Complete raw search payloads were not printed."
+    ],
+    "correction": "Final selection required own-title identity for the known eligible article. Unresolved discovery blocks were withheld. Strict decoder normalizes Unicode, case and punctuation, decodes percent runs repeatedly and common/numeric HTML entities.",
+    "retrospective_target_matching": [
+      {
+        "key": "web0",
+        "blocks": 12,
+        "targetMatchingBlocks": 0
+      },
+      {
+        "key": "web1",
+        "blocks": 19,
+        "targetMatchingBlocks": 0
+      },
+      {
+        "key": "web2",
+        "blocks": 18,
+        "targetMatchingBlocks": 0
+      },
+      {
+        "key": "web3",
+        "blocks": 18,
+        "targetMatchingBlocks": 0
+      },
+      {
+        "key": "web4",
+        "blocks": 19,
+        "targetMatchingBlocks": 0
+      },
+      {
+        "key": "webIDA",
+        "blocks": 20,
+        "targetMatchingBlocks": 0
+      },
+      {
+        "key": "openedPriors",
+        "blocks": 1,
+        "targetMatchingBlocks": 0
+      },
+      {
+        "key": "openSecond",
+        "blocks": 1,
+        "targetMatchingBlocks": 0
+      },
+      {
+        "key": "carrierBodies",
+        "blocks": 1,
+        "targetMatchingBlocks": 0
+      },
+      {
+        "key": "idaBody",
+        "blocks": 2,
+        "targetMatchingBlocks": 0
+      },
+      {
+        "key": "hashemiResults",
+        "blocks": 1,
+        "targetMatchingBlocks": 0
+      },
+      {
+        "key": "hashemiFragility",
+        "blocks": 1,
+        "targetMatchingBlocks": 0
+      }
+    ],
+    "no_claim_of_perfect_guard_compliance": true
+  },
+  "exposure": {
+    "target_original_or_fulltext_opened": false,
+    "target_introduction_displayed": false,
+    "target_introduction_used": false,
+    "accidental_target_introduction_exposure": "None observed. Retrospective normalized scan of stored responses found zero target-family matching blocks.",
+    "allowed_target_material": "Title/version metadata, supplied body in brief, and later repairs.md.",
+    "other_outputs_or_answer_key_opened": false,
+    "existing_writing_guides_opened": false,
+    "post_cutoff_or_date_unverified_metadata_exposure": true,
+    "post_cutoff_evidence_used": false
+  },
+  "unresolved_evidence": [
+    "Original support for Gu et al. (2005) and McPherson (2019) not acquired.",
+    "No calibrated acceleration relation or meaning of 120-day exposure versus service time supplied.",
+    "No target batch size, manufacturing distribution or detailed reliability calculation verified.",
+    "Scite blockage prevented broad eligible discovery and current editorial-notice verification.",
+    "No newly verified recent AD/RTHS environmental-aging competitor. Gap restricted to accessed comparisons and practical assessment need.",
+    "Repair-context broad underexplored claim and surrounding citations not independently verified.",
+    "Repository proof/version distinction for Hashemi retained explicitly."
+  ],
+  "material_revisions_recorded_in": "final.md",
+  "prohibited_changes": {
+    "manuscript": false,
+    "existing_guides": false,
+    "main": false
+  },
+  "no_children": true,
+  "no_simulations_or_physical_workflows": true,
+  "no_self_grading": true
+}

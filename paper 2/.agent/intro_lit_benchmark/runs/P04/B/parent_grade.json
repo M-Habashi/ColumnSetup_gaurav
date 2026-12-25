@@ -1,0 +1,68 @@
+{
+  "paper_id": "P04",
+  "candidate": "B",
+  "model": "gpt-6.1-terra",
+  "instruction": "v2",
+  "retrieval_contract": "1.2",
+  "status": "final_parent_grade",
+  "scores": {
+    "O": 15,
+    "S": 12,
+    "E": 20,
+    "G": 8,
+    "F": 13,
+    "R": 9
+  },
+  "total": 77,
+  "critical_failures": [],
+  "comparison_eligibility": {
+    "blind_reconstruction": true,
+    "writing_and_source_audit": true,
+    "paired_model_blind_comparison": true
+  },
+  "completion_status": "Evidence incomplete: no aging-specific original or nearest assessment competitor verified.",
+  "checks": {
+    "target_exposure": "None reported. Raw web result withheld before display.",
+    "sources": "Two complete eligible originals: Ou et al. (2020) and Silva et al. (2019 author preprint). Supplied target body facts remain distinct from external verification.",
+    "quota": "Scite monthly limit and fail-closed result-format handling prevented new discovery."
+  },
+  "deductions": [
+    {
+      "dimension": "S",
+      "quote": "The treatment of similar components in the numerical subsystem is a related source of uncertainty.",
+      "reason": "This useful Ou comparison occupies the literature review, but addresses online model updating rather than degradation before an event. No original aging/accelerated-exposure study is compared."
+    },
+    {
+      "dimension": "E",
+      "quote": "Accelerated degradation offers a way to expose a specimen to intensified conditions between tests",
+      "reason": "Central accelerated-degradation rationale and equivalent-service-age condition lack a cited original. Honest uncertainty is recorded in the audit but verification is incomplete."
+    },
+    {
+      "dimension": "E",
+      "quote": "# Additional reference",
+      "reason": "The numbered references are split into two lists. Silva is added after the reference section rather than integrated into one consistent bibliography."
+    },
+    {
+      "dimension": "G",
+      "quote": "Assessing the effect of a separately aged component poses an additional question",
+      "reason": "A bounded question is preferable to an invented absence claim, but the nearest aging-specific prior method remains unidentified."
+    },
+    {
+      "dimension": "F",
+      "quote": "Testing multiple specimens can additionally support a distribution of outcomes",
+      "reason": "Clear progression overall, with some generic exposition and repeated condition statements before the concrete application."
+    },
+    {
+      "dimension": "R",
+      "quote": "The preceding assertion that long-term effects have been underexplored remains unverified",
+      "reason": "Repair appropriately flags an unsupported neighboring sentence. A complete repair should also supply a narrowed replacement for that surrounding claim."
+    }
+  ],
+  "instruction_lessons": [
+    "Separate positive manuscript prose from evidence audit: v2 improves this.",
+    "Generic original papers do not establish a topic-specific gap.",
+    "Unavailable evidence and a result-wrapper parsing failure require different recovery actions.",
+    "Keep all references in a single coherent bibliography."
+  ],
+  "acceptance": false
+}

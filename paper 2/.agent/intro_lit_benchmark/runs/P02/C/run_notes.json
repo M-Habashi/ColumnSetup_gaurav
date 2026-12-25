@@ -1,0 +1,62 @@
+{
+  "instruction_version": "instructions_v0_baseline.md",
+  "historical_cutoff": "2023-11-28",
+  "approximate_start": "2026-11-03T04:00:00-05:00",
+  "end": "2026-11-03T04:05:52.4758806-05:00",
+  "stages": [
+    "Read trial task, baseline, brief and repository AGENTS; saved initial.md before opening repairs.md.",
+    "Read repairs.md; wrote final.md and run_notes.json."
+  ],
+  "sources": [
+    {
+      "sections": "Original abstract reproduced in author-institution record; Scite metadata.",
+      "doi": "10.1002/eqe.2294",
+      "url": "https://snu.elsevierpure.com/en/publications/adaptive-time-series-compensator-for-delay-compensation-of-servo-/"
+    },
+    {
+      "sections": "Publisher indexed abstract; author-institution record abstract and metadata; Scite metadata.",
+      "doi": "10.1061/(ASCE)ST.1943-541X.0001093",
+      "url": "https://experts.illinois.edu/en/publications/large-scale-real-time-hybrid-simulation-for-evaluation-of-advance-2/"
+    },
+    {
+      "sections": "Publisher abstract and search-indexed excerpts of protocols and example projects; Scite metadata.",
+      "doi": "10.3389/fbuil.2020.00107",
+      "url": "https://www.frontiersin.org/journals/built-environment/articles/10.3389/fbuil.2020.00107/full"
+    },
+    {
+      "sections": "Publisher search-indexed original abstract; Scite metadata.",
+      "doi": "10.1007/s11803-017-0407-8",
+      "url": "https://doi.org/10.1007/s11803-017-0407-8"
+    },
+    {
+      "sections": "Publisher summary, article information and selected references; Scite metadata.",
+      "doi": "10.1002/stc.3017",
+      "url": "https://onlinelibrary.wiley.com/doi/abs/10.1002/stc.3017"
+    },
+    {
+      "sections": "Publisher search-indexed abstract, highlights and article-preview section summaries; Scite metadata.",
+      "doi": "10.1016/j.ymssp.2019.106381",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0888327019306028"
+    },
+    {
+      "sections": "Publisher search-indexed abstract and highlights; Scite metadata.",
+      "doi": "10.1016/j.ymssp.2019.106346",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0888327019305679"
+    }
+  ],
+  "other_scite_records": [
+    "10.1002/stc.301",
+    "10.1098/rsta.2001.0877",
+    "10.1002/eqe.628",
+    "10.1002/eqe.2429",
+    "10.1002/eqe.2572"
+  ],
+  "inaccessible": [
+    "Full text of 10.1002/eqe.2294 and 10.1002/eqe.2572: DOI access failed; Scite reports content denied.",
+    "Full text of 10.1061/(ASCE)ST.1943-541X.0001093, 10.1016/j.ymssp.2019.106381 and 10.1016/j.ymssp.2019.106346: direct publisher page returned 403; indexed abstracts available.",
+    "Full text of 10.1007/s11803-017-0407-8: DOI redirect returned 500; indexed publisher abstract available.",
+    "10.1002/stc.3017: initial DOI access failed; publisher abstract subsequently accessible, full text not accessed."
+  ],
+  "target_exposure": "Scite broad search incidentally returned the target bibliographic record, and web search results incidentally returned the target paper with abstract/introduction snippets. The target page was not opened and the retrieved target text was not used as evidence or in drafting; supplied brief facts alone were used for the study.",
+  "editorial_notices": "Scite records inspected displayed no editorialNotices field; absence of a returned notice is not independent confirmation that no notices exist."
+}

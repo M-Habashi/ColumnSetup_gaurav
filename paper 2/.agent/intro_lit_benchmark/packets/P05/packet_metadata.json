@@ -1,0 +1,16 @@
+{
+  "paper_id": "P05",
+  "cutoff": "2024-05-13",
+  "source_folder": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\ref_papers\\P05",
+  "brief_sha256": "596dcab1439c576f5d229938db1c9ba2757053c536703c5f614f7923afcc3741",
+  "holdout": false,
+  "source_version": "published version of record",
+  "discovery_cutoff": "2024-05-12",
+  "target_doi": "10.3389/fbuil.2024.1384235",
+  "input_revision": "1.1: clean conclusion and remove raw DOI fragments before first trial",
+  "target_title": "Conditional adaptive time series compensation and control design for multi-axial real-time hybrid simulation",
+  "target_aliases": [],
+  "target_identifier_patterns": [
+    "fbuil20241384235"
+  ]
+}

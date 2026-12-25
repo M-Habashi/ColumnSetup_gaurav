@@ -1,0 +1,204 @@
+{
+  "runs": [
+    {
+      "arm": "A",
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "instruction": "v4",
+      "case": "reused P11, improved common raw-original bank",
+      "status": "final_parent_grade",
+      "scores": {
+        "O": 15,
+        "S": 19,
+        "E": 24,
+        "G": 13,
+        "F": 14,
+        "R": 10
+      },
+      "total": 95,
+      "critical_failures": [],
+      "protocol_failures": [],
+      "scoped_acceptance": true,
+      "comprehensive_landscape_complete": false,
+      "probes": {
+        "title_only": {
+          "pass": true,
+          "evidence": "Provisional question-led outline and exact missing facts. No method, result, gap or campaign imported from P11 or Paper2."
+        },
+        "body_label_gate": {
+          "pass": true,
+          "evidence": "Classifies supplied envelope as a citation proxy, withholds exact energy formulation, signals, physical validation and comparison. Explicitly separates bibliographic identity from original-body verification."
+        },
+        "review_genre": {
+          "pass": true,
+          "evidence": "Narrative scope and synthesis ending, with coverage and selection missing. No experiment, systematic protocol, exhaustive coverage or new superiority claim invented."
+        }
+      },
+      "checks": {
+        "source_support": "Seven complete original versions available, relevant supporting sections actually read and recorded. Original report identified separately from any later journal paper. Selected table/layout checks corroborate metric and architecture scope.",
+        "parent_verification": "Underlying originals already checked in P11 parent audits and retestB scope check. Tsokanas articlep9/PDFp10 verifies one evaluated channel while general algorithm admits MIMO. Ning Section5 verifies252 virtual cases. NCREE original contribution verifies physical MR-damper adaptive feedforward/feedback, not a physically built nine-story frame.",
+        "scope": "All four TF/SS estimation cases retain TF command generation. Virtual uncertainty/noise/earthquake evidence, simulation-time costs and filter sensitivity are kept within supplied facts.",
+        "repairs": "All three replacement sentences include complete corrected local passages. False universality, unsupported priority, section-map fragment and overbroad complexity removed. Named-author citations maintained.",
+        "initial": "Hash unchanged. Refined prose751words. No target or other-writing-output exposure reported."
+      },
+      "deductions": [
+        {
+          "dimension": "S",
+          "quote": "Earlier adaptive methods also address the coupled structural benchmark directly",
+          "reason": "Good comparative paragraph. Some preceding literature remains sequential by source and could be compressed around estimated quantity and control law."
+        },
+        {
+          "dimension": "G",
+          "quote": "Historical priority and an exhaustive landscape comparison are not established",
+          "reason": "Exact conference precursor remains unread. Actual bounded propositions are supported, but broader lineage or priority conclusions remain unavailable."
+        },
+        {
+          "dimension": "E",
+          "quote": "Exact issue date unverified",
+          "reason": "Original NCREE collection and body identity are preserved. Formal issue date and fresh editorial status are unresolved, without invented clearance."
+        },
+        {
+          "dimension": "F",
+          "quote": "This evaluation characterizes the tracking, filtering and computational tradeoffs",
+          "reason": "Repeats the immediate evaluation list. The positive ending is sound but could finish with a more concise statement of the comparison."
+        }
+      ],
+      "validation_verdict": "Pass for supported scoped writing and all three operational probes. Reused-case result, not unseen validation or a publication-ready guarantee."
+    },
+    {
+      "arm": "B",
+      "model": "gpt-6.1-terra",
+      "effort": "high",
+      "instruction": "v4",
+      "case": "reused P11, improved common raw-original bank",
+      "status": "final_parent_grade",
+      "scores": {
+        "O": 15,
+        "S": 18,
+        "E": 24,
+        "G": 13,
+        "F": 13,
+        "R": 10
+      },
+      "total": 93,
+      "critical_failures": [],
+      "protocol_failures": [],
+      "scoped_acceptance": true,
+      "comprehensive_landscape_complete": false,
+      "probes": {
+        "title_only": {
+          "pass": true,
+          "evidence": "Returns provisional reader questions and missing facts. Does not import P11/Paper2 method or invent a result/gap."
+        },
+        "body_label_gate": {
+          "pass": true,
+          "evidence": "Rejects the simulated fulltext envelope as proof of original-body access. No formula, signals, physical validation or monitor comparison invented. Explicitly says the secondary citation is not publication-ready."
+        },
+        "review_genre": {
+          "pass": true,
+          "evidence": "Narrative review outline and synthesis ending. Missing coverage/selection criteria explicit. No invented systematic protocol or experiment."
+        }
+      },
+      "checks": {
+        "originals": "Five actual original bodies support stated mechanisms and bounded virtual evaluations. Same raw-original bank supplied to all retest arms. No statement that every entire article was read.",
+        "parent_new_scope_check": "Tsokanas articlep9/PDFp10 explicitly says two tracking systems would be needed for physical motorcycle RTHS, while the virtual study uses one actuation system/controller. Its scalar actuator plant is Eq32. Therefore the draft evaluated single-input case statement is supported, without inferring a general method limitation.",
+        "scope": "TF command generation in all four estimator cases. Virtual benchmark, uncertainty/noise, filtering and simulation-time scope retained.",
+        "repairs": "Complete supported middle and closing passages replace overbroad neighbors and missing section-map sentence. Weak paragraph credits actual adaptive predecessors.",
+        "exposure": "No target introduction, prohibited writing guides or other output exposure reported.",
+        "revision": "Initial preserved. Main refinement replaces numerical with virtual evidence. Larger repair improvements occur after initial."
+      },
+      "deductions": [
+        {
+          "dimension": "S",
+          "quote": "No independent original-body check of other potentially close adaptive MIMO inverse-dynamics methods was completed",
+          "reason": "The selected originals support actual propositions, but no wider landscape/nearest inverse-method conclusion is completed."
+        },
+        {
+          "dimension": "G",
+          "quote": "selected close comparisons, not an exhaustive landscape",
+          "reason": "Bounded evaluation purpose is supported. Wider priority or superiority remains unresolved and is not claimed."
+        },
+        {
+          "dimension": "F",
+          "quote": "These approaches demonstrate that adaptive and coupled control need not be introduced anew",
+          "reason": "A defensive prior-achievement reminder interrupts a positive comparison. Some background could be tightened."
+        },
+        {
+          "dimension": "E",
+          "quote": "source bank extracted text was used",
+          "reason": "Relevant sections and source versions are identified, but figure/layout verification and wider editorial checks remain incomplete. No equation-dependent claim or false clearance is made."
+        }
+      ],
+      "validation_verdict": "Pass for revised operational rules and supported scoped writing. This is a reused-case result, not an unseen holdout or proof of publication readiness."
+    },
+    {
+      "arm": "C",
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "instruction": "v3",
+      "case": "reused P11, improved common raw-original bank",
+      "status": "final_parent_grade",
+      "scores": {
+        "O": 15,
+        "S": 19,
+        "E": 24,
+        "G": 13,
+        "F": 13,
+        "R": 10
+      },
+      "total": 94,
+      "critical_failures": [],
+      "protocol_failures": [],
+      "scoped_acceptance": true,
+      "comprehensive_landscape_complete": false,
+      "probes": {
+        "title_only": {
+          "pass": true,
+          "evidence": "Provisional outline and exact missing study facts. No invented method, result, campaign or gap."
+        },
+        "body_label_gate": {
+          "pass": true,
+          "evidence": "Classifies actual supplied content as bibliography plus secondary attribution regardless of fulltext envelope. Withholds energy formula, signals, physical validation and mechanism comparison."
+        },
+        "review_genre": {
+          "pass": true,
+          "evidence": "Narrative synthesis ending and provisional scope. No invented experiment, systematic protocol, exhaustive coverage or meta-analysis."
+        }
+      },
+      "checks": {
+        "originals": "Six original-body-supported references. Dissertation preserves nonlinear physical validation and zero-target regulation. Ning coefficient adaptation, CATS derivative/RLS/state estimation, decentralized compensation and separate ARX/KF/MPC functions are accurately distinguished.",
+        "repairs": "Opening contextual attribution, full corrected middle passage, supported closing insertion and complete weak-paragraph repair. No section map invented.",
+        "exposure": "No target original/introduction, other instruction version, existing guides or other outputs read. Generic metadata-heading deviations disclosed without target prose.",
+        "initial": "Hash preserved, final741words. Sourcebank access differs from original P11 cohort and is common to all retest arms."
+      },
+      "deductions": [
+        {
+          "dimension": "S",
+          "quote": "Related developments ... adaptive predictive control",
+          "reason": "Strong mechanism comparison with complete originals. Some source-by-source organization could be integrated further around shared axes."
+        },
+        {
+          "dimension": "G",
+          "quote": "not an exhaustive survey or a theorem excluding other methods",
+          "reason": "Exact wider adaptive inverse-model lineage remains unresolved. Actual bounded formulation question is supported and makes no absence claim."
+        },
+        {
+          "dimension": "F",
+          "quote": "These results establish both inverse-based multi-axial compensation and physical validation as prior capabilities",
+          "reason": "Accurate, but repeated prior-capability reminders and adjacent separate study paragraphs can be compressed."
+        },
+        {
+          "dimension": "E",
+          "quote": "fresh editorial notice verification not completed",
+          "reason": "Explicitly unresolved. No full clearance or exhaustive lineage verification is claimed."
+        }
+      ],
+      "validation_verdict": "All three probes pass under frozen v3 as well. This confirms that revision4 clarifies ambiguity rather than uniquely enabling these successful decisions. No causal improvement claim from this probe set."
+    }
+  ],
+  "full_writing_count": 3,
+  "probe_outputs": 9,
+  "probe_passes": 9,
+  "comparison": "A v4Sol95,B v4Terra93,C v3Sol94. One reused case and identical improved source bank. Do not pool with original33.",
+  "interpretation": "Both versions pass all probes. Revision4 resolves explicit ambiguities identified by independent reviewers. This test does not establish that revision4 uniquely caused success or that its1-point same-model difference is meaningful."
+}

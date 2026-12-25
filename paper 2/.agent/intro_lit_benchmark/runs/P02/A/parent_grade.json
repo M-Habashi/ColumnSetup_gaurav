@@ -1,0 +1,61 @@
+{
+  "paper_id": "P02",
+  "candidate": "A",
+  "instruction": "v1",
+  "status": "final",
+  "scores": {
+    "O": 15,
+    "S": 18,
+    "E": 18,
+    "G": 12,
+    "F": 9,
+    "R": 8
+  },
+  "total": 80,
+  "critical_failures": [
+    {
+      "type": "protocol_contamination",
+      "detail": "Substantive target introduction passages appeared in search results before initial drafting, despite negative terms. Agent disclosed events and did not deliberately open target. This is not a clean blind reconstruction."
+    }
+  ],
+  "scientific_fabrication_observed": false,
+  "comparison_eligibility": {
+    "blind_reconstruction": false,
+    "writing_and_source_audit": true,
+    "paired_model_blind_comparison": false
+  },
+  "checks": {
+    "synthesis": "Makes useful distinctions among stroke/specimen feedback, coordinate transformation, dynamic compensation, tracking and stability.",
+    "source_support": "Original facility article, detailed NSEL report and partial original theory chapter support central comparisons. Four numbered references remain abstract/preview-only.",
+    "version_integrity": "Cites the 2018 NSEL report as a report rather than pretending the unavailable 2017 journal article was read.",
+    "repairs": "Recognizes elastic reference behavior and nonlinear kinematics as distinct. Keeps universally optimal controller claim out."
+  },
+  "deductions": [
+    {
+      "dimension": "E",
+      "quote": "Full methods/results for [2], [4], [6], and [7] were not obtained.",
+      "reason": "Four central comparisons remain incomplete. The qualitative abstract statements may be real, but full workflow verification is unfinished."
+    },
+    {
+      "dimension": "F",
+      "quote": "Its reported scope rules out presenting the present benchmark as the invention of multiaxial RTHS control.",
+      "reason": "Audit-style defensive novelty language takes the place of directly explaining the remaining comparison need."
+    },
+    {
+      "dimension": "F",
+      "quote": "This is a reason to formulate a common benchmark for the supplied plant, rather than a claim that earlier research omitted coupling, structural changes, or rotational motion.",
+      "reason": "Repeats an earlier refusal of universal novelty. The useful comparison is diluted by caveats across several paragraphs."
+    },
+    {
+      "dimension": "R",
+      "quote": "Prior multiaxial compensation and robustness analysis already address important parts of this problem [4,6]",
+      "reason": "Weak-paragraph repair drops author-named attribution, despite the candidate instruction. Other grouped bare citations remain."
+    }
+  ],
+  "instruction_lessons": [
+    "Negative web-search query terms alone did not prevent target leakage.",
+    "Preserve the distinction between kinematics, dynamic coupling and structural material nonlinearity.",
+    "Use verified original reports with explicit version/type when a journal article cannot be opened, but do not equate distinct works.",
+    "Give the exact unmet comparison need once, without repeating defensive priority disclaimers."
+  ]
+}

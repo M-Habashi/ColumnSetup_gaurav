@@ -1,0 +1,124 @@
+[
+  {
+    "id": "R1",
+    "model": "gpt-6.1-terra",
+    "papers": [
+      "P01",
+      "P02",
+      "P03",
+      "P04"
+    ],
+    "focus": "Study contract, paragraph outline, Paper2 technical/context fit, and faithful scope of contribution.",
+    "output": "C:/Users/Victus/Desktop/folder_working/a purdue/aa reasearch/Gaurav Setup/ColumnSetup_gaurav/writing/.agent/intro_lit_benchmark/reviews/R1",
+    "taskId": "node:delegated-task:command%3Amcp%3A7200f382-b567-455c-b2b9-ce3226d70e76%3Adelegate-task%3Ad81850d3-2135-4b8e-a212-171b9b1ec229",
+    "childThreadId": "thread:delegated-task:command%3Amcp%3A7200f382-b567-455c-b2b9-ce3226d70e76%3Adelegate-task%3Ad81850d3-2135-4b8e-a212-171b9b1ec229",
+    "link": "<t3-thread://v2/f1910808-d5a1-4ae4-b2cd-089dbbae3058/thread:delegated-task:command%3Amcp%3A7200f382-b567-455c-b2b9-ce3226d70e76%3Adelegate-task%3Ad81850d3-2135-4b8e-a212-171b9b1ec229>",
+    "childRunId": "run:thread:thread%3Adelegated-task%3Acommand%253Amcp%253A7200f382-b567-455c-b2b9-ce3226d70e76%253Adelegate-task%253Ad81850d3-2135-4b8e-a212-171b9b1ec229:ordinal:1",
+    "childNodeId": "node:delegated-task:command%3Amcp%3A7200f382-b567-455c-b2b9-ce3226d70e76%3Adelegate-task%3Ad81850d3-2135-4b8e-a212-171b9b1ec229",
+    "status": "running",
+    "workState": "working",
+    "hasPendingChildRuns": false,
+    "latestTerminalRunId": null,
+    "latestTerminalStatus": null,
+    "latestTerminalSummary": null,
+    "latestTerminalResultContextTransferId": null,
+    "providerInstanceId": "codex",
+    "options": [
+      {
+        "id": "reasoningEffort",
+        "value": "high"
+      },
+      {
+        "id": "serviceTier",
+        "value": "default"
+      }
+    ],
+    "summary": null,
+    "resultContextTransferId": null,
+    "hasPendingQuestion": false,
+    "pendingApproval": null,
+    "waitTimedOut": false,
+    "next": "Completion wakes this thread, so end your turn. Do not wait on it or poll it."
+  },
+  {
+    "id": "R2",
+    "model": "gpt-6.1-sol",
+    "papers": [
+      "P05",
+      "P06",
+      "P07"
+    ],
+    "focus": "Original evidence acquisition, central competitors, citation placement/attribution, fair gaps, and full-text completion gates.",
+    "output": "C:/Users/Victus/Desktop/folder_working/a purdue/aa reasearch/Gaurav Setup/ColumnSetup_gaurav/writing/.agent/intro_lit_benchmark/reviews/R2",
+    "taskId": "node:delegated-task:command%3Amcp%3A7200f382-b567-455c-b2b9-ce3226d70e76%3Adelegate-task%3A9d39273d-c84d-4768-ad57-04a964fcf07c",
+    "childThreadId": "thread:delegated-task:command%3Amcp%3A7200f382-b567-455c-b2b9-ce3226d70e76%3Adelegate-task%3A9d39273d-c84d-4768-ad57-04a964fcf07c",
+    "link": "<t3-thread://v2/f1910808-d5a1-4ae4-b2cd-089dbbae3058/thread:delegated-task:command%3Amcp%3A7200f382-b567-455c-b2b9-ce3226d70e76%3Adelegate-task%3A9d39273d-c84d-4768-ad57-04a964fcf07c>",
+    "childRunId": "run:thread:thread%3Adelegated-task%3Acommand%253Amcp%253A7200f382-b567-455c-b2b9-ce3226d70e76%253Adelegate-task%253A9d39273d-c84d-4768-ad57-04a964fcf07c:ordinal:1",
+    "childNodeId": "node:delegated-task:command%3Amcp%3A7200f382-b567-455c-b2b9-ce3226d70e76%3Adelegate-task%3A9d39273d-c84d-4768-ad57-04a964fcf07c",
+    "status": "running",
+    "workState": "working",
+    "hasPendingChildRuns": false,
+    "latestTerminalRunId": null,
+    "latestTerminalStatus": null,
+    "latestTerminalSummary": null,
+    "latestTerminalResultContextTransferId": null,
+    "providerInstanceId": "codex",
+    "options": [
+      {
+        "id": "reasoningEffort",
+        "value": "high"
+      },
+      {
+        "id": "serviceTier",
+        "value": "default"
+      }
+    ],
+    "summary": null,
+    "resultContextTransferId": null,
+    "hasPendingQuestion": false,
+    "pendingApproval": null,
+    "waitTimedOut": false,
+    "next": "Completion wakes this thread, so end your turn. Do not wait on it or poll it."
+  },
+  {
+    "id": "R3",
+    "model": "gpt-6.1-terra",
+    "papers": [
+      "P08",
+      "P09",
+      "P10",
+      "P11"
+    ],
+    "focus": "Argument progression, research-versus-review genre, complete surrounding repairs, source/version distinctions, and usable one-request delivery.",
+    "output": "C:/Users/Victus/Desktop/folder_working/a purdue/aa reasearch/Gaurav Setup/ColumnSetup_gaurav/writing/.agent/intro_lit_benchmark/reviews/R3",
+    "taskId": "node:delegated-task:command%3Amcp%3A7200f382-b567-455c-b2b9-ce3226d70e76%3Adelegate-task%3Aa788dc1c-2266-405b-a021-9705be98b0dc",
+    "childThreadId": "thread:delegated-task:command%3Amcp%3A7200f382-b567-455c-b2b9-ce3226d70e76%3Adelegate-task%3Aa788dc1c-2266-405b-a021-9705be98b0dc",
+    "link": "<t3-thread://v2/f1910808-d5a1-4ae4-b2cd-089dbbae3058/thread:delegated-task:command%3Amcp%3A7200f382-b567-455c-b2b9-ce3226d70e76%3Adelegate-task%3Aa788dc1c-2266-405b-a021-9705be98b0dc>",
+    "childRunId": "run:thread:thread%3Adelegated-task%3Acommand%253Amcp%253A7200f382-b567-455c-b2b9-ce3226d70e76%253Adelegate-task%253Aa788dc1c-2266-405b-a021-9705be98b0dc:ordinal:1",
+    "childNodeId": "node:delegated-task:command%3Amcp%3A7200f382-b567-455c-b2b9-ce3226d70e76%3Adelegate-task%3Aa788dc1c-2266-405b-a021-9705be98b0dc",
+    "status": "running",
+    "workState": "working",
+    "hasPendingChildRuns": false,
+    "latestTerminalRunId": null,
+    "latestTerminalStatus": null,
+    "latestTerminalSummary": null,
+    "latestTerminalResultContextTransferId": null,
+    "providerInstanceId": "codex",
+    "options": [
+      {
+        "id": "reasoningEffort",
+        "value": "high"
+      },
+      {
+        "id": "serviceTier",
+        "value": "default"
+      }
+    ],
+    "summary": null,
+    "resultContextTransferId": null,
+    "hasPendingQuestion": false,
+    "pendingApproval": null,
+    "waitTimedOut": false,
+    "next": "Completion wakes this thread, so end your turn. Do not wait on it or poll it."
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "review_scope": "Independent source and frozen-guide review. No writer trials, grades, other reviews, model comparisons, or third-party cited originals read.",
+  "snapshot": "reviews/input_snapshot.md and input_metadata.json",
+  "context": ["writing/md/paper2.md", "writing/md/paper1.md", "writing/md/writing_guide.md", "writing/md/dodo-writing-preferences.md", "writing/ref_papers/manifest.json", "writing/ref_papers/README.md", "worktree/AGENTS.md"],
+  "sources": [
+    {"id":"P01", "version":"author-provided submitted Rev1, undated, DOCX modified 2026-10-07", "original":"P01_Gomaa_online_stability/paper1_full_manuscript.docx", "sections_read":"Introduction body paragraphs 8–19, sections 6.1–6.2 selected paragraphs 225–232, conclusion paragraph 292", "limitations":"DOCX equations not extracted in text; no full proof or every result checked."},
+    {"id":"P02", "version":"2023 Frontiers publisher version", "original":"P02/original.pdf", "sections_read":"Introduction PDF pp. 2–3, selected example implementation p. 21, closing remarks p. 25", "limitations":"No exhaustive assessment of each benchmark example or controller outcome."},
+    {"id":"P03", "version":"2020 Frontiers publisher version", "original":"P03/original.pdf", "sections_read":"Introduction PDF pp. 1–2, numerical validation p. 8, conclusions p. 12", "limitations":"Not every building block, numerical result or equation audited."},
+    {"id":"P04", "version":"2024 arXiv 2404.01575v1", "original":"P04/original.pdf", "sections_read":"Introduction p. 1, framework pp. 1–2, application pp. 2–4, conclusions p. 4", "limitations":"2025 journal version not acquired or checked. Statistical analysis not recalculated."}
+  ],
+  "extraction": "Original PDF pages read with PyMuPDF and column clipping when necessary. P01 original DOCX body paragraphs read directly with python-docx. P04 application page layout caused reading-order ambiguity, resolved by inspecting the PDF page extraction and contextual text; equations and figures were not independently recalculated.",
+  "not_checked": ["third-party cited paper bodies", "all full original bodies and proofs", "computational implementation in main", "P09 review original", "editorial notices", "other reviewers", "writer outputs", "grades", "comparison files"],
+  "scite": "Not retried due to reported quota exhaustion. No new discovery or online access was needed.",
+  "notes": "A first PDF text-print command failed with a Windows console encoding error. Retried with UTF-8 output after inspecting applicable operational instructions. No source or guide files were changed."
+}

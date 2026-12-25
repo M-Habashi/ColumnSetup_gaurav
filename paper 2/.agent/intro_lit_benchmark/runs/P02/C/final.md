@@ -1,0 +1,71 @@
+# Refined introduction and integrated literature review
+Real-time hybrid simulation (RTHS) combines a physical substructure with a numerical representation of the remainder of a dynamic system. At their interface, the computed motion is imposed on the specimen and the measured interaction forces enter the numerical solution. The coupled calculation and experiment must proceed on the time scale of the excitation if the response of the physical component depends on loading rate. This arrangement makes it possible to study a component in the context of a larger structural system without reproducing the entire system in the laboratory. Its usefulness, however, depends on how faithfully the transfer system enforces the interface conditions throughout the motion.
+
+A displacement command is not the same as the displacement achieved by an actuator and specimen. Servo-hydraulic dynamics, delay and nonlinearities can introduce tracking errors, which affect the force returned to the numerical substructure and hence the subsequent response. Chae et al. [1] developed an adaptive time-series compensator for actuator delay and updated its coefficients during RTHS to account for changing system behavior. Their comparison considered prescribed actuator histories and real-time hybrid simulations. The example illustrates why control design must be considered together with the experiment: reducing the tracking error requires attention to the actuator and specimen as a coupled plant, and the effectiveness of a compensator depends on the conditions under which it is evaluated.
+
+RTHS has been applied to large structural systems. Friedman et al. [2] used a large-scale planar frame and a magnetorheological damper as the physical substructure to evaluate damper control under earthquake excitation. The physical tests were used to assess system response, rather than merely to track a prescribed motion. Cao et al. [3] described an experimental facility with large-scale, multi-directional RTHS capability and the control and numerical infrastructure supporting such tests. These studies show both the value of physical evidence and the scope of existing multi-directional capability. A facility capability, a particular experiment and a common controller benchmark nevertheless answer different questions; their existence does not by itself supply a shared comparison for every actuator arrangement.
+
+When several actuators impose motion on the same specimen, the control problem extends beyond the tracking of an isolated actuator stroke. The desired structural motion must be translated into actuator motions, while measurements must be interpreted in the relevant structural coordinates. Geometric changes can make this relationship nonlinear, and mechanical connections can couple the responses of different actuators. An error in one actuator can therefore influence more than one interface component. In a closed-loop hybrid simulation, these effects interact with the numerical model and measured restoring forces. Fermandois and Spencer [4] had already proposed a model-based multi-axial framework with six-degree-of-freedom kinematic transformations and addressed actuator coupling and lag. Botelho et al. [5] developed a MIMO robust stability and performance analysis and demonstrated it using data from a two-actuator RTHS test. These contributions address important parts of the multi-actuator problem. A control design should be judged both by local tracking and by the resulting system response, under clearly stated plant and operating conditions.
+
+A common problem definition can make such judgments more comparable. Silva et al. [6] already established an RTHS control benchmark for a seismically excited three-story steel frame. Their framework provides numerical representations of the substructures and transfer system, implementation constraints and uncertainty, together with evaluation tools and an example proportional-integral controller. It enables virtual RTHS using realistic models of experimental components. Tao and Mercan [7] used that virtual benchmark to evaluate an adaptive phase-lead compensator with supplementary proportional-integral-derivative control under different excitations, partitions and plant uncertainties. Their reported results are numerical benchmark results; they are not physical experiments. Together, these papers demonstrate that shared models and criteria can support controlled comparison and that benchmark-based RTHS control research was already established.
+
+The earlier benchmark and multi-axial methods provide useful starting points. Their documented contributions do not establish a universal absence of comparable problems or methods. A complementary challenge is to define a common problem in which actuator coupling and nonlinear kinematics are explicit parts of the multi-axial transfer-system task. Such a definition can let researchers compare how different control approaches handle the same reference structure, physical arrangement and performance measures, while recognizing that conclusions remain tied to the stated model, hardware and test conditions. It also provides a basis for separating tracking performance from fidelity of the overall hybrid response.
+
+This study defines such a benchmark around a three-bay, three-story steel moment-resisting reference frame subjected to a scaled earthquake record. The frame is partitioned into numerical and physical substructures, with a single-story physical frame driven by two actuators. The problem specifies the reference model, physical substructure and transfer system, along with control constraints and performance measures. A sample controller illustrates how the problem may be approached and evaluated; it does not establish a universally best controller. By making the setup and assessment criteria available for alternative designs, the benchmark aims to support systematic study of the capabilities and limitations of multi-axial RTHS control.
+
+# References
+
+[1] Y. Chae, K. Kazemibidokhti, and J. M. Ricles, “Adaptive time series compensator for delay compensation of servo-hydraulic actuator systems for real-time hybrid simulation,” *Earthquake Engineering & Structural Dynamics*, 42(11), 1697–1715, 2013. https://doi.org/10.1002/eqe.2294.
+
+[2] A. Friedman, S. J. Dyke, B. Phillips, R. Ahn, B. Dong, Y. Chae, N. Castaneda, Z. Jiang, J. Zhang, Y. Cha, A. I. Ozdagli, B. F. Spencer Jr., J. Ricles, R. Christenson, A. Agrawal, and R. Sause, “Large-scale real-time hybrid simulation for evaluation of advanced damping system performance,” *Journal of Structural Engineering*, 141(6), 04014150, 2015. https://doi.org/10.1061/(ASCE)ST.1943-541X.0001093.
+
+[3] L. Cao, T. Marullo, S. Al-Subaihawi, C. Kolay, A. Amer, J. Ricles, R. Sause, and C. S. Kusko, “NHERI Lehigh experimental facility with large-scale multi-directional hybrid simulation testing capabilities,” *Frontiers in Built Environment*, 6, 107, 2020. https://doi.org/10.3389/fbuil.2020.00107.
+
+[4] G. A. Fermandois and B. F. Spencer Jr., “Model-based framework for multi-axial real-time hybrid simulation testing,” *Earthquake Engineering and Engineering Vibration*, 16(4), 671–691, 2017. https://doi.org/10.1007/s11803-017-0407-8.
+
+[5] R. M. Botelho, X. Gao, M. Avci, and R. Christenson, “A robust stability and performance analysis method for multi-actuator real-time hybrid simulation,” *Structural Control and Health Monitoring*, 29(10), e3017, 2022. https://doi.org/10.1002/stc.3017.
+
+[6] C. E. Silva, D. Gómez, A. Maghareh, S. J. Dyke, and B. F. Spencer Jr., “Benchmark control problem for real-time hybrid simulation,” *Mechanical Systems and Signal Processing*, 135, 106381, 2020. https://doi.org/10.1016/j.ymssp.2019.106381.
+
+[7] J. Tao and O. Mercan, “A study on a benchmark control problem for real-time hybrid simulation with a tracking error-based adaptive compensator combined with a supplementary proportional-integral-derivative controller,” *Mechanical Systems and Signal Processing*, 134, 106346, 2019. https://doi.org/10.1016/j.ymssp.2019.106346.
+
+# Evidence ledger
+
+The evidence statements below are limited to the cited original papers' accessible abstracts or sections, not conclusions inferred from citing reviews. Quoted fragments identify the supporting locations; the trial brief supplies the present-study facts.
+
+| Ref. | Source location and very short excerpt | Support and limit |
+|---|---|---|
+| [1] | [Author-institution record reproducing original abstract](https://snu.elsevierpure.com/en/publications/adaptive-time-series-compensator-for-delay-compensation-of-servo-/), abstract: “continuously updates the coefficients” | Adaptive compensator and tested categories; publisher full text inaccessible. |
+| [2] | [Publisher abstract indexed by search](https://ascelibrary.com/doi/10.1061/%28ASCE%29ST.1943-541X.0001093); [author-institution abstract](https://experts.illinois.edu/en/publications/large-scale-real-time-hybrid-simulation-for-evaluation-of-advance-2/): “10-m tall planar steel frame” | Physical frame and damper RTHS under seismic input; article body inaccessible. |
+| [3] | [Original full article](https://www.frontiersin.org/journals/built-environment/articles/10.3389/fbuil.2020.00107/full), abstract and indexed excerpts of facility protocols and projects: “real-time multi-directional hybrid simulation” | Facility capability and infrastructure; does not establish that all example tests were multi-axial RTHS. |
+| [4] | [Publisher-indexed original abstract](https://doi.org/10.1007/s11803-017-0407-8): “Kinematic transformations” | Prior multi-axial model-based framework addressing coupling and transformations; full text inaccessible. |
+| [5] | [Original publisher summary](https://onlinelibrary.wiley.com/doi/abs/10.1002/stc.3017), Summary: “two-actuator RTHS test” | MIMO robust-analysis method demonstrated with experimental data; not a claim that it is a benchmark or a controller. |
+| [6] | [Publisher-indexed original abstract and article preview](https://www.sciencedirect.com/science/article/pii/S0888327019306028), abstract and virtual RTHS / example implementation preview: “realistic virtual real-time hybrid simulation” | Earlier benchmark provides models, uncertainties, criteria and example PI; physical components represented by models in the virtual benchmark. Full article access returned 403. |
+| [7] | [Publisher-indexed original abstract](https://www.sciencedirect.com/science/article/pii/S0888327019305679): “series of virtual RTHS” | Adaptive phase-lead plus PID assessed numerically on the earlier benchmark; full article access returned 403. |
+
+Scite metadata searches returned no editorial notices in the records inspected; an absent field is not proof that no notice exists. The initial brief, rather than external literature, supports the present benchmark's configuration, resources and objective. A benchmark definition alone cannot establish superiority across controllers or plants.
+
+# Sentence repairs
+
+**Opening:** “Dynamic structural testing must reproduce the interaction between a component and the system in which it operates.”
+
+Relation: establishes the system-level testing problem before the next sentence introduces RTHS as a way to examine dynamic systems.
+
+**Middle:** “It supplies a virtual test environment with models of the substructures and transfer system, together with tools for evaluating proposed tracking controllers [6].”
+
+Relation: explains what the named earlier benchmark provides before the following sentence discusses the configurations and uncertainties considered. The latter sentence's Maghareh citations are supplied by the repair packet and were not independently checked here.
+
+**Closing:** “Their performance can then be assessed against the stated tracking and system-response criteria under the specified benchmark conditions.”
+
+Relation: links the invitation to develop controllers to the purpose of the common assessment before the forward-looking closing sentence; it does not promise a particular result.
+
+# Repaired weak paragraph
+
+RTHS combines numerical and physical substructures in a feedback loop, so tracking errors and transfer-system dynamics can affect both accuracy and stability [1, 5]. Existing work addresses more than a fixed delay: Chae et al. [1] adapt a compensator to changes in the combined actuator–specimen behavior, while Fermandois and Spencer [4] address multi-axial kinematics and actuator coupling. Silva et al. [6] also provide an earlier virtual RTHS control benchmark. Building on this body of work, the present study defines a shared multi-axial benchmark with a two-actuator physical substructure, a reference model, transfer-system specifications and evaluation criteria. Its sample controller illustrates the framework; comparisons and validation are conditional on the specified cases and do not establish a universally optimal method.
+
+**False or unverified assertions removed:** Accuracy and stability are not guaranteed for every structure; previous work is not confined to delay or invariant structural behavior; the supplied facts do not establish a first complete solution, universal superiority, full-scale testing of every nonlinear specimen, or closure of all validation questions. The virtual results in [6–7] and physical experiments in [2] and the experimental data in [5] have distinct evidential scope.
+
+# Material revisions and unresolved evidence
+
+The revised introduction adds the earlier multi-axial framework [4] and multi-actuator stability method [5] to make the prior-art comparison concrete, and states the limited complementary purpose of the benchmark. It completes the Friedman citation and separates virtual results, experiments, and use of experimental data. The publisher-indexed abstracts of [4], [6], and [7] were available through search, but attempts to open their full articles failed. The [1] and [2] article bodies were also inaccessible; claims are restricted to original abstracts. Details of the closest methods beyond those abstracts, the completeness of the literature search, and independent validation of the repair packet's Maghareh citations remain unresolved. No universal gap is asserted.
+

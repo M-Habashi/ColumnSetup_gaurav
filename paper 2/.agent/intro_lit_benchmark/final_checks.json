@@ -1,0 +1,140 @@
+{
+  "archive_works": 11,
+  "primary_works": 10,
+  "primary_dyke": 6,
+  "archive_dyke": 7,
+  "original_pdf_pages": 209,
+  "original_checks": [
+    {
+      "id": "P01",
+      "original_exists": true,
+      "text_exists": true,
+      "hash_match": "no prior digest field",
+      "sha256": "d1fa65aff491d167540e925d6e8400293fbd771d2b247f4d55b52a0bc09239c9",
+      "docx_crc_ok": true,
+      "document_xml_present": true
+    },
+    {
+      "id": "P02",
+      "original_exists": true,
+      "text_exists": true,
+      "hash_match": true,
+      "sha256": "1ffc2de8ce7ef3d1d3deb4d59a663046b466792d51d81fa90debc533f6103426",
+      "pages": 28,
+      "all_pages_text_present": true,
+      "no_pdf_password": true
+    },
+    {
+      "id": "P03",
+      "original_exists": true,
+      "text_exists": true,
+      "hash_match": true,
+      "sha256": "6e5a70be0efc707a7bf30162eb3b5b88ef9a4aebd387e5b33328ece3b09a0198",
+      "pages": 13,
+      "all_pages_text_present": true,
+      "no_pdf_password": true
+    },
+    {
+      "id": "P04",
+      "original_exists": true,
+      "text_exists": true,
+      "hash_match": true,
+      "sha256": "be1be0e4db01993b0b0f2a0c9acd52791845a0044edb41af2215a97d4f2d0a50",
+      "pages": 5,
+      "all_pages_text_present": true,
+      "no_pdf_password": true
+    },
+    {
+      "id": "P05",
+      "original_exists": true,
+      "text_exists": true,
+      "hash_match": true,
+      "sha256": "990e9b094888c6ade8e1fc492b3cd5b43f3819ca96fea584fa95f38d1a37e1a8",
+      "pages": 16,
+      "all_pages_text_present": true,
+      "no_pdf_password": true
+    },
+    {
+      "id": "P06",
+      "original_exists": true,
+      "text_exists": true,
+      "hash_match": true,
+      "sha256": "e2a3c974ac788065b954d79ea23ce5e86a593d785c4f02a97763bde1be9f6c0e",
+      "pages": 18,
+      "all_pages_text_present": true,
+      "no_pdf_password": true
+    },
+    {
+      "id": "P07",
+      "original_exists": true,
+      "text_exists": true,
+      "hash_match": true,
+      "sha256": "5b9988f0a8518ac10321b4904581f06d43e9aa2380568ba244cd434a2047f6db",
+      "pages": 14,
+      "all_pages_text_present": true,
+      "no_pdf_password": true
+    },
+    {
+      "id": "P08",
+      "original_exists": true,
+      "text_exists": true,
+      "hash_match": true,
+      "sha256": "e7a1dbad4990e169418fa51b868d5aa296b342b6f9c6fb8dee387edbb440c62c",
+      "pages": 40,
+      "all_pages_text_present": true,
+      "no_pdf_password": true
+    },
+    {
+      "id": "P09",
+      "original_exists": true,
+      "text_exists": true,
+      "hash_match": true,
+      "sha256": "d6983f81263a59d09b7236530086bb975cee897a8550634f4dc4c251d5e2352e",
+      "pages": 48,
+      "all_pages_text_present": true,
+      "no_pdf_password": true
+    },
+    {
+      "id": "P10",
+      "original_exists": true,
+      "text_exists": true,
+      "hash_match": true,
+      "sha256": "d9d58609c1576bd486bbdbdc88ae5b76551c687919fa831add07200b3d4e4ac2",
+      "pages": 14,
+      "all_pages_text_present": true,
+      "no_pdf_password": true
+    },
+    {
+      "id": "P11",
+      "original_exists": true,
+      "text_exists": true,
+      "hash_match": true,
+      "sha256": "36bf01e4da226a2e60e2d3d0c35432f30ce7aa832200913d987d4bdf4b1b6846",
+      "pages": 13,
+      "all_pages_text_present": true,
+      "no_pdf_password": true
+    }
+  ],
+  "local_markdown_link_errors": [],
+  "final_contains_frozen_v4_body_unchanged": true,
+  "final_guide_semicolons": 0,
+  "v4_matches_prelaunch_digest": true,
+  "v3_matches_prelaunch_digest": true,
+  "all36_full_trial_artifacts_present": true,
+  "independent_review_artifacts_present": true,
+  "bibtex_entries": 11,
+  "bibtex_types_standard": true,
+  "bibtex_keys_unique": true,
+  "bibtex_braces_balanced": true,
+  "final_guide_sha256": "fc0ec5c0572f2d81b660edab8cfb1c3de532584c2ba8bdac3e6fc593df64b036",
+  "benchmark_report_sha256": "58dc3cb611cf919c82efe620e096032f86b9eb800e6f13f501221c1f010971f1",
+  "comparison_html_sha256": "d482f09fa5ea1288f2caa9daa367167223ce8445791d8c003a82799e8ced65f5",
+  "html_preview": {
+    "width": 728,
+    "content_height": 1018,
+    "console_messages": [],
+    "visual_check": "All33 points/series, subset selector, axis range,85 target, flagged-arm marks and separate retest note visible."
+  },
+  "retest_probe_passes": 9,
+  "retest_full_writing_scoped_passes": 3
+}

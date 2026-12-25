@@ -1,0 +1,268 @@
+DOI 10.3390/app9214495; source=fulltext; session offset=0; returned=8000
+Introduction
+
+Hybrid simulation can be defined as a variant of hardware-in-the-loop simulation where the tested object is a deformable mechanical structure. The method consists of performing numerical analysis and experiment at the same time. It applies to mechanical systems that have elements difficult or impossible to model numerically. These elements are in a hybrid simulation of the physical subsystem, are connected to actuators and deformation sensors, and tested in the experiment. The rest of the system is called the analytical subsystem and is modeled numerically using the finite element method (FEM). The main idea is that the physical subsystem is deformed during the simulation, exactly as it would be deformed as a part of the whole system under load. In order to achieve that, maintaining the full dynamical behavior of the system, all the finite element (FE) computations and data interchange between both subsystems must be performed in real-time [1,2].
+
+The algorithm of hybrid simulation is presented in Figure 1 [3]. The algorithm executes step-after-step. In every time step, i the displacement vector for the next time step u i+1 is computed using FEM and imposed in the physical subsystem. The displacement develops forces in the physical Many applications of hybrid simulation concern civil engineering and investigating the response of reinforced concrete or other structures to seismic excitations [6][7][8]. Mechanical systems containing nonlinear dumpers (e.g., magneto-rheological) are also typically investigated with the described method [9][10][11]. Hybrid simulation has also found broad applications in the automotive and aerospace industries [12][13][14].
+
+Because FEM is a highly computationally demanding method, performing it in real-time may be difficult [15][16][17]. FE models of systems tested using hybrid simulations are rather simple, in most cases, built of the 1D beam, truss, or frame elements. Sources [6][7][8][9] have described modern (2013-2016) results of hybrid simulations in civil engineering. The mechanical systems presented in the papers are frames and beams containing highly nonlinear elements (e.g., magnetorheological dampers) that must be tested experimentally. The problem of utilizing very complex FE models (e.g., 3D structure with thousands of DOFs) is that (a) performing FE computations in real-time with time steps of milliseconds or fractions of milliseconds would be highly difficult or impossible and (b) realization of experiment would be difficult as the number of actuators connected to every node of the interface between physical and analytical subsystem must be equal to the number of DOFs of this node. Brodersen et al. [9] presented hybrid simulations of two structures with complex viscous dampers: wind turbine modeled with beam elements (eight DOFs) and shear frame with 10 DOFs.
+
+In the hybrid simulation, there is a conflict between accuracy, number of DOFs, and time step size. The more DOFs the tested system is discretized to, the greater the accuracy of the model is obtained; however, the greater the time step must also be set. The greater the time step is set, the Many applications of hybrid simulation concern civil engineering and investigating the response of reinforced concrete or other structures to seismic excitations [6][7][8]. Mechanical systems containing nonlinear dumpers (e.g., magneto-rheological) are also typically investigated with the described method [9][10][11]. Hybrid simulation has also found broad applications in the automotive and aerospace industries [12][13][14].
+
+Because FEM is a highly computationally demanding method, performing it in real-time may be difficult [15][16][17]. FE models of systems tested using hybrid simulations are rather simple, in most cases, built of the 1D beam, truss, or frame elements. Sources [6][7][8][9] have described modern (2013-2016) results of hybrid simulations in civil engineering. The mechanical systems presented in the papers are frames and beams containing highly nonlinear elements (e.g., magnetorheological dampers) that must be tested experimentally. The problem of utilizing very complex FE models (e.g., 3D structure with thousands of DOFs) is that (a) performing FE computations in real-time with time steps of milliseconds or fractions of milliseconds would be highly difficult or impossible and (b) realization of experiment would be difficult as the number of actuators connected to every node of the interface between physical and analytical subsystem must be equal to the number of DOFs of this node. Brodersen et al. [9] presented hybrid simulations of two structures with complex viscous dampers: wind turbine modeled with beam elements (eight DOFs) and shear frame with 10 DOFs.
+
+In the hybrid simulation, there is a conflict between accuracy, number of DOFs, and time step size. The more DOFs the tested system is discretized to, the greater the accuracy of the model is obtained; however, the greater the time step must also be set. The greater the time step is set, the lower the accuracy of the simulation is obtained (taking into account the dynamic behavior of the structure).
+
+The current trend to solve the abovementioned problem, for systems that require discretization to relatively great numbers of DOFs, is to implement distributed computing, involving powerful hardware resources like computer clusters or supercomputers, where the communication between the laboratory with physical subsystem and computing resources is performed, utilizing peer-to-peer networks [18][19][20][21].
+
+The main idea presented in the current study was opposite-the FE model had to be reduced while maintaining the highest possible accuracy in order not to involve very powerful computing resources for real-time simulations. Reducing the model is, however, not trivial, when accuracy must be maintained, and also usually requires a computational cost. Therefore, the following assumption was made: computational cost necessary for building the reduced model (offline-not in real-time) is of little importance as long as real-time computations during hybrid simulation can be performed effectively and efficiently. The efficiency of the computations is understood as the ability to test systems of a higher number of degrees of freedom while maintaining high accuracy, without increasing the time step. Effective simulation is a simulation that allows acquiring correct results while maintaining the time regime.
+
+The author researched a method for model order reduction in hybrid simulation-mode superposition [22,23]. The method has proven the above assumptions, however, only for mechanical systems that meet certain requirements. The requirements are that the whole analytical subsystem is linear, the damping is proportional, and the physical subsystem is significantly smaller than the analytical. The method does not apply to other structures.
+
+In the present paper, a completely different approach was presented-the whole finite element model was replaced with an artificial neural network (ANN). ANN plays the role of a surrogate model that mimics the behavior of the FE model while being incomparably cheaper to evaluate. This approach does not have the abovementioned limitations of the mode superposition method. In [24], the authors have suggested the first time the idea of utilizing surrogate models in hybrid simulation; however, without any details of what form the surrogate model should have. Since then, after many tests, they came to the conclusion that ANNs are most suited in this role-are resistant to noise and distortion of signals, can represent complex issues, and detect significant connections between data. In the literature, there can be found other examples than a hybrid simulation of successful substituting FE models by ANNs [25][26][27].
+
+Details of the proposed method are described in Section 2. Section 3 contains numerical and experimental examples. The results are discussed in Se
+
+--- OPENED SEGMENT ---
+
+DOI 10.3390/app9214495; source=fulltext; session offset=8000; returned=8000
+ction 4.
+
+Materials and Methods
+
+The mechanical system Ω was considered. On the part of the boundary of Ω, displacements u 0 are known. On the rest of the boundary, acting forces are known. Under the influence of forces, the mechanical system deforms. The motion of system Ω is defined by displacement u in time t: u(x,t), where x ∈ Ω. In the hybrid simulation, the mechanical system is divided into analytical subsystem Ω A and physical subsystem Ω P , as presented in Figure 2, where Ω A ∪ Ω P = Ω. The division between both subsystems is defined by interface I. Boundary conditions for interface boundaries of subsystems: I A and I P are defined by actuators and force sensors. On the boundary I A , forces are known (measured by the sensors), and on the boundary I P , displacements are known (imposed by the actuators) [2,3,13]. The equation of motion of mechanical system Ω is as follows:
+
+(𝐌 𝐀 + 𝐌 𝐏 )𝐮 (𝑡) + (𝐂 𝐀 + 𝐂 𝐏 )𝐮 (𝑡) + (𝐊 𝐀 (𝑡) + 𝐊 𝐏 (𝑡))𝐮(𝑡) = 𝐅(𝑡)
+
+where M, C, and K are mass, damping, and stiffness matrices, respectively. Superscript A denotes an analytical subsystem and superscript P physical subsystem. If the system is not linear elastic, the stiffness matrix is time-dependent. F is the vector of excitation forces [3]. Because forces developed in the physical subsystem are measured, Equation (1) takes the form:
+
+where the vector of measured forces r P corresponds to the sum of inertia, damping, and stiffness forces:
+
+𝐫 𝐏 = 𝐌 𝐏 𝐮 (𝑡) + 𝐂 𝐏 𝐮 (𝑡) + 𝐊 𝐏 (𝑡)𝐮(𝑡).
+
+Normally in hybrid simulation, Equation ( 2) is solved step-after-step using explicit or implicit integration schemes. These algorithms in detail can be found in [5].
+
+The artificial neural network, to substitute the finite element model, to be built and trained, should approximate the following function f:
+
+where u I is the displacement vector of the interface I. The five inputs to the ANN are result of the fact that in integration schemes for hybrid simulation, the displacement vector of the whole system for time step i + 1 is computed from (a) measured forces in the physical subsystem in time step i, (b) excitation force vector for time step i + 1, (c) displacements of the whole system in three previous discrete states of time before i+1 (sufficient approximation of velocity and acceleration of the system), (d) system matrices (mass, damping, and stiffness), where the stiffness matrix of the physical subsystem is approximated (at least roughly).
+
+As one can see from Equation (4), the ANN does not compute the displacements of the whole system. In order to improve computational efficiency, only displacements of the interface I are calculated. This information is sufficient to perform hybrid simulation, and after it, the complete results can be easily reproduced numerically, knowing vectors F(t) and r P (t).
+
+The ANN is built based on the offline FE model from which training data is generated as a set of samples. Each sample consists of a set of five input values and the correct output value (displacement of the interface for the next iteration). Training data comes from subsequent states of the system in dynamic step-by-step simulation. Therefore, the built ANN must be used only in hybrid simulations with the same time step as set in dynamic FE simulation.
+
+If the time course of the excitation forces F(t) is exactly known a priori, the ANN can be trained based on FE simulations with the same force-time course. If F(t) is ambiguous, the ANN can be trained for different variations assuming that they are finite and of a relatively small number. In other The equation of motion of mechanical system Ω is as follows:
+
+where M, C, and K are mass, damping, and stiffness matrices, respectively. Superscript A denotes an analytical subsystem and superscript P physical subsystem. If the system is not linear elastic, the stiffness matrix is time-dependent. F is the vector of excitation forces [3]. Because forces developed in the physical subsystem are measured, Equation (1) takes the form:
+
+where the vector of measured forces r P corresponds to the sum of inertia, damping, and stiffness forces:
+
+Normally in hybrid simulation, Equation ( 2) is solved step-after-step using explicit or implicit integration schemes. These algorithms in detail can be found in [5].
+
+The artificial neural network, to substitute the finite element model, to be built and trained, should approximate the following function f :
+
+where u I is the displacement vector of the interface I. The five inputs to the ANN are result of the fact that in integration schemes for hybrid simulation, the displacement vector of the whole system for time step i + 1 is computed from (a) measured forces in the physical subsystem in time step i, (b) excitation force vector for time step i + 1, (c) displacements of the whole system in three previous discrete states of time before i+1 (sufficient approximation of velocity and acceleration of the system), (d) system matrices (mass, damping, and stiffness), where the stiffness matrix of the physical subsystem is approximated (at least roughly).
+
+As one can see from Equation (4), the ANN does not compute the displacements of the whole system. In order to improve computational efficiency, only displacements of the interface I are calculated. This information is sufficient to perform hybrid simulation, and after it, the complete results can be easily reproduced numerically, knowing vectors F(t) and r P (t).
+
+The ANN is built based on the offline FE model from which training data is generated as a set of samples. Each sample consists of a set of five input values and the correct output value (displacement of the interface for the next iteration). Training data comes from subsequent states of the system in dynamic step-by-step simulation. Therefore, the built ANN must be used only in hybrid simulations with the same time step as set in dynamic FE simulation.
+
+If the time course of the excitation forces F(t) is exactly known a priori, the ANN can be trained based on FE simulations with the same force-time course. If F(t) is ambiguous, the ANN can be trained for different variations assuming that they are finite and of a relatively small number. In other cases, F(t) should be parametrized, and training data are generated for different sets of discrete values of parameters. For example, if F(t) only has one non-zero element F 0 (t) acting sinusoidally,
+
+with amplitude in range A ∈ [A min , A max ] and circular frequency ω ∈ [ω min , ω max ], n × m dynamic FE simulations should be performed for every combination of A i ∈ [A min , A max ] and ω j ∈ [ω min , ω max ], where i = 1,2, . . . ,n and j = 1,2, . . . ,m. A similar approach is used for simulating input r P (t). In principle, hybrid simulation is utilized for structures where the physical subsystem is difficult or impossible to model numerically. Therefore, dynamic FE simulations cannot imitate the behavior of Ω P . Limit values of the nonlinear stiffness of the physical subsystem must be assumed:
+
+. A set of s dynamic FE simulations should be performed for every K P k , where k = 1,2, . . . ,s. For example, concerning Equation ( 5), n × m × k simulations would be performed to generate the training data. ANNs have the ability to generalize; therefore, by training them using linear FE simulations, they will be able to perform nonlinear hybrid simulations.
+
+There is no unambiguous rule determining what architecture of ANN should be chosen for a given model for hybrid simulation. The trial and error method should be used in which architecture of the smallest possible number of neurons (that meets accuracy requirements) should be chosen-minimization of computational cost and the risk of overfitting the network. The author's experience is that two-layer feed-forward networks with sigmoid hidden neurons and linear output neurons often work well if properly trained-they mimic the FE model behavior with high accuracy and are resistant to noise.
+
+The most important
+
+--- OPENED SEGMENT ---
+
+DOI 10.3390/app9214495; source=fulltext; session offset=16000; returned=8000
+ problem with training the ANN using known algorithms (Levenberg-Marquardt [28,29], Bayesian Regularization [30,31], Scaled Conjugate Gradient [32,33]) is that even if the ANN is trained resulting with high correlation and low error between outputs and reference data (divided to training, validation, and testing data), the ANN does not show convergence when working in recurrence during hybrid simulation. When outputs from ANN become its inputs in subsequent time steps, the common problem is that the results become inconsistent with reality either by large error or lack of convergence when u I → ±∞.
+
+In order to solve this problem and obtain minimal architecture of the network, the author proposed to build and train the ANN according to the algorithm presented in Figure 3. The algorithm is dedicated to ANNs with one hidden layer, and extending it to networks with a greater number of hidden layers is trivial. Before starting the process, the minimum number of neurons in hidden layer N min (in most cases N min = 1) and a maximum number of attempts n to train the same architecture should be set. After each training of ANN with a known method, it should be tested offline in a set of numerical dynamic simulations in which the outputs from ANN are compared to reference data from FE simulations, and mean squared error (MSE) between time courses of u I is compared. The author advised simulating the behavior of the physical subsystem with an arbitrary chosen nonlinear function that lies between the stiffness limits assumed in the ANN training data generation process. If the MSE is less or equal to maximum error MSE max , the ANN is considered as correct, the algorithm should stop, and the ANN should be saved to be used in real-time hybrid simulations.
+
+Results
+
+Two numerical and one experimental example were discussed. The provided examples verified and demonstrated the effectiveness of the proposed methodology and algorithms. In the numerical examples, an experiment on the physical subsystem was simulated using different nonlinear functions. All the computations were performed on a PC, and the model order reduction measure was the comparison of (offline) simulation time between the FE model and created ANN. MSEs were also presented. A real-time hybrid simulation with a non-simulated experiment was considered as the last, practical example.
+
+Numerical Verification of Implementing ANN in Hybrid Simulation on the Example of Beam Supported by Nonlinear Spring
+
+A system of a beam (square pipe with outer dimension B = 48 mm and inner dimension b = 45 mm, of length 2l = 1 m), fixed at point A and supported by a nonlinear spring at point C, presented in Figure 4, was considered as the first numerical example. The beam was loaded perpendicularly, in the middle of its length, by time-dependent force F. The beam was made of aluminum alloy (Young modulus 69 GPa and density 2720 kg/m 3 ). The beam was considered as the analytical subsystem and the spring as the physical subsystem in hybrid simulation.
+
+Results
+
+Two numerical and one experimental example were discussed. The provided examples verified and demonstrated the effectiveness of the proposed methodology and algorithms. In the numerical examples, an experiment on the physical subsystem was simulated using different nonlinear functions. All the computations were performed on a PC, and the model order reduction measure was the comparison of (offline) simulation time between the FE model and created ANN. MSEs were also presented. A real-time hybrid simulation with a non-simulated experiment was considered as the last, practical example.
+
+Numerical Verification of Implementing ANN in Hybrid Simulation on the Example of Beam Supported by Nonlinear Spring
+
+A system of a beam (square pipe with outer dimension B = 48 mm and inner dimension b = 45 mm, of length 2l = 1 m), fixed at point A and supported by a nonlinear spring at point C, presented in Figure 4, was considered as the first numerical example. The beam was loaded perpendicularly, in the middle of its length, by time-dependent force F. The beam was made of aluminum alloy (Young modulus 69 GPa and density 2720 kg/m 3 ). The beam was considered as the analytical subsystem and the spring as the physical subsystem in hybrid simulation.
+
+Results
+
+Two numerical and one experimental example were discussed. The provided examples verified and demonstrated the effectiveness of the proposed methodology and algorithms. In the numerical examples, an experiment on the physical subsystem was simulated using different nonlinear functions. All the computations were performed on a PC, and the model order reduction measure was the comparison of (offline) simulation time between the FE model and created ANN. MSEs were also presented. A real-time hybrid simulation with a non-simulated experiment was considered as the last, practical example.
+
+Numerical Verification of Implementing ANN in Hybrid Simulation on the Example of Beam Supported by Nonlinear Spring
+
+A system of a beam (square pipe with outer dimension B = 48 mm and inner dimension b = 45 mm, of length 2l = 1 m), fixed at point A and supported by a nonlinear spring at point C, presented in Figure 4, was considered as the first numerical example. The beam was loaded perpendicularly, in the middle of its length, by time-dependent force F. The beam was made of aluminum alloy (Young modulus 69 GPa and density 2720 kg/m 3 ). The beam was considered as the analytical subsystem and the spring as the physical subsystem in hybrid simulation. In order to generate the reference data to train ANN, the beam was modeled using 10 beam finite elements of equal size. The spring was modeled as a one-rod finite element. Therefore, the system got 20 DOFs (10 transitional and 10 rotational). Rayleigh damping model was adapted, where the damping matrix is proportional to stiffness and mass matrices,
+
+with coefficients α = 2 and β = 0.4. The time step of the simulation was set to 0.1 ms. The excitation force F has the following time-course:
+
+with parameters: amplitude A and frequency f. The following assumptions were made: amplitude cannot exceed 250 N and frequency 100 Hz, the nonlinear stiffness of the spring is in the range from 30 to 180 N/mm. Fifty FE simulations were performed for every combination of parameters A = 25 N, 50 N, 75 N, . . . , 250 N and k = 30 N/mm, 45 N/mm, 60 N/mm, . . . , 150 N/mm. Every analysis was performed with swept-frequency f from 0 to 100 Hz. A total of 449,820 data samples were generated.
+
+There was only one nonzero entry in the vectors u I and r P (corresponding to vertical displacement of the spring). The exciting force vector F was represented only by force applied at point B. Therefore, the ANN got five inputs and one output.
+
+Two-layer ANN was trained, with a sigmoid activation function in the hidden layer and linear activation function in the output layer. A total of 70% of the reference data were used as training data, 15% as validation data, and 15% as test data. To train the ANN, Levenberg-Marquardt algorithm was utilized [34] with the random initial solution (normalized using the method of Nguyen and Widrow [35]).
+
+When building the ANN according to the algorithm presented in Figure 3 In order to generate the reference data to train ANN, the beam was modeled using 10 beam finite elements of equal size. The spring was modeled as a one-rod finite element. Therefore, the system got 20 DOFs (10 transitional and 10 rotational). Rayleigh damping model was adapted, where the damping matrix is proportional to stiffness and mass matrices,
+
+with coefficients α = 2 and β = 0.4. The time step of the simulation was set to 0.1 ms.
+
+The excitation force F has the following time-course:
+
+with parameters: amplitude A and frequency f. The following assumptions were made: amplitude cannot exceed 250 N and frequency 100 Hz, the nonlinear stiffness of the spring is in the range from 30 to 180 N/mm. Fifty FE simulations were p
+
+--- OPENED SEGMENT ---
+
+DOI 10.3390/app9214495; source=fulltext; session offset=40000; returned=8000
+of elongation of the shock absorber in the performed experiments are presented in Figure 18.
+
+Real-time hybrid simulations, utilizing both ANNs, were performed for both load cases presented in Figure 17. Time courses of elongation of the shock absorber in the performed experiments are presented in Figure 18.
+
+Discussion
+
+The provided two numerical examples and one experimental example proved that ANNs could be utilized in the hybrid simulation to substitute the finite element model, to speed-up the computations.
+
+In the first numerical example, two-layer ANN with only eight hidden neurons could be utilized, providing the high accuracy of the results. About 50% of computational time reduction was achieved in a PC simulation. If taking this as a measure of model order reduction, one could expect that in realtime computations on given hardware, the time step of hybrid simulation could be reduced by half by utilizing ANN. The force F had two not constant parameters-amplitude A and frequency f. By performing a set of simulations to generate the reference data (with discrete values of amplitude and linearly swept-frequency), the ANN could generalize it and provide accurate results for any values of f and A (within the training range), constant or not. In the second numerical example, a much more complex mechanical system was presented, containing 73 DOFs, while four of them make up the interface I. Therefore, the ANN got more inputs and outputs than in the first example. The ANN search algorithm resulted in 27 neurons in the hidden layer. The accuracy of the results obtained by ANN compared to the accurate FE model is satisfying, taking into account the reduction of computational time by five times. Real-time hybrid simulations, utilizing both ANNs, were performed for both load cases presented in Figure 17. Time courses of elongation of the shock absorber in the performed experiments are presented in Figure 18.
+
+Discussion
+
+The provided two numerical examples and one experimental example proved that ANNs could be utilized in the hybrid simulation to substitute the finite element model, to speed-up the computations.
+
+In the first numerical example, two-layer ANN with only eight hidden neurons could be utilized, providing the high accuracy of the results. About 50% of computational time reduction was achieved in a PC simulation. If taking this as a measure of model order reduction, one could expect that in realtime computations on given hardware, the time step of hybrid simulation could be reduced by half by utilizing ANN. The force F had two not constant parameters-amplitude A and frequency f. By performing a set of simulations to generate the reference data (with discrete values of amplitude and linearly swept-frequency), the ANN could generalize it and provide accurate results for any values of f and A (within the training range), constant or not. In the second numerical example, a much more complex mechanical system was presented, containing 73 DOFs, while four of them make up the interface I. Therefore, the ANN got more inputs and outputs than in the first example. The ANN search algorithm resulted in 27 neurons in the hidden layer. The accuracy of the results obtained by ANN compared to the accurate FE model is satisfying, taking into account the reduction of computational time by five times.
+
+Discussion
+
+The provided two numerical examples and one experimental example proved that ANNs could be utilized in the hybrid simulation to substitute the finite element model, to speed-up the computations. In the first numerical example, two-layer ANN with only eight hidden neurons could be utilized, providing the high accuracy of the results. About 50% of computational time reduction was achieved in a PC simulation. If taking this as a measure of model order reduction, one could expect that in real-time computations on given hardware, the time step of hybrid simulation could be reduced by half by utilizing ANN. The force F had two not constant parameters-amplitude A and frequency f. By performing a set of simulations to generate the reference data (with discrete values of amplitude and linearly swept-frequency), the ANN could generalize it and provide accurate results for any values of f and A (within the training range), constant or not. In the second numerical example, a much more complex mechanical system was presented, containing 73 DOFs, while four of them make up the interface I. Therefore, the ANN got more inputs and outputs than in the first example. The ANN search algorithm resulted in 27 neurons in the hidden layer. The accuracy of the results obtained by ANN compared to the accurate FE model is satisfying, taking into account the reduction of computational time by five times.
+
+The third example (experimental) proved that ANNs could be utilized in real-time hybrid simulations. The ANN search algorithm was executed twice resulting in 2 and 20 hidden neurons, testifying strongly to non-deterministic (random initial weights, random division of reference data to training, test, and validation) character of the algorithm (it may also indicate that n = 20 was too low in this case). Implementing the ANNs allowed to reduce the time step of the simulation to 0.5 ms, which would be impossible without model order reduction with the utilized microcontroller (the same hardware was used by author in [3] to perform different hybrid simulation of system with 17 DOFs, and the lowest time step that could be achieved was 5 ms). Therefore, it is hard to measure the accuracy of the obtained results from the reduced models (the nonlinearity of the shock absorber cannot be simulated accurately). However, by comparing the results from two significantly different ANNs (presented in Figure 16), it can be said that they are very similar, which can lead to a conclusion about their accuracy. Furthermore, both ANNs demonstrated high accuracy in testing simulations during the execution of the searching algorithm. The ANN with 20 hidden neurons appeared to be more accurate, taking into account more linear regression of the elongation (Figure 16) in the first phase of loading the mechanical system.
+
+All the examples proved the important assumption that by generating reference data from a proper set of linear simulations, the ANN was able to generalize it and provide accurate results in hybrid simulations with the nonlinear physical subsystem.
+
+The conducted research is a starting point for future research on the development and applications of artificial intelligence techniques in hybrid simulations. The obtained results and conclusions drawn from them indicate the possibilities of future research regarding testing different architectures of neural networks and deep learning techniques in order to reduce the model order in hybrid simulations.
+
+Conclusions
+
+Reducing the model order in hybrid simulations is crucial because FEM is a very computationally demanding method, and performing it in real-time with small time steps can be difficult. For hybrid simulations with dynamic loading, the smaller the time step is, the more accurate results can be obtained. Therefore, by reducing the model order, the accuracy of hybrid simulation may increase.
+
+Provided examples proved that the real-time computations in the hybrid simulation could be significantly reduced while maintaining high accuracy by substituting the FE model with an ANN. The presented algorithm for searching the ANN allowed finding the smallest possible network if the parameters of the algorithm were appropriately chosen.
+
+The whole point of performing hybrid simulation was that the nonlinearities of the physical subsystem could not be accurately simulated. As proven, by performing a set of linear FE simulations to generate the reference data for training, the ANN was able to generalize it and give accurate results in hybrid simulations with high nonlinearities in the physical subsystem.
+
+The presented algorithm was highly nonde
+
+--- OPENED SEGMENT ---
+
+DOI 10.3390/app9214495; source=fulltext; session offset=48000; returned=6961
+terministic and could not guarantee a positive result each time, or it could give a positive result after large calculation costs. However, often, it is worth conducting several dozen hours of calculations offline in order to reduce the time step by 1 ms in real-time. After performing a hybrid simulation with ANN and obtaining all the data from it, the exact behavior of the whole mechanical system could be easily recreated using FEM.
+
+Currently, to perform fully dynamic real-time hybrid simulations of systems, several dozen of DOFs distributed computing is introduced, involving powerful hardware resources like computer clusters or supercomputers with communication using P2P. The method presented in the paper allowed performing the same hybrid simulations using much smaller hardware resources or perform hybrid simulations with much smaller time steps on the same hardware resources.
+
+Figure 1 . Figure 1. Hybrid simulation algorithm.
+
+Figure 1 . Figure 1. Hybrid simulation algorithm.
+
+Figure 2 . Figure 2. Considered mechanical system: (a) idea of the interface between subsystems; (b) division for hybrid simulation.
+
+Figure 2 . Figure 2. Considered mechanical system: (a) idea of the interface between subsystems; (b) division for hybrid simulation.
+
+Figure 3 . Figure 3. Algorithm for building, training, and testing artificial neural network (ANN) for hybrid simulation.
+
+Figure 4 . Figure 4. Numerical example 1-mechanical system.
+
+Figure 3 . Figure 3. Algorithm for building, training, and testing artificial neural network (ANN) for hybrid simulation.
+
+19 Figure 3 . Figure 3. Algorithm for building, training, and testing artificial neural network (ANN) for hybrid simulation.
+
+Figure 4 . Figure 4. Numerical example 1-mechanical system.Figure 4. Numerical example 1-mechanical system.
+
+Figure 4 . Figure 4. Numerical example 1-mechanical system.Figure 4. Numerical example 1-mechanical system.
+
+, the following parameters were set: N min = 1, n = 20, MSE max = 10 -3 mm 2 (sum of errors of all four simulations presented below). The ANN got eight neurons in the hidden layer. Its architecture and a plot of training record error values against the number of training epochs are presented in Figure 5. The time of execution of the algorithm presented in Figure 3 was about 2.5 h.Appl. Sci. 2019, 9, x FOR PEER REVIEW 7 of 19
+
+Figure 5 . Figure 5. ANN obtained in example 1: (a) architecture, (b) performance of training.
+
+Figure 5 . Figure 5. ANN obtained in example 1: (a) architecture, (b) performance of training.
+
+Figure 6 . Figure 6. Nonlinear functions used to simulate the physical subsystem: (a) function (8), (b) function (9).
+
+Figure 7 . Figure 7. Time course of force F: (a) load case 1, (b) load case 2.
+
+Figure 6 . Figure 6. Nonlinear functions used to simulate the physical subsystem: (a) function (8), (b) function (9).
+
+Figure 6 . Figure 6. Nonlinear functions used to simulate the physical subsystem: (a) function (8), (b) function (9).
+
+Figure 7 . Figure 7. Time course of force F: (a) load case 1, (b) load case 2.
+
+Figure 7 . Figure 7. Time course of force F: (a) load case 1, (b) load case 2.
+
+Figure 8 .Figure 8 . Figure 8. Time course of vertical displacement of point C: (a) load case 1 and function (8), (b) load case 2 and function (8), (c) load case 1 and function (9), (d) load case 2 and function(9). FEM, finite element method.
+
+Figure 9 . Figure 9. Numerical example 2-mechanical system: (a) photograph; (b) CAD model (reprinted from [23], with the permission of AIP Publishing).
+
+Figure 9 . Figure 9. Numerical example 2-mechanical system: (a) photograph; (b) CAD model (reprinted from [23], with the permission of AIP Publishing).
+
+Figure 10 . Figure 10. Finite element model of bicycle frame (reprinted from [23], with the permission of AIP Publishing).
+
+Figure 10 . Figure 10. Finite element model of bicycle frame (reprinted from [23], with the permission of AIP Publishing).
+
+Appl. Sci. 2019, 9, x FOR PEER REVIEW 12 of 19
+
+Figure 11 . Figure 11. Method of mounting actuators to the shock absorber.
+
+Figure 11 . Figure 11. Method of mounting actuators to the shock absorber.
+
+Figure 12 . Figure 12. ANN obtained in example 2: (a) architecture, (b) performance of training.
+
+Figure 12 . Figure 12. ANN obtained in example 2: (a) architecture, (b) performance of training.
+
+Figure 13 . Figure 13. ANN obtained in example 2: (a) architecture, (b) performance of training.
+
+Figure 13 . Figure 13. ANN obtained in example 2: (a) architecture, (b) performance of training.
+
+Figure 13 . Figure 13. ANN obtained in example 2: (a) architecture, (b) performance of training.
+
+Figure 14 . Figure 14. Time course of displacements for shock absorber function (12): (a) horizontal displacement of point A, (b) vertical displacement of point A, (c) horizontal displacement of point B, (d) vertical displacement of point B.
+
+Figure 14 . Figure 14. Time course of displacements for shock absorber function (12): (a) horizontal displacement of point A, (b) vertical displacement of point A, (c) horizontal displacement of point B, (d) vertical displacement of point B.
+
+Figure 15 . Figure 15. Time course of displacements for shock absorber function (13): (a) horizontal displacement of point A, (b) vertical displacement of point A, (c) horizontal displacement of point B, (d) vertical displacement of point B.
+
+Figure 15 . Figure 15. Time course of displacements for shock absorber function (13): (a) horizontal displacement of point A, (b) vertical displacement of point A, (c) horizontal displacement of point B, (d) vertical displacement of point B.
+
+Figure 16 . Figure 16. Photograph of shock absorber mounted in the testing machine.
+
+Figure 16 . Figure 16. Photograph of shock absorber mounted in the testing machine.
+
+Figure 17 .Figure 18 . Figure 17. Time course of force F2: (a) load case 1, (b) load case 2.
+
+Figure 17 . Figure 17. Time course of force F2: (a) load case 1, (b) load case 2.
+
+Figure 17 .Figure 18 . Figure 17. Time course of force F2: (a) load case 1, (b) load case 2.
+
+Figure 18 . Figure 18. Elongation of the shock absorber: (a) load case 1, (b) load case 2.
+
+Table 1 . Mean
+
+Function of Spring Stiffness Load Case 1 Load Case 2 Equation
+
+Table 2 contains a comparison of simulation time for FE analysis (Newmark scheme) and ANN. Simulations were performed in MATLAB software on a PC (Intel Core i7-8700 3.20 GHz, 8 GB RAM). The table shows the average of 10 measurements. Although the calculations were not performed in real-time as in actual hybrid simulation, the simulation times presented in Table2are also a measure of the model reduction.
+
+Table 2 . Simulation times comparison-example 1.
+
+Table 3 . Cross-section parameters of the bicycle frame (reprinted from[23], with the permission of AIP Publishing).
+
+Table 4 . Mean-squared errors of displacements for shock absorber function (12) (mm 2 ).
+
+Table 5 . Mean-squared errors of displacements for shock absorber function (13) (mm 2 ).

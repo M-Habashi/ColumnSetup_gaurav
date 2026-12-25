@@ -1,0 +1,41 @@
+{
+  "instruction_version": "instructions_v1_candidate; source_access_guard_v1_1",
+  "start_time": "2026-11-03, approximate; exact time not captured",
+  "end_time": "2026-11-03T04:28:16-05:00",
+  "discovery": "Scite queries filtered to metadata only with date_to 2020-09-24, excluding target DOI and title; exact DOI web searches filtered before output. Selective, not exhaustive.",
+  "sources_opened": [
+    {
+      "doi": "10.1016/j.ymssp.2019.106381",
+      "url": "https://doi.org/10.1016/j.ymssp.2019.106381",
+      "access": "local P08/fulltext.txt plus original.pdf pages 1, 21, 39; author preprint dated 2019-02-06",
+      "sections": "abstract, introduction, section 2 beginning, section 5 evaluation criteria; publisher metadata via DOI-specific web search"
+    },
+    {
+      "doi": "10.3389/fbuil.2020.00127",
+      "url": "https://doi.org/10.3389/fbuil.2020.00127",
+      "access": "Scite read_fulltext source=fulltext; offsets 0, 8000, 24000, 36000",
+      "sections": "introduction, controller methodology, portions of case studies 1 and 2, conclusions"
+    },
+    {
+      "doi": "10.3389/fbuil.2020.00134",
+      "url": "https://doi.org/10.3389/fbuil.2020.00134",
+      "access": "local P07/fulltext.txt plus original.pdf pages 1, 8, 13",
+      "sections": "abstract, introduction, sections 2.1-2.2 and stability-warning passage, numerical results and conclusions"
+    },
+    {
+      "doi": "10.3389/fbuil.2020.00103",
+      "url": "https://doi.org/10.3389/fbuil.2020.00103",
+      "access": "local P10/fulltext.txt plus original.pdf pages 1, 8, 13",
+      "sections": "abstract, introduction, sections 2-3 excerpts and conclusions"
+    }
+  ],
+  "inaccessible_sources": [
+    {
+      "doi": "10.1002/eqe.2294",
+      "status": "Scite source=abstract, contentDenied=true; targeted search did not retrieve original body; not cited"
+    }
+  ],
+  "other_discovery": "Searches printed no target record; no target original opened. Target title appeared only in supplied brief and task instructions, as authorized; no target introduction text displayed. No target fulltext, answer key, other output or existing writing guide was read.",
+  "editorial_notices": "Scite metadata output had no editorialNotices field; status not independently verified.",
+  "limitations": "Four prior originals used; local narrative extractions checked against selected pages of their original PDFs. Supplied body lacks detailed validation evidence; no unsupported numerical claims. Historical search is selective."
+}

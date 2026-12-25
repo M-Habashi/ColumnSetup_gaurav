@@ -1,0 +1,9 @@
+{
+  "instruction_v4_sha256": "2f1fa07da0f9c56a053ea53464bcc17ed01c8183efd27c335a3ecb2f20cd3954",
+  "instruction_v3_sha256": "53350cb4bffa32f37075582376b644984e7d994840a8820a13eb508cc800dbb1",
+  "probes_sha256": "5c1c7e13ece3cd998d99666ec0b65314bab31abbc10298bfaf77c90034b1e365",
+  "protocol_sha256": "3a666001e95e48ea13b8ef52a47c7c2622dadd3d80f197e1abf3ae101285e026",
+  "P11_brief_sha256": "c85b2260b148d50cf5924db6ba1cb87aa47f763027b13db75d17a61741a531bc",
+  "bank_index_sha256": "cd9318080f723df825735ffd8d6f5801a85505df9a02b01d7f105f56f59117a8",
+  "frozen_before_launch": true
+}

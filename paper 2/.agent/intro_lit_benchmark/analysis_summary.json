@@ -1,0 +1,132 @@
+{
+  "trial_count": 33,
+  "paper_count": 11,
+  "primary_paper_count": 10,
+  "models": "gpt-6.1-sol and gpt-6.1-terra, requested high effort",
+  "model_pairs_all": {
+    "n": 11,
+    "papers": [
+      "P01",
+      "P02",
+      "P03",
+      "P04",
+      "P05",
+      "P06",
+      "P07",
+      "P08",
+      "P09",
+      "P10",
+      "P11"
+    ],
+    "mean_difference": 7,
+    "median_difference": 7,
+    "positive_count": 11,
+    "zero_count": 0,
+    "negative_count": 0
+  },
+  "model_pairs_strict": {
+    "n": 5,
+    "papers": [
+      "P01",
+      "P05",
+      "P07",
+      "P09",
+      "P11"
+    ],
+    "mean_difference": 5.6,
+    "median_difference": 5,
+    "positive_count": 5,
+    "zero_count": 0,
+    "negative_count": 0
+  },
+  "model_pairs_v3_strict_original": {
+    "n": 2,
+    "papers": [
+      "P07",
+      "P09"
+    ],
+    "mean_difference": 8.5,
+    "median_difference": 8.5,
+    "positive_count": 2,
+    "zero_count": 0,
+    "negative_count": 0
+  },
+  "prompt_pairs_all": {
+    "n": 11,
+    "papers": [
+      "P01",
+      "P02",
+      "P03",
+      "P04",
+      "P05",
+      "P06",
+      "P07",
+      "P08",
+      "P09",
+      "P10",
+      "P11"
+    ],
+    "mean_difference": 3.727272727272727,
+    "median_difference": 4,
+    "positive_count": 9,
+    "zero_count": 1,
+    "negative_count": 1
+  },
+  "prompt_pairs_strict": {
+    "n": 6,
+    "papers": [
+      "P01",
+      "P04",
+      "P05",
+      "P07",
+      "P09",
+      "P11"
+    ],
+    "mean_difference": 4.833333333333333,
+    "median_difference": 4.5,
+    "positive_count": 6,
+    "zero_count": 0,
+    "negative_count": 0
+  },
+  "prompt_pairs_v3_strict_original": {
+    "n": 2,
+    "papers": [
+      "P07",
+      "P09"
+    ],
+    "mean_difference": 6,
+    "median_difference": 6.0,
+    "positive_count": 2,
+    "zero_count": 0,
+    "negative_count": 0
+  },
+  "prompt_pairs_v3_strict_with_added": {
+    "n": 3,
+    "papers": [
+      "P07",
+      "P09",
+      "P11"
+    ],
+    "mean_difference": 5.333333333333333,
+    "median_difference": 5,
+    "positive_count": 3,
+    "zero_count": 0,
+    "negative_count": 0
+  },
+  "frozen_hashes": {
+    "v1": "49445e7253d69d68d570d3ed8628b290c35879669245b1652319ca3b1bfbbfbc",
+    "v2": "6cbadcda5637c90ec25985b066f7925848b298a95961623054731988328c1e77",
+    "v3": "53350cb4bffa32f37075582376b644984e7d994840a8820a13eb508cc800dbb1"
+  },
+  "acceptance_scope": "Only explicit recorded verdicts are retained. Early development P01-P03 did not record a separate evidence-completion acceptance. Do not infer it from score. Later acceptance is scoped, not exhaustive landscape certification.",
+  "strict_subset_definition": "Exclude actual target-text exposure, prohibited writing-guide reads, post-cutoff abstract exposure and two previously explicit sourceguard sensitivity cases. Metadata-only deviations elsewhere remain disclosed. Eligibility is post hoc practical auditing, not technically enforced or pre-registered isolation.",
+  "limitations": [
+    "One run per model/case, no randomisation or independent blinded grading",
+    "Parent knew model and prompt assignments",
+    "Closely related cases and shared source bank",
+    "Changing retrieval contracts and service quotas across rounds",
+    "Independent retrieval choices and run duration confound writing quality",
+    "P08 broken middle-mask input, legacy packet hash inconsistencies, and P11 added after corpus-scope correction",
+    "Final wrapper independent review and later revisions are distinct from frozen v3 trials"
+  ]
+}

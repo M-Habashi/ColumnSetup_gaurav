@@ -1,0 +1,5 @@
+# Eligible local prior sources
+
+Use only sources relevant to the argument. Do not open this target paper in the corpus. Dates below follow available publication/version records, not an inference from DOI digits.
+
+- P08: Benchmark control problem for real-time hybrid simulation. Version: Author preprint dated February 6, 2019, supplied as Updated_V23 in the official companion-code archive. Not the published version of record.. Full original: `C:\Users\Victus\Desktop\folder_working\a purdue\aa reasearch\Gaurav Setup\ColumnSetup_gaurav\writing\ref_papers\P08\original.pdf`. Narrative extraction: `C:\Users\Victus\Desktop\folder_working\a purdue\aa reasearch\Gaurav Setup\ColumnSetup_gaurav\writing\ref_papers\P08\fulltext.txt`. DOI: 10.1016/j.ymssp.2019.106381.
