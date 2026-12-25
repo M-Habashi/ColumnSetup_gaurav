@@ -1,0 +1,883 @@
+=== PDF PAGE 1 ===
+                                                                                                                         TYPE Original Research
+                                                                                                                             PUBLISHED 17 December 2024
+                                                                                                                   DOI 10.3389/fbuil.2024.1477804
+
+
+
+                Adaptive compensation for
+OPEN ACCESS             multi-axial real-time hybrid
+
+EDITED BY
+Cheng Fang,                 simulation via nonlinear
+Tongji University, China
+
+REVIEWED BY               parameter estimationJames Michael Ricles,
+Lehigh University, United States
+Baiping Dong,
+Tongji University, China                  Santiago Ruiz and Wei Song*
+
+*CORRESPONDENCE                               Department of Civil, Construction and Environmental Engineering, The University of Alabama,
+Wei Song,                                          Tuscaloosa, AL, United States
+  wsong@eng.ua.edu
+
+RECEIVED 08 August 2024
+ACCEPTED 26 November 2024
+PUBLISHED 17 December 2024                  For Real-time hybrid simulation (RTHS) to be  stable and accurate,  it  is
+CITATION                                     essential to address the time desynchronization issue between the numerical
+Ruiz S and Song W (2024) Adaptive            and physical substructures. Desynchronization  is primarily caused by time
+compensation for multi-axial real-time hybrid
+simulation via nonlinear parameter estimation.      delays, inherent dynamics of the control plant, system uncertainties, and
+Front. Built Environ. 10:1477804.                 noises. While existing adaptive compensators have shown effective tracking
+doi: 10.3389/fbuil.2024.1477804              performance in single-input single-output (SISO) RTHS, their effectiveness in
+COPYRIGHT                                 multi-input multi-output (MIMO) RTHS has not been fully demonstrated. MIMO-
+© 2024 Ruiz and Song. This is an open-access     RTHS presents additional challenges due to  its larger solution space, andarticle distributed under the terms of the
+Creative Commons Attribution License (CC         significant dynamic coupling between actuators. To address these challenges,
+BY). The use, distribution or reproduction in         this study introduces an adaptive compensation framework for MIMO-RTHS.
+other forums is permitted, provided the         The proposed framework utilizes a control law based on the inverse dynamicsoriginal author(s) and the copyright owner(s)
+are credited and that the original publication       of the control  plant, incorporating real-time adaptive parameter updates
+in this journal is cited, in accordance with         through Extended Kalman  Filter (EKF) and Unscented Kalman  Filter (UKF)
+accepted academic practice. No use,           methods. Both the transfer function (TF) and discrete-time state-space (SS)distribution or reproduction is permitted
+which does not comply with these terms.        models of the plant are employed in distinct parameter estimation cases.
+                                 The performance of the proposed compensation  is validated through a
+                                            multi-axial RTHS (maRTHS) benchmark problem. Extensive simulations on the
+                             maRTHS incorporating various earthquake inputs, sensor noise, and model
+                                            uncertainties, demonstrated an excellent tracking performance and strong
+                                       robustness across four parameter estimation cases (EKF-TF, UKF-TF, EKF-SS,
+                                  and UKF-SS). The use of UKF with SS model (UKF-SS) achieved superior
+                                     performance, effectively managing nonlinearities and noise without requiring
+                                     low-pass filtering.
+
+
+                                             KEYWORDS
+
+                                             real-time hybrid simulation, MIMO control, adaptive compensation, actuator tracking,
+                                              uncertainty, hydraulic actuator, extended Kalman filter, unscented Kalman filter
+
+                          1 Introduction
+
+
+                                                Real-time hybrid simulation (RTHS) is an experimental technique to perform dynamic
+                                              evaluation of complex structural systems (Nakashima et al., 1992). This technique divides
+                                              the emulated structure into two parts: the numerical substructure (NS), which is simulated
+                                        by a computer program, and the physical substructure (PS), which is tested in a laboratory.
+                                       The interface between the NS and the PS is imposed by a transfer system (e.g., servo
+                                              hydraulic actuator) in real-time. The transfer system along with the PS is often refer
+                                                to as the control plant. While RTHS offers a cost-effective and spatially economical
+
+
+
+
+Frontiers in Built Environment                                      01                                                                frontiersin.org
+
+=== PDF PAGE 2 ===
+Ruiz and Song                                                                                                       10.3389/fbuil.2024.1477804
+
+
+
+
+alternative to traditional structural tests (Gomez et al., 2014), it       Despite the demonstrated  effectiveness of adaptive control
+faces a critical issue of desynchronization at the NS-PS interface.    using nonlinear parameter estimation methods in SISO-RTHS,
+This issue can cause significant experimental errors or even failure,     its application to multi-input multi-output (MIMO) RTHS remains
+impacting the accuracy and stability of RTHS (Darby et al., 1999;    unverified. The transition from SISO- to MIMO-RTHS enables
+Horiuchi et  al., 1999; Zhao et  al., 2003). A primary cause of    the simulation of more realistic loading scenarios and complex
+desynchronization is “actuator time delay” or simply “time delay”,    structural responses; however, it introduces unique challenges. In
+which originates from the closed-loop nature of RTHS, inherent   MIMO-RTHS, control actions applied to one actuator can affect
+dynamics of the control plant, and data acquisition limitations    responses in other actuators due to interdependencies across the
+(Hayati and Song, 2017; Hayati and Song, 2018). This issue  is  MIMO control plant, creating cross-coupling effects that prevent
+further exacerbated by system modeling uncertainties (Silva et al.,    the direct application of existing SISO strategies. Furthermore, the
+2020), and process and measurement noises (Song and Dyke, 2013;    development of MIMO-RTHS involves a higher level of complexities
+Song, 2018; Song et al., 2020).                                     than the SISO counterparts, including a larger and more intricate
+   To   mitigate   the   desynchronization   issue,  numerous    solution  space,  complex  actuator  kinematics,  and  increased
+compensation strategies have been developed. Traditional strategies    computational demand (Mercan et al., 2009; Condori Uribe et al.,
+assume constant time delay and rely on pre-estimations of system    2023; Najafi et al., 2023). To address these challenges and achieve
+parameters. These  strategies  include polynomial  extrapolation                                                                              effective compensation,  this study  presents a robust adaptive
+(Horiuchi et al., 1999; Nakashima and Masaoka, 1999; Darby et al.,                                                             compensation strategy for MIMO-RTHS, validated through a multi-
+2002), phase lead compensation (Zhao et  al., 2003; Jung et  al.,                                                                            axial RTHS (maRTHS) benchmark problem (Condori Uribe et al.,
+2007), and inverse compensation (Chen et  al., 2009; Chen and                                                                     2023). The  contributions  of  this work  are  twofold:  (i)  the
+Ricles, 2009). However, in RTHS, time delays are not constant due                                                             development of a comprehensive adaptive compensation framework
+to frequency-dependent uncertainties in actuator dynamics and                                                              based on  nonlinear  parameter  estimations (EKF and UKF),
+specimen characteristics (Dyke et al., 1995; Darby et al., 2002; Hayati                                                          which provides a systematic approach for MIMO-RTHS; (ii) the
+and Song, 2017; Hayati and Song, 2018). Consequently, traditional
+                                                               system formulation for parameter estimation, which considers the
+compensation strategies fall short when dealing with significant
+                                                                     control plant in two commonly-adopted dynamic system models,
+system  uncertainties  (Silva  et  al., 2020; Condori Uribe  et  al.,
+                                                           namely the transfer function (TF) and the discrete-time state-
+2023). Recently, adaptive compensation  strategies have gained
+                                                                 space (SS) models, resulting in four distinct parameter estimation
+considerable attention due to their ability to dynamically adjust
+                                                                            cases: EKF-TF, UKF-TF, EKF-SS, and UKF-SS. The proposed
+their  parameters  in  real-time,  responding  to  changes  and
+                                                          framework allows for implementation flexibility and performance
+uncertainties in the system (Chae et al., 2013; Chen et al., 2015;
+                                                            comparison among the different estimation techniques and system
+Ouyang et al., 2019).
+                                                                     formulations. Through a comparative study using the maRTHS
+   Parameter estimation method is a popular and effective adaptive
+                                                        benchmark problem (Condori Uribe  et  al., 2023),  it  is shown
+control approach, and it has already been introduced into RTHS
+                                                                         that the proposed compensation framework can account for the
+compensation domain. Chae et al. (2013) developed the adaptive
+                                                                        interactions and dependencies between multiple inputs and outputs,
+time series (ATS) compensation, which updates the coefficients of a
+                                                                               effectively managing the dynamic coupling between  actuators
+transfer system using the least squares (LS) method for single-input
+                                                               during MIMO-RTHS.
+single-output (SISO) RTHS. Palacio-Betancur and Gutierrez Soto
+                                                            The remainder of this paper is organized as follows. Section 2
+(2019) extended  this method by implementing recursive  least
+                                                                     presents  the  proposed  adaptive  compensation  methodology.
+squares (RLS) for parameter estimation in SISO-RTHS. Further
+                                                                   Section 3 details the implementation and results of the virtualstudies by Wang et al. (2020) and Ning et al. (2022) explored adaptive
+                                                   maRTHS. Finally, Section 4 summarizes the main findings andcontrol schemes for SISO-RTHS based on discrete system models
+                                                                   conclusions of this research.with time-varying coefficients using the LS method, while Ning et al.
+(2020) implemented Kalman filter (KF) as the parameter estimator.
+To enhance the robustness of adaptive control in SISO-RTHS,
+nonlinear parameter estimators, such as the Extended Kalman Filter
+(EKF) and Unscented Kalman Filter (UKF) have been employed.  2 Methodology
+The EKF linearizes the system around the current estimate to
+handle nonlinearities, while the UKF uses a deterministic sampling       In this section, the proposed adaptive compensation framework
+approach to capture the mean and covariance more accurately (Wan    for MIMO-RTHS is presented, to mitigate the desynchronization
+and Van Der Merwe, 2000). The computational efficiency, ability    between the NS and PS, such that the output of the control
+to provide timely updates, and robustness against nonlinearities    plant tracks the “desired” (or “target”) signals. This compensator
+and noises of EKF and UKF, make these estimators suitable for    employs a control law based on the inverse dynamics of the control
+real-time nonlinear model updating (Song and Dyke, 2013; Song    plant, which aims to cancel the plant dynamics. Thus, the control
+and Dyke, 2014). Strano and Terzo (2016) developed an adaptive    plant model is a key aspect for the formulation of the presented
+compensation scheme based on EKF, to continuously adjust system    methodology. This work explores two distinct models of the control
+parameters, enhancing the accuracy and  stability of hydraulic    plant: (a) a transfer function model; (b) a discrete-time state-space
+actuator control in RTHS. Huang et al. (2023) and Wang et al.    model. Both models are utilized for parameter estimation in distinct
+(2024) investigated adaptive compensation with UKF, exhibiting    cases. However, only the transfer function model is used during the
+good robustness.                                      command generation (control law).
+
+
+
+Frontiers in Built Environment                                   02                                                                frontiersin.org
+
+=== PDF PAGE 3 ===
+Ruiz and Song                                                                                                       10.3389/fbuil.2024.1477804
+
+
+2.1 Control plant                                      proposed adaptive compensation framework is shown in Figure 1.
+                                                         The input signal to the system (i.e., external force), is denoted by
+2.1.1 Transfer function model                                    Fext; the restoring force vector from the experimental substructure
+   The control plant that comprises the PS in a MIMO problem can     is denoted as  f m; the desired and measured signal vectors are
+be generally represented by a matrix of transfer functions (TFs) as,     xd and xm, respectively; uc  is the command signal vector; and
+                                                                    the control plant is represented in Laplace domain as H(s|θ,Δθ)
+                          H11(s) ⋯   H1j(s)                         [as shown in Section 2.1]. Hereafter, the control plant is simply
+                                                                  (1)    denoted as H(s).                H(s) =                                                           [[[[ ⋮  ⋱  ⋮    ]]]]
+                                                            The collection of blocks (I), (II), and (III) in Figure 1 generates
+               [ Hi1(s) …   Hij(s) ]                                                                    the control law, which is realized by utilizing the inverse dynamics of
+where  s denotes the Laplace  variable, and  Hij(s)  is the  ij-th    the control plant derived from the transfer function in Equation 1.
+transfer function entry for the different input (j)-output (i) pairs of   The control law incorporates adaptive parameters that are estimated
+H(s). Each transfer function Hij(s) is a fraction with a numerator    by block (IV) at each time step. The parameter estimation process is
+polynomial Nij(s) and a denominator polynomial Dij(s), expressed    described in Section 2.3. The remainder of this section explains the
+in factored form as,                                                  control generation process.
+                                                            The transfer function matrices H(s) and G(s) relate the desired
+                  Nij(s)     bij,0(s −zij,1)(s −zij,2)…(s −zij,nij)             signal xd to the command uc and the measured signal xm as follows,
+        Hij(s) =     =                                         (2)
+                  Dij(s)                               aij,0(s −pij,1)(s −pij,2)…(s −pij,mij)                         Xm = H(s)Uc                         (5)
+
+where bij,0 and aij,0 are scaling coefficients, zij,k (for k = 1,2,…,nij)
+                                                                         Uc = G(s)Xd                         (6)and pij,l (forl = 1,2,…,mij) are respectively the zeros and poles of
+the transfer function, which generally can be identified through a
+                                                           where Xm, Xd, and Uc denote the signals xm, xd, and uc in
+system identification process. Note that, to ensure that the system is
+                                                                  Laplace domain, respectively. From Equation 5 and Equation 6, it
+physically realizable, the transfer function Hij(s) must be proper, i.e.,                                                             can be seen that the plant dynamics are cancelled when G(s) =
+the order of the numerator polynomial must be less than or equal to
+                                                                      H−1(s), leading to the measured signal matching the desired signal
+the order of the denominator polynomial (nij ≤mij).
+                                                    (Xm = Xd). However, a direct inverse of H(s) results in improper
+    In this work, the zeros and poles from Equation 2 are expressed
+                                                                          transfer functions for G(s) (Carrion et al., 2009; Phillips et al., 2014).
+as a parameter vector, θ. According to the benchmark problem
+                                                       To compute this inverse  effectively, the proposed compensator
+definition (Condori Uribe et al., 2023), uncertainties, represented
+                                                        makes use of the time derivatives of the desired signal. First, a
+as Δθ, are introduced to θ due to model imprecisions in the
+                                               common denominator polynomial of H(s) is found and denoted as
+control plant. These uncertainties effectively modify the transfer
+                                                                           ∆(s). The polynomial ∆(s) incorporates poles and zeros from each
+function matrix in Equation 1 as H(s|θ,Δθ).
+                                                                     actuator (2 actuators in this benchmark problem–see Section 3.1),
+2.1.2 Discrete-time state-space model                  capturing the coupling dynamics in the MIMO system. Then,
+                                                            by introducing Xm = Xd and G(s) = H−1(s), Equation 5 can be
+   The identified transfer function of the plant from Equation 1 can
+                                                                      rewritten as,
+be used to obtain a state-space (SS) realization in discrete time as,
+                                                                                           1
+                                                                   Xd = G−1(s)Uc =     ̃H(s)Uc                (7)
+                       zk+1 = A(θ)zk + B(θ)uk                    (3)                                       Δ(s)
+                                                           where ̃H(s) = Δ(s)H(s), and thanks to Δ(s), the ij-th entry of ̃H(s),
+                      xk = C(θ)zk + D(θ)uk                     (4)     ̃Hij(s), is a polynomial rather than a fraction and its inverse can be
+                                                                   properly realized. It should be noted that the output in Equation 7
+where A,B,C, and D are the state-space matrices derived in terms
+                                                                                          is now considered as Xd, under the assumption that the desired
+of the plant parameters θ; zk  is the state vector at time step k,                                                         and measured signals match (Xm = Xd). Further manipulation of
+determined by the chosen realization; uk is the system input, i.e.,                                                              Equation 7 yields the command signal vector Uc to the plant,
+the command signal sent to the plant; and xk is the plant output.                                                                  expressed as,
+Here, θ follows the same definition from Equation 2, along with the
+associated uncertainties, Δθ.                                           Uc = R(s|̂θk)Δ(s)Xd(s) = R(s|̂θk)Ψd             (8)
+
+                                                           where R(s|̂θk) = ̃H−1(s) is a matrix of transfer functions that can
+2.2 Adaptive compensation framework         be properly realized. The term Δ(s)Xd(s) is realized in the time
+                                                       domain by computing the function ψd = g(γ, ̂θk), shown as the
+   While adaptive control schemes have been developed for SISO-    block (II) in Figure 1, where γ = (xd, ̇xd, ̈xd,…) denotes the collection
+RTHS (e.g., Strano and Terzo (2016), Huang et al. (2023)), they    of the time derivatives of xd [see block (I)]. The number of required
+have yet to be applied in MIMO-RTHS. In this work, the proposed    time derivatives is determined by the order of the polynomial Δ(s).
+adaptive compensation framework is realized for coupled MIMO      ̂θk denotes the estimated plant parameters at time step k, and Ψd
+systems, such as those presented in Equations 1–4, accounting    denotes the Laplace transform of the signal ψd.
+for system uncertainties (Δθ) and capturing cross-coupling effects      The presented approach addresses the issue of improper transfer
+between actuators. A typical maRTHS scheme incorporating the    functions in G(s) and facilitates the command generation. The
+
+
+
+Frontiers in Built Environment                                   03                                                                frontiersin.org
+
+=== PDF PAGE 4 ===
+Ruiz and Song                                                                                                       10.3389/fbuil.2024.1477804
+
+
+
+
+
+    FIGURE 1
+   maRTHS scheme and proposed adaptive compensator.
+
+
+
+
+following section describes the parameter estimation process for       For the control plant in transfer function (TF) form, the state
+the updating  of  the  plant  poles and  zeros  ( ̂θ) used  in  the    vector and process function at time step k in Equations 9, 10 are
+control law of Equation 8.                                           defined as the plant parameters at that time step, resulting in the
+                                                                    following state transition function,
+
+2.3 Nonlinear parameter estimation                                     θk⏟ =   θk−1⏟⏟⏟⏟⏟⏟  +wTF⏟⏟⏟⏟⏟⏟⏟k−1                   (11)
+                                                                                                                ϕk    f(ϕk−1,μk−1)   wk−1
+   The physical domain of RTHS is subject to disturbances such      The observation function is set as the command signal uc to the
+as imprecisions in experimental setup, unmodeled process and    control plant. Therefore, Equation 10 becomes,
+dynamics  (e.g., friction), and process and measurement noises,
+which introduce uncertainties to the plant (Δθ) during RTHS,                                   ⏟⏟⏟⏟⏟uc,k = ̃uc,k(θk,γxm)⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟ +vTF⏟⏟⏟⏟⏟k                  (12)
+as indicated in Section 2.1. To address the desynchronization                                     yk         h(ϕk,μk)        vk
+issues caused by these uncertainties, this work employs online
+                                                                     In this formulation, the nonlinearity arises from Equation 12,
+parameter estimation to update the plant parameters in  real-
+                                                           where the computation of the system output vector uc,k (uc at the
+time during the command generation. As observed from the two
+                                                                    k-th time step) involves the polynomial expansion of the plant poles
+control plant formulations from Equations 1, 2 (for the TF model)
+                                                         and zeros, as described in Section 2.2 (Equation 8). Note that ̃uc,k
+and Equations 3, 4 (for the discrete-time SS model), the system
+                                                                 denotes the observation function for uc,k, and wTFk  and vTFk  are
+formulations are nonlinear with respect to θ. Therefore, nonlinear
+                                                                    the additive noise vectors for the state vector (i.e., parameter θk)
+estimators, EKF and UKF, are employed to estimate θ with the two
+                                                         and observation vector (i.e., command signal  uc,k), respectively.
+introduced control plant models (see Section 2.1).
+                                                                        Additionally, unlike in Section 2.2 where xd is used to calculate uc,
+   Both EKF and UKF are formulated for a general discrete-time
+                                                                    the parameter estimation step utilizes the measured signal xm and
+system model expressed as,
+                                                                                            its respective time derivatives γxm [i.e.,; γxm = (xm, ̇xm, ̈xm,…)].
+              Statetransition: ϕk = f(ϕk−1,μk−1) + wk−1           (9)      b) Discrete-time state-space model
+
+                                                 When the discrete-time state-space (SS) model of the control
+             Observationmodel: yk = h(ϕk,μk) + vk          (10)                                                                      plant  is  used  for  parameter  estimation,  the  original  states
+                                                                        of  the system from Equations 3, 4  are augmented with  thewhere f(ϕk−1,μk−1) is the process function; ϕk is the state vector;
+                                                                parameters that need to be estimated. Thus, the state transition andμk is the system input vector; wk is a white noise with zero mean
+                                                                  observation functions for the augmented discrete-time SS model areand covariance matrix Q; yk is the system output vector; h(ϕk,μk)
+                                                                formulated as,is the observation function; and vk is a white noise with zero mean
+and covariance matrix R. It should be noted from Equations 9, 10,
+                                                                                                             ⏟⏟⏟⏟⏟zak = Aak−1(θk−1)zak−1⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟+ Bak−1(θk−1)uc,k−1 +wSS⏟⏟⏟⏟⏟⏟⏟k−1     (13)that both process and measurement noises are considered as additive
+                                                                                                ϕk                        f(ϕk−1,μk−1)                    wk−1
+in this work.
+   Depending on the plant model employed for the application                    xm,k⏟⏟⏟⏟⏟ = Cak(θk)zak⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟+ Dak(θk)uc,k +vSS⏟⏟⏟⏟⏟k            (14)
+of EKF or UKF, the corresponding estimation system models are                             yk                 h(ϕk,μk)                vk
+explained below.
+                                                           where zak  is the augmented state vector at the k-th time step,
+  a) Transfer function model                                                             i.e., zak = [zk,θk]T, of dimension (p + n), with p and n being the
+
+
+
+Frontiers in Built Environment                                  04                                                                frontiersin.org
+
+=== PDF PAGE 5 ===
+Ruiz and Song                                                                                                       10.3389/fbuil.2024.1477804
+
+
+
+
+
+    FIGURE 2
+   EKF and UKF state estimation.
+
+
+
+
+dimensions of the original state-space vector zk, and the parameter    consist of two recursive steps: the prediction step and the update
+vector  θk,  respectively. The input and output system  vectors     step, as shown in Figure 2. In the prediction step, the process
+correspond to the command and measured signals uc,k and xm,k. The    function f is used to predict the prior state estimate ( ̂ϕ−k) and its
+additive noise vectors for zak and xm,k are denoted as wSSk and vSSk  ,    covariance (P−k). In the update step, this prediction is updated by
+respectively. Aak, Bak, Cak, and Dak are the augmented state-space    incorporating the observation function h to obtain the posterior
+matrices at the k-th time step, computed using the forward Euler     state estimate ( ̂ϕk) and its covariance (Pk), while minimizing the
+method as,                                           mean square error of the estimates with the Kalman gain Kk. The
+                                                                             details for the implementing EKF and UFK algorithms are omitted
+                                    A(θ)p×p   0p×n
+           Aak(θ) = I(p+n)×(p+n) + Δt ⋅[         ]       (15)    here, but can be found in (Song, 2011; Song and Dyke, 2013; Song
+                      [  0n×p    0n×n ]             and Dyke, 2014).
+                                  B(θ)p×h                         The primary difference between these estimation methods lies
+                     Bak(θ) = Δt ⋅[    ]                 (16)    in handling the nonlinearities of the process and observation
+                    [  0n×h ]                          functions. The EKF approximates the nonlinear functions by
+                   Cak(θ) = [D(θ)h×p   0h×n]                (17)    linearizing them around the current state estimate using a first-
+                                                                 order Taylor series expansion, which involves calculating their
+                                                                       respective Jacobians ∇fϕ and ∇hϕ (see Figure 2). The calculation
+                       Dak(θ) = D(θ)h×h                    (18)                                                                        of the Jacobians is omitted here for succinctness. In contrast, UKF
+where Δt is the sampling time of the RTHS, and h is the dimension    uses a deterministic sampling scheme known as the Unscented
+of uc,k or xm,k, which is assumed to be the same. This formulation    Transform (UT) to generate a set of “sigma points” that capture
+introduces the nonlinearity through the dependence of the state-    the mean (e.g., ̂ϕ−k) and covariance of the state distribution (e.g.,
+                                                        P−k) without the Jacobian calculations (Julier, 2002). The sigmaspace matrices on θk, as indicated in Equations 13–18.
+    Regardless of the selected system model (TF or SS), both EKF    points, indicated in Figure 2 with the superscript “SP”, are carefully
+and UKF can be applied for parameter estimation. The estimation    chosen to accurately reflect the state distribution. These sigma
+methods are depicted in Figure 2 utilizing the general system    points are directly propagated through the nonlinear functions,
+                                                                                                  ∗−       ∗−
+formulation of Equations 9, 10.                                         resulting in transformed points  ̂ϕ k  and  ̂y k   for the state and
+   EKF and UKF are extensions of the standard Kalman filter,    output, respectively. The mean and covariance of the predicted state
+designed to handle nonlinear systems (Song, 2011). Both methods   and observation are then computed as a weighted sum of their
+
+
+
+Frontiers in Built Environment                                   05                                                                frontiersin.org
+
+=== PDF PAGE 6 ===
+Ruiz and Song                                                                                                       10.3389/fbuil.2024.1477804
+
+
+
+
+
+    FIGURE 3
+   maRTHS nonlinear parameter estimation cases.
+
+
+
+respective transformed sigma points (Wan and Van Der Merwe,  3 Results
+2000). Additionally, both EKF and UKF require an initialization
+of the state and covariance, indicated in Figure 2 as ̂ϕ0 and P0,   3.1 maRTHS benchmark problem
+respectively, along with the selection of appropriate covariances
+Q and R, which involves a search process (Song et  al., 2017;      The  proposed  methodology  is  applied  to  the maRTHS
+Song, 2018).                                               benchmark developed by Condori Uribe  et  al.  (2023), which
+   By replacing the general system formulation of Equations 9,    provides  a  virtual RTHS (vRTHS)  platform  that  allows  the
+10 in Figure 2 with the selected control plant formulations from    implementation of customized compensators. In this benchmark
+Equations 11, 12 (for the TF model) or Equations 13, 14 (for   problem  a  three-story,  three-bay moment  resisting frame  is
+the discrete-time SS model), four (4) parameter estimation cases    subjected to seismic base excitation corresponding to scaled ground
+can be obtained: EKF-TF, UKF-TF, EKF-SS, and UKF-SS. These    acceleration records of El Centro 1940, Kobe 1995, and Morgan Hill
+cases are illustrated in Figure 3, showing the architecture inside of    1984. The central frame of the structure (one-story, one-bay, simply
+block IV from Figure 1.                                           supported) acts as the experimental substructure (see Figure 4), and
+   As shown in Figure 3, the same low-pass  filter  is applied    the remaining structure is the numerical substructure. Displacement
+to the signals uc and xm. The low-pass  filter  is indicated with   and rotational degrees of freedom (DOFs) are used as target signals
+dashed lines in block (IV.b) because this work also explores the     at the NS-PS interface (control node). These DOFs are refer to as
+option of not applying low-pass filtering for the SS model case    “frame coordinates”, and are represented in Figure 4 as ψes,28 and ψes,4,
+(see Section 3.4). A difference between the TF and SS approaches   where the subscripts 28 and 4 denote the corresponding rotational
+is the  definition of the system input and output  vectors, μk   and translational DOFs defined by Condori Uribe et al. (2023). The
+and yk. In the TF model (see Equations 11, 12), the input  is   NS-PS connection is accomplished through a transfer system that
+γxm  [i.e.,; γxm = (xm, ̇xm, ̈xm,…)], which is related to the measured    consists of two hydraulic actuators and a steel coupler (see Figure 4).
+displacement of the plant xm and  its time derivatives, and the   The coupler transfers the linear displacement of the two actuators to
+output  is the command signal  uc. In contrast, the SS model    produce the desired frame coordinates. The desired and measured
+(see Equations 13, 14) swaps the two with uc as the input and    actuator linear displacement vectors are referred to as “actuator
+xm as the output, and therefore without the need for  its time    coordinates”. Thus, a coordinate transformation is performed during
+derivatives.                                                         the simulation to transition between these two coordinate systems.
+
+
+
+
+Frontiers in Built Environment                                  06                                                                frontiersin.org
+
+=== PDF PAGE 7 ===
+Ruiz and Song                                                                                                       10.3389/fbuil.2024.1477804
+
+
+
+
+
+                                                              TABLE 1 Tuned EKF and UKF parameters for maRTHS
+                                                             Benchmark Problem.
+
+                                                         Parameter estimation      P0    Q      R
+                                                                    scenario
+
+                                                                                 EKF-TF                       I10×10     10−5 ⋅I10×10     10−1 ⋅I2×2
+
+                                                                             UKF-TF                       I10×10     10−4 ⋅I10×10     101 ⋅I2×2
+
+                                                                                       EKF-SS                        I22×22        022×22       10−3 ⋅I2×2
+
+                                                                                  UKF-SS                        I22×22    10−11 ⋅I22×22    10−1 ⋅I2×2
+
+
+                                              3.2 Parameter estimation settings
+
+    FIGURE 4
+   Experimental substructure. Adapted from Condori Uribe et al. (2023).         The parameters in Equations 20–23 are updated in real-time
+                                                               during RTHS, while the transfer function gains are considered
+                                                                       as  constants.  This  approach  results  in  the  definition  of  θ,
+                                                                       as shown in Equation 24.
+The virtual RTHS is run with a fixed sampling frequency of 1,024
+Hz (i.e., the sampling period Δt = 0.976ms).                        θ = [A1  A2  B1  B2  C1  C2   P1   P2  D1  D2]T   (24)
+    In this work, the compensation is performed in the actuator
+coordinates domain. Therefore, the desired signal is specified as      Once the control plant model H(s) and the nominal parameter
+                                                 ∗are  established,  the  four parameter  estimation  cases  arexd = [ηn1   ηn2]T, where ηn1 and ηn2 denote the desired linear   θ
+displacements for actuators 1 and 2, respectively. The command    formulated as described in Section 2.3.
+signal is set as uc = [u1   u2]T, where u1 and u2 correspond to the      As indicated in Section 2.3, a search process is performed to
+linear displacement commands to actuators 1 and 2, respectively.     select the initial values of ̂ϕ0 and P0, and the covariances Q and R.
+Likewise, the measured signal is indicated as xm = [ηm1   ηm2]T,   The details of the search are omitted here but readers can refer to
+where ηm1 and ηm2 denote the measured linear displacements of    (Song, 2011; Song et al., 2017; Song, 2018) for more information.
+actuators 1 and 2, respectively, as shown in Figure 4.                  This search process may not guarantee to yield the optimal selection,
+   The control plant model for the maRTHS benchmark problem   and other search methods can be also considered. The selected EKF
+is given as Equation 19,                                      and UKF parameters (covariances) are presented in Table 1.
+                                                                     In addition to the covariances presented in Table 1, scaling
+                           H11  H12                          parameters used during the sigma points computation in UKF
+                    H(s) = [      ]                  (19)
+                                                            were adjusted to enhance the estimation performance. The values
+                  [ H21  H22 ]                                                                          for these scaling parameters are set as follows: α = 0.4, κ = 0,
+where the subscripts represent the input-output pairs for actuator   and β = 2. Details on how these parameters influence the sigma
+1 and actuator 2, respectively. Specifically, u1 and u2 are the inputs    points distribution can be found in Wan and Van Der Merwe
+to the system, while ηm1 are ηm2 are the outputs. The adaptive    (2000) and Song (2011).
+compensator  is designed considering the nominal plant model
+identified by Condori Uribe et al. (2023), which has the following
+transfer functions,                                  3.3 Adaptive compensator performance in
+                                maRTHS                          K11(s + B1)(s + B2)
+      H11(s) =                                               (20)
+                  (s + A1)(s + A2)(s + C1 + C2j)(s + C1 −C2j)
+                                                            The proposed adaptive compensator is validated through the
+                           K12 (s + P1)                                                             (21)   vRTHS platform in MATLAB/Simulink R2023b (Mathworks, 2024).      H12(s) =
+                  (s + D1)(s + D2)(s + C1 + C2j)(s + C1 −C2j)            The performance is evaluated with a set of 10 performance criteria
+                          K21(s + B1)(s + B2)                         defined in Condori Uribe et al. (2023). Performance indices (PI),
+      H21(s) =                                               (22)
+                  (s + A1)(s + A2)(s + C1 + C2j)(s + C1 −C2j)           J𝓃,𝓂, are utilized for each criterion, where 𝓃indicates the criteria
+                                                      number and 𝓂depends on the type of evaluation. For example, PIs
+                           K12 (s + P2)
+      H22(s) =                                               (23)   from J1,𝓂to J4,𝓂evaluate the tracking performance in actuators
+                  (s + D1)(s + D2)(s + C1 + C2j)(s + C1 −C2j)
+                                                                   coordinates (𝓂denotes the actuator number). PIs J5,𝓂and J6,𝓂
+   From Equations 20–23, C1, and C2 denote the poles of the    indicate the tracking performance in frame coordinates (𝓂denotes
+numerical substructure; B1,B2,P1, and P2 represent the zeros of    the DOFs of the control node). PIs from J7,𝓂and J10,𝓂indicate
+the transfer functions of the transfer system  (i.e., actuators and    the global RTHS performance, which seek to minimize the error
+steel coupler); A1,A2,D1, and D2 denote the poles of the transfer    between the reference structure response and the hybrid system
+functions of the transfer system; and K11,K12,K21, and K22 are the    response (𝓂denotes the DOFs of the control node and upper stories
+corresponding transfer function gains.                                      levels). Lower PIs values indicate better compensation performance,
+
+
+
+Frontiers in Built Environment                                     07                                                                frontiersin.org
+
+=== PDF PAGE 8 ===
+Ruiz and Song                                                                                                       10.3389/fbuil.2024.1477804
+
+
+
+
+
+TABLE 2 Evaluation criteria of maRTHS subjected to 0.4 scaled El Centro Earthquake (1,000 simulations).
+
+     Performance criteria       PI J𝓃,𝓂   Units  BM-LQG    EKF–TF     UKF–TF     EKF–SS     UKF–SS
+
+                                              Mean  SD  Mean  SD  Mean  SD  Mean  SD
+
+
+                                                                          J1,1        ms            2.0           0.00      0.05      0.41      0.88      0.00      0.00      0.00      0.00
+                      Time delay
+                                                                          J1,2        ms            2.9           0.00      0.00      0.47      0.51      0.00      0.00      0.00      0.00
+
+                                                                          J2,1      %            4.8           2.71      0.05      3.16      0.40      2.87      0.02      2.68      0.02
+                         Normalized
+   Tracking control
+                           tracking error
+                                                                          J2,2      %            9.4           1.48      0.04      1.79      0.16      1.68      0.02      1.42      0.01
+
+                                                                          J3,1      %            5.3           2.50      0.26      3.55      0.75      2.91      0.26      2.45      0.22
+                        Max. peak
+                           tracking error
+                                                                          J3,2      %           10.3          1.62      0.22      2.07      0.42      1.99      0.16      1.76      0.16
+
+                                                                          J4,1        ms            1.9           0.00      0.05      0.41      0.88      0.00      0.00      0.00      0.00
+                      Time delay
+                                                                          J4,2        ms            2.9           0.00      0.00      0.47      0.51      0.00      0.00      0.00      0.00
+
+                                                                          J5,4      %            6.7           1.85      0.03      2.18      0.18      2.06      0.01      1.82      0.01
+                         Normalized
+      Estimation
+                          estimation error
+                                                                       J5,28      %           17.8          1.17      0.21      1.79      0.62      1.03      0.08      0.85      0.03
+
+                                                                          J6,4      %            7.4           1.82      0.21      2.43      0.50      2.30      0.18      1.93      0.18
+                        Max. peak
+                          estimation error
+                                                                       J6,28      %           18.8          1.57      0.49      2.34      0.49      1.38      0.18      1.61      0.10
+
+                                                                          J7,4      %           10.6          9.69      0.06      9.69      0.34      9.61      0.01     10.00      0.01
+                      Normalized RTHS
+                                error
+                                                                       J7,28      %           16.8          7.38      0.06      7.34      0.52      7.80      0.01      7.96      0.01
+
+                                                                          J8,2      %            1.8           6.86      0.05      7.31      0.33      7.38      0.03      7.19      0.01
+
+                      Normalized RTHS            J8,26      %            3.4           6.19      0.08      6.67      0.25      6.63      0.04      6.40      0.01
+                            error at upper
+                                    levels                      J8,3      %            2.1           6.51      0.06      6.97      0.30      7.01      0.03      6.80      0.01
+
+                                                                       J8,27      %            3.0           6.24      0.07      6.71      0.26      6.70      0.04      6.48      0.01
+     Global RTHS
+     Performance
+                                                                          J9,4      %           11.9          8.12      0.36      9.28      0.55      7.93      0.14      8.16      0.15
+                     Max. peak RTHS
+                                error
+                                                                       J9,28      %           18.1          5.89      0.29      6.02      0.26      6.00      0.11      6.13      0.05
+
+                                                                       J10,2      %            1.8           5.16      0.12      5.55      0.25      5.59      0.04      5.48      0.02
+
+                     Max. peak RTHS            J10,26      %            2.7           5.05      0.14      5.43      0.21      5.45      0.04      5.36      0.02
+                            error at upper
+                                    levels                    J10,3      %            1.8           5.01      0.12      5.41      0.25      5.46      0.04      5.35      0.02
+
+                                                                     J10,27      %            2.4           5.08      0.13      5.44      0.23      5.50      0.04      5.40      0.02
+
+
+
+
+
+TABLE 3 Average simulation time for each earthquake input case (1,000 simulations).
+
+           Scaled earthquake input [duration (s)]            EKF–TF     UKF–TF      EKF–SS     UKF–SS
+
+
+                                   El Centro [41.2 s]                                              7.7                  42.7                  2.6                  28.8
+
+
+                             Kobe [50.9 s]                                                9.4                  52.1                  7.8                  35.3
+
+
+                            Morgan [40.0 s]                                               3.0                  68.4                  2.8                  27.7
+
+
+
+
+
+Frontiers in Built Environment                                  08                                                                frontiersin.org
+
+=== PDF PAGE 9 ===
+Ruiz and Song                                                                                                       10.3389/fbuil.2024.1477804
+
+
+
+
+
+    FIGURE 5
+   maRTHS tracking performance in actuator coordinates (actuator 1) for UKF-SS case with the largest J2,1 (0.4 scaled El Centro Earthquake as input).
+
+
+
+
+
+    FIGURE 6
+   Parameter tracking with 0.4 scaled El Centro Earthquake as input and control plant with uncertainties. (A) EKF-SS (B) UKF-SS. (C) EKF-TF (D) UKF-TF.
+
+
+
+
+
+Frontiers in Built Environment                                  09                                                                frontiersin.org
+
+=== PDF PAGE 10 ===
+Ruiz and Song                                                                                                       10.3389/fbuil.2024.1477804
+
+
+
+
+
+    FIGURE 7
+    Tracking performance in actuator and frame coordinates for all input earthquakes. Mean PIs obtained from 1,000 simulations for each earthquake input.
+
+
+
+
+TABLE 4 Tracking performance criteria of maRTHS subjected to 0.4 scaled El Centro Earthquake (1,000 simulations)–SS formulation without
+low-pass filter.
+
+              Performance criteria                        PI         Units        EKF–SS         UKF–SS
+                                           J𝓃,𝓂                (No low-pass)     (No low-pass)
+
+                                                            Mean    SD    Mean    SD
+
+
+                                                                                                                            J1,1           ms             1.55          20.70          0.00          0.00
+                                      Time delay
+                                                                                                                            J1,2           ms           −0.38          9.58          0.00          0.00
+
+                                                                                                                            J2,1         %             7.65          27.64          2.76          0.02
+      Tracking control                Normalized tracking error
+                                                                                                                            J2,2         %             3.03          7.98          1.64          0.01
+
+                                                                                                                            J3,1         %            15.64         54.54          2.64          0.22
+                                  Max. peak tracking error
+                                                                                                                            J3,2         %             4.33          10.53          2.18          0.16
+
+                                                                                                                            J4,1           ms             1.55          20.70          0.00          0.00
+                                      Time delay
+                                                                                                                            J4,2           ms           −0.38          9.58          0.00          0.00
+
+                                                                                                                            J5,4         %             4.52          16.22          1.96          0.01
+         Estimation                 Normalized estimation error
+                                                                                                                       J5,28         %             6.20          24.63          1.46          0.05
+
+                                                                                                                            J6,4         %             8.54          39.11          2.31          0.19
+                                 Max. peak estimation error
+                                                                                                                       J6,28         %            14.09         49.43          2.16          0.17
+
+
+
+
+as they correspond to smaller errors in both tracking and global    uncertainties  (Δθ)  through random  variations  in  the  plant
+performance.                                                    parameters   (i.e.,  poles and  zeros), which  were modeled  as
+  A  total  of  1,000 vRTHS  simulations  were  executed  to   normal random  variables.  Details  in  generating  the  above
+demonstrate the control robustness, each incorporating system   random  variations  are  described  in  the benchmark problem
+
+
+
+
+Frontiers in Built Environment                                      10                                                                frontiersin.org
+
+=== PDF PAGE 11 ===
+Ruiz and Song                                                                                                       10.3389/fbuil.2024.1477804
+
+
+
+
+
+    FIGURE 8
+    Tracking performance criteria for EKF-SS and UKF-SS with and without low-pass filtering.
+
+
+
+definition in Condori Uribe et  al. (2023). The  initial values of    four parameter estimation cases, with the 0.4 scaled El Centro
+the estimated parameters are set to the values of the nominal    Earthquake as input. This figure demonstrates that meaningful
+plant provided in Condori Uribe et  al. (2023). All simulations    parameter estimation begins around 5 s, when the earthquake input
+were performed on a personal computer equipped with an Intel     starts (see Figure 5). Parameters continue to update until reaching
+Core i7-14700 processor and 64 GB of RAM, running Microsoft    a stable value to minimize the estimation error. Although starting
+Windows 11.                                                    with the same initial values, the updating histories among the four
+   The mean and standard deviation (SD) for each performance    cases are not consistent. For example, among all the parameters,
+indicator (PI) across the four parameter estimation cases using 0.4    P1 shows the largest variation in the EKF cases, with changes of
+scaled El Centro Earthquake as input, are presented in Table 2.   ∼12% in EKF-SS and ∼30% in EKF-TF. In contrast, the UKF cases
+Additionally, the results from the linear quadratic regulator (LQR)    exhibit the largest variations with D2 (∼10%) in UKF-SS and with
+controller presented in the benchmark (BM) by Condori Uribe et al.    P2 (∼2%) in UKF-TF. Figure 7 illustrates the tracking performance
+(2023) are included in the table for comparison. Results utilizing 0.4    of the proposed compensation for  all three input earthquakes
+scaled Kobe and 0.4 scaled Morgan earthquakes are presented in the    in both actuator and frame coordinates. The height of each bar
+Supplementary Material. Furthermore, Table 3 presents the average    represents the mean value of the PI for the respective parameter
+simulation time for each earthquake input to evaluate computational    estimation case, while the error bars indicate one standard deviation
+efficiency.                                                  (+SD) of the corresponding PI value. Overall, the small PIs values
+   The results from Table 2 demonstrate the effectiveness and    in the bar graph demonstrates the effectiveness and robustness
+robustness of the parameter estimation cases for the proposed    of the compensator across the three earthquake input scenarios.
+compensator using the 0.4 scaled El Centro Earthquake as input.    For each earthquake input, the UKF-SS yields the smallest PIs
+The robustness is confirmed by the performance across the 1,000   among all compensation cases, while UKF-TF shows the largest PIs
+simulations, which resulted in small PIs with small standard   and standard deviations, likely due to its less active updating in
+deviations. For time delay, all cases were effective, with the highest    parameter tracking (see Figure 6D).
+mean time delay of 0.47ms, obtained in the UKF-TF case. The       Although the UKF-SS shows superior tracking performance
+tracking performance was effective in both actuator and frame   compared to the other cases studied, it is also more computationally
+coordinates (J1,𝓂to J6,𝓂) with the largest PIs obtained for the UKF-    expensive, as shown in Table 3. This increased computational cost is
+TF case. For the global RTHS evaluation, all performance estimation     likely due to the requirement for the UKF algorithm to generate and
+cases outperformed the BM-LQG for the degrees of freedom at the    propagate multiple sigma points, which involves additional matrix
+control node, although higher errors were obtained at DOFs of the    operations. Note that, the simulation time indicated in Table 3 is
+upper levels of the reference structure. Overall, the UKF-SS case   measured during the numerical simulations in MATLAB under
+exhibited the best tracking performance with PIs values of J2,1 =   Windows environment, not in a real-time computing environment.
+2.68 ± 0.02 and J2,2 = 1.42 ± 0.01 (actuator coordinates), and with    But by considering the same computational environment, Table 3
+J5,4 = 1.82 ± 0.01 and  J5,28 = 0.85 ± 0.03 (frame coordinates). The    can still offer a relative comparison of the computational efficiency
+largest obtained PIs from the 1,000 simulations for the same UKF-    of each algorithm.
+SS case were J2,1 = 2.75 and J2,2 = 1.47 (actuator coordinates), and
+with J5,4 = 1.86 and J5,28 = 0.96 (frame coordinates). Figure 5 shows
+the desired and measured displacements in actuator coordinates of   3.4 Effect of low-pass filter in state-space
+actuator 1 for the UKF-SS case with the largest J2,1, demonstrating   formulation
+the  close match  of  the  signals  over  time.  Similar  tracking
+performance is observed for actuator 2 and for signals in frame        Results presented in Section 3.3 are obtained with the use of
+coordinates. Therefore, the time history plots for these signals    a 6th-order Butterworth low-pass filter with a cutoff frequency of
+are not included here. Figure 6 illustrates the parameters tracking   20 Hz, applied to uc and xm (see Figure 3). The low-pass filter helps
+history (all normalized to the initial nominal values) across the    attenuate high-frequency noise present in the measured signals. This
+
+
+
+Frontiers in Built Environment                                           11                                                                frontiersin.org
+
+=== PDF PAGE 12 ===
+Ruiz and Song                                                                                                       10.3389/fbuil.2024.1477804
+
+
+
+
+noise is exacerbated during time differentiation when using the TF        the SS model, but its implementation was more computationally
+model, making the use of the low-pass filter crucial to ensure the        expensive because of the calculations of time derivatives, as
+stability of EKF-TF and UKF-TF cases. In contrast, the discrete-time        indicated by γxm in Equation 12.
+SS model does not involve time derivatives of the signals and only       • From the results in Section 3.4, it is shown that the UKF-SS
+deals with measurement and process noises. Therefore, the low-pass        case maintains good tracking performance without the need
+filter can potentially be removed when using the discrete-time SS         of low-pass filtering. Therefore, when RTHS system exhibits
+model. Table 4 presents the tracking performance PIs (J1,𝓂to J6,𝓂)        strong nonlinearities where low-pass filtering is not suitable,
+for EKF-SS and UKF-SS cases without low-pass filtering, using 0.4        the UKF-SS is the preferred choice due to its robust tracking
+scaled El Centro earthquake as input in 1,000 simulations. The EKF-       performance against uncertainties and noises with or without
+SS results, compared to those in Table 2, showed significant decrease        low-pass filtering.
+in performance, leading to large SDs in Table 4. However, for the       • The  implementation  of EKF  was  more  involved  than
+UKF-SS case, the obtained PIs are consistent with the values in       UKF,  because  the  high  nonlinearity  in  the  system
+Table 2, with only a small increase in the PIs. Additionally, Figure 8        formulations (see Section 2.3) makes the derivation of the
+shows the bar charts for J2,1 and J2,2 (values from Tables 2, 4) for        Jacobians cumbersome and prone to errors.
+the mentioned EKF-SS and UKF-SS cases with and without low-pass
+filter. The bar height shows the mean PI value, while the error bars      The  proposed  adaptive  compensation  framework  shows
+indicate one standard deviation (+SD) of the corresponding PI.         significant  potential  for  tracking performance and robustness
+   These  results  reveal  that UKF  can  handle  noises  and    in MIMO-RTHS. Future research  will focus on strengthening
+nonlinearities in the system model more effectively than EKF when    the efficiency and robustness of this framework by investigating
+low-pass filter is not present. This capability is advantageous in    alternative system formulations and exploring more advanced
+RTHS because the use of low-pass filter can potentially introduce    parameter estimation methods.
+signal distortion leading to unwanted dynamics with potentially
+nonlinear          systems,                and                         therefore                            compromise
+                                              the compensation  Data availability statementperformance           and the                   accuracy                               of the                                  simulated response.
+
+                                                            The raw data supporting the conclusions of this article will be
+4 Conclusion                                   made available by the authors, without undue reservation.
+
+   An adaptive compensation framework for MIMO-RTHS  is  Author contributions
+proposed in this paper. The proposed methodology employs a
+control law based on the inverse dynamics of the control plant, with
+                                                                     SR: Methodology, Data curation, Formal Analysis, Investigation,
+adaptive parameters updated in real-time. Parameter estimation
+                                                                     Software, Visualization, Writing–original draft. WS: Methodology,
+utilizes the plant model in TF and discrete-time SS forms, combined
+                                                                    Conceptualization, Funding acquisition, Project administration,
+with nonlinear parameter estimators EKF and UKF, leading to four
+                                                                   Resources, Supervision, Validation, Writing–review and editing.
+proposed estimation cases: EKF-TF, UKF-TF, EKF-SS, and UKF-SS.
+   The proposed compensation has been examined in a maRTHS
+benchmark problem, through RTHS simulations incorporating  Funding
+sensor noise, uncertainties in the plant model, and three earthquake
+inputs. The results for the four parameter estimation cases of                                                            The author(s) declare that financial support was received for the
+the proposed compensation framework showed effective tracking                                                                        research, authorship, and/or publication of this article. This research
+performance at the NS-PS interface node in both actuator and                                                         was supported by National Science Foundation (NSF) through Grant
+frame coordinates, and strong robustness against uncertainties and                                         CMMI 2011423.
+noises, with the UKF-SS case exhibiting the best performance
+in compensation tracking (see Table 2; Figure 7) and robustness
+against uncertainties and noises  (see Table 4; Figure 8). From                                         Conflict of interest
+the implementation of the proposed adaptive compensation, the
+following additional observations are listed:                         The authors declare that the research was conducted in the
+                                                                absence of any commercial or financial relationships that could be
+  • EKF exhibits a higher computational efficiency than UKF,    construed as a potential conflict of interest.
+    which is reflected by the shorter simulation times of EKF-      The author(s) declared that they were an editorial board member
+   TF and EFK-SS cases in comparison to UKF-TF and UKF-    of Frontiers, at the time of submission. This had no impact on the
+    SS cases (see Table 3). The higher computational complexity    peer review process and the final decision.
+     of the UKF might pose a challenge in meeting real-time
+     constraints. Therefore, based on the results from Table 3, the
+    EKF-SS case is an efficient choice when the system does not  Publisher’s note
+     exhibit nonlinearities.
+  • Utilizing the TF model for parameter estimation (cases EKF-TF        All  claims  expressed  in  this   article  are  solely  those
+    and UKF-TF) resulted in a smaller solution space compared to    of  the  authors  and do  not  necessarily  represent  those  of
+
+
+
+Frontiers in Built Environment                                        12                                                                frontiersin.org
+
+=== PDF PAGE 13 ===
+Ruiz and Song                                                                                                       10.3389/fbuil.2024.1477804
+
+
+their   affiliated  organizations,  or  those  of  the   publisher,  Supplementary material
+the   editors  and  the  reviewers.  Any  product   that  may
+be  evaluated  in  this  article,  or  claim  that may  be made      The Supplementary Material for  this  article can be found
+by   its  manufacturer,   is  not  guaranteed  or  endorsed  by    online  at:  https://www.frontiersin.org/articles/10.3389/fbuil.2024.
+the publisher.                                                     1477804/full#supplementary-material
+
+References
+
+
+  Carrion, J. E., Spencer, B. F., and Phillips, B. M. (2009). Real-time hybrid simulation       Nakashima, M., Kato, H., and Takaoka, E. (1992). Development of real‐time pseudo
+for structural control performance assessment. Earthq. Eng. Eng. Vib. 8, 481–492.    dynamic testing. Earthq. Eng. Struct. Dyn. 21, 79–92. doi:10.1002/eqe.4290210106
+doi:10.1007/s11803-009-9122-4
+                                                                               Nakashima, M., and Masaoka, N. (1999). Real-time on-line  test  for MDOF
+  Chae,  Y., Kazemibidokhti, K., and  Ricles,  J. M. (2013). Adaptive time series     systems.   Earthq.  Eng.   Struct.  Dyn.   28,  393–420.  doi:10.1002/(SICI)1096-
+compensator for delay compensation of servo‐hydraulic actuator systems for real‐time     9845(199904)28:4<393::AID-EQE823>3.0.CO;2-C
+hybrid simulation. Earthq. Eng. Struct. Dyn. 42, 1697–1715. doi:10.1002/eqe.2294
+                                                                                    Ning,  X., Wang,  Z., Wang,  C., and Wu,  B.  (2022).  Adaptive  feedforward
+  Chen, C., and Ricles, J. M. (2009). Analysis of actuator delay compensation methods    and  feedback  compensation  method  for  real-time  hybrid  simulation  based
+for real-time testing. Eng. Struct. 31, 2643–2655. doi:10.1016/j.engstruct.2009.06.012      on  a  discrete  physical  testing system model.   J.  Earthq.  Eng.  26, 3841–3863.
+                                                                                   doi:10.1080/13632469.2020.1823912
+  Chen, C., Ricles, J. M., Marullo, T. M., and Mercan, O. (2009). Real-time hybrid
+testing using the unconditionally stable explicit CR integration algorithm. Earthq. Eng.       Ning,  X., Wang,  Z., and Wu, B. (2020). Kalman  filter-based adaptive delay
+Struct. Dyn. 38, 23–44. doi:10.1002/eqe.838                                         compensation for benchmark problem in real-time hybrid simulation. Appl. Sci. 10,
+                                                                                     7101. doi:10.3390/app10207101
+  Chen, P.-C., Chang, C.-M., Spencer, B. F., and Tsai, K.-C. (2015). Adaptive model-
+based tracking control for real-time hybrid simulation. Bull. Earthq. Eng. 13, 1633–1653.      Ouyang, Y., Shi, W., Shan, J., and Spencer, B. F. (2019). Backstepping adaptive control
+doi:10.1007/s10518-014-9681-2                                                              for real-time hybrid simulation including servo-hydraulic dynamics. Mech. Syst. Signal
+                                                                                                Process. 130, 732–754. doi:10.1016/j.ymssp.2019.05.042
+  Condori Uribe,  J. W., Salmeron, M., Patino, E., Montoya, H., Dyke, S.  J., Silva,
+C. E., et al. (2023). Experimental benchmark control problem for multi-axial real-        Palacio-Betancur, A., and Gutierrez Soto, M. (2019). Adaptive tracking control for
+time hybrid simulation. Front. Built Environ.  9, 1270996. doi:10.3389/fbuil.2023.     real-time hybrid simulation of structures subjected to seismic loading. Mech. Syst. Signal
+1270996                                                                                       Process. 134, 106345. doi:10.1016/j.ymssp.2019.106345
+
+  Darby, A. P., Blakeborough, A., and Williams, M. S. (1999). Real-time substructure         Phillips, B. M., Takada, S., Spencer, B. F., and Fujino, Y. (2014). Feedforward actuator
+tests using hydraulic actuator. J. Eng. Mech. 125, 1133–1139. doi:10.1061/(ASCE)0733-     controller development using the backward-difference method for real-time hybrid
+9399(1999)125:10(1133)                                                                 simulation. Smart Struct. Syst. 14, 1081–1103. doi:10.12989/sss.2014.14.6.1081
+
+  Darby, A. P., Williams, M. S., and Blakeborough, A. (2002). Stability and delay         Silva, C. E., Gomez, D., Maghareh, A., Dyke, S.  J., and Spencer, B. F. (2020).
+compensation for real-time substructure  testing.  J. Eng. Mech. 128, 1276–1284.    Benchmark control problem for real-time hybrid simulation. Mech. Syst. Signal Process.
+doi:10.1061/(ASCE)0733-9399(2002)128:12(1276)                                       135, 106381. doi:10.1016/j.ymssp.2019.106381
+
+  Dyke, S.  J., Spencer, B.  F., Quast,  P., and Sain, M. K. (1995). Role of control-       Song, W. (2011). Dynamic model updating with applications in structural and damping
+structure  interaction in  protective system  design.  J. Eng. Mech. 121, 322–338.     systems: from linear to nonlinear, from off-line to real-time. PhD Thesis.
+doi:10.1061/(ASCE)0733-9399(1995)121:2(322)
+                                                                                    Song, W.  (2018). Generalized minimum  variance unbiased  joint  input-state
+  Gomez, D., Dyke, S., and Maghareh, A. (2014). Enabling role of hybrid simulation     estimation and its unscented scheme for dynamic systems with direct feedthrough.
+within the NEES infrastructure in advancing earthquake engineering practice and     Mech. Syst. Signal Process. 99, 886–920. doi:10.1016/j.ymssp.2017.06.032
+research. doi:10.13140/2.1.1828.6886
+                                                                                    Song, W., and Dyke, S. (2013). Development of a cyber-physical experimental
+  Hayati,   S.,  and  Song,  W.  (2017). An  optimal  discrete-time  feedforward     platform for real-time dynamic model updating. Mech. Syst. Signal Process. 37, 388–402.
+compensator  for  real-time hybrid  simulation. Smart  Struct.  Syst.  20, 483–498.     doi:10.1016/j.ymssp.2012.12.007
+doi:10.12989/SSS.2017.20.4.483
+                                                                                    Song,  W., and Dyke,  S.  (2014).  Real-time dynamic model  updating  of  a
+  Hayati, S., and Song, W. (2018). Design and performance evaluation of an optimal      hysteretic structural system. J. Struct. Eng. 140, 04013082. doi:10.1061/(ASCE)ST.1943-
+discrete-time feedforward controller for servo-hydraulic compensation. J. Eng. Mech.     541X.0000857
+144, 04017163. doi:10.1061/(ASCE)EM.1943-7889.0001399
+                                                                                    Song,  W.,  Hayati,  S., and Zhou,  S.  (2017).  Real-time model  updating  for
+  Horiuchi,  T., Inoue, M., Konno,  T., and Namita, Y. (1999). Real-time hybrid     magnetorheological damper identification: an experimental study. Smart Struct. Syst.
+experimental system with actuator delay compensation and  its application to a     20, 619–636. doi:10.12989/SSS.2017.20.5.619
+piping system with energy absorber. Earthq. Eng.  Struct. Dyn.  28, 1121–1141.
+                                                                                    Song, W., Sun, C., Zuo, Y., Jahangiri, V., Lu, Y., and Han, Q. (2020). Conceptual study
+doi:10.1002/(SICI)1096-9845(199910)28:10<1121::AID-EQE858>3.0.CO;2-O
+                                                                                            of a real-time hybrid simulation framework for monopile offshore wind turbines under
+  Huang,  W.,  Ning,  X.,  Ding,  Y., and Wang,  Z.  (2023). A  novel  actuation    wind and wave loads. Front. Built Environ. 6, 129. doi:10.3389/fbuil.2020.00129
+dynamics adaptive compensation strategy for real-time hybrid simulation based
+                                                                                             Strano, S., and Terzo, M. (2016). Actuator dynamics compensation for real-time
+on unscented kalman  filter.  Int.  J.  Struct. Stab. Dyn. 23, 2350107. doi:10.1142/
+                                                                                   hybrid simulation: an adaptive approach by means of a nonlinear estimator. Nonlinear
+S0219455423501079
+                                                                           Dyn. 85, 2353–2368. doi:10.1007/s11071-016-2831-0
+   Julier, S. J. (2002). “The scaled unscented transformation,” in Proceedings of the 2002
+                                                                        Wan, E. A., and Van Der Merwe, R. (2000). “The unscented Kalman filter for
+American Control Conference (IEEE Cat. No.CH37301). Presented at the Proceedings
+                                                                                    nonlinear estimation,” in Proceedings of the IEEE 2000 Adaptive Systems for Signal
+of 2002 American Control Conference, Anchorage, AK, USA, 08-10 May 2002 (IEEE),
+                                                                                         Processing, Communications, and Control Symposium (Cat. No.00EX373). Presented
+4555–4559. doi:10.1109/ACC.2002.1025369
+                                                                                                     at the Symposium on Adaptive Systems for Signal Processing Communications
+  Jung, R.-Y., Benson Shing, P., Stauffer, E., and Thoen, B. (2007). Performance of a real-    and Control, Lake Louise, Alta., Canada, 04-04 October 2000 (IEEE), 153–158.
+time pseudodynamic test system considering nonlinear structural response. Earthq.     doi:10.1109/ASSPCC.2000.882463
+Eng. Struct. Dyn. 36, 1785–1809. doi:10.1002/eqe.722
+                                                                          Wang, T., Gong, Y., Xu, G., and Wang, Z. (2024). Unscented kalman filter-based two-
+  Mathworks   (2024).  MATLAB.   Available    at:      https://www.mathworks.     stage adaptive compensation method for real-time hybrid simulation. J. Earthq. Eng. 28,
+com/products/matlab.html (Accessed July 27, 2024).                                  3221–3255. doi:10.1080/13632469.2024.2335346
+
+  Mercan, O., Ricles, J. M., Sause, R., and Marullo, T. (2009). Kinematic transformations      Wang,  Z., Guoshan,  X., Qiang,  L., and  Bin, W.  (2020). An adaptive delay
+for planar multi‐directional pseudodynamic testing. Earthq. Eng. Struct. Dyn. 38,     compensation method based on a  discrete system model  for real-time hybrid
+1093–1119. doi:10.1002/eqe.886                                                          simulation. SMART Struct. Syst. doi:10.12989/sss.2020.25.5.569
+
+   Najafi, A., Fermandois, G. A., Dyke, S.  J., and Spencer, B.  F. (2023). Hybrid       Zhao,  J., French, C., Shield, C., and Posbergh, T. (2003). Considerations for the
+simulation with multiple actuators: a state-of-the-art review. Eng. Struct. 276, 115284.     development of real-time dynamic testing using servo-hydraulic actuation. Earthq. Eng.
+doi:10.1016/j.engstruct.2022.115284                                                            Struct. Dyn. 32, 1773–1794. doi:10.1002/eqe.301
+
+
+
+
+
+Frontiers in Built Environment                                        13                                                                frontiersin.org
