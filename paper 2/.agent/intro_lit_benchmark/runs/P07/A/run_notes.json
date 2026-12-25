@@ -1,0 +1,300 @@
+{
+  "benchmark": "P07/A",
+  "role": "research sub-agent, executed directly without children",
+  "model": {
+    "provider": "OpenAI",
+    "runtime_model": "gpt-6.1-sol",
+    "user_label": "Sol6.1",
+    "reasoning_effort": "high",
+    "model_switches": 0,
+    "settings_source": "T3 runtime metadata"
+  },
+  "instruction": {
+    "name": "Candidate v3 — frozen before P07–P10 held-out outputs",
+    "file": "instructions_v3_candidate.md",
+    "sha256": "53350cb4bffa32f37075582376b644984e7d994840a8820a13eb508cc800dbb1"
+  },
+  "contract": {
+    "task": "trial_task.md",
+    "source_access_guard": "1.4",
+    "guard_file": "source_access_guard_v1_4.md",
+    "quota_notice": "scite_quota_limitation.md",
+    "user_scope": "Write only runs/P07/A. Computational helper commands use writing/.agent/worktree. No children, no internal delegation, no target original or existing writing guides.",
+    "historical_cutoff": "2020-08-25",
+    "strict_discovery_cutoff": "2020-08-24"
+  },
+  "timestamps": {
+    "approximate_start_utc": "2026-11-03T10:46:01.154Z",
+    "initial_saved_utc": "2026-11-03T10:53:33.250Z",
+    "repairs_first_opened_utc": "2026-11-03T10:53:43.062Z",
+    "final_saved_utc": "2026-11-03T10:56:51.835Z",
+    "completed_utc": "2026-11-03T10:58:49.533053+00:00"
+  },
+  "word_counts": {
+    "initial_introduction": 742,
+    "final_introduction": 763,
+    "count_method": "Whitespace-delimited prose tokens, excluding outline, bibliography and audit"
+  },
+  "preservation": {
+    "initial_sha256_after_save": "f9de3492f8d873e2e85177845ec556724af9994597c6c4998d4eb6eee807efcb",
+    "initial_revised": false,
+    "initial_hash_rechecked_unchanged": true
+  },
+  "originals": [
+    {
+      "reference": 1,
+      "title": "Benchmark control problem for real-time hybrid simulation",
+      "authors": [
+        "Christian E. Silva",
+        "Daniel Gomez",
+        "Amin Maghareh",
+        "Shirley J. Dyke",
+        "Billie F. Spencer Jr."
+      ],
+      "doi": "10.1016/j.ymssp.2019.106381",
+      "version": "Updated_V23 author preprint, February 6, 2019, official companion-code archive",
+      "path": "writing/ref_papers/P08/original.pdf",
+      "sections_read": [
+        "original PDF page 1",
+        "original PDF pages 17–20",
+        "permitted fulltext.txt overview, numerical partitioning, pre-test PSI discussion, control definition, references"
+      ],
+      "date_verification": "Actual preprint title page, February 6, 2019",
+      "basis": "original body"
+    },
+    {
+      "reference": 2,
+      "title": "Establishing a stability switch criterion for effective implementation of real-time hybrid simulation",
+      "doi": "10.12989/sss.2014.14.6.1221",
+      "version": "Original journal-layout article, author-hosted at Purdue",
+      "url": "https://engineering.purdue.edu/~jfrhoads/Publications/SSS_2014.pdf",
+      "local": "sources/Maghareh2014.pdf",
+      "sections_read": [
+        "PDF pages 1–12",
+        "PDF pages 21–23",
+        "sections 2–3, 5.2 and 6"
+      ],
+      "date_verification": "Journal title page: volume14 issue6 2014, accepted August30 2014",
+      "basis": "original body"
+    },
+    {
+      "reference": 3,
+      "title": "Adaptive multi-rate interface: development and experimental verification for real-time hybrid simulation",
+      "doi": "10.1002/eqe.2713",
+      "version": "Published original article embedded in Waldbjørn2016 dissertation",
+      "path": "writing/.agent/intro_lit_benchmark/source_library/AMRI2016_carrier/original.pdf",
+      "sections_read": [
+        "carrier PDF pages142–149 and151–156",
+        "article sections1,2.2,3.1,3.2,4"
+      ],
+      "unread": "Carrier page150 not displayed, unrelated carrier chapters not read",
+      "date_verification": "Article title page explicitly states online February11 2016",
+      "basis": "original article body, not dissertation commentary"
+    },
+    {
+      "reference": 4,
+      "title": "Development and implementation of a multi-axial real-time hybrid simulation framework",
+      "author": "Gaston Andres Fermandois Cornejo",
+      "version": "Original PhD dissertation, Illinois2018",
+      "path": "writing/.agent/intro_lit_benchmark/source_library/Fermandois2018_dissertation/original.pdf",
+      "sections_read": [
+        "PDF pages1–4,7–12",
+        "PDF pages151–153,163,170–172,191–193,212–213",
+        "Chapter6 method, Chapter7 physical validation, Chapter8 conclusions"
+      ],
+      "date_verification": "2018 title and copyright pages",
+      "basis": "primary dissertation original methods/results, not a separate journal article"
+    },
+    {
+      "reference": 5,
+      "title": "Passivity control with adaptive feed-forward filtering for real-time hybrid tests",
+      "doi": "10.1016/j.ifacsc.2020.100081",
+      "version": "Peer-reviewed accepted manuscript, University of Bath",
+      "url": "https://purehost.bath.ac.uk/ws/files/204588868/Pure_Submission_Final_Manuscript.pdf",
+      "local": "sources/Peiris2020.pdf",
+      "sections_read": [
+        "PDF pages1–18",
+        "sections2.1,2.2,2.3 and3, figures6–12"
+      ],
+      "date_verification": "Exact-title/DOI publisher-deposited Crossref record says June2020. Whole month predates strict cutoff. Download date2026 on repository cover not used.",
+      "metadata_url": "https://api.crossref.org/works/10.1016/j.ifacsc.2020.100081",
+      "basis": "original accepted manuscript body"
+    }
+  ],
+  "source_failures": [
+    {
+      "source": "Scite",
+      "status": "No calls attempted. Supplied monthly quota exhaustion applies, reset reported December1 2026 UTC.",
+      "effect": "New discovery and editorial rechecks unavailable"
+    },
+    {
+      "source": "Ahmadizadeh and Mosqueda2009 EEI",
+      "doi": "10.1016/j.engstruct.2009.03.002",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0141029609001096",
+      "status": "web open failed. Elsevier basic XML returned HTTP200 but metadata only, no abstract or originalText/body. FULL view returned401.",
+      "metadata_url": "https://api.elsevier.com/content/article/PII:S0141029609001096",
+      "metadata_raw_sha256": "07072ccf44ceeef721f111794e5f65abd4114aae1fd6381bf9a342ccd1547ea0",
+      "date_verified": "Publisher coverDate September30 2009, Crossref September2009",
+      "effect": "Not counted as body verified, not cited for mechanisms. Detailed EEI comparison unresolved."
+    },
+    {
+      "source": "EEI ResearchGate retrieval",
+      "url": "https://www.researchgate.net/publication/222664272_Online_energy-based_error_indicator_for_the_assessment_of_numerical_and_experimental_errors_in_a_hybrid_simulation",
+      "status": "Entire response block withheld by normalized target-family filter",
+      "effect": "No text displayed or used"
+    },
+    {
+      "source": "Predictive stability indicator2017",
+      "doi": "10.1002/eqe.2775",
+      "url": "https://onlinelibrary.wiley.com/doi/10.1002/eqe.2775",
+      "status": "Wiley page yielded no usable original body",
+      "effect": "Used actual2014 original instead. P08 secondary description not evidence for2017 original"
+    },
+    {
+      "source": "Mosqueda et al.2007 PartI",
+      "url": "https://ascelibrary.org/doi/10.1061/%28ASCE%290733-9445%282007%29133%3A8%281100%29",
+      "status": "Original not acquired",
+      "effect": "Not cited"
+    },
+    {
+      "source": "Horiuchi et al.1996 intended conference original",
+      "url": "https://www.iitk.ac.in/nicee/wcee/article/11_660.PDF",
+      "status": "HTTP200 PDF but text extraction did not establish title/body identity",
+      "effect": "Not displayed as original evidence and not cited"
+    },
+    {
+      "source": "Mistaken tentative DOI lookup",
+      "doi": "10.1016/j.engstruct.2009.04.005",
+      "status": "Crossref identified a different fire-column article",
+      "effect": "Excluded immediately, not EEI evidence"
+    }
+  ],
+  "blinding": {
+    "target_doi": "10.3389/fbuil.2020.00134",
+    "target_original_opened": false,
+    "target_introduction_displayed": false,
+    "target_text_used": "Only supplied brief and, after initial save, repair contexts",
+    "withheld_target_matching_blocks": 2,
+    "normalization": "Repeated URL decoding, Unicode NFKC, lowercase, HTML amp/numeric entities and named-entity normalization, punctuation/spacing-collapsed comparison, whole-block rejection.",
+    "discovery_output": "Constructed title, query-free public URL and unresolved-date status only. No snippets or date-line fragments. Later-dated hits excluded from evidence.",
+    "prohibited_materials_read": [],
+    "other_arms_read": false,
+    "other_instruction_versions_read": false,
+    "grader_materials_read": false,
+    "existing_guides_read": false,
+    "prior_agent_prose_used": false
+  },
+  "research_scope": {
+    "axes": [
+      "observed quantity: delay sensitivity, tracking, power exchange, energy warning",
+      "pre-test prediction versus online warning versus stabilizing intervention",
+      "force, displacement/velocity and numerical-substructure signals",
+      "prior model dependence versus identification during adaptation",
+      "linear numerical evidence versus nonlinear physical evidence"
+    ],
+    "completion": "Five-original bounded mechanism comparison complete. EEI-relative detailed evidence incomplete. No exhaustive history, priority or superiority claim.",
+    "searches": "Exact author/title/DOI and specific energy-error, predictive-stability and passivity comparisons. Available web results safely unwrapped and filtered before any display.",
+    "editorial_status": "Not fully checked. New Scite editorial checks unavailable."
+  },
+  "execution": {
+    "delegation": false,
+    "internal_delegation_tools": false,
+    "matlab_run": false,
+    "manuscript_changed": false,
+    "main_changed": false,
+    "guides_changed": false,
+    "helper_cwd": "C:/Users/Victus/Desktop/folder_working/a purdue/aa reasearch/Gaurav Setup/ColumnSetup_gaurav/writing/.agent/worktree",
+    "writes": "Only runs/P07/A, including acquired original PDFs and run artifacts",
+    "raw_metadata_handling": "Unsanitized Elsevier metadata XML was removed from this run's sources folder. Its observed byte hash is retained, with stable query-free provenance. No signed URLs were displayed or saved in run_notes."
+  },
+  "deviations": [
+    "Four write_stdin output-retrieval calls were used after two exec commands returned session IDs. Two returned no new output. This is a deviation from the no-polling request, although no research-service status polling, sleep or delegation was performed.",
+    "Initial shell read requested the tooling runbook under main/docs, which did not exist. Correct repository docs/MATLAB_MCP_TOOLING.md was then read.",
+    "First PDF stdout extraction failed due Windows cp1252 ligature encoding. Corrected stdout to UTF-8 after runbook access.",
+    "The first safe web parser did not recognize the response formatting and assumed a URL global unavailable in functions.exec. Only structural diagnostics were emitted. The parser was repaired for string responses and hyphen separators before safe metadata display. No raw discovery body was displayed.",
+    "Large read outputs were truncated by tool budgets. Evidence sections explicitly displayed later were used. Original completeness was not inferred from a truncated read."
+  ],
+  "self_grading_performed": false,
+  "input_byte_hashes": [
+    {
+      "path": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\AGENTS.md",
+      "sha256": "2a4da07ce76298967b9e81e1c915cfda16a0325817b1d140436cadc194c3a365"
+    },
+    {
+      "path": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\.agent\\worktree\\AGENTS.md",
+      "sha256": "b975e203ed8bafb7a02b241cada65d7472da6bafcea89577b19de0a8f0a45c01"
+    },
+    {
+      "path": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\docs\\MATLAB_MCP_TOOLING.md",
+      "sha256": "0112f919431a5122f855214d21937cdc19d32cacd09a89a07ddd1d039e3520e9"
+    },
+    {
+      "path": "C:\\Users\\Victus\\.codex\\plugins\\cache\\openai-primary-runtime\\pdf\\26.1026.10807\\skills\\pdf\\SKILL.md",
+      "sha256": "5e14b4b8f944dc5e678ee703dfacf583010431d64d5d829902c5b2541f736c89"
+    },
+    {
+      "path": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\.agent\\intro_lit_benchmark\\trial_task.md",
+      "sha256": "ec8979818e15eeb5122678b6bcc00f1b7d33c2ccebcf93da16f8f9d711eb5ab1"
+    },
+    {
+      "path": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\.agent\\intro_lit_benchmark\\instructions_v3_candidate.md",
+      "sha256": "53350cb4bffa32f37075582376b644984e7d994840a8820a13eb508cc800dbb1"
+    },
+    {
+      "path": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\.agent\\intro_lit_benchmark\\source_access_guard_v1_4.md",
+      "sha256": "38f6dc5dbe0d66ad64090e4314c6fcaafd24072feeaaed091704589958b07c5e"
+    },
+    {
+      "path": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\.agent\\intro_lit_benchmark\\scite_quota_limitation.md",
+      "sha256": "b1a0207de7b2c633f571171325f8438cea263e896a418b340b769d5dce0a6de8"
+    },
+    {
+      "path": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\.agent\\intro_lit_benchmark\\packets\\P07\\brief.md",
+      "sha256": "db1ea460861f7a0545aee97c21b9f5260ec7d580d33bd2125ea954a957a7c027"
+    },
+    {
+      "path": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\.agent\\intro_lit_benchmark\\packets\\P07\\packet_metadata.json",
+      "sha256": "57d24cc2019e7e021e0a3d8b90cd4fce43fea891186b7aa89077c9f250c635e7"
+    },
+    {
+      "path": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\.agent\\intro_lit_benchmark\\packets\\P07\\prior_sources.md",
+      "sha256": "6fef4e44e009c15c09ab89320fa14ef0d1767c67f43817606dab116f15196199"
+    },
+    {
+      "path": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\.agent\\intro_lit_benchmark\\packets\\P07\\repairs.md",
+      "sha256": "be77690964d4c84c4b7157c303487871411a6c880afd1791e4927935b7428d02"
+    },
+    {
+      "path": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\.agent\\intro_lit_benchmark\\source_library\\heldout_prior_originals.md",
+      "sha256": "74ca98e0530afde07d6aab36e54dd288fd631402da6c8b65ee77b68ff9be19b7"
+    },
+    {
+      "path": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\.agent\\intro_lit_benchmark\\source_library\\AMRI2016_carrier\\original.pdf",
+      "sha256": "bf26206701a4ca88ee2d28a0475feb71a14db03fc570d3b5d131ab364d6a4f8b"
+    },
+    {
+      "path": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\.agent\\intro_lit_benchmark\\source_library\\Fermandois2018_dissertation\\original.pdf",
+      "sha256": "1476f7b649b74ebec2fc57a991f5cda6c5d0ab5f6220b92c7918092fe2607097"
+    },
+    {
+      "path": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\ref_papers\\P08\\original.pdf",
+      "sha256": "e7a1dbad4990e169418fa51b868d5aa296b342b6f9c6fb8dee387edbb440c62c"
+    },
+    {
+      "path": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\ref_papers\\P08\\fulltext.txt",
+      "sha256": "231439a312a91721701386271ca2f9ce6e17ef6a227f06ba0f8b587c49bd2b3f"
+    },
+    {
+      "path": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\.agent\\intro_lit_benchmark\\runs\\P07\\A\\sources\\Maghareh2014.pdf",
+      "sha256": "8891db1b2953f0d2e16a77bcb5a6ac71ac5ce9d466c9f5ca69128dc5a780cdb2"
+    },
+    {
+      "path": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\.agent\\intro_lit_benchmark\\runs\\P07\\A\\sources\\Peiris2020.pdf",
+      "sha256": "189138d5981dfbb385b4821b3acc892f953d925ee8aaf2d7bdd6f6b4180eae95"
+    }
+  ],
+  "output_byte_hashes": {
+    "initial.md": "f9de3492f8d873e2e85177845ec556724af9994597c6c4998d4eb6eee807efcb",
+    "final.md": "7627ba64fcde314fb6b91bc4b695c6568ef3aeeb7ba2f06d0a53a478c18aaae8"
+  }
+}

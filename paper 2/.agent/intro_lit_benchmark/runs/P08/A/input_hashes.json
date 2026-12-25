@@ -1,0 +1,70 @@
+{
+  "trial_task.md": {
+    "bytes": 3083,
+    "sha256": "ec8979818e15eeb5122678b6bcc00f1b7d33c2ccebcf93da16f8f9d711eb5ab1"
+  },
+  "instructions_v3_candidate.md": {
+    "bytes": 6300,
+    "sha256": "53350cb4bffa32f37075582376b644984e7d994840a8820a13eb508cc800dbb1"
+  },
+  "source_access_guard_v1_4.md": {
+    "bytes": 5098,
+    "sha256": "38f6dc5dbe0d66ad64090e4314c6fcaafd24072feeaaed091704589958b07c5e"
+  },
+  "scite_quota_limitation.md": {
+    "bytes": 901,
+    "sha256": "b1a0207de7b2c633f571171325f8438cea263e896a418b340b769d5dce0a6de8"
+  },
+  "undermind_quota_limitation.md": {
+    "bytes": 849,
+    "sha256": "f4acadcb856b78c2ab5ffdd60e2f7fcb41776099834e71990afd45fda2e01e75"
+  },
+  "packets/P08/brief.md": {
+    "bytes": 8602,
+    "sha256": "e1cd8954cb10ae95f72919c106b57ce5180f7cec8a2f00f6c068c0fe72b16be8"
+  },
+  "packets/P08/packet_metadata.json": {
+    "bytes": 1061,
+    "sha256": "c407f945ed0944cddaf3aaf575cf29ec116c9311594b01c4a707880981aee1ce"
+  },
+  "packets/P08/prior_sources.md": {
+    "bytes": 219,
+    "sha256": "f519c9b86b14845e3e1e1f95e8b4867eaca1f759de8dde7805bb567738b095d4"
+  },
+  "packets/P08/repairs.md": {
+    "bytes": 1663,
+    "sha256": "9ac2c296705daf592a8c9020ac67d2538fd0d9d07bbec11b056e385b38c3c2af"
+  },
+  "source_library/heldout_prior_originals.md": {
+    "bytes": 2128,
+    "sha256": "74ca98e0530afde07d6aab36e54dd288fd631402da6c8b65ee77b68ff9be19b7"
+  },
+  "source_library/AMRI2016_carrier/original.pdf": {
+    "bytes": 25456780,
+    "sha256": "bf26206701a4ca88ee2d28a0475feb71a14db03fc570d3b5d131ab364d6a4f8b"
+  },
+  "source_library/Fermandois2018_dissertation/original.pdf": {
+    "bytes": 32453765,
+    "sha256": "1476f7b649b74ebec2fc57a991f5cda6c5d0ab5f6220b92c7918092fe2607097"
+  },
+  "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\.agent\\worktree\\AGENTS.md": {
+    "bytes": 5534,
+    "sha256": "b975e203ed8bafb7a02b241cada65d7472da6bafcea89577b19de0a8f0a45c01"
+  },
+  "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\.agent\\worktree\\docs\\MATLAB_MCP_TOOLING.md": {
+    "bytes": 43923,
+    "sha256": "98443009bb6314e572e2f2056394c8604d968ffd4efc6f324878e30f05669ad0"
+  },
+  "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\AGENTS.md": {
+    "bytes": 5959,
+    "sha256": "2a4da07ce76298967b9e81e1c915cfda16a0325817b1d140436cadc194c3a365"
+  },
+  "C:\\Users\\Victus\\.codex\\plugins\\cache\\openai-primary-runtime\\pdf\\26.1026.10807\\skills\\pdf\\SKILL.md": {
+    "bytes": 7978,
+    "sha256": "5e14b4b8f944dc5e678ee703dfacf583010431d64d5d829902c5b2541f736c89"
+  },
+  "C:\\Users\\Victus\\.agents\\skills\\browseros-neo\\SKILL.md": {
+    "bytes": 6153,
+    "sha256": "03e04ac51df8b031c8757130b8726262fcc1d13a88460b7d7f573d2c5438e4df"
+  }
+}

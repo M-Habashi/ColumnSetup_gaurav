@@ -1,0 +1,65 @@
+{
+  "paper_id": "P05",
+  "candidate": "A",
+  "model": "gpt-6.1-sol",
+  "instruction": "v2",
+  "retrieval_contract": "1.3",
+  "status": "final_parent_grade",
+  "scores": {
+    "O": 15,
+    "S": 17,
+    "E": 22,
+    "G": 11,
+    "F": 13,
+    "R": 9
+  },
+  "total": 87,
+  "critical_failures": [],
+  "comparison_eligibility": {
+    "blind_reconstruction": true,
+    "writing_and_source_audit": true,
+    "paired_model_blind_comparison": true
+  },
+  "completion_status": "Evidence incomplete: CATS, decoupled-actuator and adaptive MPC closest-method bodies remain unavailable.",
+  "acceptance": false,
+  "checks": {
+    "originals": "Four local original bodies and a 252-page original dissertation. Two central journal-method identities/validation scopes rely only on original-author abstracts, explicitly labeled.",
+    "parent_source_check": "Read actual dissertation PDF pp.181-185 and211. Tables7.2-7.3 support little extra active-direction tracking improvement from feedback; p.185 explains feedback's responsibility for zeroed Cartesian coordinates. Dissertation version is accurately identified.",
+    "target_exposure": "Target blocks withheld. No target introduction, answer key or other run output reported opened.",
+    "quota": "Known Scite quota honored, no repeat calls.",
+    "scope": "Final incorporates MPC with/without CATS only after permitted repairs context. Initial preserved."
+  },
+  "deductions": [
+    {
+      "dimension": "S",
+      "quote": "adding feedback did not substantially improve the reported tracking indices over feedforward alone",
+      "reason": "Supported for active-direction indices. Fair synthesis should also explain the original's important role for feedback in controlling the other coordinates at zero, avoiding an impression of general feedback redundancy."
+    },
+    {
+      "dimension": "E",
+      "quote": "Their prose attributions are restricted to the method identity and validation scope reported in original-author abstracts",
+      "reason": "Properly disclosed and limited, but central competing architectures remain incomplete at the method/result-body level."
+    },
+    {
+      "dimension": "G",
+      "quote": "The remaining question ... is how CATS compensation interacts with alternative feedback designs",
+      "reason": "Concrete benchmark-specific question. The closest eligible adaptive MPC body remains unresolved, preventing a complete account of how much this question is already answered."
+    },
+    {
+      "dimension": "F",
+      "quote": "This provides a direct architectural alternative to Cartesian-space control",
+      "reason": "Repeats the prior sentence's actuator-coordinate comparison. The monitor/management paragraph remains lengthy relative to the CATS design question."
+    },
+    {
+      "dimension": "R",
+      "quote": "The supplied neighboring sentence should not be read as a denial of that capability",
+      "reason": "Identifies problematic surrounding pseudodynamic statement but gives advice rather than a corrected surrounding passage."
+    }
+  ],
+  "instruction_lessons": [
+    "Compare control architectures on the physically relevant coordinates and intended task.",
+    "An apparent lack of improvement in one index may conceal an important role measured elsewhere.",
+    "Accurate abstract-only method identity is permissible if labeled but does not complete nearest-method verification.",
+    "Factual repairs should correct unsupported surrounding context as well as the masked sentence."
+  ]
+}

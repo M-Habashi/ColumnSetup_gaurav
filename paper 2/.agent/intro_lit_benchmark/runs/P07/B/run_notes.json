@@ -1,0 +1,53 @@
+{
+  "model": "gpt-6.1-terra",
+  "reasoning_effort": "high",
+  "instruction": "instructions_v3_candidate.md",
+  "contract": "source_access_guard_v1_4.md",
+  "task": "P07/B held-out controlled writing benchmark",
+  "started_approx": "2026-11-03T05:45:00-05:00",
+  "ended": "2026-11-03T05:48:40-05:00",
+  "input_sha256": {
+    "AGENTS.md": "2A4DA07CE76298967B9E81E1C915CFDA16A0325817B1D140436CADC194C3A365",
+    "trial_task.md": "EC8979818E15EEB5122678B6BCC00F1B7D33C2CCEBCF93DA16F8F9D711EB5AB1",
+    "instructions_v3_candidate.md": "53350CB4BFFA32F37075582376B644984E7D994840A8820A13EB508CC800DBB1",
+    "source_access_guard_v1_4.md": "38F6DC5DBE0D66AD64090E4314C6FCAAFD24072FEEAAED091704589958B07C5E",
+    "scite_quota_limitation.md": "B1A0207DE7B2C633F571171325F8438CEA263E896A418B340B769D5DCE0A6DE8",
+    "brief.md": "DB1EA460861F7A0545AEE97C21B9F5260EC7D580D33BD2125EA954A957A7C027",
+    "packet_metadata.json": "57D24CC2019E7E021E0A3D8B90CD4FCE43FEA891186B7AA89077C9F250C635E7",
+    "prior_sources.md": "6FEF4E44E009C15C09AB89320FA14EF0D1767C67F43817606DAB116F15196199",
+    "heldout_prior_originals.md": "74CA98E0530AFDE07D6AAB36E54DD288FD631402DA6C8B65EE77B68FF9BE19B7",
+    "repairs.md": "BE77690964D4C84C4B7157C303487871411A6C880AFD1791E4927935B7428D02",
+    "P08/fulltext.txt": "231439A312A91721701386271CA2F9CE6E17EF6A227F06BA0F8B587C49BD2B3F",
+    "AMRI2016_carrier/original.pdf": "BF26206701A4CA88EE2D28A0475FEB71A14DB03FC570D3B5D131AB364D6A4F8B",
+    "Fermandois2018_dissertation/original.pdf": "1476F7B649B74EBEC2FC57A991F5CDA6C5D0AB5F6220B92C7918092FE2607097",
+    "initial.md": "555A05BA8FCF9FE5EA768D28876EDCA0D5DCB50C4A16C690F4BD2ED6413081A6"
+  },
+  "originals": [
+    {
+      "sections": "abstract, introduction, section 2 opening",
+      "doi": "10.1016/j.ymssp.2019.106381",
+      "version": "2019-02-06 author preprint Updated_V23, text extraction",
+      "identity": "Silva et al. benchmark"
+    },
+    {
+      "sections": "PDF pages 142-156, especially sections 2-4",
+      "doi": "10.1002/eqe.2713",
+      "version": "2016 published article embedded in dissertation carrier",
+      "identity": "Maghareh et al. adaptive multi-rate interface"
+    },
+    {
+      "sections": "PDF pages 70, 72, 202-204, 211-213; section 2 is secondary background",
+      "url": "https://mechs.designsafe-ci.org/media/filer_public/74/26/74260133-ea7a-4d6d-8823-b677965e9cde/fermandoiscornejo-dissertation-2018.pdf",
+      "version": "2018 original PhD dissertation",
+      "identity": "Fermandois Cornejo dissertation"
+    }
+  ],
+  "source_failures": [
+    "Closest energy-error indicator original: ScienceDirect HTTP 403; ResearchGate HTTP 429; original body and bibliographic details unverified.",
+    "Maghareh et al. 2014 stability-switch PDF: Purdue HTTP 429; original body unverified.",
+    "Scite discovery and editorial checks unavailable under documented monthly quota; no calls made.",
+    "pdftotext unavailable; PyMuPDF used for indexed originals."
+  ],
+  "exposure": "No target original or introduction opened or displayed. Target content limited to supplied brief and repairs. Whole search blocks were filtered for decoded normalized target identifiers before metadata display.",
+  "deviations": "Only three relevant originals directly verified; closest competing energy-error original and stability-switch original remain unresolved. Existing writing guides were intentionally not opened as explicitly instructed. Initial draft preserved after saving. No children or internally delegated research tools used."
+}

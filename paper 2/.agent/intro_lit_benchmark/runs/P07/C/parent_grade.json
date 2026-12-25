@@ -1,0 +1,74 @@
+{
+  "paper_id": "P07",
+  "candidate": "C",
+  "model": "gpt-6.1-sol",
+  "instruction": "v0",
+  "retrieval_contract": "1.4",
+  "status": "final_parent_grade",
+  "scores": {
+    "O": 15,
+    "S": 18,
+    "E": 23,
+    "G": 12,
+    "F": 10,
+    "R": 7
+  },
+  "total": 85,
+  "critical_failures": [],
+  "comparison_eligibility": {
+    "blind_reconstruction": true,
+    "writing_and_source_audit": true,
+    "paired_model_blind_comparison": true
+  },
+  "completion_status": "Five body-verified mechanism comparisons plus metadata-only EEI identity. Central detailed EEI comparison evidence-incomplete.",
+  "acceptance": false,
+  "scoped_prose_acceptable": true,
+  "checks": {
+    "monitoring": "Original Hannaford/Ryu observer/controller definitions plus Peiris nonlinear physical intervention fairly acknowledge existing online energy methods.",
+    "eei": "Metadata-only status is explicit in bibliography and ledger. The target study's use of EEI is supplied fact, not an independently verified claim about EEI method/performance.",
+    "source_scope": "Preprint, primary dissertation, embedded journal original, haptics definitions and accepted manuscript are distinguished. No claims from unread portions promoted to body evidence.",
+    "exposure": "No target intro reported. Undermind temporary quota reported and not retried."
+  },
+  "deductions": [
+    {
+      "dimension": "S",
+      "quote": "It also compares the warning with the energy error indicator attributed to Ahmadizadeh and Mosqueda [6]",
+      "reason": "The original central comparator body remains inaccessible. Five other bodies provide useful precedent but cannot establish EEI signals, thresholds or stopping role."
+    },
+    {
+      "dimension": "E",
+      "quote": "No independently verified EEI-method or performance claim is made",
+      "reason": "Correctly bounded; independent verification of the central literature comparison is still incomplete."
+    },
+    {
+      "dimension": "G",
+      "quote": "a warning used to request termination need not itself supply corrective damping",
+      "reason": "Useful distinction from control intervention, while earlier online error monitors may already serve stopping functions. EEI-relative difference is unresolved."
+    },
+    {
+      "dimension": "F",
+      "quote": "These precedents preclude framing online energy monitoring ... as absent",
+      "reason": "Meta-novelty corrections interrupt manuscript flow. State prior capabilities and the remaining study question directly."
+    },
+    {
+      "dimension": "F",
+      "quote": "This contribution is a bounded assessment ... rather than a claim to replace",
+      "reason": "The final paragraph contains several consecutive disclaimers and future-validation caveats after the objective/evaluation."
+    },
+    {
+      "dimension": "R",
+      "quote": "Experimental observations help establish ... [3]",
+      "reason": "Opening repair has a bare number instead of named author attribution."
+    },
+    {
+      "dimension": "R",
+      "quote": "The replacement does not endorse a universal ranking",
+      "reason": "Detects unsupported neighboring superlative, but does not supply the corrected surrounding passage. Closing repair shifts to limitations rather than evaluation progression."
+    }
+  ],
+  "instruction_lessons": [
+    "A short baseline can retrieve appropriate primary neighboring-method evidence.",
+    "V3 improves positive framing and full surrounding repairs relative to this baseline.",
+    "Input and access limits still constrain a fully verified nearest-monitor comparison."
+  ]
+}

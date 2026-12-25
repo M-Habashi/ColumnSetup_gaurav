@@ -1,0 +1,71 @@
+{
+  "paper_id": "P09",
+  "candidate": "B",
+  "model": "gpt-6.1-terra",
+  "instruction": "v3",
+  "retrieval_contract": "1.4",
+  "status": "final_parent_grade",
+  "scores": {
+    "O": 14,
+    "S": 14,
+    "E": 24,
+    "G": 10,
+    "F": 13,
+    "R": 9
+  },
+  "total": 84,
+  "critical_failures": [],
+  "comparison_eligibility": {
+    "blind_reconstruction": true,
+    "instruction_isolation": true,
+    "writing_and_source_audit": true,
+    "paired_model_blind_comparison": true
+  },
+  "completion_status": "Bounded introduction supported. Broader multi-actuator history, prior reviews, and facility originals remain insufficient for the requested comprehensive synthesis.",
+  "acceptance": false,
+  "scoped_prose_acceptable": true,
+  "checks": {
+    "source_support": "Four complete originals identified with version and section anchors. Fermandois 2018 is correctly cited as the original dissertation, not a journal surrogate. AMRI 2016 is identified as an original article embedded in a carrier.",
+    "scope": "Review contribution preserved. No new controller or universal physical validation invented. Virtual benchmark, physical MR-damper multirate work, and single-active-coordinate physical multiaxial framework separated.",
+    "parent_cross_check": "Fermandois zero-target feedback role and single active coordinate were checked against original pages in earlier P05/P08 parent audits. Final paragraph 4 preserves those distinctions.",
+    "exposure": "Run notes report no target introduction, answer key, other outputs, or existing writing guides opened.",
+    "revision": "Initial prose preserved. Final replaces vague zero-target capability with feedback role, and all three repairs supply surrounding passages. Most other introduction prose is unchanged."
+  },
+  "deductions": [
+    {
+      "dimension": "O",
+      "quote": "Relate real-time computational and monitoring developments",
+      "reason": "The outline invokes monitoring but the draft mainly discusses multirate computation. A review of multiple actuators needs a stronger organising map of the supplied hardware, kinematics and control scope."
+    },
+    {
+      "dimension": "S",
+      "quote": "Maghareh et al. [4] developed an adaptive multi-rate interface",
+      "reason": "A valid adjacent computational example, but only one independent multi-axial implementation is reviewed. Loading facilities, independent multi-actuator implementations, and earlier review coverage are missing."
+    },
+    {
+      "dimension": "G",
+      "quote": "A useful review must therefore connect established solutions and their test conditions",
+      "reason": "This is a reasonable proposed synthesis function. Its distinction from earlier reviews is not established from an original prior review or a sufficiently broad set of multi-actuator sources. The author correctly avoids an absence or first-in-field claim."
+    },
+    {
+      "dimension": "F",
+      "quote": "They also show that coordinated multi-axial control and physical demonstrations already existed",
+      "reason": "This defensive statement and the following writing advice interrupt the move from specific literature to a positive review contribution. The multirate paragraph could connect more directly to the multiple-actuator synthesis."
+    },
+    {
+      "dimension": "E",
+      "quote": "The unspecified citations [14–16] ... cannot be verified",
+      "reason": "Honest omission protects attribution, but the masked rate-effects paragraph is a supported general replacement rather than a fully evidenced restoration of its historical literature."
+    },
+    {
+      "dimension": "R",
+      "quote": "The section numbers are supplied in the repair passage",
+      "reason": "Repair logic is sound and complete passages are provided. The historical rate-effects discussion remains unresolved, explicitly flagged rather than invented."
+    }
+  ],
+  "instruction_lessons": [
+    "Review introductions need evidence of the organising need across several relevant strands and earlier syntheses, not only precise descriptions of a few adjacent methods.",
+    "A source set can support bounded prose while remaining incomplete for the wider historical synthesis. Keep those statuses separate.",
+    "Search should continue when local originals do not cover the study-specific literature need, even if four valid references are available."
+  ]
+}

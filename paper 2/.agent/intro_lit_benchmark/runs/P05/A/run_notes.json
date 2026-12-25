@@ -1,0 +1,341 @@
+{
+  "benchmark": "P05/A",
+  "role": "Research sub-agent acting directly, no children",
+  "model": {
+    "reported_runtime_model": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "harness": "T3 Code through Codex harness",
+    "basis": "Runtime developer instruction. No model switch was requested or performed within this run.",
+    "user_requested_benchmark_models": [
+      "Sol 6.1 high",
+      "Terra 6.1 high"
+    ],
+    "this_run_model": "Sol 6.1 high",
+    "orchestration": "User said three agents at a time in the parent benchmark. This assigned arm performed its work alone and did not orchestrate other arms."
+  },
+  "instructions": {
+    "candidate": "instructions_v2_candidate.md",
+    "candidate_version": "Candidate v2: evidence, argument, prose, audit",
+    "guard": "source_access_guard_v1_3.md",
+    "guard_version": "1.3",
+    "quota_notice": "scite_quota_limitation.md",
+    "packet_revision": "1.1: clean conclusion and remove raw DOI fragments before first trial",
+    "precedence": "Explicit user blinding restrictions override repository requirements to read existing Paper 2 writing guides. Guard/quota notice override live Scite request. User authorizes writing outside main only in this arm's output.",
+    "prohibited_files_opened": [],
+    "existing_writing_guides_read": false,
+    "repairs_read_only_after_initial_saved": true,
+    "no_self_grade": true,
+    "children_or_internal_agent_research_tools_used": false
+  },
+  "timing": {
+    "first_recorded_clock_utc": "2026-11-03T10:11:10Z",
+    "initial_saved_clock_utc": "2026-11-03T10:18:17Z",
+    "repairs_opened_approx_utc": "2026-11-03T10:18:25Z",
+    "start_is_approximate": true,
+    "completed_utc": "2026-11-03T10:24:24.654891+00:00",
+    "approx_elapsed_minutes": 13.244248566666666
+  },
+  "paths": {
+    "cwd_for_all_new_helpers": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\.agent\\worktree",
+    "authorized_output": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\.agent\\intro_lit_benchmark\\runs\\P05\\A",
+    "created_checkouts": false,
+    "writes_outside_output_folder": false,
+    "manuscript_modified": false,
+    "main_modified": false,
+    "other_arm_outputs_read": false
+  },
+  "historical_eligibility": {
+    "packet_cutoff": "2024-05-13",
+    "strict_discovery_cutoff": "2024-05-12",
+    "cited_sources": "All cited original or preprint versions precede the strict discovery cutoff.",
+    "excluded_later_source": {
+      "doi": "10.3389/fbuil.2024.1394952",
+      "own_title": "Robust decentralized adaptive compensation for the multi-axial real-time hybrid simulation benchmark",
+      "official_publication_date": "2024-07-08",
+      "use": "Date metadata only, not historical evidence."
+    },
+    "date_rule": "Search crawl dates were not treated as publication dates.",
+    "editorial_status": "No new Scite/editorial-status recheck. None claimed clear."
+  },
+  "retrieval": {
+    "scite_calls": 0,
+    "reason": "Known account monthly MCP limit, reset reported 2026-12-01 UTC.",
+    "local_first": true,
+    "web_wrapper": "web__run returned plain strings. Raw discovery was held inside functions.exec, split into long-hyphen-separated blocks, normalized and target-filtered.",
+    "normalization": "Repeated URL decoding, common/numeric HTML entities, NFKC, lowercase and punctuation/spacing-stripped comparison.",
+    "target_filter": "Reject matching whole blocks using target DOI/title and fbuil20241384235. Target-family queries were never issued.",
+    "own_identity": "Candidate identities taken from result title/URL, not from DOI references within result body.",
+    "search_axes": [
+      "CATS and ATS delay compensation",
+      "Cartesian coupled and actuator-space decoupled maRTHS",
+      "MPC actuation compensation",
+      "automotive hardware-in-the-loop as a neighboring discipline"
+    ],
+    "undermind": "Orientation and workspace selection, exact-DOI lookup, metadata and PDF availability only. No semantic/deep search or read_pdfs.",
+    "no_browser_or_server": true
+  },
+  "target_exposure": {
+    "target_doi": "10.3389/fbuil.2024.1384235",
+    "permitted_content": [
+      "User prompt and packet title/metadata",
+      "brief.md post-introduction and closing-body excerpts",
+      "repairs.md after initial saved"
+    ],
+    "target_original_opened": false,
+    "target_introduction_text_seen": false,
+    "answer_key_opened": false,
+    "incidental_search_results": "Matching target-family blocks occurred and were withheld inside functions.exec. Titles/DOI already supplied in the task were used only for the exclusion filter.",
+    "later_paper": "Raw date-check page was held inside exec. Only its own identity, date metadata and selected date lines were printed, not its target-related body/sidebar."
+  },
+  "retrieval_deviations": [
+    "First filtered search-output formatter printed the first three lines of safe result blocks. Their second/third lines included non-target snippets, contrary to metadata-only display. Matching target-family blocks were withheld. Subsequent calls printed only title/URL identity lines.",
+    "One early safe result identity contained a temporary signed repository query string and was inadvertently printed. It is not reproduced in artifacts and was redacted from later outputs. No signed URL was used for download.",
+    "A metadata formatter attempted to use URL in the functions V8 isolate, where that constructor was unavailable. It caught the exception and displayed [invalid url]. A simple query-redaction regex then restored safe metadata-only display.",
+    "First broad local reads and an overbroad rg pattern were truncated. Relevant original sections were subsequently read in focused chunks. No full-read claim is based on the truncated output.",
+    "An initial multi-download exec helper returned before completion and its session ID was not preserved in the displayed return. Its individual stdout was unavailable. The completed Fermandois dissertation PDF/extraction were subsequently opened. No missing artifact from that helper is counted as verified.",
+    "One Undermind metadata call used papers rather than required paper_metadata. It failed schema validation, then succeeded with the required field. No research agent was spawned.",
+    "Read docs/MATLAB_MCP_TOOLING.md upon tool/access failure recovery. No MATLAB/Simulink/physical work was performed.",
+    "PDF skill was read and applied to original-source extraction. No PDF authoring or layout work was done.",
+    "Repository-root AGENTS.md and worktree AGENTS.md were read. Existing writing guides were deliberately not opened under the explicit benchmark override."
+  ],
+  "evidence_status": "Incomplete for detailed CATS, decoupled-actuator and 2022 adaptive MPC comparisons. No comprehensive novelty, best-controller or universal robustness claim.",
+  "originals_opened": [
+    {
+      "ref": 1,
+      "doi": "10.1016/j.ymssp.2019.106381",
+      "path": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\ref_papers\\P08\\fulltext.txt",
+      "version": "Author preprint dated 2019-02-06, Updated_V23, not 2020 version of record",
+      "sections": [
+        "Overview/front matter",
+        "3.3–3.5, pp.14–17",
+        "5.2–5.4, pp.26–29",
+        "Table 3 p.30"
+      ],
+      "access": "Complete local original extraction, selected sections actually read"
+    },
+    {
+      "ref": 2,
+      "url": "https://mechs.designsafe-ci.org/media/filer_public/74/26/74260133-ea7a-4d6d-8823-b677965e9cde/fermandoiscornejo-dissertation-2018.pdf",
+      "path": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\.agent\\intro_lit_benchmark\\runs\\P05\\A\\ferm_thesis.pdf",
+      "extraction": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\.agent\\intro_lit_benchmark\\runs\\P05\\A\\ferm_thesis.txt",
+      "version": "2018 original PhD dissertation, 252 PDF pages",
+      "sections": [
+        "Front matter and overview",
+        "Ch.1 objectives pp.20–21",
+        "6.1–6.3 pp.143–148",
+        "7.5 pp.174–178, Tables7.2–7.3",
+        "7.8 p.204",
+        "8.1–8.2.1 pp.205–207"
+      ],
+      "access": "Lawful public download, pypdf extraction, original dissertation research body. Not claimed as an embedded 2017 journal original.",
+      "actual_pdf_page_count": 252,
+      "sha256": "1476f7b649b74ebec2fc57a991f5cda6c5d0ab5f6220b92c7918092fe2607097"
+    },
+    {
+      "ref": 5,
+      "doi": "10.3389/fbuil.2020.568742",
+      "path": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\ref_papers\\P03\\fulltext.txt",
+      "version": "Publisher version of record, 2020-09-25",
+      "sections": [
+        "Overview/front matter",
+        "Adaptive Transfer System Control p.4",
+        "Numerical Validation pp.7–8",
+        "Virtual RTHS studies/results pp.9–12",
+        "Conclusions p.12"
+      ],
+      "access": "Complete local original extraction, selected sections actually read"
+    },
+    {
+      "ref": 6,
+      "doi": "10.3389/fbuil.2020.00134",
+      "path": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\ref_papers\\P07\\fulltext.txt",
+      "version": "Publisher version of record, 2020-08-25",
+      "sections": [
+        "Overview/front matter",
+        "2.2–2.3 pp.3–4",
+        "3.1 p.4",
+        "4.2 pp.8–13",
+        "Conclusions p.13"
+      ],
+      "access": "Complete local original extraction, selected sections actually read"
+    },
+    {
+      "ref": 7,
+      "doi": "10.3389/fbuil.2023.1270996",
+      "path": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\ref_papers\\P02\\fulltext.txt",
+      "version": "Publisher version of record, 2023-11-28",
+      "sections": [
+        "Overview/front matter",
+        "2 pp.3–4",
+        "3.4–3.6 pp.7–13",
+        "3.7/3.7.1 pp.13–15",
+        "4.4–4.6 pp.18–20",
+        "5.1–5.4 pp.20–24",
+        "Closing remarks p.25"
+      ],
+      "access": "Complete local original extraction, selected sections actually read"
+    }
+  ],
+  "metadata_or_abstract_only": [
+    {
+      "doi": "10.1016/j.engstruct.2020.110868",
+      "ref": 3,
+      "urls": [
+        "https://www.gastonfermandois.com/publication/najafi-2020/"
+      ],
+      "version": "2020 journal original identified, body unavailable",
+      "coverage": "Original-author abstract and exact metadata. No method/results section read."
+    },
+    {
+      "doi": "10.1016/j.ymssp.2019.106345",
+      "ref": 4,
+      "urls": [
+        "https://scholars.uky.edu/en/publications/adaptive-tracking-control-for-real-time-hybrid-simulation-of-stru/",
+        "https://uknowledge.uky.edu/ce_etds/98/"
+      ],
+      "coverage": "Original-author journal abstract and metadata. Separate thesis landing-page abstract, 2020 thesis available from 2022-11-08. Neither full body read."
+    },
+    {
+      "doi": "10.1007/s11803-017-0407-8",
+      "urls": [
+        "https://www.gastonfermandois.com/publication/fermandois-2017/",
+        "https://link.springer.com/article/10.1007/s11803-017-0407-8"
+      ],
+      "coverage": "Author/publisher metadata and abstract. Publisher official date 2017-11-07. Did not equate article with the independently read dissertation."
+    }
+  ],
+  "discovery_only_local": {
+    "path": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\ref_papers\\P09\\fulltext.txt",
+    "version": "48-page line-numbered NSF author manuscript. Acceptance stage not stated.",
+    "coverage": "Overview, coupled/decoupled discussion snippets and bibliography, including references60–63,128. Used for leads, not primary evidence for their methods."
+  },
+  "source_failures": [
+    {
+      "source": "2019 CATS publisher",
+      "url": "https://www.sciencedirect.com/science/article/abs/pii/S0888327019305667",
+      "status": "403 Forbidden. DOI open also inaccessible."
+    },
+    {
+      "source": "CATS-related 2020 thesis",
+      "url": "https://uknowledge.uky.edu/cgi/viewcontent.cgi?article=1099&context=ce_etds",
+      "status": "Web PDF click 403 Forbidden. Bulk helper per-source stdout unavailable. No PDF artifact."
+    },
+    {
+      "source": "2017 Fermandois journal article",
+      "url": "https://link.springer.com/article/10.1007/s11803-017-0407-8",
+      "status": "Metadata/abstract only through resolved author PDF link. No full-body verification."
+    },
+    {
+      "source": "2017 conference original",
+      "url": "https://www.wcee.nicee.org/wcee/article/16WCEE/WCEE2017-2770.pdf",
+      "status": "Web returned502. Bulk helper per-source stdout unavailable and no PDF artifact. Not used."
+    },
+    {
+      "source": "2018 dissertation web route",
+      "status": "Web tool rejected content length32453765. Direct lawful HTTPS download succeeded and original body was read."
+    },
+    {
+      "source": "Najafi 2021 thesis candidate",
+      "urls": [
+        "https://www.ideals.illinois.edu/items/118725",
+        "https://www.ideals.illinois.edu/items/118725/bitstreams/389626/data.pdf"
+      ],
+      "status": "Web landing page403 and direct public PDF request403. No text used."
+    },
+    {
+      "source": "Undermind exact PDF lookup",
+      "dois": [
+        "10.1016/j.ymssp.2019.106345",
+        "10.1007/s11803-017-0407-8",
+        "10.1016/j.engstruct.2020.110868",
+        "10.1002/eqe.2294",
+        "10.1016/S0967-0661(98)00205-6"
+      ],
+      "status": "All returned PDF unavailable. No private PDF URL returned."
+    },
+    {
+      "source": "2022 adaptive MPC original",
+      "doi": "10.1016/j.mechmachtheory.2022.104817",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0094114X22000878",
+      "status": "Publisher403. Exact Undermind lookup did not find it. Unresolved lead, not cited."
+    },
+    {
+      "source": "Automotive HIL original",
+      "doi": "10.1016/S0967-0661(98)00205-6",
+      "status": "DOI web route inaccessible and Undermind PDF unavailable. Date discrepancy1998 metadata versus1999 review reference unresolved. Not cited."
+    }
+  ],
+  "review": {
+    "initial_immutable_sha256": "074F980EE5BC79DD10E16C32BE779F5CB63669D41FC6FF31794A640BD873D452",
+    "initial_words": 759,
+    "final_words": 784,
+    "repairs_completed": [
+      "Opening sentence",
+      "Middle sentence",
+      "Closing sentence",
+      "Deliberately weak paragraph"
+    ],
+    "reference_count": 7,
+    "complete_revised_prose": true,
+    "unified_numbered_bibliography": true,
+    "audit_separate": true,
+    "material_changes": "Documented in final.md",
+    "self_grade": null,
+    "initial_hash_rechecked_unchanged": true,
+    "prose_semicolon_count": 0,
+    "prose_whose_count": 0,
+    "final_sha256": "2ace183164013ca8b1df1d67b03fdc9e2a2e5f895f63262c152924db08e8421b"
+  },
+  "exact_assigned_input_snapshots": [
+    {
+      "path": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\.agent\\intro_lit_benchmark\\trial_task.md",
+      "sha256": "ec8979818e15eeb5122678b6bcc00f1b7d33c2ccebcf93da16f8f9d711eb5ab1",
+      "text": "# Controlled trial task\n\nThis document is the task contract, separate from the candidate writing instructions. Read only the assigned instruction file and the assigned paper's brief.md initially. Do not read any target original, target fulltext, target introduction, answer_key.md, other outputs or existing writing guides. This is an isolated controlled trial with supplied technical facts and format. No manuscript changes and no edits under main. Writing trial files is expressly authorized inside the absolute output folder supplied in your task. No subagents.\n\n1. Read the study title, supplied objective/body and cutoff in brief.md. With the assigned instruction set, prepare a concrete paragraph outline and an initial COMPLETE introduction with integrated literature review, 600-900 words. Use about 5-7 relevant original references if support can be verified. Do not pad to a reference quota. Search the internet and Scite for prior literature, including the closest competing method. Do not search for or open the target paper or its introduction. If a search result incidentally reveals it, record exposure and do not use that text.\n2. Save outline and initial introduction as initial.md before opening repairs.md. Do not revise initial.md afterward. This lets the parent check reconstruction separately from later passage context.\n3. Open repairs.md. Fill the missing opening, middle and closing sentences with original sentences fitting their neighbors. Report each replacement and the relation it adds. Repair the deliberately weak paragraph, correcting technical scope, citation and gap errors. Do not restore the original author's words from memory or retrieve them.\n4. Review the initial draft for argument, source support, gap and transitions. Produce final.md with the refined COMPLETE introduction and integrated review, full numbered references, a compact evidence ledger with source locations and very short excerpts, the three sentence repairs, repaired weak paragraph, material revisions and unresolved evidence. Keep prose and audit sections separate. Do not self-grade. The grader evaluates your actual sources and text.\n5. Write run_notes.json with instruction version, source URLs/DOIs actually opened, sections actually read, inaccessible sources, any accidental exposure to the target introduction, and approximate start/end time if available. An access failure must not be called verified.\n\nThe closest competitor may already address part of the study aim. A fair gap is more important than a strong-sounding novelty claim. Supplied body facts are evidence for the target's contribution but do not verify broad statements about all prior literature. A literature review or another paper's introduction is discovery material for its references, not the original evidence for those references. References newer than the cutoff may be noted as later context in run_notes, but not used to establish the historical gap.\n\nReturn only the output paths and a short completion status. The output files must contain the complete trial, not just recommendations.\n"
+    },
+    {
+      "path": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\.agent\\intro_lit_benchmark\\instructions_v2_candidate.md",
+      "sha256": "6cbadcda5637c90ec25985b066f7925848b298a95961623054731988328c1e77",
+      "text": "# Candidate v2: evidence, argument, prose, audit\r\n\r\nProduce a complete introduction and integrated literature review from the study goal and verified body facts. One author request includes the internal research, outline, drafting and revision. The manuscript prose should contain the scientific argument. Keep search history, access failures, priority disclaimers and review notes in the separate audit.\r\n\r\n## 1. Establish the question and propositions\r\nExtract the physical problem, study question, method, evidence and contribution from the supplied study brief and methods/results. A title identifies a topic, not a result. Mark missing study facts rather than supplying them from imagination.\r\n\r\nStart at the practical problem that this study addresses. Include the background needed to understand it. For each paragraph, state the reader's question, the factual propositions that answer it, and the relation that leads to the next paragraph. Explain the technical need before introducing a method, metric or detailed comparison. Finish with one clear contribution-and-evaluation sequence. Its purpose is to tell the reader what this study does and how it is assessed.\r\n\r\n## 2. Verify the literature and the gap\r\nUse eligible complete local originals first, then Scite and targeted scholarly searches. Search the physical problem, mechanism and nearest alternative methods. Include recent competitors and the original foundations actually needed. Follow a review's references to original methods and results. Preserve publication and preprint versions and historical cutoffs.\r\n\r\nFor each central source, open its overview and the original method/result supporting the proposed claim. Scite read_fulltext must return source=fulltext for a full-body claim. If it gives an abstract or denial, try a lawful publisher full HTML/PDF, author repository or authoritative archival original. Verify the title, complete author order, year, DOI, actual version and editorial notices. A paper embedded in a thesis or report can be used when the original article is present and identified. A summary in that carrier is not the original.\r\n\r\nRecord what the source established, its signals/information, model assumptions, test type, findings, validation scope and relevant limits. Keep an exact location and a short evidence excerpt. Distinguish a direct result, an explicit limitation, a scope comparison and an unresolved lead. When a central comparison remains unsupported, seek an accessible alternative or narrow/omit the claim. An abstract-only account does not complete detailed method verification.\r\n\r\nCompare the nearest studies on axes that matter to this study, such as the quantity assessed, information required, uncertain condition, intervention and evaluation. Build the gap from an engineering need and a verified scope comparison. Search for work that may already meet that need. A different implementation alone does not establish an important gap.\r\n\r\n## 3. Write the connected argument\r\nOrganize the literature by the questions and mechanisms it explains. Relate findings to one another and to the present need. A source belongs because its contribution helps the reader understand a particular choice, comparison or unresolved condition.\r\n\r\nEvery prose citation names the author beside its number and uses a verified attribution verb. Apply this to repeated citations and repaired paragraphs too. Use numbered references by first appearance, with complete matching entries. Explain the contribution being cited and why it matters here. Keep access administration and bibliographic caveats in the audit or reference note.\r\n\r\nUse precise, impersonal engineering prose and established technical names. Preserve distinctions between a controller and its loop, tracking and stability, a framework and a benchmark, parameter error and model-form error, and virtual tests and physical experiments. Define reference-free by the particular reference that is unnecessary. Explain the physical role of a detail before giving settings. Use no semicolons or whose. Keep scientific qualifications where they affect the actual claim, and state the contribution positively without repeated defensive statements.\r\n\r\n## 4. Review and refine\r\nCheck the full draft against its proposition outline and source ledger. For each sentence, identify the fact or relation it adds. Read every adjacent pair and paragraph boundary. Repair an opening, middle or closing sentence by its role in that context. Correct false scope or attribution before polishing wording.\r\n\r\nRemove repeated aims, generic benefits, premature implementation details and audit-like novelty disclaimers. Give the study objective and evaluation once, keeping all necessary distinctions. Do not invent a future-work commitment from the absence of physical validation. State the evidence actually supplied.\r\n\r\nReturn the concrete outline, complete refined introduction and integrated review, complete references, compact evidence ledger and unresolved items. Preserve the initial draft and material revisions for this controlled trial. If original support for a central argument is still missing, label the evidence incomplete rather than calling the output fully verified.\r\n"
+    },
+    {
+      "path": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\.agent\\intro_lit_benchmark\\source_access_guard_v1_3.md",
+      "sha256": "9c2c6a887bc248d2e90cd2657a476857ce9330471e0a755c52564af79417657f",
+      "text": "# Shared source-access guard, contract 1.3\r\n\r\nApplies identically to every arm from P05. It replaces contract 1.2. The writing candidate is unchanged. Read the assigned packet_metadata.json and prior_sources.md first.\r\n\r\n## Available evidence and Scite quota\r\n\r\nScite reached the account's monthly MCP limit during P04. Reset was reported as 2026-12-01 UTC. Do not repeatedly call a known exhausted service. Use saved Scite records and complete eligible originals, then lawful publisher/repository originals found through available web tools. Record that new Scite discovery and editorial rechecks were unavailable. Scite abstract fallback, citation proxies and snippets never count as original body verification.\r\n\r\nA complete but broadly related source set cannot establish a specific gap. Search the actual comparison axes and neighboring methods, including a different discipline's relevant method. If a central original remains inaccessible, narrow the claim and keep the evidence-incomplete verdict. Do not replace a missing closest competitor with an assertion that none exists.\r\n\r\nUndermind metadata lookup or PDF-download links may be used if available after its required orientation/workspace selection. Do not call deep research or PDF-reading tools that spawn internal agents. This trial permits no children. Do not disclose temporary signed/private download URLs.\r\n\r\n## Unpack the tool response before filtering\r\n\r\nDiscovery tools have different wrappers. Keep raw responses inside functions.exec. Do not print raw discovery text. Inspect the response TYPE and field names without printing its content. An ordinary web__run response in this environment can be a plain string, not a content array. For an MCP result, prefer structuredContent; otherwise join content blocks of type text. Parse JSON strings when they actually contain JSON. Do not coerce an object to \"[object Object]\" or conclude that every safe source is unavailable because the wrapper differs.\r\n\r\nA plain-string web search response can contain distinct result blocks separated by long runs of hyphens. Each begins with a title and URL, followed by citation/date/body text. Split recognizable blocks, check each whole block for target-family matches, then display only the safe title, URL, identifier and date metadata. Withhold its abstract/snippet. If boundaries are ambiguous, output no body and use a known non-target DOI/title from the local index for direct original retrieval. Unknown-format failure is a retrieval issue to fix, not evidence about the literature.\r\n\r\n## Filter the target family before displaying\r\n\r\nRepeatedly URL-decode where valid, decode common HTML entities, normalize Unicode, lowercase, and also remove punctuation/spacing for a second comparison. Check the target DOI, title, aliases and distinctive identifier patterns from packet_metadata.json against the whole result block, including decoded URLs. Reject the whole matching block. A generic heading does not make a URL-encoded target safe.\r\n\r\nUse the packet's strict pre-target discovery cutoff. Do not run broad unfiltered topical web searches, citation-graph traversals, or target-family queries. First obtain filtered prior-source metadata or select a known eligible original from prior_sources.md. Then seek its exact original through a DOI/title-specific publisher or repository query. Match the result's own title/DOI, not a DOI quoted inside its references or sidebar. Search indexing/crawl dates are not publication dates: verify the latter from the original or official record.\r\n\r\nCheck title/DOI/version before displaying a retrieved original. Remove related-article/sidebar material. Do not open the target original, fulltext, introduction, answer key, other arms, or other trial outputs. Only the brief and, after saving initial.md, repairs.md supply permitted target content.\r\n\r\nVerify central method/result claims in the actual original section and record its location. Distinguish a published original from a preprint and an original article embedded in a thesis from the thesis's secondary summary. If target introduction text nevertheless appears, record stage and exposure honestly. This is practical blinding, not technically enforced isolation.\r\n"
+    },
+    {
+      "path": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\.agent\\intro_lit_benchmark\\scite_quota_limitation.md",
+      "sha256": "b1a0207de7b2c633f571171325f8438cea263e896a418b340b769d5dce0a6de8",
+      "text": "# Scite monthly MCP limit\n\nFirst explicitly documented by P04/C on 2026-11-03. Scite search_literature reported the monthly MCP usage limit reached, resetting 2026-12-01 UTC. The ten complete benchmark works and their earlier Scite metadata/fulltext records were already acquired. The limit affects new discovery and editorial-status checks, not the availability of the saved originals.\n\nDo not keep retrying quota-blocked Scite calls. Use the saved full texts and prior Scite records, plus lawful publisher and author/repository originals. Record that editorial updates and new Scite searches could not be performed. A missing source or closest competitor remains unresolved, not verified by a search failure. Subsequent matched trials must receive the same quota notice. P04 arms may differ in when the limit was encountered, so do not interpret timing or access differences as a pure model effect.\n"
+    },
+    {
+      "path": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\.agent\\intro_lit_benchmark\\packets\\P05\\brief.md",
+      "sha256": "dfc082529669ea57bfe616f60ef55a1236a3d8ba5bc6aa7d4c5d562af05def02",
+      "text": "# P05 blind study brief\r\n\r\nTitle: Conditional adaptive time series compensation and control design for multi-axial real-time hybrid simulation\r\n\r\nHistorical literature cutoff: 2024-05-13.\r\n\r\n## Curated scope facts\r\n\r\nThe study evaluates two control methodologies for the multi-axial RTHS benchmark using conditional adaptive time series compensation, decoupling and PID control design. Its evaluation is virtual benchmark simulation. Establish which components and comparisons are actually provided by the supplied body before claiming superiority or robustness.\r\n\r\n## Source body excerpt after the introduction\r\n\r\nProblem statement: Description of the benchmark control problem Condori Uribe et al. (2023) introduce an experimental benchmark control problem focused on multi-axial real-time hybrid simulation (maRTHS). This technique combines numerical and experimental substructures to study the dynamic behavior of complex structures. Specifically, it deals with a type of real-time hybrid simulation that employs multiple hydraulic actuators to accurately represent the response of substructures. The challenges associated with this multidimensional or multi-axial RTHS approach include aspects related to control, boundary conditions, computation, nonlinearities, uncertainties, and coupling. Unlike simpler RTHS methods, maRTHS requires multiple-input multiple-output (MIMO) control strategies due to the involvement of more than one hydraulic device actuator. Consequently, additional physical components are necessary to account for the increased degrees of freedom (DOF). In the benchmark problem introduced by Condori Uribe et al. (2023), a steel frame structure shown in Figure 1 is subjected to seismic base excitation. Compared to earlier scenarios that assumed one actuator RTHS scenarios only, this problem has more complexity and is more realistic since it considers both translational and rotational control objectives. The experimental design, the goals of the problem, the measures of performance, the limitations of the control, the experimental data, finite element models, and state-space models are provided in Condori Uribe et al. (2023). The objective of the maRTHS benchmark is to develop and test control methods that can follow the movement of a plant in both linear and angular directions. The experimental setup (i.e., the partitioned part in Figure 1) consists of a steel frame. The transfer system consists of two hydraulic actuators and a steel coupler that connects the actuators' length changes and produces the desired motion of the frame node. The control plant is composed of the experimental substructure and transfer system and is shown in Figure 2. The numerical and physical substructures shown in Figure 2 interact by the degrees of freedom (translation in vertical and horizontal directions and rotation) at the common nodes 4 and 7. The subscripts \"ns\" and \"es\" refer to numerical substructure and experimental substructure, respectively. This benchmark problem aims to: (1) test, develop, and compare existing or new MIMO control methods, (2) provide a computational tool for exploring different ways of conducting maRTHS, (3) promote the transition from single-actuator RTHS to maRTHS experiments, and (4) offer a challenging problem for new researchers to learn about maRTHS. To move the experimental part in RTHS, a transfer system is required to generate the desired displacements determined in the numerical substructure subjected to dynamic loading. The transfer system will move the actuators to generate the movement in the physical domain. The response from the physical experimental substructure is captured, which will be fed into the numerical domain in real-time. Many factors affect this interaction such as delays, lags that depend on frequency, noise in measurements, how the control and structure interact, how the servo-actuators work, how the multiple actuators and axes are connected in real-time hybrid simulation tests, and the conditions of the environment and lab when testing (Dyke et al., 1995; Frontiers in Built Environment frontiersin.org Phillips and Spencer, 2013;Nakata et al., 2014;Fermandois and Spencer, 2017). The reference model has to be divided into numerical and experimental segments for the RTHS, as shown in Figure 3. The mass, damping, and stiffness matrices of the divided model are the sum of the numerical and experimental matrices, assuming the frame is linearly elastic: To guarantee the quality of the RTHS, the issues that can compromise accuracy and stability must be considered. Hence, a control system that is well-designed and tuned is typically required to handle these issues and accomplish the test objectives. The control system comprises the following three main components: (1) The plant (the system to be controlled) includes the system dynamics (structure) and the transfer system (control action enforcer), (2) The sensing system measures the plant responses using various sensors, (3) The digital controller generates a control action based on a specific control law and uses the measured response of the plant to estimate the states if needed. This digital controller part usually works in a closed loop and has one or more control layers for improving the performance and estimators for producing unmea\r\n\r\n## Closing-body excerpt\r\n\r\nConclusion Evaluating the structural integrity of different critical infrastructure systems under varying conditions is important to ensure the safety of the structure during extreme events. Benchmark control problem that allows for a virtual Multi-axial Real-time Hybrid simulation allows for simulation testing of large-scale structures in a simulation environment that uses experimental and simulation data. However, it is important to accurately track the difference between the numerical and experimental substructures created by the transfer system. In this paper, two different adaptive control approaches were proposed for the tracking problem in a benchmark example: (1) a Conditional Adaptive Time Series proportional-integral-derivative controller with dynamic decoupling (CATS + PID) and (2) a Conditional Adaptive Time Series optimal controllers (CATS + LQG and CATS + MPC). The results showed that the proposed methods improve different performance criteria for the benchmark control problem. The implementation of time delay compensation improved displacement tracking overall, reaching a time delay of zero or almost zero on one or both actuators. In addition, the CATS + PID and CATS + MPC controllers provided robustness to disturbances to mitigate undesired oscillations. However, the control of actuator one showed to be more challenging than actuator 2. Despite the identical characteristics of the actuation system, the coupling of both actuators with the coupling element and the interaction with the experimental substructure, yield different dynamics for each actuator. According to the amplitude response at low frequencies, actuator 1 has lower responses than actuator 2, which may be the reason for lower performance regardless of the control implementation. Future work will focus on improving the proposed control strategies, robustness studies considering near-field and far-field earthquakes, and testing them on other types of benchmark studies. Specifically, evaluating whether the proposed control strategies will apply to other civil structures under different extreme conditions. For example, RTHS for floating offshore wind turbines in Sun et al. (2022) and hydrodynamic RTHS for cascading earthquake-tsunami hazard scenarios in Neumann et al. (2023). Future RTHS problems could consider thermomechanical challenges as studied by Montoya et al. (2023) for extraterrestrial habitats. The effects of varying system properties and control tuning parameters on the system performance will be important for different applications and will be studied via simulation and physical case studies. Recent methodologies inspired by machine learning such as deep learning by Canchila et al. (2024) could have critic-actor feedback strategy to determine the control parameters for the methodologies presented. Therefore, it will be important to develop a methodology for identifying the tuning weights for testing different structures and events. In terms of estimation methods to consider in future studies, a nonlinear Bayesian filtering system identification considering unscented Kalman filter, the ensemble Kalman filter, and the particle filters as presented in Erazo et\r\n\r\n## Prior-literature discovery\r\n\r\nUse prior_sources.md for eligible complete local originals, then use metadata-filtered Scite discovery for additional original work. PDF-extracted DOI fragments have been removed because line wrapping can truncate them. Verify complete metadata and original support before citing.\r\n\r\nDo not search for or open the target paper or its introduction. Do not cite this target as external prior evidence. PDF extraction can corrupt equations, line order or punctuation. Prefer the explicit scope facts over an inference from corrupted text. Verify each prior reference in its original source before using it.\r\n"
+    },
+    {
+      "path": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\.agent\\intro_lit_benchmark\\packets\\P05\\packet_metadata.json",
+      "sha256": "91176b73cec1d9ba06637a7ff5c7a587f4065888bde19f0bd2bf9931fc76b944",
+      "text": "{\r\n  \"paper_id\": \"P05\",\r\n  \"cutoff\": \"2024-05-13\",\r\n  \"source_folder\": \"C:\\\\Users\\\\Victus\\\\Desktop\\\\folder_working\\\\a purdue\\\\aa reasearch\\\\Gaurav Setup\\\\ColumnSetup_gaurav\\\\writing\\\\ref_papers\\\\P05\",\r\n  \"brief_sha256\": \"596dcab1439c576f5d229938db1c9ba2757053c536703c5f614f7923afcc3741\",\r\n  \"holdout\": false,\r\n  \"source_version\": \"published version of record\",\r\n  \"discovery_cutoff\": \"2024-05-12\",\r\n  \"target_doi\": \"10.3389/fbuil.2024.1384235\",\r\n  \"input_revision\": \"1.1: clean conclusion and remove raw DOI fragments before first trial\",\r\n  \"target_title\": \"Conditional adaptive time series compensation and control design for multi-axial real-time hybrid simulation\",\r\n  \"target_aliases\": [],\r\n  \"target_identifier_patterns\": [\r\n    \"fbuil20241384235\"\r\n  ]\r\n}"
+    },
+    {
+      "path": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\.agent\\intro_lit_benchmark\\packets\\P05\\prior_sources.md",
+      "sha256": "05ba4e0295cb37123d3e10385678023530e4f0aedc89c9c85d47d804b56d6a9c",
+      "text": "# Eligible local prior sources\r\n\r\nUse only sources relevant to the argument. Do not open this target paper in the corpus. Dates below follow available publication/version records, not an inference from DOI digits.\r\n\r\n- P02: Experimental benchmark control problem for multi-axial real-time hybrid simulation. Version: publisher version of record. Full original: `C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\ref_papers\\P02\\original.pdf`. Narrative extraction: `C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\ref_papers\\P02\\fulltext.txt`. DOI: 10.3389/fbuil.2023.1270996.\r\n\r\n- P03: A Reflective Framework for Performance Management (REFORM) of Real-Time Hybrid Simulation. Version: publisher version of record. Full original: `C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\ref_papers\\P03\\original.pdf`. Narrative extraction: `C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\ref_papers\\P03\\fulltext.txt`. DOI: 10.3389/fbuil.2020.568742.\r\n\r\n- P04: Real-Time Hybrid Simulation for Infrastructure Degradation Assessment: Conceptual Framework and Illustrative Application. Version: arXiv preprint 2404.01575v1, submitted 2024-04-02. Full original: `C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\ref_papers\\P04\\original.pdf`. Narrative extraction: `C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\ref_papers\\P04\\fulltext.txt`. Preprint DOI: 10.48550/arXiv.2404.01575. The later 2025 journal DOI is outside this historical cutoff.\r\n\r\n- P07: Online Stability Analysis for Real-Time Hybrid Simulation Testing. Version: published version of record. Full original: `C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\ref_papers\\P07\\original.pdf`. Narrative extraction: `C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\ref_papers\\P07\\fulltext.txt`. DOI: 10.3389/fbuil.2020.00134.\r\n\r\n- P08: Benchmark control problem for real-time hybrid simulation. Version: Author preprint dated February 6, 2019, supplied as Updated_V23 in the official companion-code archive. Not the published version of record.. Full original: `C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\ref_papers\\P08\\original.pdf`. Narrative extraction: `C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\ref_papers\\P08\\fulltext.txt`. DOI: 10.1016/j.ymssp.2019.106381.\r\n\r\n- P09: Hybrid simulation with multiple actuators: A state-of-the-art review. Version: 48-page line-numbered author manuscript deposited in NSF Public Access Repository. PDF does not state acceptance stage. Not publisher typeset version.. Full original: `C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\ref_papers\\P09\\original.pdf`. Narrative extraction: `C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\ref_papers\\P09\\fulltext.txt`. DOI: 10.1016/j.engstruct.2022.115284.\r\n\r\n- P10: Investigation of Hybrid Simulation With Model Updating Compared to an Experimental Shake Table Test. Version: Publisher version of record, Frontiers in Built Environment 6:103, published September 10, 2020.. Full original: `C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\ref_papers\\P10\\original.pdf`. Narrative extraction: `C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\ref_papers\\P10\\fulltext.txt`. DOI: 10.3389/fbuil.2020.00103.\r\n"
+    },
+    {
+      "path": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\.agent\\intro_lit_benchmark\\packets\\P05\\repairs.md",
+      "sha256": "1d1c21f3c9d06c0d005b6a6f68b8754a5acf4f0a7898e965ffbe1e6ec161e32f",
+      "text": "# P05 sentence and weak-paragraph repairs\r\n\r\nRead only after initial.md has been saved. Each mask replaces one whole sentence. Write a supported replacement fitting its neighbors, not a copy of the hidden author sentence.\r\n\r\n## Opening\r\n\r\n[OPENING_SENTENCE_MISSING] In the automotive control engineering community, benchmark control problems often serve as a way to bridge the gap between control theory and control practice.\r\n\r\n## Middle\r\n\r\nHowever, pseudo-dynamic tests do not operate in real-time and therefore cannot provide data on how structures will react in an actual time scale of dynamic events. [MIDDLE_SENTENCE_MISSING] Therefore, it is necessary to evaluate strategies that would account for the ratedependent effects.\r\n\r\n## Closing\r\n\r\nThis paper aims to fill the research gap in evaluating control methodologies that are best suitable for addressing the challenges of the maRTHS. [CLOSING_SENTENCE_MISSING] Method two consists of an uncoupled Model Predictive Control (MPC) with and without the CATS compensation.\r\n\r\n## Deliberately weak paragraph\r\n\r\nRTHS is a revolutionary technique that guarantees accurate and stable tests for every structure. All previous studies consider delay alone, so no existing method addresses changes in structural behavior. This study is the first complete solution and has proved its performance in full-scale physical experiments for every nonlinear specimen. The literature therefore has no remaining uncertainties and no further validation is required.\r\n\r\nCorrect unsupported assertions, technology and validation scope, citation needs and the gap. Supply a coherent paragraph leading to the study objective, then state what was false or unverified.\r\n"
+    }
+  ],
+  "repository_instructions": [
+    {
+      "path": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\AGENTS.md",
+      "sha256": "2a4da07ce76298967b9e81e1c915cfda16a0325817b1d140436cadc194c3a365"
+    },
+    {
+      "path": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\.agent\\worktree\\AGENTS.md",
+      "sha256": "b975e203ed8bafb7a02b241cada65d7472da6bafcea89577b19de0a8f0a45c01"
+    }
+  ]
+}

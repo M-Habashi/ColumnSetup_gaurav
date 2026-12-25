@@ -1,0 +1,22 @@
+[
+  {
+    "name": "Wallace2005",
+    "url": "https://eprints.whiterose.ac.uk/id/eprint/79688/1/ProcRoySoc2005Post.pdf",
+    "status": "original acquired; date pending first-page read",
+    "pages": 21,
+    "sha256": "704af55fb9c121dd015e982312895c4d2a17f87d9c6f6f5af88bddcca64e26ae",
+    "first_page": "eprints@whiterose.ac.uk\nhttps://eprints.whiterose.ac.uk\nUniversities of Leeds, Sheffield and York\nDeposited via The University of Sheffield.\nWhite Rose Research Online URL for this paper:\nhttps://eprints.whiterose.ac.uk/id/eprint/79688/\nVersion: Accepted Version\nArticle:\nWallace, M.I., Wagg, D.J. and Neild, S.A. (2005) An adaptive polynomial based forward \nprediction algorithm for multi-actuator real-time dynamic substructuring. Proceedings of the\nRoyal Society of London A., 461 (2064). 3807 - 3826. ISSN: 1364-5021 \nhttps://doi.org/10.1098/rspa.2005.1532\nReuse \nItems deposited in White Rose Research Online are protected by copyright, with all rights reserved unless \nindicated otherwise. They may be downloaded and/or printed for private study, or other acts as permitted by \nnational copyright laws. The publisher or other rights holders may allow further reproduction and re-use of \nthe full text version. This is indicated by the licence information on the White Rose Research Online record \nfor the item. \nTakedown \nIf you consider content in White Rose Research Online to be in breach of UK law, please notify us by \nemailing eprints@whiterose.ac.uk including the URL of the record and the reason for the withdrawal request. \n"
+  },
+  {
+    "name": "Gao2011_report",
+    "url": "https://engineering.purdue.edu/IISL/Publications/Technical%20Reports/IISL_Report_001.pdf",
+    "status": "original acquired; date pending first-page read",
+    "pages": 34,
+    "sha256": "73cd732cf9807339d05072cf6419aa714262173ded59789a3cb2f1e1d5b017c8",
+    "first_page": "Development and Validation of a Robust Actuator \nMotion Controller for Real-time Hybrid Simulation \nXiuyu Gao, Nestor Castaneda and Shirley J. Dyke \n{xygao, ncastan, sdyke} @ purdue.edu \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \nReport IISL \u2014 001, December 2011 \n \n \n \n \n \n"
+  },
+  {
+    "name": "Horiuchi1996",
+    "status": "identity unresolved; withheld"
+  }
+]

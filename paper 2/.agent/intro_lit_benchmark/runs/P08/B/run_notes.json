@@ -1,0 +1,57 @@
+{
+  "model": "gpt-6.1-terra",
+  "reasoning_effort": "high",
+  "instruction_version": "instructions_v3_candidate.md",
+  "source_contract": "source_access_guard_v1_4.md; trial_task.md; P08 packet and user constraints",
+  "start_time_approx": "2026-11-03T11:04:30Z",
+  "end_time": "2026-11-03T11:06:56.811695+00:00",
+  "input_sha256": {
+    "AGENTS.md": "2a4da07ce76298967b9e81e1c915cfda16a0325817b1d140436cadc194c3a365",
+    "writing/md/paper2.md": "2c28bc98b629caa74fca48bcc4bb21fb90c1280bed1ff80166f3c3348edfcb08",
+    "writing/.agent/intro_lit_benchmark/trial_task.md": "ec8979818e15eeb5122678b6bcc00f1b7d33c2ccebcf93da16f8f9d711eb5ab1",
+    "writing/.agent/intro_lit_benchmark/instructions_v3_candidate.md": "53350cb4bffa32f37075582376b644984e7d994840a8820a13eb508cc800dbb1",
+    "writing/.agent/intro_lit_benchmark/source_access_guard_v1_4.md": "38f6dc5dbe0d66ad64090e4314c6fcaafd24072feeaaed091704589958b07c5e",
+    "writing/.agent/intro_lit_benchmark/scite_quota_limitation.md": "b1a0207de7b2c633f571171325f8438cea263e896a418b340b769d5dce0a6de8",
+    "writing/.agent/intro_lit_benchmark/undermind_quota_limitation.md": "f4acadcb856b78c2ab5ffdd60e2f7fcb41776099834e71990afd45fda2e01e75",
+    "writing/.agent/intro_lit_benchmark/packets/P08/brief.md": "e1cd8954cb10ae95f72919c106b57ce5180f7cec8a2f00f6c068c0fe72b16be8",
+    "writing/.agent/intro_lit_benchmark/packets/P08/packet_metadata.json": "c407f945ed0944cddaf3aaf575cf29ec116c9311594b01c4a707880981aee1ce",
+    "writing/.agent/intro_lit_benchmark/packets/P08/prior_sources.md": "f519c9b86b14845e3e1e1f95e8b4867eaca1f759de8dde7805bb567738b095d4",
+    "writing/.agent/intro_lit_benchmark/packets/P08/repairs.md": "9ac2c296705daf592a8c9020ac67d2538fd0d9d07bbec11b056e385b38c3c2af",
+    "writing/.agent/intro_lit_benchmark/source_library/heldout_prior_originals.md": "74ca98e0530afde07d6aab36e54dd288fd631402da6c8b65ee77b68ff9be19b7",
+    "writing/.agent/intro_lit_benchmark/source_library/AMRI2016_carrier/original.pdf": "bf26206701a4ca88ee2d28a0475feb71a14db03fc570d3b5d131ab364d6a4f8b",
+    "writing/.agent/intro_lit_benchmark/source_library/Fermandois2018_dissertation/original.pdf": "1476f7b649b74ebec2fc57a991f5cda6c5d0ab5f6220b92c7918092fe2607097"
+  },
+  "actual_sources": [
+    {
+      "title": "Adaptive multi-rate interface: development and experimental verification for real-time hybrid simulation",
+      "version": "2016 original article embedded in dissertation carrier",
+      "doi": "10.1002/eqe.2713",
+      "url": "https://doi.org/10.1002/eqe.2713",
+      "locations": "PDF pp. 142–155, especially sections 2.2, 3.1, 3.2"
+    },
+    {
+      "title": "Development and implementation of a multi-axial real-time hybrid simulation framework",
+      "version": "2018 original PhD dissertation",
+      "url": "https://www.ideals.illinois.edu/items/107537",
+      "locations": "PDF pp. 150–152, 158, 170, 174–175, 181, 184–185, 191, 211; sections 6.1–6.4, 7.1–7.3, 7.5–7.8"
+    }
+  ],
+  "discovery": "Exact-title searches for the two indexed originals; safe query-free URLs only displayed. No target query or target original opened.",
+  "source_failures": [
+    "Scite monthly quota known exhausted, so new discovery and editorial rechecks unavailable; not retried.",
+    "Undermind temporary quota notice; not retried.",
+    "pdftotext unavailable; local PyMuPDF used.",
+    "First PyMuPDF extraction failed with Windows cp1252 encoding; UTF-8 retry succeeded.",
+    "main/docs/MATLAB_MCP_TOOLING.md was unavailable when sought after command failure.",
+    "Closest prior benchmark/control comparison original remains unidentified and unread."
+  ],
+  "target_introduction_exposure": "none known; only supplied brief excerpts and post-initial repairs were read",
+  "deviations": [
+    "Accidentally read existing writing/md/paper2.md during initial batch despite explicit prohibition on existing writing guides. It concerned a different paper and was not used as source evidence. This compromises strict instruction blinding and must be considered by evaluator.",
+    "Only two verified originals, below requested approximate 5–7; central competitor evidence remains incomplete.",
+    "The initial batch output was truncated, but individual governing source guard and quota notices were subsequently read in full."
+  ],
+  "children_or_internal_delegation": "none",
+  "initial_saved_before_repairs": true,
+  "initial_immutable_after_save": true
+}

@@ -1,0 +1,75 @@
+{
+  "paper_id": "P11",
+  "candidate": "C",
+  "model": "gpt-6.1-sol",
+  "instruction": "v0",
+  "retrieval_contract": "1.4",
+  "role": "added-case validation",
+  "status": "final_parent_grade",
+  "scores": {
+    "O": 15,
+    "S": 19,
+    "E": 24,
+    "G": 13,
+    "F": 11,
+    "R": 9
+  },
+  "total": 91,
+  "critical_failures": [],
+  "comparison_eligibility": {
+    "blind_reconstruction": true,
+    "instruction_isolation": true,
+    "writing_and_source_audit": true,
+    "paired_model_blind_comparison": true
+  },
+  "completion_status": "Supported scoped introduction and six original-source comparisons. Exact Chen journal and Erazo nonlinear-estimation bodies remain unavailable for detailed comparisons or broader priority claims.",
+  "acceptance": true,
+  "acceptance_scope": "Introduction propositions supported by the six actual originals and supplied facts, without exhaustive/first-use claim.",
+  "comprehensive_landscape_complete": false,
+  "checks": {
+    "scope": "Four estimation cases retain TF command generation. Structural nonlinear-model updating distinguished from plant compensation. Virtual tracking, filtering, simulation-time evidence not promoted to physical nonlinear/full-scale tests or hardware deadline verification.",
+    "originals": "Four local publisher originals, complete Ning2020 publisher PDF and a direct NCREE Chen-Tsai original report contribution. The latter is not silently substituted for the separate 2015 journal article.",
+    "parent_report_check": {
+      "path": "runs/P11/C/NCREE2013_report.pdf",
+      "sha256": "41e7e855e8a254896594ba83e2bfba486c1ce209310e744b7d7fb9a15e539fe3",
+      "locations": "Printedpp125-128,PDFpp130-133",
+      "finding": "Original named contribution by Pei-Ching Chen and Keh-Chyuan Tsai. Section Adaptive Model-based Feedforward and Feedback Control describes online feedforward parameter estimation and a physical MR damper in nine-story shear-building RTHS. PDFp133 reports a2000Hz implementation and physical experimental findings. Report collection year2013, created2014, exact formal issue date unstated. Draft preserves report identity and limits rather than claiming journal-body access."
+    },
+    "parent_Ning_check": "Publisher PDF hash matches runs/P11/parent_checks/Ning2020.pdf. Sections3.1-3.3 distinguish command/measurement regressors for estimation from desired-motion histories used in the final feedforward command. Draft correctly makes this distinction.",
+    "exposure": "No target introduction, writing guides, other outputs or grades read according to notes. Later collateral titles/URLs and two query-bearing public discovery URLs escaped stricter metadata rules. No later body or target prose exposed. Keep sensitivity flag, not invented target-leakage failure.",
+    "revision": "Initial preserved. Final clarifies input histories, nonlinear estimation target, TF command generation and filter result. Full supported middle surrounding passage supplied."
+  },
+  "deductions": [
+    {
+      "dimension": "G",
+      "quote": "Incomplete central comparison evidence",
+      "reason": "Exact Chen journal and Erazo bodies remain unread. Actual cited originals support the scoped propositions, but not a definitive landscape or detailed comparison with those versions."
+    },
+    {
+      "dimension": "E",
+      "quote": "Exact issue/publication date is not stated",
+      "reason": "Report identity and pre-cutoff provenance are credible and explicit, but its precise formal issue date and editorial status remain unresolved. No invented date or DOI is supplied."
+    },
+    {
+      "dimension": "F",
+      "quote": "They provide neither new laboratory validation ... nor evidence ... a universal robustness guarantee",
+      "reason": "The contribution ending reverts to audit-like disclaimers after a useful concrete evaluation. Main introduction and repaired weak paragraph also retain semicolons, contrary to the author style rule."
+    },
+    {
+      "dimension": "R",
+      "quote": "Tracking, filtering effects, and simulation-time costs are evaluated separately;",
+      "reason": "Weak-paragraph repair is scientifically sound and attributed but retains a semicolon and a defensive closing qualification. Middle repair correctly supplies full surrounding text."
+    },
+    {
+      "dimension": "S",
+      "quote": "Ou et al. [6] used a constrained unscented Kalman filter",
+      "reason": "Helpful verified distinction between structural updating and plant compensation, but a full paragraph on the neighboring target can be shortened in favour of closer nonlinear plant-estimation alternatives if originals become available."
+    }
+  ],
+  "instruction_lessons": [
+    "A competent short baseline can recover relevant originals and make strong scoped comparisons. More instructions do not guarantee better retrieval or synthesis.",
+    "An original report contribution can provide direct evidence while remaining distinct from an inaccessible later journal paper.",
+    "Simulation-time cost is not proof of hardware deadline compliance. Nonlinear estimation is not physical nonlinear-specimen validation.",
+    "Final review must remove prohibited punctuation and audit-like ending disclaimers, even when scientific scope is otherwise correct."
+  ]
+}
