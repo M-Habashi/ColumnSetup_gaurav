@@ -1,0 +1,44 @@
+\documentclass[11pt, a4paper]{article}
+
+% --- UNIVERSAL PREAMBLE BLOCK ---
+\usepackage[a4paper, top=2.5cm, bottom=2.5cm, left=2cm, right=2cm]{geometry}
+\usepackage{fontspec}
+
+\usepackage[english, bidi=basic, provide=*]{babel}
+
+\babelprovide[import, onchar=ids fonts]{english}
+
+% Set default/Latin font to Sans Serif in the main (rm) slot
+\babelfont{rm}{Noto Sans}
+
+% --- Package for professional tables ---
+\usepackage{booktabs}
+\usepackage{amsmath} % For \times
+
+\begin{document}
+
+\begin{table}[htbp]
+\centering
+\caption{Illustrative Example System and Controller Parameters}
+\label{tab:params}
+\begin{tabular}{l r l}
+\toprule
+\textbf{Parameter} & \textbf{Nominal Value} & \textbf{Units} \\
+\midrule
+$a_1 \beta_0$ & $2.13 \times 10^{13}$ & m Pa/s \\
+$a_2$ & $4.23 \times 10^6$ & m Pa \\
+$a_3$ & $3.3$ & 1/s \\
+$\beta_1$ & $425$ & non-dimensional \\
+$\beta_2$ & $10 \times 10^4$ & 1/s \\
+$m_e$ & $37.83$ & kg \\
+$k_e$ & $1.19 \times 10^6$ & N/m \\
+$c_e$ & $114.6$ & kg/s \\
+$Controller \, A \, K_p$ & $1.41$ & non-dimensional \\
+$Controller \, A \, K_i$ & $97.1$ & non-dimensional \\
+$Controller \, B \, K_p$ & $0.978$ & non-dimensional \\
+$Controller \, B \, K_i$ & $78.6$ & non-dimensional \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}

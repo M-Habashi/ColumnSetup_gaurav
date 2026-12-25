@@ -1,0 +1,807 @@
+
+===== PAGE 1 =====
+Evaluation of 3D Steel Moment Frames under Earthquake
+Excitations. I: Modeling
+Kuo-Wei Liao 1; Yi-Kwei Wen 2; and D. A. Foutch 3
+Abstract: For performance evaluation of structural systems under seismic loads, accurate modeling of structural component and system
+response behavior in the nonlinear range is required. In this study, the differential-equation-based hysteresis /H20849Bouc-Wen/H20850model is
+incorporated into ABAQUS to describe the inelastic connection behaviors of moment frames, taking into account capacity uncertainties
+of connections documented in the FEMA/SAC projects. A three-dimensional /H208493D/H20850ﬁnite-element model is developed to examine the
+effects of bi-axial motions including those due to torsion oscillation. Effects of gravity frames, panel zones, and inelastic column
+deformation are also considered. Numerical examples are carried out to evaluate displacement demand. System capacity against incipient
+collapse is determined by the incremental dynamic analysis /H20849IDA/H20850. Both inherent variability and modeling error are considered. Results
+indicate that torsional effects due to asymmetric member failures are important. The conventional lumped-plasticity model limits the
+development of plasticity of columns, thus is not appropriate in IDA for system capacity analysis. As expected, fracture failures of the
+pre-Northridge connections have a severe impact on the building performance. The methods of modeling and response analysis developed
+will be used in the reliability and redundancy study in the companion paper.
+DOI: 10.1061//H20849ASCE/H208500733-9445/H208492007/H20850133:3/H20849462/H20850
+CE Database subject headings: Earthquakes; Nonlinear response; Torsion; Uncertainty principles; Structural dynamics; Frames
+.
+Introduction
+A commonly accepted practice in seismic designs of steel struc-
+tures is taking advantage of the ductility capacity of the system. A
+ductile system can withstand intense ground excitation without
+collapse, as expected of the connections of steel moment frames
+before the 1994 Northridge earthquake. After the earthquake,
+however, many brittle connections were found to have brittle fail-
+ure are no longer acceptable. In the ensuing Federal Emergency
+Management Agency /H20849FEMA/H20850/SAC research project, a wide
+range of bolted, welded, and welded-bolted beam-column connec-
+tions have been tested to determine and improve the rotational
+capacity. The results were reported in FEMA 355D /H208492000b/H20850, and
+FEMA 289 /H208491997/H20850. The capacity was found to be highly variable
+with large scatter. Such variability needs to be properly consid-
+ered in the performance analysis; so are the complex nonlinear
+inelastic response behaviors after the connections become inelas-
+tic. In this study, the response of steel moment frames is investi-
+gated using FEMA test results. The Bouc-Wen smooth hysteresis
+model which has been proved to be versatile and computationally
+efﬁcient /H20849Wen 1976; Baber and Noori 1985; Wang and Wen
+2000a,b/H20850is used to describe the inelastic moment-rotation rela-
+tionships of connection.
+A three-dimensional /H208493D/H20850ﬁnite-element model based on
+ABAQUS /H20849HKS 2003/H20850is developed to take the biaxial interaction
+of buildings into consideration. In addition, the gravity frames are
+also included in the model to examine their effects on the building
+performance. Hinges are used to model the beam column connec-
+tions of the gravity frames in this study following Y un /H208492002/H20850and
+FEMA 355D /H208492000b/H20850. p-/H9004effects are also considered.
+Generally speaking, yielding can occur at any high-stressed
+location. In a special moment resisting frame /H20849SMRF/H20850, the lateral
+displacement is mostly due to deformation near the beam-to-
+column connections. Thus, in this study it is assumed that the
+inelastic deformations of beams concentrate at beam-column con-
+nections and can be modeled by discrete inelastic hinges at girder
+ends. To consider the inelastic deformation in columns, a perfect
+elastic-plastic material is assumed in the ﬁnite element analyses.
+Following Krawinkler /H208492000/H20850, a trilinear rotational spring is used
+to describe the panel zone behaviors. The randomness of materi-
+als and member properties and the member rotational capacity
+variabilities as observed in FEMA/SAC tests are also considered.
+Seismic displacement demand on the system is determined by
+performing time history analyses under uniform hazard ground
+motions /H20849Somerville 1997/H20850. System capacity against incipient col-
+lapse is determined by the incremental dynamic analysis /H20849IDA/H20850
+/H20849V amvatsikos and Cornell 2002 /H20850under uniform hazard ground
+motions. A 3-story building corresponding to pre- and post-
+Northridge designs is used to investigate various modeling issues
+and their impacts on the determination of system demand and
+capacity.
+1Assistant Professor of Civil Engineering, Tamkang Univ., E725, 151
+Ying-chuan Rd., Tamsui, Taipei, Taiwan; formerly, Research Assistant,
+Univ. of Illinois at Urbana-Champaign, Urbana, IL 61801. E-mail:
+liao0121@mail.tku.edu.tw
+2Professor of Civil Engineering, Univ. of Illinois at Urbana-
+Champaign, 3129 Newmark Civil Engineering Laboratory, 205 N.
+Mathews Ave., Urbana, IL 61801. E-mail: y-wen@uiuc.edu
+3Professor of Civil Engineering, Univ. of Illinois at Urbana-
+Champaign, USA 3129b Newmark Civil Engineering Laboratory, 205 N.
+Mathews Ave., Urbana, IL 61801. E-mail: d-foutch@uiuc.edu
+Note. Associate Editor: Panos Tsopelas. Discussion open until August
+1, 2007. Separate discussions must be submitted for individual papers. To
+extend the closing date by one month, a written request must be ﬁled with
+the ASCE Managing Editor. The manuscript for this paper was submitted
+for review and possible publication on June 10, 2005; approved on July
+31, 2006. This paper is part of the Journal of Structural Engineering ,
+V ol. 133, No. 3, March 1, 2007. ©ASCE, ISSN 0733-9445/2007/3-462–
+470/$25.00.
+462 / JOURNAL OF STRUCTURAL ENGINEERING © ASCE / MARCH 2007
+ J. Struct. Eng., 2007, 133(3): 462-470 
+ Downloaded from ascelibrary.org by Purdue University Libraries on 08/10/26. 
+Copyright ASCE; all rights reserved, including rights for text and data mining and training of artificial intelligence or similar technologies. 
+===== PAGE 2 =====
+Modeling of Structural Components and Systems
+Beam-Column Connections Capacity
+A series of tests of connections of various designs were conducted
+in the FEMA/SAC project to investigate the behavior of connec-
+tion failures. The rotation at fracture was used to describe the
+connection displacement capacity and was estimated by a least
+squares ﬁt to experimental data /H20849FEMA 355D 2000b /H20850. Speciﬁ-
+cally, the plastic rotational capacity at failure, /H9258p, is deﬁned as the
+maximum plastic rotation at which initial fracture occurs or where
+the resistance drops below 80% of the plastic moment capacity
+calculated from the measured yield stress of the steel. The results
+indicate that the plastic rotational capacity largely depends on the
+depth of the beam and has a large variability. To include this
+connection capacity variability in the structural performance
+evaluation, a probabilistic treatment is needed as will be given in
+the following.
+Hysteretic Restoring Force Models
+Shi /H208491997/H20850developed a piecewise-linear model to reproduce the
+behavior of beam-column connections, and subsequently incorpo-
+rated it into the DRAIN-2DX computer program as an additional
+element type. Extension of this model to 3D analyses, however, is
+difﬁcult. Wang and Wen /H208492000a,b/H20850developed a 3D ﬁnite element
+program, in which the Bouc-Wen model is used to describe the
+inelastic behavior of beam-column connections. This model is
+used in this study and incorporated into the ABAQUS computer
+program to take advantage of its many built-in elements and non-
+linear analyses such as those for large displacements and geomet-
+ric nonlinearity.
+The Wang-Wen model is a differential equation-based hyster-
+etic restoring force model which can reproduce stiffness and
+strength degradation and pinching in hysteresis due to damage as
+observed in experiments. Details of this model can be found in
+Baber and Wen /H208491981/H20850, Foliente /H208491995/H20850, and Wang and Wen
+/H208492000a,b/H20850. The formulation of an ABAQUS user-deﬁned-element
+/H20849UEL/H20850and the implementation of the FEMA/SAC experimental
+results into the UEL are brieﬂy described in the following.
+Development of ABAQUS User-Deﬁned Elements
+ABAQUS is a comprehensive program which allows users to add
+subroutines to model member behavior. In this study, a UEL is
+developed to account for the inelastic and degrading connection
+behavior of steel moment frames. This subroutine is then imple-
+mented in a 3D ﬁnite-element model to investigate the effects of
+brittle connections on building performance. The Wang-Wen
+model described above is used as a basis of this ABAQUS UEL.
+The user subroutine must be coded to describe the contribution of
+the element to the system model. Depending on static or dynamic
+analysis, the subroutine must execute various tasks such as deﬁn-
+ing the contribution of the element to the residual vector /H20849nodal
+force/H20850, deﬁning the contribution of the element to the stiffness
+matrix, updating the solution-dependent state variables associated
+with the element /H20849e.g., the plastic energy dissipation /H20850, and form-
+ing the mass matrix, etc. Some details of UEL formulation are
+given in the following.
+Formulation of ABAQUS Elements
+The nodal force, F
+N, is one of the element’s principal contribu-
+tions to the global system. It depends on nodal variables uM and
+on the solution-dependent state variables H/H9251within the elements.
+For step-by-step integration of the equations of motion, Hilber
+et al. /H208491978/H20850developed a computational method. It is a modiﬁca-
+tion of the Newmark /H9252Method by introducing an additional
+parameter /H20849/H9251/H20850, in which the overall dynamic equilibrium equation
+is described as follows:
+F
+N =− MNMu¨t+/H9004t
+M + /H208491+ /H9251/H20850Gt+/H9004t
+N − /H9251Gt
+N /H208491/H20850
+in which MNM = MNM /H20849uM , u˙ M , H/H9251,... /H20850 and
+GN = GN/H20849uM , u˙ M , H/H9251,... /H20850. In other words, the largest time deriva-
+tive of uM in MNM and GN is u˙ M, so that − /H11634FN / /H11634u¨ t+/H9004t
+M = MNM,
+where MNM = nodal mass and GN = total force at the Nth degree of
+freedom excluding the inertial forces. Since the Hilber-Hughes
+time integration scheme is used in the dynamic analysis in
+ABAQUS, the element’s contribution F
+N to the overall residual
+must be formulated as shown in Eq. /H208491/H20850.
+The element’s stiffness contribution to the system model can
+be obtained from the Hilber-Hughes /H9251method by rearranging the
+formulation. The acceleration and velocity from Newmark /H9252
+method are
+u¨t+/H9004t
+M = 1
+/H9004t2/H9252/H20849ut+/H9004t
+M − ut
+M/H20850− 1
+/H9004t/H9252u˙t
+M + /H208731− 1
+2/H9252/H20874u¨t
+M /H208492/H20850
+u˙t+/H9004t
+M = /H9253
+/H9004t/H9252/H20849ut+/H9004t
+M − ut
+M/H20850+ /H208731− /H9253
+/H9252/H20874u˙t
+M + /H9004t/H208731− /H9253
+2/H9252/H20874u¨t
+M /H208493/H20850
+Substituting Eqs. /H208492/H20850and /H208493/H20850to Eq. /H208491/H20850, a generalized force-
+displacement relationship can be obtained
+K*ut+/H9004t
+M = Ft+/H9004t
+* /H208494/H20850
+in which
+K* = 1
+/H9004t2/H9252
+/H11509FN
+/H11509u¨M + /H9253/H208491+ /H9251/H20850
+/H9004t/H9252
+/H11509FN
+/H11509u˙M + /H208491+ /H9251/H20850/H11509FN
+/H11509uM /H208495/H20850
+K* is therefore the element’s contribution to the global stiffness
+matrix.
+Pre- and Post-Northridge Connections
+Prediction of connection capacity against fracture is essential in
+evaluation of building performance. Structural element rotation
+/H20849or rotational ductility /H20850is commonly used as a damage measure.
+In FEMA 355D /H208492000b/H20850, investigation of pre-Northridge connec-
+tions is focused on the welded-ﬂange-bolted-web connections.
+For post-Northridge connections, both bolted and welded connec-
+tions are considered, as well as several modiﬁcations to improve
+the performance of connections, such as haunches, cover-plates.
+Capacity prediction formulas for different types of connections
+were obtained based on regression analyses of test data. In this
+study, the uncertainty of connection capacity is considered only
+for pre-Northridge connections with older E70T-4 welds and
+steels with lower yield tension stress, and post-Northridge con-
+nections with reduced beam section. According to FEMA 355D,
+for pre-Northridge connections, the mean value and standard de-
+viation of rotational capacity, /H9258
+p, of as function of the beam depth
+db are
+/H9258pmean = 0.051 − 0.0013db /H208496/H20850
+/H9268p = 0.0044 + 0.0002db /H208497/H20850
+in which /H9258pmean and /H9268p are in radians; and db/H11005depth of beam in
+inches. For post-Northridge connections, they are
+JOURNAL OF STRUCTURAL ENGINEERING © ASCE / MARCH 2007 / 463
+ J. Struct. Eng., 2007, 133(3): 462-470 
+ Downloaded from ascelibrary.org by Purdue University Libraries on 08/10/26. 
+Copyright ASCE; all rights reserved, including rights for text and data mining and training of artificial intelligence or similar technologies. 
+===== PAGE 3 =====
+/H9258pmean = 0.05 − 0.0003db /H208498/H20850
+/H9268p = 0.02 + 0.0006db /H208499/H20850
+Note that the previous formulas are derived from the regres-
+sion analysis of experimental data. Therefore, it is valid for beam
+sizes up to W36 sections. To consider the connection capacity
+uncertainty, the rotational capacities are modeled as normal ran-
+dom variables with parameters provided by the regression results
+shown above and simulated via the Monte Carlo method; i.e.,
+they are randomized and different at different locations in the
+structure. During the time history analysis, rotation of connec-
+tions is calculated at each time step and fracture of a connection
+occurs when the rotation exceeds its capacity. Once the fracture of
+a connection has occurred, the residual strength of this connection
+is assumed to be maintained at 10% of the yielding strength. This
+assumption will be examined by numerical examples in the
+following.
+Comparison with Experimental Results
+Detailed descriptions of experiments are provided in FEMA 289
+/H208491997/H20850including connection details, applied loading/displacement
+histories, and cumulative energy dissipations. Both pre- and post-
+Northridge connections experimental results are reported in this
+document. The exact applied loading histories and laboratory
+setup used in the experiment tests will not be used in this study.
+The objectives are to: /H208491/H20850demonstrate the capability of the pro-
+posed model in reproducing important hysteretic behavior, such
+as smooth yielding in hysteresis loops, degrading of strength or
+stiffness and /H208492/H20850incorporate the proposed model into ABAQUS
+ﬁnite-element program.
+A one-story frame with one bay under a harmonic excitation is
+analyzed to examine the connection behavior. The experimental
+hysteretic behavior of post-Northridge connections without frac-
+ture is veriﬁed with the analytical hysteretic behaviors /H20849FEMA
+289/H20850and it is shown in Fig. 1. The experimental hysteretic be-
+havior of pre-Northridge connections with fracture is also veriﬁed
+with the analytical hysteretic behaviors /H20849FEMA 289 /H20850and it is
+shown in Fig. 2. Results indicate that the proposed model cap-
+tures the important hysteretic properties of test data.
+Gravity Frames and Panel Zones
+Lateral resistances of gravity frames are usually ignored in struc-
+tural response analysis since the beams and columns are only
+connected at the webs and not at the ﬂanges. Nevertheless, based
+on the experimental results of Liu and Astaneh-Asl /H208492000/H20850, the
+gravity frames do provide some lateral resistance when a com-
+pression force in the composite ﬂoor slab is connected to the
+beam by shear stabs. Y un et al. /H208492002/H20850developed a simple con-
+nection model for the gravity frame connections. The results
+showed that although the lateral resistance from gravity frame is
+signiﬁcant, most of the contribution is from the ﬂexible deforma-
+tion of continuous columns connected to the ﬂoor slabs and not
+from the connections. Connections do not provide much resis-
+tance partly due to their signiﬁcant loss of strength in the early
+stages of the loading. Therefore, once the continuous columns of
+gravity frames are properly modeled, the rotational stiffness of
+connections of gravity frames can be ignored. Gravity frames are
+therefore included in ﬁnite-element models with their connections
+modeled by simple hinges. To take the shear yielding behavior of
+panel zones into consideration, a trilinear rotational element fol-
+lowing the study of Krawinkler /H208492000/H20850is included in the 3D
+ﬁnite-element model.
+Nonlinearity
+Both material and geometric nonlinearity are considered in this
+study. Material nonlinearity refers to the nonlinear stress-strain
+relationship in an element, and thus depends on the constitutive
+properties of the material. To take the nonlinear deformation of
+columns into account, the perfect elastic-plastic stress-strain rela-
+tionship is used. The Bouc-Wen model is used to describe the
+hysteretic response of beam-column connection. To model the
+p-/H9004effect and the geometric nonlinearity due to large displace-
+ments or rotation, a large displacement analysis is performed, in
+which elements are formulated in the current conﬁguration using
+current nodal positions.
+Uncertainty Analysis
+The maximum column drift ratio /H20849MCDR/H20850is used to measure
+both the demand and the capacity. Both aleatory /H20849inherent vari-
+ability/H20850and epistemic /H20849modeling errors /H20850uncertainties in the
+displacement demand and capacity will be considered. To capture
+the uncertainties in ground motions, SAC Phase-2 ground
+motions /H20849Somerville et al. 1997 /H20850corresponding to 2 and 10%
+exceedance probability in 50 years are used as seismic excita-
+tions. They are recorded or simulated ground motions scaled in
+accordance with the U.S. Geological Survey uniform-hazard tar-
+get response spectra. Structural time history response is calculated
+for each of the ten uniform-hazard ground motions. The advan-
+tage of using such ground motions is that the suite of ten ground
+Fig. 1. Analytical hysteretic behaviors of post-Northridge
+connection without fracture /H208491 kips in.= 0.11298 kN m /H20850
+ Fig. 2. Analytical hysteretic behaviors of pre-Northridge connection
+with fracture /H208491 kips in.= 0.11298 kN m /H20850
+464 / JOURNAL OF STRUCTURAL ENGINEERING © ASCE / MARCH 2007
+ J. Struct. Eng., 2007, 133(3): 462-470 
+ Downloaded from ascelibrary.org by Purdue University Libraries on 08/10/26. 
+Copyright ASCE; all rights reserved, including rights for text and data mining and training of artificial intelligence or similar technologies. 
+===== PAGE 4 =====
+motions allows evaluation of the structural response of small
+probability of exceedance that normally required a considerably
+larger number /H20849thousands/H20850of structural response analyses.
+Material properties and hence the capacity of connections are
+inherently random, a probabilistic treatment is required. In view
+of the complexity of the nonlinear structure response, a Monte-
+Carlo simulation method is used. The yield strength of Grade 50
+steel /H20849FY/H20850and elastic modulus of structural members are modeled
+by normal variables with mean values equal to 3.97E5 kPa
+/H2084957.6 ksi/H20850and 2.0E8 kPa /H2084929,000 ksi/H20850, and a coefﬁcient of varia-
+tion of 15 and 4%, respectively /H20849Kennedy and Baker 1984 /H20850. The
+connection capacity against rotation is also modeled as a normal
+random variable with parameters following those in FEMA 355D
+/H208492000b/H20850.
+The IDA is extended to 3D analyses, in which the aleatory
+uncertainty in ground motions, connections, and material proper-
+ties are considered, from which the system capacity against in-
+cipient collapse and uncertainty can be determined. The capacity
+against incipient collapse in terms of the drift ratio in IDA is
+taken at the point when the slope of the IDA curve is less than
+20% of the initial slope /H20849V amvatsikos and Cornell 2002 /H20850. The
+capacities obtained from repeated IDA under different ground
+motions show that a log-normal distribution is a valid model.
+To include epistemic uncertainties in the structural demand
+analysis, a correction factor C
+F is applied to the median response
+/H20849Wen and Foutch 1997 /H20850. It is given by
+CF =1+ 1
+2 S/H9254Y
+2 /H2084910/H20850
+in which S = /H20849ln Sa,m − /H9261/H20850/ /H92642, S = sensitivity factor; /H9261and
+/H9264= log-normal distribution parameters in the elastic spectral accel-
+eration hazard curve; Sa,m = median system limit state capacity in
+terms of elastic spectral acceleration; /H9254Y = /H20851exp/H20849/H9268ln Y
+2 /H20850−1 /H208520.5, the
+coefﬁcient of variation of Y, which is the total uncertainty random
+variable assumed to be log-normal; /H9268ln Y
+2 = /H9268ln D/H20841S
+2 + /H9268ln Dcap
+2 , a com-
+bination of the record-to-record response variation for a given
+elastic spectral acceleration, /H9268ln D/H20841S
+2 , and the modeling errors,
+/H9268ln Dcap
+2 , assumed to be 30% in this study /H20849Y un et al. 2002/H20850.
+Numerical Results and Discussion
+Response of a SMRF building is studied. The building has
+3-story, a 45.72 m by 45.72 m /H20849150 ft by 150 ft /H20850square plane
+conﬁguration, and a story height of 3.96 m /H2084913 ft/H20850. There are ﬁve
+bays in each direction. Only the three bays in the center of the
+perimeter frames are designed as moment frames and the rest are
+gravity frames. Both pre-Northridge and post-Northridge connec-
+tions are considered. The building material properties, member
+rotation capacity, and incipient collapse capacity are randomized
+using Monte Carlo simulation as described previously to investi-
+gate the effects of these uncertainties on the building perfor-
+mance. Once the random material properties are generated, they
+are assigned to each column and beam element to reﬂect
+component-to-component variability. The randomization proce-
+dure is repeated for each ground motion to reﬂect structure-to-
+structure variability. The rotational capacities of beam-column
+connections as function of beam depth are simulated based on
+FEMA regression results and assumed to be statistically indepen-
+dent of one another.
+Three different models are used for the columns in the follow-
+ing analyses: Elastic column, elastic-plastic column, and lumped-
+plasticity column. One element is used per column for the elastic
+columns, and ten for elastic-plastic columns. For the lumped-
+plasticity column, both one and ten elements are used per column
+for the purpose of comparison. Details are explained in the fol-
+lowing sections. One elastic beam element with the UEL devel-
+oped in this study at both ends is used to model the beams in the
+3-story building.
+The design of the moment frame follows the 2000 Interna-
+tional Building Code /H20849ICBO 1998 /H20850and the 1997 AISC Seismic
+Provisions /H20849AISC 2002 /H20850. The fundamental period of this building
+is 0.72 second. The results of analyses will be described in the
+following sections.
+Fig. 3. Time history of roof displacement for buildings with brittle
+and ductile connections /H20849bold line represents the building with brittle
+connection/H20850
+Fig. 4. IDA Curve under SAC ground motions, LA35 and LA36
+JOURNAL OF STRUCTURAL ENGINEERING © ASCE / MARCH 2007 / 465
+ J. Struct. Eng., 2007, 133(3): 462-470 
+ Downloaded from ascelibrary.org by Purdue University Libraries on 08/10/26. 
+Copyright ASCE; all rights reserved, including rights for text and data mining and training of artificial intelligence or similar technologies. 
+===== PAGE 5 =====
+Effects of Connection Fracture and Panel Zone
+The 3-story building is modeled with or without connection frac-
+tures to investigate the impacts of connection failures on the
+structural response and capacity against incipient collapse. As
+only post-Northridge buildings are investigated and their perfor-
+mances compared to those according to the current design guide-
+lines in the companion paper, only post-Northridge buildings are
+analyzed to provide a comprehensive understanding of fracture
+effects on structural response. The SAC 2% in 50 years biaxial
+LA35 and LA36 ground acceleration used here represents a se-
+vere ground excitation that can cause connection fractures and
+Table 1. Statistics of MCDR Demand and Capacity of Three-Story
+Buildings
+Location
+Demand Capacity
+10/ 50 2 / 50 Incipient collapse
+Median
+/H20849%/H20850COV
+Median
+/H20849%/H20850COV
+Median
+/H20849%/H20850 COV
+Pre-Northridge 2.38 0.57 5.7 0.70 5.2 0.45
+Post-Northridge 1.91 0.31 3.29 0.4 6.3 0.37
+Fig. 5. Probabilistic MCDR demand curve of a three-story building
+with pre-Northridge connections /H20849top/H20850and post-Northridge
+connections /H20849bottom/H20850. Solid and dashed lines indicate performance
+curve with and without consideration of epistemic uncertainty.
+Circles indicates the median value.
+Fig. 6. IDA curves of pre-Northridge /H20849upper/H20850and post-Northridge
+/H20849lower/H20850buildings
+Fig. 7. Time history of roof displacement for buildings with different
+column properties
+466 / JOURNAL OF STRUCTURAL ENGINEERING © ASCE / MARCH 2007
+ J. Struct. Eng., 2007, 133(3): 462-470 
+ Downloaded from ascelibrary.org by Purdue University Libraries on 08/10/26. 
+Copyright ASCE; all rights reserved, including rights for text and data mining and training of artificial intelligence or similar technologies. 
+===== PAGE 6 =====
+allows a detailed investigation of postfracture structural response
+behaviors. Note that all SAC ground motions were used in the
+companion paper to calculate the response statistics for different
+probability levels. As expected, the connection fractures have a
+serious impact on the structural response, as shown in Fig. 3.
+Also, the effective period of the building becomes longer as frac-
+tures occurred. Moreover, the building with connection fracture
+will have a larger permanent displacement. Fig. 4 shows the frac-
+tion of connections fractured in an IDA curve. It is seen that a
+signiﬁcant number of connection fractures /H208499o f7 2 /H20850starts at about
+biaxial spectral acceleration /H20849BSA/H20850at 2.2 g corresponding to the
+2% in 50 years probability /H208492/5 0/H20850level. BSA is deﬁned as the
+maximum value of the vector sum of the accelerations of a single
+degree of freedom system in the two orthogonal directions. When
+the ground intensity increases to 1.4 times 2 / 50 BSA, 56 of the
+72 connections are fractured. At this point, the slope of the IDA
+curve drops below 20% of the initial slope; in other words, the
+structural system is near the overall collapse stage. Results
+indicate that as expected the connection fractures are crucially
+interrelated with the system stability and hence overall structural
+performance.
+To investigate the impact of pre- and post-Northridge connec-
+tion failures on the overall response, the system displacement
+demand and capacity of the structures with these two connections
+are compared. The drift demand at two probability levels, 2 and
+10% in 50 years, is determined by multiplying the median
+MCDR, determined from the time history analyses, with the cor-
+rection factors as described in the previous section. The displace-
+ment capacity /H20849D
+C/H20850against incipient collapse is determined by
+IDA.
+Table 1 and Fig. 5 show the results of the demand analysis. As
+expected, fracture failure of the pre-Northridge connections criti-
+cally impacts the building performance. For the 2% in 50 years
+hazard, the median drift demand of pre-Northridge buildings is
+almost twice that of the post-Northridge buildings. The results of
+the IDA analysis are shown in Fig. 6 where the transition points to
+instability are marked by dark squares. The statistics of drift ca-
+pacities for the two buildings are also shown in Table 1 in which
+the median capacity of the pre-Northridge building is only 80% of
+the post-Northridge building. One may conclude that the devel-
+opment of connection fractures in the early stage of oscillation
+has signiﬁcantly reduced on the building capacity against
+collapse.
+Investigation of the 3-story building shows that the lateral roof
+responses are comparable with or without panel zone elements
+except the rotations which are generally small. It is therefore con-
+cluded that panel zones have only a moderate inﬂuence on the
+overall response.
+Effects of Column Deformation
+One of the design objectives for steel frames is to prevent the
+single-story mechanisms, i.e., plastic hinges at all columns ends
+in a story. A single-story mechanism can induce large lateral dis-
+placement, large local drift, and potential p-/H9004instability. The
+strong-column-weak-beam /H20849SCWB/H20850guideline is intended to pre-
+vent such a mechanism. However, there is no guarantee that the
+plastic hinges or single-story mechanism will not occur even
+when a building meets the SCWB guideline requirements. There-
+fore, the responses of columns of SCWB frames are investigated
+in this study.
+Three different modeling techniques are used: elastic column,
+elastic-plastic column, and lumped-plasticity column. The
+lumped-plasticity modeling is commonly used in a nonlinear
+analysis because of its computational efﬁciency and its results,
+consistent with site observations of column damage, occurred in
+conjunction with weld damage or beam fractures. In a lumped-
+Table 2. Statistics of MCDR Demand on Buildings with Different
+Post- to Prefracture Moment Capacity Ratios at Two Hazard Levels
+Moment ratio
+/H20849%/H20850
+Hazard levels
+1 0/5 0 2/5 0
+Median
+/H20849%/H20850 COV
+Median
+/H20849%/H20850 COV
+10 1.91 0.31 3.29 0.4
+20 1.91 0.31 3.29 0.4
+30 1.91 0.31 3.28 0.39
+50 1.91 0.31 3.27 0.39
+Table 3. Relationship of Rotational Capacity and the Depth of Beams
+/H20849Post-Northridge Connection /H20850
+Depth of beams
+/H20849m/in./H20850
+Rotational capacity
+/H20849rad/H20850
+Standard deviation of
+rotational capacity
+0.6096/ 24 0.043 0.035
+0.7112/ 28 0.042 0.037
+0.8128/ 32 0.04 0.039
+0.9144/ 36 0.039 0.042
+1.016/ 40 0.038 0.044
+Fig. 8. Example of a connection model with unequal positive and
+negative postfracture moment ratio /H208491 kips in.= 0.11298 kN m /H20850
+Fig. 9. IDA curves of a three-story building with 2D modeling /H20849ten
+elastic-plastic elements in one story /H20850
+JOURNAL OF STRUCTURAL ENGINEERING © ASCE / MARCH 2007 / 467
+ J. Struct. Eng., 2007, 133(3): 462-470 
+ Downloaded from ascelibrary.org by Purdue University Libraries on 08/10/26. 
+Copyright ASCE; all rights reserved, including rights for text and data mining and training of artificial intelligence or similar technologies. 
+===== PAGE 7 =====
+plasticity model, yielding in columns is assumed to be conﬁned to
+discrete hinge regions located at the ends of columns. In an IDA
+to determine the capacities of steel frames, the excitation can have
+intensity much higher than the recorded earthquakes. It is reason-
+able not to limit the development of column plasticity to its
+boundary regions. Therefore, a column with elastic-plastic mate-
+rial properties along its entire length is also used to investigate the
+effects of column plasticity on the overall response.
+The response of the 3-story building with the three different
+types of columns described above is studied. Post-Northridge
+connections are used in all cases. The excitation is the SAC Phase
+II ground motions LA21 and LA22. Fig. 7 shows the roof dis-
+placement of the building with three different column models. It
+is seen that the elastic-plastic and lumped-plasticity models give
+similar responses. Thus, a SCWB design does not necessarily
+prevent plastic deformation in columns.
+Effects of Postfracture Behavior of Connections
+When the plastic rotation of connections reaches the capacity, /H9258p,
+the connection will fracture and lose its moment resistance sig-
+niﬁcantly /H20849FEMA 355D 2000b /H20850. It is difﬁcult to determine the
+residual moment capacity of connections since most tests stop at
+this point. In Shi’s /H208491997/H20850piecewise-linear model, the positive
+postfracture moment is assumed to drop to 30% of that before
+fracture, and the negative postfracture moment drops by 50%.
+The post- to prefracture moment ratios for both cases are tenta-
+tively assumed to be 10% in this study. It is of interest to inves-
+tigate the effects of connection postfracture moment capacity of
+on MCDR. Table 2 shows the MCDR demand of the 3-story
+building with different post-fracture moment capacities /H20849post- to
+prefracture moment ratios /H20850. Results indicate that the postfracture
+moment capacity has only a slight inﬂuence on MCDR demand.
+The rotational capacity, /H9258p, has a signiﬁcant inﬂuence on the
+structural response as discussed in the previous section. /H9258p is
+dependent on the depth of the beam as shown in Table 3 based on
+Eqs. /H208498/H20850and /H208499/H20850. It is seen that as the depth of beam increases
+from 0.6096 m /H2084924 in./H20850to 1.016 m /H2084940 in./H20850, the mean rotational
+capacity, reduces only slightly from 0.043 to 0.038. As the beams
+used in this study are mostly within this range, it is reasonable to
+assume that the depth of beam does not have signiﬁcant effects on
+the structural response.
+Depending on the location of fracture /H20849on the top, bottom, or
+both/H20850; the postfracture hysteretic behavior could be asymmetric
+/H20849Y ang and Popov 1995/H20850. To investigate the effect of this asymme-
+try, a connection model is developed with unequal positive and
+negative post fracture moments, as shown in Fig. 8. Results of
+buildings with post fracture moment ratios ranging from 10 to
+50% are similar to those in Table 2 indicating that the MCDR
+demand does not signiﬁcantly depend on the postfracture moment
+ratio.
+Comparison of Two-Dimensional
+and Three-Dimensional Models
+The structural capacity against incipient collapse of the 3D model
+in this study is found to be lower than that of the SAC two-
+dimensional /H208492D/H20850model /H20849Y un et al. 2002 /H20850. To investigate the
+difference due to modeling, the 3-story building with elastic-
+plastic column is reduced to a 2D model for a fair comparison.
+Ten elements in one story are used in the columns in both 3D and
+2D models. For comparison, another 2D model following the
+SAC II report /H20849Y un et al. 2002 /H20850is also created in which the
+lumped-plasticity element with only one element in each story is
+used in the column. Figs. 6 /H20849bottom/H20850, 9, and 10 show the results of
+IDA curves for the above three models, respectively. Table 4
+shows the statistics of MCDR demand at 10 and 2% probability
+of exceedance in 50 years and structural MCDR capacity against
+incipient collapse. It is seen that there are only moderate differ-
+ences in structural demand among these three models at both
+Table 4. Statistics of Structural MCDR Demand and Capacity of Three-Story Building with Different Column Models
+Demand Capacity
+10/ 50 2 / 50 Incipient collapse
+Median
+/H20849%/H20850 COV
+Median
+/H20849%/H20850 COV
+Median
+/H20849%/H20850 COV
+3D modeling with elastic-plastic column /H20849ten elements in one
+story/H20850
+1.91 0.31 3.29 0.4 6.3 0.37
+2D modeling with elastic-plastic column /H20849ten elements in one
+story/H20850
+1.57 0.21 3.16 0.14 8.45 0.22
+2D modeling with lumped-plasticity column /H20849one element in
+one story /H20850
+2.02 0.17 3.71 0.55 10.01 0.25
+Table 5. Comparison of System MCDR Capacity for 2D Buildings with
+Different Models under LA29 Ground Motion
+Ground
+motion
+Column model
+Ten
+elastic-plastic
+elements
+One
+lumped-plasticity
+element
+Ten
+lumped-plasticity
+elements
+LA29 9.94% 14.31% 14.56%
+Fig. 10. IDA curves of a three-story building with 2D modeling /H20849one
+lumped-plasticity element in one story /H20850
+468 / JOURNAL OF STRUCTURAL ENGINEERING © ASCE / MARCH 2007
+ J. Struct. Eng., 2007, 133(3): 462-470 
+ Downloaded from ascelibrary.org by Purdue University Libraries on 08/10/26. 
+Copyright ASCE; all rights reserved, including rights for text and data mining and training of artificial intelligence or similar technologies. 
+===== PAGE 8 =====
+probability levels. However, the median structural capacity varies
+signiﬁcantly from 6.3 to 10.01%. Based on the study by Y un’s
+et al. /H208492002/H20850, the capacity of a 3-story steel moment frame is close
+to 10%; only the 2D, one lumped-plasticity element model
+matches this result. In order to further understand the variation in
+structural capacity, a 2D, ten lumped-plasticity elements model is
+created and the IDA is performed under LA29 excitation which
+gives the largest difference in structural capacity. Table 5 shows
+the structural capacity for three different 2D models. It is seen
+that increasing the number of lumped-plasticity elements does not
+reduce the difference in structural capacity. One may conclude
+that the variation in structural capacity in terms of MCDR is
+primarily due to different types of elements used /H20849from 10 to
+8.45%/H20850and the 3D interaction /H20849from 8.45 to 6.3% /H20850. Also, the
+SAC 2-D lumped-plasticity model could overestimate the struc-
+tural MCDR capacity.
+The structural response is known to be less sensitive to exci-
+tation variation when the spectral acceleration is used according
+to Shome and Cornell /H208492000/H20850. They found that the displacement
+/H20849e.g., MCDR/H20850generally has large dispersion at high intensity /H20849co-
+efﬁcient of variation /H110221.1/H20850, therefore, is not effective as a mea-
+sure of demand as the spectral acceleration. The same results are
+also found in the companion paper /H20849Liao et al. 2007 /H20850. To examine
+the sensitivity to method of modeling, IDA curves of the 2D
+ten-element lumped-plastic model are compared with the ten-
+element elastic-plastic model in Fig. 11 and the one-element
+lumped-plastic model in Fig. 12. It is seen that the structural
+capacity in terms of BSA is relatively stable when ten-element
+models are used and it is signiﬁcantly below that of one-element
+model. Therefore, one-element model cannot be expected to fully
+capture the effect of inelastic deformation of column response in
+IDA, particularly when it is close to the collapse limit state.
+Hence, in the companion paper /H20849Liao 2007 /H20850on system
+redundancy/reliability, spectral acceleration and ten-element
+elastic-plastic model will be used to evaluate structural capacity
+against incipient collapse.
+Summary and Conclusions
+For an accurate prediction of the response of 3D steel frame
+buildings under seismic excitations, a ﬁnite-element model is de-
+veloped and several related modeling issues are discussed. A user-
+deﬁned-element based on Bouc-Wen smooth hysteresis model is
+developed to describe the inelastic behavior of connections ob-
+served in recent experiments and incorporated in ABAQUS for
+system response analysis. A 3-story steel moment frame building
+with pre- and post-Northridge connections are used to evaluate
+effect of connection fractures, contribution of gravity frame, ef-
+fects of panel zone and column deformations on building perfor-
+mance. Both inherent material variability and modeling error are
+considered in the analyses. The IDA is extended to 3D frames to
+determine the building capacity against incipient collapse. The
+results indicate that as expected the pre-Northridge building has
+much higher failure probability in all performance categories
+from immediate occupancy to incipient collapse therefore much
+more vulnerable to future seismic excitation due to connection
+fractures. Conventional 2D lumped-plasticity model is found to
+restrict the development of plasticity in the columns. It fails to
+account for important 3D motions such as torsional motions and
+hence overestimates the structural capacity against incipient col-
+lapse. A more accurate 3D ten-element elastic-plastic model is
+proposed. Numerical examples demonstrate the capability of the
+proposed model for application in the modeling of steel moment
+frame. It will be utilized in the companion paper for evaluation of
+structural reliability, redundancy, and reliability-based design for
+buildings under seismic excitations.
+Acknowledgments
+Support from the National Science Foundation under Grant No.
+NSF-CMS 02-18703 is gratefully acknowledged.
+References
+AISC. /H208492002/H20850. “Seismic provisions for structural steel buildings.” ANSI/
+AISC 341-02, Chicago.
+Baber, T. T., and Noori, M. N. /H208491985/H20850. “Random vibration of degrading,
+pinching systems.” J. Eng. Mech. , 111 /H208498/H20850, 1010–1026.
+Baber, T. T., and Wen, Y . K. /H208491981/H20850. “Random vibration hysteretic, de-
+grading systems.” J. Engrg. Mech. Div. , 107 /H208496/H20850, 1069–1074.
+FEMA. /H208491997/H20850. “Connection test summaries.” Rep. No. FEMA-289 ,
+Washington, D.C.
+FEMA. /H208492000a/H20850. “Recommended seismic design criteria for new steel
+moment-frame buildings.” Rep. No. FEMA-350 , Washington, D.C.
+FEMA. /H208492000b/H20850. “State of art report on connection performance.” Rep.
+No. FEMA-355D, Washington, D.C.
+Foliente, G. C. /H208491995/H20850. “Hysteresis modeling of wood joints and struc-
+tural systems.” J. Struct. Eng. , 121 /H208496/H20850, 1013–1017.
+Hibbitt, Karlsson, and Sorensen, Inc. /H20849HKS/H20850. /H208492003/H20850. ABAQUS version
+6.4 Pawtucket, R.I.
+Hilber, H. M., Hughes, T. J. R., and Taylor, R. L. /H208491978/H20850. “Collocation,
+Fig. 11. Comparison of IDA curves of three-story buildings with
+ten-element 2D models with elastic plastic and lumped plasticity
+Fig. 12. Comparison of IDA curves of three-story buildings with 2D
+models of different number of lumped-plasticity elements
+JOURNAL OF STRUCTURAL ENGINEERING © ASCE / MARCH 2007 / 469
+ J. Struct. Eng., 2007, 133(3): 462-470 
+ Downloaded from ascelibrary.org by Purdue University Libraries on 08/10/26. 
+Copyright ASCE; all rights reserved, including rights for text and data mining and training of artificial intelligence or similar technologies. 
+===== PAGE 9 =====
+dissipation, and ‘overshoot’ for time integration schemes in structural
+dynamics.” Earthquake Eng. Struct. Dyn. , 6, 99–117.
+International Conference of Building Ofﬁcials /H20849ICBO/H20850. /H208491998/H20850. Interna-
+tional building code 2000 , Boca Raton, Fla.
+Kennedy, D. J. L., and Baker, K. A. /H208491984/H20850. “Resistance factors for steel
+highway bridges.” Can. J. Civ. Eng. , 11, 324–334.
+Krawinkler, H. /H208492000/H20850. “State of art report on systems performance of
+moment resisting steel frames subject to earthquake ground shaking.”
+FEMA 355c , Federal Emergency Management Agency, Washington,
+D.C.
+Liao, K.-W., Wen, Y .-K., and Foutch, D. A. /H208492007/H20850. “Evaluation of 3D
+steel moment frames under earthquake excitations. II: Reliability and
+redundancy.” J. Struct. Eng. , 133 /H208493/H20850, 471–480.
+Liu, J., and Astaneh-Asl, A. /H208492000/H20850. “Cyclic tests on simple connections
+including effects of the slab.” SAC Background Document SAC/BD-
+00/03, SAC Joint V enture, Richmond, Calif.
+Shi, S. /H208491997/H20850. “Evaluation of connection fracture and hysteresis type on
+the seismic response of steel buildings.” Ph.D. dissertation, Dept. of
+Civil Engineering, Univ. of Illinois at Urbana-Champaign, Urbana, Ill.
+Shome, N., and Cornell, C. A. /H208492000/H20850. “Structural seismic demand analy-
+sis: Consideration of ‘collapse’.” Proc., 8th Annual ASCE Specialty
+Conf. on Probabilistic Mechanics and Structural Reliability .
+Somerville, P ., Smith, N., Punyamurthula, S., and Sun, J. /H208491997/H20850. “Devel-
+opment of ground motion time histories for Phase 2 of the FEMA/
+SAC steel project.” Rep. No. SAC/BD-97/04 , Sacramento, Calif.
+V amvatsikos, D., and Cornell, C. A. /H208492002/H20850. “Incremental dynamic analy-
+sis.” Earthquake Eng. Struct. Dyn. ,3 1 /H208493/H20850, 491–514.
+Wang, C.-H., and Wen, Y . K. /H208492000a/H20850. “Evaluation of pre-Northridge
+low-rise steel buildings. Part I: Modeling.” J. Struct. Eng. , 126 /H2084910/H20850,
+1160–1168.
+Wang, C.-H., and Wen, Y . K. /H208492000b/H20850. “Evaluation of pre-Northridge
+low-rise steel buildings. Part II: Reliability.” J. Struct. Eng., 126 /H2084910/H20850,
+1169–1176.
+Wen, Y . K./H208491976/H20850. “Method for random vibration of hysteretic systems.”
+J. Engrg. Mech. Div. , 102 /H208492/H20850, 249–263.
+Wen, Y . K., and Foutch, D. A. /H208491997/H20850. “Proposed statistical and reliability
+framework for comparing and evaluating predictive models for evalu-
+ation and design and critical issues in developing such framework.”
+Rep. No. SAC/BD-97/03 , FEMA/SAC Steel Project, Sacramento,
+Calif.
+Y ang, T.-S., and Popov., E. P . /H208491995/H20850. “Behavior of pre-Northridge mo-
+ment resisting steel connections.” Rep. No. UCB/EERC-95/08 , Earth-
+quake Engineering Research Center, Univ. of California, Berkeley,
+Berkeley, Calif.
+Y un, S. Y ., Hamburger, R. O., Cornell, C. A., and Foutch, D. A. /H208492002/H20850.
+“Seismic performance evaluation for steel moment frames.” J. Struct.
+Eng., 128 /H208494/H20850, 534–545.
+470 / JOURNAL OF STRUCTURAL ENGINEERING © ASCE / MARCH 2007
+ J. Struct. Eng., 2007, 133(3): 462-470 
+ Downloaded from ascelibrary.org by Purdue University Libraries on 08/10/26. 
+Copyright ASCE; all rights reserved, including rights for text and data mining and training of artificial intelligence or similar technologies. 

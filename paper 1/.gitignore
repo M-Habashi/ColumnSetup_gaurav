@@ -1,0 +1,19 @@
+# Only scripts, documents and Simulink models are tracked.
+*
+!*/
+!*.m
+!*.py
+!*.slx
+!*.mdl
+!*.docx
+!*.doc
+!*.pdf
+!*.md
+!*.tex
+!*.bib
+!*.txt
+!.gitignore
+.git_local/
+slprj/
+__pycache__/
+~$*

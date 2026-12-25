@@ -1,0 +1,36 @@
+# MATLAB and Simulink generated artifacts
+slprj/
+**/slprj/
+*.slxc
+*.autosave
+*.asv
+*.slx.r20*
+
+# Temporary report, browser, and QA output
+tmp/
+.playwright-mcp/
+**/.qa/
+**/__pycache__/
+*.py[cod]
+*.log
+
+# Generated analysis exports
+Results/*.svg
+Results/sample_rate_study/scripted_*Hz.mat
+Results/sample_rate_study/simulink_*Hz.mat
+Stability Analysis/*.svg
+
+# Bouc-Wen work belongs exclusively to the boucwen branch.
+bouc-wen/
+
+# Legacy generated root artifacts
+ActuatorSW2.PNG
+ESSW2.PNG
+EvalMod.png
+Num_sub.png
+PlantSW2.PNG
+Controllers_design.mlx
+
+# OS metadata
+Thumbs.db
+.DS_Store

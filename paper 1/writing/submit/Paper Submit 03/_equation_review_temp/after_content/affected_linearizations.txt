@@ -1,0 +1,47 @@
+Equation 31
+BEFORE: █(4ζ^(2)mω_(cr)^(2)(mω_(cr)^(2)-Re{Y(jω_(cr))})=(Im(Y(jω_(cr))})^(2)#(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|31>))
+AFTER: █(4ζ^(2)mω_(cr)^(2)(mω_(cr)^(2)-Re{Y(jω_(cr))})=(Im{Y(jω_(cr))})^(2)#(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|31>))
+
+Equation 66
+BEFORE: █(γ(t) = {█(0,  t<t^(*),@(t-t^(*))/(T_(s)),  t^(*)<t<T_(s)@1,  t>T_(s)),#(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|66>))
+AFTER: █(γ(t) = {█(0,  t<t^(*),@(t-t^(*))/(T_(s)),  t^(*)≤t<t^(*)+T_(s)@1,  t≥t^(*)+T_(s)),#(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|66>))
+
+Equation 73
+BEFORE: █({acċ}(z)=({acċ}(d_(m))-ν(E)β_(b)|{acċ}(d)|z|z|^(n-1)-ν(E)γ_(b){acċ}(d)|z|^(n))/(η(E)) #(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|73>))
+AFTER: █({acċ}(z)=({acċ}(d)_(m)-ν(E)β_(b)|{acċ}(d)_(m)|z|z|^(n-1)-ν(E)γ_(b){acċ}(d)_(m)|z|^(n))/(η(E)) #(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|73>))
+
+Equation 74
+BEFORE: █({acċ}(E)=z{acċ}(d_(m)), #(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|74>))
+AFTER: █({acċ}(E)=z{acċ}(d)_(m), #(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|74>))
+
+Equation 79
+BEFORE: █(J_(1)=arg⁡max_(k)(∑_(i)^()〖y_(n)^(1)(i) x_(m)(i-k)〗).#(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|79>) )
+AFTER: █(J_(1)=arg⁡max_(k)(∑_(i)^()〖y_(n)^(1)(i) x_(m)(i-k)〗).#(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|79>) )
+
+Equation 80
+BEFORE: █(J_(2)=√((∑_(i=1)^(N)〖[x_(m)(i)-y_(n)^(1)(i)]^(2)〗)/(∑_(i=1)^(N)〖[y_(n)^(1)(i)]^(2)〗)), J_(3)=(max_(i)|x_(m)(i)-y_(n)^(1)(i)|)/(max_(i)|y_(n)^(1)(i)|) #(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|80>))
+AFTER: █(J_(2)=√((∑_(i=1)^(N)〖[x_(m)(i)-y_(n)^(1)(i)]^(2)〗)/(∑_(i=1)^(N)〖[y_(n)^(1)(i)]^(2)〗)), J_(3)=(max_(i)|x_(m)(i)-y_(n)^(1)(i)|)/(max_(i)|y_(n)^(1)(i)|) #(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|80>))
+
+Equation 81
+BEFORE: █(J_(4)=√((∑_(i)^(N)〖[x_(m)(i)-x_(r)^((1))(i)]^(2)〗)/(∑_(i)^(N)〖[x_(r)^((1))(i)]^(2)〗)), J_(5)=√((∑_(i)^(N)〖[x_(n)^((2))-x_(r)^((2))(i)]^(2)〗)/(∑_(i)^(N)〖[x_(r)^((2))(i)]^(2)〗)),J_(6)=√((∑_(i)^(N)〖[x_(n)^((3))-x_(r)^((3))(i)]^(2)〗)/(∑_(i)^(N)〖[x_(r)^((3))(i)]^(2)〗))#(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|81>))
+AFTER: █(J_(4)=√((∑_(i=1)^(N)〖[x_(m)(i)-x_(r)^((1))(i)]^(2)〗)/(∑_(i=1)^(N)〖[x_(r)^((1))(i)]^(2)〗)), J_(5)=√((∑_(i=1)^(N)〖[x_(n)^((2))(i)-x_(r)^((2))(i)]^(2)〗)/(∑_(i=1)^(N)〖[x_(r)^((2))(i)]^(2)〗)),J_(6)=√((∑_(i=1)^(N)〖[x_(n)^((3))(i)-x_(r)^((3))(i)]^(2)〗)/(∑_(i=1)^(N)〖[x_(r)^((3))(i)]^(2)〗))#(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|81>))
+
+Equation 82
+BEFORE: █(J_(7)=(max_(i)|x_(m(i))-x_(r)^((1)(i))|)/(max_(i)|x_(r)^((1)(i))|), J_(8)=(max_(i)|x_(n)^((2)(i))-x_(r)^((2)(i))|)/(max_(i)|x_(r)^((2)(i))|), J_(9)=(max_(i)|x_(n)^((3)(i))-x_(r)^((3)(i))|)/(max_(i)|x_(r)^((3)(i))|). #(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|82>))
+AFTER: █(J_(7)=(max_(i)|x_(m)(i)-x_(r)^((1))(i)|)/(max_(i)|x_(r)^((1))(i)|), J_(8)=(max_(i)|x_(n)^((2))(i)-x_(r)^((2))(i)|)/(max_(i)|x_(r)^((2))(i)|), J_(9)=(max_(i)|x_(n)^((3))(i)-x_(r)^((3))(i)|)/(max_(i)|x_(r)^((3))(i)|). #(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|82>))
+
+Paragraph 112
+BEFORE: Note that a system is susceptible to degradation-induced instability only if α_(cr)∈(0,1). If all solutions for α fall below zero, the system can tolerate any physical level of specimen degradation without losing stability.
+AFTER: 
+
+Paragraph 117
+BEFORE: Note that a system is susceptible to degradation-induced instability only if α_(cr)∈(0,1). If all solutions for α fall below zero, the system can tolerate any physically realizable level of specimen degradation without losing stability. By equating the two expressions for α<FLD:HYPERLINK "https://www.codecogs.com/eqnedit.php?latex=%5Calpha" \l "0" \h>
+AFTER: Note that a system is susceptible to degradation-induced instability only if α_(cr)∈(0,1). If all solutions for α fall below zero, the system can tolerate any physically realizable level of specimen degradation without losing stability. By equating the two expressions for α<FLD:HYPERLINK "https://www.codecogs.com/eqnedit.php?latex=%5Calpha" \l "0" \h>
+
+Paragraph 203
+BEFORE: By substituting Equations (<FLD:REF eq_56 \h \* MERGEFORMAT \* MERGEFORMAT|56>-<FLD:REF eq_59 \h \* MERGEFORMAT \* MERGEFORMAT|59>) into Equation (<FLD:REF eq_56 \h \* MERGEFORMAT \* MERGEFORMAT|56>), the following is obtained:
+AFTER: By substituting Equations (<FLD:REF eq_56 \h \* MERGEFORMAT \* MERGEFORMAT|56>-<FLD:REF eq_59 \h \* MERGEFORMAT \* MERGEFORMAT|59>) into Equation (<FLD:REF eq_55 \h \* MERGEFORMAT \* MERGEFORMAT|55>), the following is obtained:
+
+Paragraph 249
+BEFORE: where k_(0) is the initial stiffness and α determines the residual post-yield stiffness contribution, and the parameter z  governs the history-dependent portion of the restoring force. In this study, the initial stiffness is inherited directly from the established vRTHS benchmark specimen (k_(0)=1.19 kN/mm), while ρ is set to 0.001 to be consistent with the nominal plastic plateau recommended by EN 1993-1-5, Annex C.6 <FLD:ADDIN ZOTERO_ITEM CSL_CITATION {"citationID":"4Wm1IR3D","properties":{"unsorted":false,"formattedCitation":"[52]","plainCitation":"[52]","noteIndex":0},"citationItems":[{"id":214,"uris":["http://zotero.org/users/17784911/items/PH8T4MGL"],"itemData":{"id":214,"type":"article-journal","container-title":"General rules and rules for buildings","title":"1-1, Eurocode 3: Design of steel structures","author":[{"family":"En","given":"CEN"}],"issued":{"date-parts":[["1993"]]}}}],"schema":"https://github.com/citation-style-language/schema/raw/master/csl-citation.json"}|[52]> and implemented by IDEA StatiCa in nonlinear connection design <FLD:ADDIN ZOTERO_ITEM CSL_CITATION {"citationID":"HclOW6zS","properties":{"unsorted":false,"formattedCitation":"[53]","plainCitation":"[53]","noteIndex":0},"citationItems":[{"id":215,"uris":["http://zotero.org/users/17784911/items/MK9QWQ5H"],"itemData":{"id":215,"type":"webpage","publisher":"IDEA StatiCa","title":"CBFEM – How It Works, Code Compliance, Validation and Verification","URL":"https://www.ideastatica.com/support-center/support-center-knowledge-base/cbfem-how-it-works-code-compliance-validation-and-verification","author":[{"literal":"IDEA StatiCa"}],"accessed":{"date-parts":[["2026",8,18]]}}}],"schema":"https://github.com/citation-style-language/schema/raw/master/csl-citation.json"}|[53]>.
+AFTER: where k_(0) is the initial stiffness and ρ determines the residual post-yield stiffness contribution, and the parameter z  governs the history-dependent portion of the restoring force. In this study, the initial stiffness is inherited directly from the established vRTHS benchmark specimen (k_(0)=1.19 kN/mm), while ρ is set to 0.001 to be consistent with the nominal plastic plateau recommended by EN 1993-1-5, Annex C.6 <FLD:ADDIN ZOTERO_ITEM CSL_CITATION {"citationID":"4Wm1IR3D","properties":{"unsorted":false,"formattedCitation":"[52]","plainCitation":"[52]","noteIndex":0},"citationItems":[{"id":214,"uris":["http://zotero.org/users/17784911/items/PH8T4MGL"],"itemData":{"id":214,"type":"article-journal","container-title":"General rules and rules for buildings","title":"1-1, Eurocode 3: Design of steel structures","author":[{"family":"En","given":"CEN"}],"issued":{"date-parts":[["1993"]]}}}],"schema":"https://github.com/citation-style-language/schema/raw/master/csl-citation.json"}|[52]> and implemented by IDEA StatiCa in nonlinear connection design <FLD:ADDIN ZOTERO_ITEM CSL_CITATION {"citationID":"HclOW6zS","properties":{"unsorted":false,"formattedCitation":"[53]","plainCitation":"[53]","noteIndex":0},"citationItems":[{"id":215,"uris":["http://zotero.org/users/17784911/items/MK9QWQ5H"],"itemData":{"id":215,"type":"webpage","publisher":"IDEA StatiCa","title":"CBFEM – How It Works, Code Compliance, Validation and Verification","URL":"https://www.ideastatica.com/support-center/support-center-knowledge-base/cbfem-how-it-works-code-compliance-validation-and-verification","author":[{"literal":"IDEA StatiCa"}],"accessed":{"date-parts":[["2026",8,18]]}}}],"schema":"https://github.com/citation-style-language/schema/raw/master/csl-citation.json"}|[53]>.

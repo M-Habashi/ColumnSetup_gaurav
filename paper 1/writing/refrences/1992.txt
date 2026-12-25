@@ -1,0 +1,6 @@
+@phdthesis{vinnicombe1992measuring,
+  title={Measuring robustness of feedback systems},
+  author={Vinnicombe, Glenn},
+  year={1992},
+  school={University of Cambridge}
+}

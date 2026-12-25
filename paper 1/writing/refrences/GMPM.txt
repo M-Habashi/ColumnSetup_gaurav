@@ -1,0 +1,7 @@
+@book{zhou1998essentials,
+  title={Essentials of robust control},
+  author={Zhou, Kemin and Doyle, John Comstock},
+  volume={104},
+  year={1998},
+  publisher={Prentice hall Upper Saddle River, NJ}
+}

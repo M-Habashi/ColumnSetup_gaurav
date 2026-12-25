@@ -1,0 +1,3 @@
+SUCCESS
+Two curves; dashed grid; hidden numeric labels; arrows in axis-label text.
+Visible: on

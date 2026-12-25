@@ -1,0 +1,166 @@
+=== #1 pi=27 bm=['eq_01'] eqArr=True trk=[] []
+F: █(𝐌_(𝐫){acc̈}(x)(t)+𝐂_(𝐫){acċ}(x)(t)+𝐊_(𝐫)x(t)=-𝐌_(𝐫)Γa_(g)(t)#(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|1>))
+=== #2 pi=30 bm=['eq_02'] eqArr=True trk=[] []
+F: █(𝐌_(𝐫)=𝐌_(𝐧)+𝐌_(𝐞), 𝐂_(𝐫)=𝐂_(𝐧)+𝐂_(𝐞), 𝐊_(𝐫)=𝐊_(𝐧)+𝐊_(𝐞)#(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|2>))
+=== #3 pi=32 bm=['eq_03'] eqArr=True trk=[] []
+F: █(𝐌_(𝐧){acc̈}(x)+𝐂_(𝐧){acċ}(x)+𝐊_(𝐧)x=-𝐌_(𝐫)Γa_(g)-(𝐌_(𝐞){acc̈}(x)+𝐂_(𝐞){acċ}(x)+𝐊_(𝐞)x)#(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|3>))
+=== #4 pi=33 bm=['eq_04'] eqArr=True trk=[] []
+F: █(𝐌_(𝐧){acc̈}(x)_(n)+𝐂_(𝐧){acċ}(x)_(n)+𝐊_(𝐧)x_(n)=-𝐌_(𝐫)Γa_(g)+f_(e)#(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|4>))
+=== #5 pi=38 bm=['eq_05'] eqArr=True trk=[] []
+F: █(G_(a1)(s)=(a_(1)β_(0))/(s^(2)+β_(1)s+β_(2)).#(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|5>))
+=== #6 pi=40 bm=['eq_06'] eqArr=True trk=[] []
+F: █(G_(a3)(s)=(1)/(s+a_(3))#(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|6>))
+=== #7 pi=42 bm=['eq_07'] eqArr=True trk=[] []
+F: █(G_(a2)(s)=a_(2)s#(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|7>))
+=== #8 pi=47 bm=['eq_08'] eqArr=True trk=[] []
+F: █(G_(s)(s)=(1)/(ms^(2)+cs+k)#(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|8>))
+=== #9 pi=51 bm=['eq_09'] eqArr=True trk=[] []
+F: █(G_(s)(s,α)=(1)/(ms^(2)+2ζ√(m(αk))s+αk)#(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|9>))
+=== #10 pi=72 bm=['eq_10'] eqArr=True trk=[] []
+F: █(H_(y_(m),y_(6))(s,α)=G_(s)(s,α)G_(a_(3))(s)#(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|10>))
+=== #11 pi=74 bm=['eq_11'] eqArr=True trk=[] []
+F: █(H_(y_(m) y_(5))(s,α)=(H_(y_(m) y_(6))(s,α))/(1+H_(y_(m) y_(6))(s,α)G_(a_(2))(s))#(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|11>))
+=== #12 pi=76 bm=['eq_12'] eqArr=True trk=[] []
+F: █(H_(y_(m) y_(5))(s,α)=(G_(s)(s,α)G_(a3)(s))/(1+G_(s)(s,α)G_(a3)(s)G_(a2)(s))#(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|12>))
+=== #13 pi=78 bm=['eq_13'] eqArr=True trk=[] []
+F: █(H_(y_(m)y_(3))(s,α)=H_(y_(m)y_(5))(s,α)G_(a1)(s)C_(in)(s)#(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|13>))
+=== #14 pi=80 bm=['eq_14'] eqArr=True trk=[] []
+F: █(H_(y_(m)y_(3))(s,α)=(C_(in)(s)G_(a1)(s)G_(s)(s,α)G_(a3)(s))/(1+G_(s)(s,α)G_(a3)(s)G_(a2)(s))#(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|14>))
+=== #15 pi=82 bm=['eq_15'] eqArr=True trk=[] []
+F: █(T(s,α)≔H_(y_(m)y_(2))(s,α)=(H_(y_(m)y_(3))(s,α))/(1+H_(y_(m)y_(3))(s,α))#(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|15>))
+=== #16 pi=84 bm=['eq_16'] eqArr=True trk=[] []
+F: █(T(s,α)=(C_("in")(s) G_(a1)(s) G_(s)(s,α) G_(a3)(s))/(1 + G_(s)(s,α) G_(a3)(s) G_(a2)(s) + C_("in")(s) G_(a1)(s) G_(s)(s,α) G_(a3)(s))#(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|16>))
+=== #17 pi=86 bm=['eq_17'] eqArr=True trk=['del', 'ins'] []
+F: █(1+L(s,α)=0#(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|17>))
+M: █(1+L(s,α){+=0+}[-=0-]#(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|17>))
+=== #18 pi=91 bm=['eq_18'] eqArr=True trk=['del', 'ins', 'pPrChange'] []
+F: █(1+L(s,α)=@(1+G_(s)(s,α)G_(a3)(s)G_(a2)(s)+C_(in)(s)G_(a1)(s)G_(s)(s,α)G_(a3)(s)+C_(out)(s)C_(in)(s)G_(a1)(s)G_(s)(s,α)G_(a3)(s))/(1+G_(s)(s,α)G_(a3)(s)G_(a2)(s)+C_(in)(s)G_(a1)(s)G_(s)(s,α)G_(a3)(s))#(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|18>))
+M: █({+1+L+}({+s,α+}){+=+}@(1+G_(s)(s,α)G_(a3)(s)G_(a2)(s)+C_(in)(s)G_(a1)(s)G_(s)(s,α)G_(a3)(s)+C_(out)(s)C_(in)(s)G_(a1)(s)G_(s)(s,α)G_(a3)(s))/(1+G_(s)(s,α)G_(a3)(s)G_(a2)(s)+C_(in)(s)G_(a1)(s)G_(s)(s,α)G_(a3)(s))#(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|18>))[--]
+=== #19 pi=93 bm=['eq_19'] eqArr=True trk=[] []
+F: █(1+G_(s)(s,α)[G_(a3)(s)G_(a2)(s)+C_(in)(s)G_(a1)(s)G_(a3)(s)+C_(out)(s)C_(in)(s)G_(a1)(s)G_(a3)(s)]=0#(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|19>))
+=== #20 pi=95 bm=['eq_20'] eqArr=True trk=[] []
+F: █(Y(s)≔G_(a3)(s)[G_(a2)(s)+C_(in)(s)G_(a1)(s)(C_(out)(s)+1)]#(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|20>))
+=== #21 pi=97 bm=['eq_21'] eqArr=True trk=[] []
+F: █(1+G_(s)(s,α)Y(s)=0#(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|21>))
+=== #22 pi=100 bm=['eq_22'] eqArr=True trk=[] []
+F: █(1+(Y(s))/(ms^(2)+2ζ√(m(αk)) s+αk)=0#(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|22>))
+=== #23 pi=102 bm=['eq_23'] eqArr=True trk=[] []
+F: █(CE(s,α)=ms^(2)+2ζ√(m(αk))s+αk+Y(s)=0#(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|23>))
+=== #24 pi=104 bm=['eq_24'] eqArr=True trk=[] []
+F: █(α_(cr)=max⁡{α∈(0,1]∣∃ ω∈R: CE(jω,α)=0}.#(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|24>))
+=== #25 pi=107 bm=['eq_25'] eqArr=True trk=[] []
+F: █(CE(jω_(cr),α)=-mω_(cr)^(2)+j(2ζω_(cr)√(mαk))+αk+Y(jω_(cr))=0.#(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|25>))
+=== #26 pi=109 bm=['eq_26'] eqArr=True trk=[] []
+F: █(-mω_(cr)^(2)+αk+Re{Y(jω_(cr))}=0.#(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|26>))
+=== #27 pi=111 bm=['eq_27'] eqArr=True trk=[] []
+F: █(α=(mω_(cr)^(2)-Re{Y(jω_(cr))})/(k)#(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|27>))
+=== #28 pi=114 bm=['eq_28'] eqArr=True trk=[] []
+F: █(2ζω_(cr) √(mαk)+Im{Y(jω_(cr))}=0.#(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|28>))
+=== #29 pi=116 bm=['eq_29'] eqArr=True trk=[] []
+F: █(α=((Im{Y(jω_(cr))})^(2))/(4ζ^(2)ω_(cr)^(2)mk)#(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|29>))
+=== #30 pi=118 bm=['eq_30'] eqArr=True trk=[] []
+F: █((mω_(cr)^(2)- Re{Y(jω_(cr))})/(k)=((Im{Y(jω_(cr))})^(2))/(4ζ^(2)mkω_(cr)^(2))#(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|30>))
+=== #31 pi=120 bm=['eq_31'] eqArr=True trk=[] []
+F: █(4ζ^(2)mω_(cr)^(2)(mω_(cr)^(2)-Re{Y(jω_(cr))})=(Im(Y(jω_(cr))})^(2)#(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|31>))
+=== #32 pi=144 bm=['eq_32'] eqArr=True trk=[] []
+F: █(b_(g)(C_(out),T)=‖[█(C_(out)@I)](I+TC_(out))^(-1)[■(I&T){1x2}]‖_(∞)^(-1)#(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|32>))
+=== #33 pi=146 bm=['eq_33'] eqArr=True trk=[] []
+F: █(𝐇=(1)/((1+T C_(out)))[■(C_(out)& T C_(out)@1&T){2x2}]#(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|33>))
+=== #34 pi=148 bm=['eq_34'] eqArr=True trk=[] []
+F: █(𝐇 𝐇^(*)=(1)/(|1+T C_(out)|^(2))[■(C_(out)& T C_(out)@ 1 & T){2x2}][■(C_(out)^(*)& 1 @ (T C_(out))^(*)& T^(*)){2x2}]=(1+|T|^(2))/(|1+T C_(out)|^(2))[■(|C_(out)|^(2)& C_(out)@ C_(out)^(*)& 1){2x2}]#(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|34>))
+=== #35 pi=150 bm=['eq_35'] eqArr=True trk=[] []
+F: █((|C_(out)|^(2)- λ)(1 – λ)- |C_(out)|^(2)= 0#(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|35>))
+=== #36 pi=152 bm=['eq_36'] eqArr=True trk=[] []
+F: █(σ_(max)^(2)(𝐇)=((1+|T|^(2))(1+|C_(out)|^(2)))/(|1+TC_(out)|^(2))#(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|36>))
+=== #37 pi=154 bm=['eq_37'] eqArr=True trk=[] []
+F: █(b_(g)(C_(out), T)=inf┬(ω)((|1 + T(jω)C_(out)(jω)|))/(√(1+|T(jω)|^(2)) √(1+|C_(out)(jω)|^(2)))#(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|37>))
+=== #38 pi=160 bm=['eq_38'] eqArr=True trk=[] []
+F: █(b_(s)(L)= inf┬(ω)(|1+L(jω)|)/(1+|L(jω)|) #(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|38>))
+=== #39 pi=164 bm=['eq_39'] eqArr=True trk=[] []
+F: █(GM ≥(1+b_(s))/(1-b_(s))#(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|39>))
+=== #40 pi=165 bm=['eq_40'] eqArr=True trk=[] []
+F: █(PM≥2sin^(-1)⁡(b_(s))#(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|40>))
+=== #41 pi=171 bm=['eq_41'] eqArr=True trk=[] []
+F: █({acċ}(x)(t)= 𝐀x(t)+ 𝐁u(t) #(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|41>))
+=== #42 pi=173 bm=['eq_42'] eqArr=True trk=[] []
+F: █({acċ}(x)(t)= 𝐀x(t)#(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|42>))
+=== #43 pi=175 bm=['eq_43'] eqArr=True trk=[] []
+F: █(V(x)= xᵀ 𝐏x,  𝐏 = 𝐏ᵀ ≻ 0#(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|43>))
+=== #44 pi=177 bm=['eq_44'] eqArr=True trk=[] []
+F: █({acċ}(V)(x)= {acċ}(x)^(T)𝐏 x + x^(T)𝐏 {acċ}(x )#(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|44>))
+=== #45 pi=179 bm=['eq_45'] eqArr=True trk=[] []
+F: █({acċ}(V)(x)=xᵀ(𝐀ᵀ𝐏+𝐏𝐀)x #(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|45>))
+=== #46 pi=181 bm=['eq_46'] eqArr=True trk=[] []
+F: █(𝐀ᵀ 𝐏 + 𝐏𝐀 ≺ 0 #(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|46>))
+=== #47 pi=184 bm=['eq_47'] eqArr=True trk=[] []
+F: █({acċ}(x)_(T) = 𝐀_(𝐓) x_(T)+ 𝐁_(𝐓) y_(C) #(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|47>))
+=== #48 pi=185 bm=['eq_48'] eqArr=True trk=[] []
+F: █(y_(T) = 𝐂_(𝐓) x_(T)  #(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|48>))
+=== #49 pi=187 bm=['eq_49'] eqArr=False trk=['pPrChange'] []
+F: <TAB>{acċ}(x)_(C) = 𝐀_(𝐂) x_(C)+ 𝐁_(𝐂) e<TAB>(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|49>)
+=== #50 pi=188 bm=['eq_50'] eqArr=False trk=['pPrChange'] []
+F: <TAB>y_(C) = 𝐂_(𝐂) x_(C)+ 𝐃_(𝐂) e<TAB>(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|50>)
+=== #51 pi=190 bm=['eq_51'] eqArr=True trk=[] []
+F: █(  e = - 𝐂_(𝐓) x_(T) #(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|51>))
+=== #52 pi=192 bm=['eq_52'] eqArr=True trk=[] []
+F: █({acċ}(x)_(T)= 𝐀_(𝐓)x_(T)+ 𝐁_(𝐓)(𝐂_(𝐂)x_(C)+ 𝐃_(𝐂)e)= (𝐀_(𝐓)- 𝐁_(𝐓)𝐃_(𝐂)𝐂_(𝐓))x_(T)+ 𝐁_(𝐓)𝐂_(𝐂)x_(C)#(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|52>))
+=== #53 pi=193 bm=['eq_53'] eqArr=True trk=[] []
+F: █({acċ}(x)_(C)= 𝐀_(𝐂)x_(C)+ 𝐁_(𝐂)e = -𝐁_(𝐂)𝐂_(𝐓)x_(T)+ 𝐀_(𝐂)x_(C)#(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|53>))
+=== #54 pi=195 bm=['eq_54'] eqArr=True trk=[] []
+F: █([■({acċ}(x)_(T)@{acċ}(x)_(C)){2x1}]= 𝐀_(𝐜𝐥)[■(x_(T)@x_(C)){2x1}] #(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|54>))
+=== #55 pi=197 bm=['eq_55'] eqArr=True trk=[] []
+F: █(𝐀_(𝐜𝐥)= [■(𝐀_(𝐓)-𝐁_(𝐓)𝐃_(𝐂)𝐂_(𝐓)&𝐁_(𝐓)𝐂_(𝐂)@- 𝐁_(𝐂)𝐂_(𝐓)&𝐀_(𝐂)){2x2}]#(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|55>))
+=== #56 pi=199 bm=['eq_56'] eqArr=True trk=[] []
+F: █(𝐀_(𝐜𝐨𝐦𝐛)= γ 𝐀_(𝐂𝟏)+ (1-γ)𝐀_(𝐂𝟐)#(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|56>))
+=== #57 pi=200 bm=['eq_57'] eqArr=True trk=[] []
+F: █(𝐁_(𝐜𝐨𝐦𝐛)= γ 𝐁_(𝐂𝟏)+ (1-γ)𝐁_(𝐂𝟐)#(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|57>))
+=== #58 pi=201 bm=['eq_58'] eqArr=True trk=[] []
+F: █(𝐂_(𝐜𝐨𝐦𝐛)= γ 𝐂_(𝐂𝟏)+ (1-γ)𝐂_(𝐂𝟐)#(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|58>))
+=== #59 pi=202 bm=['eq_59'] eqArr=True trk=[] []
+F: █(𝐃_(𝐜𝐨𝐦𝐛)= γ 𝐃_(𝐂𝟏)+ (1-γ)𝐃_(𝐂𝟐)#(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|59>))
+=== #60 pi=204 bm=['eq_60'] eqArr=True trk=[] []
+F: █(𝐀_(𝐜𝐥,𝐜𝐨𝐦𝐛)= [■(𝐀_(𝐓)-𝐁_(𝐓)𝐃_(𝐂𝐨𝐦𝐛)𝐂_(𝐓)&𝐁_(𝐓)𝐂_(𝐂𝐨𝐦𝐛)@- 𝐁_(𝐂𝐨𝐦𝐛)𝐂_(𝐓)&𝐀_(𝐂𝐨𝐦𝐛)){2x2}]#(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|60>))
+=== #61 pi=205 bm=['eq_61'] eqArr=True trk=[] []
+F: █(𝐀_(𝐜𝐥,𝐜𝐨𝐦𝐛)=γ[■(𝐀_(𝐓)-𝐁_(𝐓)𝐃_(𝐂𝟏)𝐂_(𝐓)&𝐁_(𝐓)𝐂_(𝐂𝟏)@- 𝐁_(𝐂𝟏)𝐂_(𝐓)&𝐀_(𝐂𝟏)){2x2}]+(1-γ)[■(𝐀_(𝐓)-𝐁_(𝐓)𝐃_(𝐂𝟐)𝐂_(𝐓)&𝐁_(𝐓)𝐂_(𝐂𝟐)@- 𝐁_(𝐂𝟐)𝐂_(𝐓)&𝐀_(𝐂𝟐)){2x2}]#(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|61>))
+=== #62 pi=206 bm=['eq_62'] eqArr=True trk=[] []
+F: █(𝐀_(𝐜𝐥,𝐜𝐨𝐦𝐛)= γ 𝐀_(𝐜𝐥𝟏)+ (1-γ)𝐀_(𝐜𝐥𝟐)#(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|62>))
+=== #63 pi=208 bm=['eq_63'] eqArr=True trk=[] []
+F: █(𝐀_(𝐜𝐥,𝐜𝐨𝐦𝐛)^(𝐓)𝐏 + 𝐏 𝐀_(𝐜𝐥,𝐜𝐨𝐦𝐛)= γ (𝐀_(𝐜𝐥𝟏)^(𝐓)𝐏 + 𝐏 𝐀_(𝐜𝐥𝟏))+ (1-γ)(𝐀_(𝐜𝐥𝟐)^(𝐓)𝐏 + 𝐏 𝐀_(𝐜𝐥𝟐))#(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|63>))
+=== #64 pi=210 bm=['eq_64'] eqArr=True trk=[] []
+F: █(𝐀_(𝐜𝐥𝟏)^(𝐓)𝐏 + 𝐏 𝐀_(𝐜𝐥𝟏)≺ 0,  𝐀_(𝐜𝐥𝟐)^(𝐓)𝐏 + 𝐏 𝐀_(𝐜𝐥𝟐)≺ 0#(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|64>))
+=== #65 pi=212 bm=['eq_65'] eqArr=True trk=[] []
+F: █(𝐀_(𝐜𝐥,𝐜𝐨𝐦𝐛)^(𝐓)𝐏 + 𝐏 𝐀_(𝐜𝐥,𝐜𝐨𝐦𝐛)≺ 0#(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|65>))
+=== #66 pi=215 bm=['eq_66'] eqArr=True trk=[] []
+F: █(γ(t) = {█(0,  t<t^(*),@(t-t^(*))/(T_(s)),  t^(*)<t<T_(s)@1,  t>T_(s)),#(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|66>))
+=== #67 pi=227 bm=['eq_67'] eqArr=True trk=[] []
+F: █(G_(T)(s)=31.64 (s+49.35)/(s+1658)#(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|67>))
+=== #68 pi=230 bm=['eq_68'] eqArr=True trk=[] []
+F: █(Y(s)=(4.23×10^(6)s^(4)+1.798×10^(9)s^(3)+4.229×10^(11)s^(2)+5.046×10^(13)s+1.536×10^(15))/(s^(4)+428.3s^(3)+1.014×10^(5)s^(2)+3.299×10^(5)s).#(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|68>))
+=== #69 pi=236 bm=['eq_69'] eqArr=True trk=[] []
+F: █(A_(cl, a)=[■(-431.7&-443.6&-408.4&-370.8&-311.2&1154@512.0&0.0&0.0&0.0&0.0&0.0@0.0&256.0&0.0&0.0&0.0&0.0@0.0&0.0&256.0&0.0&0.0&0.0@0.0&0.0&0.0&128.0&0.0&0.0@0.0&0.0&0.0&0.0&-8.2&0.0){6x6}]#(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|69>))
+=== #70 pi=237 bm=['eq_70'] eqArr=True trk=[] []
+F: █(A_(cl, b)=[■(-431.7&-443.6&-408.4&-370.8&-232.8&1339@512.0&0.0&0.0&0.0&0.0&0.0@0.0&256.0&0.0&0.0&0.0&0.0@0.0&0.0&256.0&0.0&0.0&0.0@0.0&0.0&0.0&128.0&0.0&0.0@0.0&0.0&0.0&0.0&-8.2&0.0){6x6}]#(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|70>))
+=== #71 pi=240 bm=['eq_71'] eqArr=True trk=[] []
+F: █(P=[■(0.0069&0.0056&0.0075&0.0041&0.0033&-0.0091@0.0056&0.0067&0.0093&0.0075&0.0061&-0.0241@0.0075&0.0093&0.0139&0.0114&0.0107&-0.0418@0.0041&0.0075&0.0114&0.0118&0.0111&-0.0505@0.0033&0.0061&0.0107&0.0111&0.0150&-0.0627@-0.0091&-0.0241&-0.0418&-0.0505&-0.0627&0.9457){6x6}] #(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|71>))
+=== #72 pi=248 bm=[] eqArr=True trk=[] []
+F: █(F_(BW)​=k_(0)​[ρd_(m)+(1-ρ)z],#(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|72>))
+=== #73 pi=251 bm=[] eqArr=True trk=[] []
+F: █({acċ}(z)=({acċ}(d_(m))-ν(E)β_(b)|{acċ}(d)|z|z|^(n-1)-ν(E)γ_(b){acċ}(d)|z|^(n))/(η(E)) #(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|73>))
+=== #74 pi=254 bm=[] eqArr=True trk=[] []
+F: █({acċ}(E)=z{acċ}(d_(m)), #(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|74>))
+=== #75 pi=256 bm=[] eqArr=True trk=[] []
+F: █(ν(E)=1+δ_(ν)E, #(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|75>))
+=== #76 pi=257 bm=[] eqArr=True trk=[] []
+F: █(η(E)=1+δ_(η)E. #(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|76>))
+=== #77 pi=260 bm=[] eqArr=True trk=[] []
+F: █({acĉ}(k)(t)=(∑_(i∈W(t))^()〖[d_(m)(t_(i))-{acc̅}(d_(m))(t)][F_(BW)(t_(i))-{acc̅}(F_(BW))(t)]〗)/(∑_(i∈W(t))^()〖[d_(m)(t_(i))-{acc̅}(d_(m))(t)]^(2)〗)#(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|77>))
+=== #78 pi=261 bm=[] eqArr=True trk=[] []
+F: █(α(t)=({acĉ}(k)(t))/(k_(0))#(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|78>))
+=== #79 pi=268 bm=[] eqArr=True trk=[] []
+F: █(J_(1)=arg⁡max_(k)(∑_(i)^()〖y_(n)^(1)(i) x_(m)(i-k)〗).#(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|79>) )
+=== #80 pi=270 bm=[] eqArr=True trk=[] []
+F: █(J_(2)=√((∑_(i=1)^(N)〖[x_(m)(i)-y_(n)^(1)(i)]^(2)〗)/(∑_(i=1)^(N)〖[y_(n)^(1)(i)]^(2)〗)), J_(3)=(max_(i)|x_(m)(i)-y_(n)^(1)(i)|)/(max_(i)|y_(n)^(1)(i)|) #(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|80>))
+=== #81 pi=272 bm=[] eqArr=True trk=[] []
+F: █(J_(4)=√((∑_(i)^(N)〖[xₘ(i)-xᵣ^((1))(i)]^(2)〗)/(∑_(i)^(N)〖[xᵣ^((1))(i)]^(2)〗)), J_(5)=√((∑_(i)^(N)〖[x_(n)^((2))-x_(r)^((2))(i)]^(2)〗)/(∑_(i)^(N)〖[xᵣ^((2))(i)]^(2)〗)),J_(6)=√((∑_(i)^(N)〖[x_(n)^((3))-x_(r)^((3))(i)]^(2)〗)/(∑_(i)^(N)〖[xᵣ^((3))(i)]^(2)〗))#(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|81>))
+=== #82 pi=273 bm=[] eqArr=True trk=[] []
+F: █(J_(7)=(max_(i)|x_(m(i))-x_(r)^((1)(i))|)/(max_(i)|x_(r)^((1)(i))|), J_(8)=(max_(i)|x_(n)^((2)(i))-x_(r)^((2)(i))|)/(max_(i)|x_(r)^((2)(i))|), J_(9)=(max_(i)|x_(n)^((3)(i))-x_(r)^((3)(i))|)/(max_(i)|x_(r)^((3)(i))|). #(<FLD:SEQ Equation \* ARABIC \* MERGEFORMAT|82>))

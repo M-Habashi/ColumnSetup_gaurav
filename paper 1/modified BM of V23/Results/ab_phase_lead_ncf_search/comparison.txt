@@ -1,0 +1,11 @@
+Joint Controller-A / Controller-B / phase-lead search
+Status: complete
+Minimum A NCF at alpha=1: 0.25
+Selected candidate: 2556
+A BW/PM: 60 / 70
+B BW/PM: 50 / 45
+A Kp/Ki: 1.13564569209 / 65.2676600196
+B Kp/Ki: 0.334891610957 / 69.7212755404
+Lead gain/zero/pole: 31.6431547 / 49.3502225 / 1657.846121
+A/B NCF at alpha=1: 0.25024625 / 0.34401073
+A/B/switched J4: 11.49 / 27.2 / 13.49 %

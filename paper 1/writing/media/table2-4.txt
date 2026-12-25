@@ -1,0 +1,92 @@
+\documentclass[10pt, a4paper]{article}
+
+% --- UNIVERSAL PREAMBLE BLOCK ---
+\usepackage[a4paper, top=2.5cm, bottom=2.5cm, left=2cm, right=2cm]{geometry}
+\usepackage{fontspec}
+
+\usepackage[english, bidi=basic, provide=*]{babel}
+
+\babelprovide[import, onchar=ids fonts]{english}
+
+% Set default font to Serif (academic style) in the main (rm) slot
+\babelfont{rm}{Noto Serif}
+
+% --- ADDITIONAL PACKAGES ---
+\usepackage{booktabs} % For professional quality tables
+\usepackage{amsmath}  % For mathematical notation
+\usepackage{caption}  % For improved caption spacing
+
+\begin{document}
+
+% Start numbering at 2
+\setcounter{table}{1}
+
+\section*{Normalized RMS Error Analysis}
+
+The following tables summarize the displacement normalized Root Mean Square (RMS) error across various test segments and benchmark cases.
+
+% --- TABLE 2 (J_4) ---
+\begin{table}[htbp]
+\centering
+\caption{$J_4$, normalized RMS global displacement error of the first floor.}
+\begin{tabular}{llcccc}
+\toprule
+ & & \multicolumn{4}{c}{$J_4$} \\
+\cmidrule(lr){3-6}
+ & & Segment 1 & Segment 2 & Segment 3 & \\
+ & & ($t < 7$s) & ($7 < t < 12$s) & ($t > 12$s) & Overall \\
+\midrule
+Original Benchmark & & 16.20\% & 34.90\% & 38.12\% & 36.08\% \\
+\midrule
+ & Case I & 18.39\% & 33.61\% & 37.83\% & 35.53\% \\
+Modified Benchmark & Case II & 17.41\% & 27.04\% & NA & NA \\
+ & Case III & 17.41\% & 27.04\% & 78.67\% & 62.88\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\vspace{1em}
+
+% --- TABLE 3 (J_5) ---
+\begin{table}[htbp]
+\centering
+\caption{$J_5$, normalized RMS relative displacement error of the second floor.}
+\begin{tabular}{llcccc}
+\toprule
+ & & \multicolumn{4}{c}{$J_5$} \\
+\cmidrule(lr){3-6}
+ & & Segment 1 & Segment 2 & Segment 3 & \\
+ & & ($t < 7$s) & ($7 < t < 12$s) & ($t > 12$s) & Overall \\
+\midrule
+Original Benchmark & & 13.13\% & 31.51\% & 33.96\% & 32.26\% \\
+\midrule
+ & Case I & 14.07\% & 27.85\% & 30.92\% & 29.14\% \\
+Modified Benchmark & Case II & 12.60\% & 19.14\% & NA & NA \\
+ & Case III & 12.60\% & 19.14\% & 69.81\% & 55.14\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\vspace{1em}
+
+% --- TABLE 4 (J_6) ---
+\begin{table}[htbp]
+\centering
+\caption{$J_6$ normalized RMS relative displacement error of the third floor.}
+\begin{tabular}{llcccc}
+\toprule
+ & & \multicolumn{4}{c}{$J_6$} \\
+\cmidrule(lr){3-6}
+ & & Segment 1 & Segment 2 & Segment 3 & \\
+ & & ($t < 7$s) & ($7 < t < 12$s) & ($t > 12$s) & Overall \\
+\midrule
+Original Benchmark & & 13.20\% & 31.63\% & 34.07\% & 32.38\% \\
+\midrule
+ & Case I & 14.13\% & 28.00\% & 31.08\% & 29.31\% \\
+Modified Benchmark & Case II & 12.66\% & 19.07\% & NA & NA \\
+ & Case III & 12.66\% & 19.07\% & 69.36\% & 54.83\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}

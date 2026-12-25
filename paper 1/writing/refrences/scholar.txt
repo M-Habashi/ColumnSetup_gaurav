@@ -1,0 +1,6 @@
+@book{bode1945network,
+  title={Network analysis and feedback amplifier design},
+  author={Bode, Hendrik W},
+  year={1945},
+  publisher={D. Van Nostrand Company, Inc.}
+}

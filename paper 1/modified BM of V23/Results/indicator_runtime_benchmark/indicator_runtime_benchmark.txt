@@ -1,0 +1,23 @@
+Online NCF indicator runtime benchmark
+Completed: 30-Aug-2026 22:17:58
+Benchmark type: MATLAB host benchmark (not real-time target)
+Machine: AMD Ryzen 7 5800H with Radeon Graphics
+Architecture: win64
+MATLAB: 25.2.0.2998904 (R2025b)
+Operating system: Microsoft Windows 11 Pro
+Repetitions: 1000
+RTHS sampling frequency: 4096 Hz
+Major-step period: 244.140625 us
+Indicator stride: 100 major steps
+Indicator update rate: 40.96 Hz
+Indicator deadline: 24.4140625 ms
+Frequency range: 0.1 to 10000 rad/s
+Unique frequencies per margin: 10000
+Margins per slow update: 3
+Frequency-controller pairs per slow update: 30000
+
+Mode | Margins | Frequency-controller pairs | Median us | P95 us | P99 us | Maximum us | Median deadline % | P99 deadline % | Maximum deadline %
+One margin | 1 | 10000 | 433.55 | 527.83 | 661.473 | 8670.9 | 1.77582 | 2.70939 | 35.516
+Three-margin slow task | 3 | 30000 | 1308.55 | 1594.24 | 1943.24 | 5238.9 | 5.35982 | 7.95949 | 21.4585
+
+Caution: these are host MATLAB timings, not Speedgoat or Simulink Real-Time measurements.

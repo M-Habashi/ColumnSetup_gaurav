@@ -1,0 +1,7 @@
+Controller-B / shared phase-lead NCF search
+Status: exhausted
+Updated: 22-Aug-2026 21:38:32
+
+Baseline J4 A/B: 31.95 / 39.59 %
+Baseline lead gain/zero/pole: 31.6431547 / 49.3502225 / 1657.846121
+Selected candidate: NaN
