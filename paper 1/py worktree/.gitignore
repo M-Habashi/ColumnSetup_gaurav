@@ -6,7 +6,6 @@
 !*.slx
 !*.md
 !*.txt
-!*.mat
 !*.pdf
 
 # Track the component-based technical report source and generated data.
@@ -21,3 +20,4 @@
 
 # Allow directories (needed to traverse to files)
 !*/
+slprj/
