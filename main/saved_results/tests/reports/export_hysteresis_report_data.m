@@ -2,10 +2,11 @@ function export_hysteresis_report_data
 %% Export saved RTHS force-displacement loops for the HTML explorer.
 
 reportFolder = fileparts(mfilename('fullpath'));
+siteFolder = 'C:\Users\Victus\Desktop\folder_working\d_ai\lab_sites\site'; % lab_sites web root
 projectFolder = fileparts(fileparts(fileparts(reportFolder)));
 testFolder = fullfile(projectFolder, 'saved_results', 'tests');
 addpath(fullfile(projectFolder, 'helpers', 'utils'));
-dataFolder = fullfile(reportFolder, 'data', 'tests');
+dataFolder = fullfile(siteFolder, 'data', 'tests');
 if ~isfolder(dataFolder)
     mkdir(dataFolder)
 end
@@ -99,7 +100,7 @@ end
 manifest = struct('root', 'saved_results/tests', ...
     'generated_at', char(datetime('now', 'Format', ...
     'yyyy-MM-dd''T''HH:mm:ssXXX')), 'files', {manifestFiles});
-writeJson(fullfile(reportFolder, 'data', 'test-manifest.json'), manifest)
+writeJson(fullfile(siteFolder, 'data', 'test-manifest.json'), manifest)
 fprintf('Wrote %d test entries to the hysteresis explorer.\n', numel(files))
 end
 

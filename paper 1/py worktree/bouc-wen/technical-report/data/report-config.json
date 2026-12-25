@@ -1,0 +1,25 @@
+{
+  "brand": "BOUC-WEN HYSTERESIS",
+  "title": "Steel Frame Evidence and Non-degrading Bouc-Wen Hysteresis",
+  "accent": "#72BFE5",
+  "articles": [
+    {
+      "id": "article-1",
+      "label": "Kuo evidence note",
+      "summary": "Why the Kuo paper supports a qualified claim of seismic degradation in steel moment frames.",
+      "component": "components/article-overview.html"
+    },
+    {
+      "id": "article-2",
+      "label": "Non-degrading Bouc-Wen calibration",
+      "summary": "One fixed parameter set with Python-only cyclic and reduced-order hybrid plot generation, checked against frozen Simulink evidence within 5%.",
+      "component": "components/article-method.html"
+    },
+    {
+      "id": "article-3",
+      "label": "First yield",
+      "summary": "One-kilonewton elastic FE scaling to the first yield force and displacement of the two-column specimen.",
+      "component": "components/article-yield-capacity.html"
+    }
+  ]
+}

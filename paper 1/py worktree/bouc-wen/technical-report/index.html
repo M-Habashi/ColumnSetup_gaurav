@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Three-article technical report on steel-frame evidence, one non-degrading Bouc-Wen hysteresis calibration, and unit-load scaling to first yield.">
+  <title>Steel Frame Evidence and Non-degrading Bouc-Wen Hysteresis</title>
+  <script>if ("scrollRestoration" in history) history.scrollRestoration = "manual";</script>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/base.css?v=20260816-26">
+    <link rel="stylesheet" href="styles/content.css?v=20260816-26">
+    <link rel="stylesheet" href="styles/plots.css?v=20260816-32">
+    <link rel="stylesheet" href="styles/responsive.css?v=20260812-18">
+</head>
+<body data-report-config="data/report-config.json">
+  <header class="topbar">
+    <button class="article-panel-toggle" type="button" id="articlePanelToggle" aria-controls="articlePanel" aria-expanded="false">
+      <span class="menu-mark" aria-hidden="true"></span><span>Articles</span>
+    </button>
+    <div class="brand"><img class="project-logo" src="assets/logo.svg" alt=""><strong id="reportBrand">Technical Report</strong><span id="articleLabel">Loading</span></div>
+    <div class="reading-progress" id="readingProgress" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+  </header>
+
+  <aside class="article-panel" id="articlePanel" aria-label="Report articles" aria-hidden="true">
+    <div class="article-panel-head">
+      <strong id="drawerTitle">Report articles</strong>
+      <button class="article-panel-close" type="button" id="articlePanelClose" aria-label="Close article panel">×</button>
+    </div>
+    <div class="article-list" id="articleList"></div>
+  </aside>
+
+  <button class="article-panel-backdrop" type="button" id="articlePanelBackdrop" aria-label="Close article panel"></button>
+  <div class="report-viewport" id="reportViewport">
+    <div id="articleMount"><p class="sr-only" role="status">Loading report articles.</p></div>
+    <noscript><main class="load-error"><h1>JavaScript is required</h1><p>This report loads article components in the browser.</p></main></noscript>
+  </div>
+
+    <script type="module" src="scripts/main.js?v=20260817-35"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+{
+  "page": "manuscript2_journal.html",
+  "version": 211,
+  "saved": "2026-11-18T05:43:58.426Z",
+  "comments": [
+    {
+      "id": "c1794980107778",
+      "section": "Opening",
+      "quote": " uncertain",
+      "prefix": "redictions of inelastic seismic response",
+      "suffix": ", so experiments remain the most reliabl",
+      "text": "strong statement, can be inaccurate, maybe? are not yet trustworthy? maybe?",
+      "created": "2026-11-18T05:35:07.778Z"
+    },
+    {
+      "id": "c1794980410130",
+      "section": "Opening",
+      "quote": "In the displacement-controlled arrangement presented by Silva et al. [8], a transfer system imposes the computed interface displacement on the specimen. The specimen force is measured and returned to the numerical substructure, which computes the next displacement. The transfer system that imposes this displacement comprises an inner-loop controller, a servo-valve and a hydraulic actuator. ",
+      "prefix": " accounted for in displacement control.\n",
+      "suffix": "However, Dyke et al. [9] showed that the",
+      "text": "this is redundancy, i like the reference but we can refer to it s a benchmrk that hs been usefule for the comunity by providing... also we hve to mention the dyke work first because it silvas work was built on it. also we should hve a citation of the work done by sspencer here where he provided parametric model of the actutors and servo valve...",
+      "created": "2026-11-18T05:40:10.130Z"
+    },
+    {
+      "id": "c1794980533535",
+      "section": "Opening",
+      "quote": "However",
+      "prefix": "a servo-valve and a hydraulic actuator. ",
+      "suffix": ", Dyke et al. [9] showed that the dynami",
+      "text": "no the correct connection here, silvas work was built on it",
+      "created": "2026-11-18T05:42:13.535Z"
+    },
+    {
+      "id": "c1794980574754",
+      "section": "Opening",
+      "quote": "To improve tracking despite this coupling, an outer controller acts on the tracking error. This error is the difference between a reference derived from the computed displacement and the measured actuator displacement. Feedback of the measured displacement closes the outer controller loop around the transfer system and specimen, which together form its plant. The behavior that motivates the physical testing of the specimen therefore also changes the dynamics that the outer controller must stabilize.",
+      "prefix": " through control–structure interaction. ",
+      "suffix": "\nWhen the specimen degrades during the e",
+      "text": "think gin aabout this connection. this is should be combined witbh the spncer ciatation thee oldest thaat describes parametric dynamics of the ctuator",
+      "created": "2026-11-18T05:42:54.754Z"
+    }
+  ]
+}

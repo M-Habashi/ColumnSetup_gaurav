@@ -1,0 +1,28 @@
+{
+  "doi": "10.48550/arxiv.2404.01575",
+  "title": "Real-Time Hybrid Simulation for Infrastructure Degradation Assessment: Conceptual Framework and Illustrative Application",
+  "authors": [
+    {
+      "authorName": "Manuel Salmerón"
+    },
+    {
+      "authorName": "Herta Montoya"
+    },
+    {
+      "authorName": "Edwin Patino"
+    }
+  ],
+  "publisher": "arXiv",
+  "year": 2024,
+  "date": "2024-01-01",
+  "isOa": true,
+  "contentDenied": false,
+  "access": {
+    "url": "https://arxiv.org/pdf/2404.01575",
+    "source": "oa_url",
+    "accessType": "open",
+    "contentType": "pdf",
+    "description": "View PDF"
+  },
+  "url": "https://arxiv.org/pdf/2404.01575"
+}

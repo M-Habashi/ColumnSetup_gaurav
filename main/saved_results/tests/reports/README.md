@@ -1,24 +1,18 @@
-# RTHS Hysteresis Explorer
+# RTHS report data export
 
-Refresh the browser data after adding or changing saved tests:
+The website (report, SP3 video player, SP3 3D replay) lives in the `lab_sites`
+repo at `C:\Users\Victus\Desktop\folder_working\d_ai\lab_sites`. Serving,
+deployment to https://rths-viewer.vercel.app and the Box download links are
+documented there.
 
-```matlab
-export_hysteresis_report_data
-```
+This folder keeps only the MATLAB exporters that read the saved test MAT files:
 
-The export also replays each test's numerical FEM from the logged `fm`
-(`recompute_numerical_sub_response`) to add the base shear `vb` [N], the
-first-floor displacement `x1` [mm], and the `corr(d_n, dm)` replay check used by
-the Base shear article.
+- `export_hysteresis_report_data` writes `lab_sites/site/data/tests/*.json` and
+  `test-manifest.json`. It also replays each test's numerical FEM from the
+  logged `fm` (`recompute_numerical_sub_response`) to add the base shear `vb`
+  [N], the first-floor displacement `x1` [mm], and the `corr(d_n, dm)` replay
+  check used by the Base shear article.
+- `export_all_hysteresis_xlsx` writes the original XLSX files to `downloads/`
+  (local only; they are published through Box).
 
-Then run the report-local server so aliases, archived files, selections, colors,
-alpha, time cutoff, and zoom persist in `data/report-metadata.json`:
-
-```powershell
-python serve_report.py
-```
-
-Open `http://localhost:8010`. The report scans data exported from
-`saved_results/tests/**/*.mat`; it never modifies the source MAT files.
-Renaming and archiving are report-only metadata operations; original MAT names
-and paths remain unchanged and are retained in the metadata file.
+The exporters never modify the source MAT files.

@@ -16,5 +16,8 @@ main/OSI_tests/overloadin_test/mex_build/
 *.slx.autosave
 *.zip
 .playwright-mcp/
-writing/.agent/worktree/
-writing/.agent/suggest/
+paper 2/.agent/worktree/
+paper 2/.agent/suggest/
+
+# Never commit MATLAB data files
+*.mat

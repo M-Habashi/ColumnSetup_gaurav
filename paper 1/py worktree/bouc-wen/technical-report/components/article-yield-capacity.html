@@ -1,0 +1,172 @@
+<article class="report-article" id="article-3" data-article="article-3" hidden>
+  <div class="report-intro">
+    <header class="intro reveal">
+      <div class="intro-copy">
+        <span class="context-line">Article 3 | Physical substructure</span>
+        <h1>Lateral yield capacity of the two-column specimen</h1>
+        <p>Apply 1.00 kN laterally to the elastic frame, read the resulting member moment and displacement, and scale that single result until the first section reaches <span class="mono">M<sub>y</sub> = f<sub>y</sub>S<sub>x</sub></span>.</p>
+        <div class="status-line"><strong>UNIT-LOAD METHOD</strong><span>No plastic analysis is needed. One linear FE solution supplies both the moment scale and the yield displacement.</span></div>
+      </div>
+      <aside class="intro-aside verdict">
+        <strong>Yield force</strong>
+        <p><span class="yield-force-value">14.61 kN</span><span class="yield-force-label">The welded beam first reaches its elastic yield moment.</span></p>
+        <p class="yield-force-secondary"><span class="mono">d<sub>y</sub> = 7.69 mm</span> from the same linear scale factor.</p>
+      </aside>
+    </header>
+  </div>
+
+  <div class="report-layout">
+    <aside class="toc-rail">
+      <nav class="toc-nav" aria-label="Physical substructure yield-capacity sections">
+        <h2 class="rail-title">Physical frame</h2>
+        <div class="nav">
+          <a class="is-active" href="#yield-specimen"><span class="nav-index">01</span><span>Unit load</span></a>
+          <a href="#yield-fe-schematic"><span class="nav-index">02</span><span>FE sketch</span></a>
+          <a href="#yield-capacity"><span class="nav-index">03</span><span>Scale to yield</span></a>
+        </div>
+      </nav>
+    </aside>
+
+    <main>
+      <section id="yield-specimen" class="reveal">
+        <div class="section-heading">
+          <h2>1. Start with a 1 kN elastic load</h2>
+          <p>The two pinned bases restrain translation and release rotation. A 1.00 kN horizontal force is applied at the top-right node of the three-element elastic frame.</p>
+        </div>
+        <div class="system-strip" aria-label="Unit-load yield-capacity workflow">
+          <div class="system-node"><strong>Load</strong><span>F<sub>ref</sub> = 1.00 kN</span></div>
+          <div class="system-node"><strong>Solve</strong><span>linear elastic FE</span></div>
+          <div class="system-node"><strong>Read</strong><span>M<sub>ref</sub>, d<sub>ref</sub></span></div>
+          <div class="system-node"><strong>Scale</strong><span>M<sub>ref</sub> &rarr; M<sub>y</sub></span></div>
+        </div>
+        <div class="metric-grid">
+          <div class="metric"><span>Reference force</span><strong>1.00</strong><span class="metric-detail">kN at the top-right node</span></div>
+          <div class="metric"><span>Maximum elastic moment</span><strong>0.3210</strong><span class="metric-detail">kN&middot;m at the right end of B1</span></div>
+          <div class="metric"><span>Reference displacement</span><strong>0.5267</strong><span class="metric-detail">mm at the loaded node</span></div>
+        </div>
+      </section>
+
+      <section id="yield-fe-schematic" class="reveal">
+        <div class="section-heading">
+          <h2>2. Finite-element reference case</h2>
+          <p>The retained sketch shows the three planar Euler-Bernoulli elements, the two base pins, the rigid top joints, and the location of the 1 kN reference load.</p>
+        </div>
+        <figure class="static-figure engineering-schematic">
+          <svg viewBox="0 0 920 470" role="img" aria-labelledby="fe-schematic-title fe-schematic-desc">
+            <title id="fe-schematic-title">Finite-element schematic of the physical two-column frame</title>
+            <desc id="fe-schematic-desc">A one-bay portal frame with two pinned bases, rigid top joints, two column elements and one beam element. An inset shows the six local degrees of freedom of a two-dimensional frame element.</desc>
+            <defs>
+              <marker id="schematic-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 0 L 10 5 L 0 10 z" class="schematic-arrowhead"></path>
+              </marker>
+            </defs>
+
+            <g aria-label="Three-element portal frame">
+              <text x="28" y="35" class="schematic-panel-title">PHYSICAL SUBSTRUCTURE</text>
+              <line x1="150" y1="350" x2="150" y2="105" class="schematic-member"></line>
+              <line x1="465" y1="350" x2="465" y2="105" class="schematic-member"></line>
+              <line x1="150" y1="105" x2="465" y2="105" class="schematic-member"></line>
+
+              <circle cx="150" cy="105" r="7" class="schematic-rigid-node"></circle>
+              <circle cx="465" cy="105" r="7" class="schematic-rigid-node"></circle>
+              <circle cx="150" cy="350" r="5" class="schematic-pin-node"></circle>
+              <circle cx="465" cy="350" r="5" class="schematic-pin-node"></circle>
+              <path d="M 150 350 L 132 379 L 168 379 Z" class="schematic-pin"></path>
+              <path d="M 465 350 L 447 379 L 483 379 Z" class="schematic-pin"></path>
+              <line x1="126" y1="384" x2="174" y2="384" class="schematic-ground"></line>
+              <line x1="441" y1="384" x2="489" y2="384" class="schematic-ground"></line>
+
+              <text x="176" y="230" class="schematic-element-label">C1: S3&times;5.7</text>
+              <text x="350" y="230" class="schematic-element-label">C2: S3&times;5.7</text>
+              <text x="273" y="86" class="schematic-element-label">B1: welded I-beam</text>
+              <text x="111" y="405" class="schematic-small-label">PIN 1</text>
+              <text x="426" y="405" class="schematic-small-label">PIN 2</text>
+              <text x="105" y="89" class="schematic-small-label">RIGID</text>
+              <text x="420" y="89" class="schematic-small-label">RIGID</text>
+
+              <line x1="465" y1="105" x2="550" y2="105" class="schematic-load" marker-end="url(#schematic-arrow)"></line>
+              <text x="475" y="72" class="schematic-load-label">F<tspan baseline-shift="sub">ref</tspan> = 1.00 kN</text>
+
+              <line x1="150" y1="425" x2="465" y2="425" class="schematic-dimension"></line>
+              <line x1="150" y1="414" x2="150" y2="436" class="schematic-dimension"></line>
+              <line x1="465" y1="414" x2="465" y2="436" class="schematic-dimension"></line>
+              <text x="275" y="451" class="schematic-dimension-label">762 mm</text>
+
+              <line x1="82" y1="105" x2="82" y2="350" class="schematic-dimension"></line>
+              <line x1="72" y1="105" x2="92" y2="105" class="schematic-dimension"></line>
+              <line x1="72" y1="350" x2="92" y2="350" class="schematic-dimension"></line>
+              <text x="51" y="270" class="schematic-dimension-label schematic-vertical-label">641.35 mm</text>
+            </g>
+
+            <g aria-label="Local degrees of freedom of one frame element">
+              <line x1="600" y1="55" x2="600" y2="420" class="schematic-divider"></line>
+              <text x="632" y="35" class="schematic-panel-title">2D FRAME ELEMENT e</text>
+              <line x1="675" y1="235" x2="855" y2="235" class="schematic-member"></line>
+              <circle cx="675" cy="235" r="6" class="schematic-rigid-node"></circle>
+              <circle cx="855" cy="235" r="6" class="schematic-rigid-node"></circle>
+              <text x="662" y="264" class="schematic-element-label">i</text>
+              <text x="848" y="264" class="schematic-element-label">j</text>
+
+              <line x1="675" y1="205" x2="725" y2="205" class="schematic-dof" marker-end="url(#schematic-arrow)"></line>
+              <line x1="675" y1="205" x2="675" y2="155" class="schematic-dof" marker-end="url(#schematic-arrow)"></line>
+              <path d="M 645 235 A 30 30 0 0 1 675 205" class="schematic-dof" marker-end="url(#schematic-arrow)"></path>
+              <text x="706" y="195" class="schematic-small-label">u<tspan baseline-shift="sub">i</tspan></text>
+              <text x="686" y="166" class="schematic-small-label">v<tspan baseline-shift="sub">i</tspan></text>
+              <text x="630" y="205" class="schematic-small-label">&theta;<tspan baseline-shift="sub">i</tspan></text>
+
+              <line x1="855" y1="205" x2="895" y2="205" class="schematic-dof" marker-end="url(#schematic-arrow)"></line>
+              <line x1="855" y1="205" x2="855" y2="155" class="schematic-dof" marker-end="url(#schematic-arrow)"></line>
+              <path d="M 825 235 A 30 30 0 0 1 855 205" class="schematic-dof" marker-end="url(#schematic-arrow)"></path>
+              <text x="880" y="195" class="schematic-small-label">u<tspan baseline-shift="sub">j</tspan></text>
+              <text x="865" y="166" class="schematic-small-label">v<tspan baseline-shift="sub">j</tspan></text>
+              <text x="809" y="205" class="schematic-small-label">&theta;<tspan baseline-shift="sub">j</tspan></text>
+
+              <line x1="692" y1="310" x2="835" y2="310" class="schematic-local-axis" marker-end="url(#schematic-arrow)"></line>
+              <line x1="692" y1="310" x2="692" y2="268" class="schematic-local-axis" marker-end="url(#schematic-arrow)"></line>
+              <text x="840" y="315" class="schematic-small-label">x<tspan baseline-shift="sub">e</tspan></text>
+              <text x="681" y="271" class="schematic-small-label">y<tspan baseline-shift="sub">e</tspan></text>
+              <text x="640" y="370" class="schematic-equation-label">q<tspan baseline-shift="sub">e</tspan> = [u<tspan baseline-shift="sub">i</tspan>, v<tspan baseline-shift="sub">i</tspan>, &theta;<tspan baseline-shift="sub">i</tspan>, u<tspan baseline-shift="sub">j</tspan>, v<tspan baseline-shift="sub">j</tspan>, &theta;<tspan baseline-shift="sub">j</tspan>]<tspan baseline-shift="super">T</tspan></text>
+            </g>
+          </svg>
+          <figcaption>Figure 4. The 1 kN linear-elastic FE reference case. The loaded top-right node moves 0.5267 mm and the largest member-end moment is 0.3210 kN&middot;m in the welded beam B1.</figcaption>
+        </figure>
+      </section>
+
+      <section id="yield-capacity" class="reveal">
+        <div class="section-heading">
+          <h2>3. Scale the elastic result to first yield</h2>
+          <p>The section table supplies the elastic section modulus S<sub>x</sub>. Multiplying it by the nominal steel yield stress gives M<sub>y</sub>; the ratio M<sub>y</sub>/M<sub>ref</sub> scales both force and displacement.</p>
+        </div>
+        <div class="math-block is-key" aria-label="Unit-load scaling equations for lateral yield force and displacement">
+          <math display="block">
+            <mtable columnalign="right left" rowspacing="0.8em">
+              <mtr><mtd><msub><mi>M</mi><mi>y</mi></msub></mtd><mtd><mo>=</mo><msub><mi>f</mi><mi>y</mi></msub><msub><mi>S</mi><mi>x</mi></msub></mtd></mtr>
+              <mtr><mtd><msub><mi>F</mi><mi>y</mi></msub></mtd><mtd><mo>=</mo><msub><mi>F</mi><mtext>ref</mtext></msub><mfrac><msub><mi>M</mi><mi>y</mi></msub><msub><mi>M</mi><mtext>ref</mtext></msub></mfrac></mtd></mtr>
+              <mtr><mtd><msub><mi>d</mi><mi>y</mi></msub></mtd><mtd><mo>=</mo><msub><mi>d</mi><mtext>ref</mtext></msub><mfrac><msub><mi>F</mi><mi>y</mi></msub><msub><mi>F</mi><mtext>ref</mtext></msub></mfrac></mtd></mtr>
+            </mtable>
+          </math>
+          <p class="equation-caption">Here F<sub>ref</sub> = 1.00 kN, M<sub>ref</sub> = 0.321029 kN&middot;m, and d<sub>ref</sub> = 0.526675 mm at the loaded node.</p>
+        </div>
+        <div class="table-shell">
+          <table class="wide-table">
+            <thead><tr><th>Member</th><th>Elastic S<sub>x</sub></th><th>M<sub>y</sub> = f<sub>y</sub>S<sub>x</sub></th><th>M<sub>ref</sub> at 1 kN</th><th>Yield-force candidate</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Welded beam B1</strong></td><td class="number">13,592.6 mm<sup>3</sup></td><td class="number">4.689 kN&middot;m</td><td class="number">0.321029 kN&middot;m</td><td class="number"><strong>14.608 kN</strong></td></tr>
+              <tr><td>S3&times;5.7 columns</td><td class="number">1.67 in<sup>3</sup></td><td class="number">9.441 kN&middot;m</td><td class="number">0.321029 kN&middot;m</td><td class="number">29.410 kN</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="metric-grid">
+          <div class="metric yield-metric"><span>Lateral force at first yield</span><strong>14.61</strong><span class="metric-detail">kN; 1.00 &times; 4.689/0.321029</span></div>
+          <div class="metric yield-metric"><span>Yield displacement</span><strong>7.69</strong><span class="metric-detail">mm; 0.526675 &times; 14.6076</span></div>
+          <div class="metric"><span>First-yield element</span><strong>B1</strong><span class="metric-detail">welded beam; column candidate is 29.41 kN</span></div>
+        </div>
+        <div class="note is-warning">
+          <h3>Interpretation</h3>
+          <p>This is first-fiber yield from a nominal linear elastic model. It does not predict plastic-hinge formation, connection slip, local buckling, cyclic deterioration, or fracture.</p>
+        </div>
+        <p class="source-note">Physical specimen: <a href="https://doi.org/10.3389/fbuil.2023.1270996">Condori Uribe et al. (2023), Section 3.3 and Figure 7</a>. Column properties: <a href="https://www.aisc.org/aisc/publications/steel-construction-manual/aisc-shapes-database-v160/">AISC Shapes Database</a>. Reproducible unit-load calculation: <a href="estimate_frame_yield_capacity.py">estimate_frame_yield_capacity.py</a> and <a href="data/frame-yield-capacity.json">frame-yield-capacity.json</a>.</p>
+      </section>
+    </main>
+  </div>
+</article>

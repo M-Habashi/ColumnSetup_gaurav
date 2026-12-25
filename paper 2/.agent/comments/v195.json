@@ -1,0 +1,52 @@
+{
+  "page": "manuscript2_journal.html",
+  "version": 195,
+  "saved": "2026-11-05T13:35:18.755Z",
+  "comments": [
+    {
+      "id": "c1793885394506",
+      "section": "4.2Test with the fixed outer controller",
+      "quote": "as in the identification tests of Section 2.2. In Section 2.3,",
+      "prefix": " stiffness at the base of the specimen, ",
+      "suffix": " this loss of stiffness lowered the NCF ",
+      "text": "As shown ?",
+      "created": "2026-11-05T13:29:54.507Z"
+    },
+    {
+      "id": "c1793885487693",
+      "section": "4.3Test with the adaptive outer controller",
+      "quote": "active",
+      "prefix": "tion with the adaptive outer controller ",
+      "suffix": ". The specimen is again expected to degr",
+      "text": "On a new idenrical specimen",
+      "created": "2026-11-05T13:31:27.694Z"
+    },
+    {
+      "id": "c1793885545598",
+      "section": "4.3Test with the adaptive outer controller",
+      "quote": "The top subplot uses the lines of Figure 9, the middle subplot shows the measured force fm and the bottom subplot shows the adaptive factor λ.",
+      "prefix": "gure 10 shows the results of this test. ",
+      "suffix": " During the shaking, λ varies between 0.",
+      "text": "No need to reexplain\nThe two plots should have the exact same styles and lines",
+      "created": "2026-11-05T13:32:25.598Z"
+    },
+    {
+      "id": "c1793885587237",
+      "section": "4.3Test with the adaptive outer controller",
+      "quote": "shaking",
+      "prefix": "shows the adaptive factor λ. During the ",
+      "suffix": ", λ varies between 0.24 and 1.0. The des",
+      "text": "There is no shaking ! Durinf the experiment is better",
+      "created": "2026-11-05T13:33:07.238Z"
+    },
+    {
+      "id": "c1793885643865",
+      "section": "4.3Test with the adaptive outer controller",
+      "quote": "As",
+      "prefix": ".3 kN, without any growing oscillation. ",
+      "suffix": " the response dies out near 300 s, λ ris",
+      "text": "Add the ncf odi to this plot and the lambda ro previous plot so they have the same style and lines. Then add a sentence here about when the lambda goes doen as a rection to ncf osi and when ir goes up as the specimen regains so.e sriffness",
+      "created": "2026-11-05T13:34:03.866Z"
+    }
+  ]
+}

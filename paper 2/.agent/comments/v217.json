@@ -1,0 +1,25 @@
+{
+  "page": "manuscript2_journal.html",
+  "version": 217,
+  "saved": "2026-11-23T18:21:32.942Z",
+  "comments": [
+    {
+      "id": "c1795458027337",
+      "section": "Opening",
+      "quote": "as Shing and Mahin [1] noted.",
+      "prefix": "the most reliable means to evaluate it, ",
+      "suffix": " They pointed out, however, that the sha",
+      "text": "No need to as noted just use [1] \nNext sentence should be updated too",
+      "created": "2026-11-23T18:20:27.337Z"
+    },
+    {
+      "id": "c1795458069285",
+      "section": "Opening",
+      "quote": "Specimen degradation changes the plant dynamics and may reduce the effectiveness of the controller tuning, leading to instability that can damage the specimen or laboratory equipment. ",
+      "prefix": "tual tests to compare such controllers.\n",
+      "suffix": "If the experimental substructure has bee",
+      "text": "Gomaa should be cited at the end of this using a number only [#]",
+      "created": "2026-11-23T18:21:09.285Z"
+    }
+  ]
+}

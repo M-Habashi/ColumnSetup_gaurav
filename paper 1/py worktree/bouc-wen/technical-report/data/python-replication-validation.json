@@ -1,0 +1,117 @@
+{
+  "tolerance_fraction": 0.05,
+  "definition": "Each plotted series must have RMS error/reference peak and peak-magnitude relative error no greater than 5%; switch-time relative error uses the same gate.",
+  "hybrid_signals": {
+    "manual_time": {
+      "rms_over_reference_peak": 0.0,
+      "peak_magnitude_relative_error": 0.0,
+      "correlation": 0.9999999999999999,
+      "pass": true
+    },
+    "manual_displacement": {
+      "rms_over_reference_peak": 0.005387488615493878,
+      "peak_magnitude_relative_error": 0.0036195415773624,
+      "correlation": 0.9994305912307204,
+      "pass": true
+    },
+    "manual_force": {
+      "rms_over_reference_peak": 0.006701586385862694,
+      "peak_magnitude_relative_error": 0.004278810487080366,
+      "correlation": 0.9985118571139221,
+      "pass": true
+    },
+    "manual_stiffness": {
+      "rms_over_reference_peak": 0.0,
+      "peak_magnitude_relative_error": 0.0,
+      "correlation": 1.0,
+      "pass": true
+    },
+    "manual_ncf": {
+      "rms_over_reference_peak": 0.024166538466295778,
+      "peak_magnitude_relative_error": 8.601521609181266e-06,
+      "correlation": 0.9621214019417067,
+      "pass": true
+    },
+    "switched_first_floor_displacement": {
+      "rms_over_reference_peak": 0.00892159288523669,
+      "peak_magnitude_relative_error": 0.023114371484872435,
+      "correlation": 0.9987432341492137,
+      "pass": true
+    },
+    "switched_restoring_force": {
+      "rms_over_reference_peak": 0.030194990479692395,
+      "peak_magnitude_relative_error": 0.0001194357532940525,
+      "correlation": 0.9978841893441447,
+      "pass": true
+    },
+    "switched_stiffness": {
+      "rms_over_reference_peak": 0.002180831601764047,
+      "peak_magnitude_relative_error": 0.005304201680672349,
+      "correlation": 0.9998727860454707,
+      "pass": true
+    },
+    "switched_ncf": {
+      "rms_over_reference_peak": 0.016104537618509128,
+      "peak_magnitude_relative_error": 0.005558566659686383,
+      "correlation": 0.995531888876541,
+      "pass": true
+    },
+    "held_ncf": {
+      "rms_over_reference_peak": 0.025114144790781074,
+      "peak_magnitude_relative_error": 0.006722779597612571,
+      "correlation": 0.9879517564765015,
+      "pass": true
+    },
+    "case_ii_time": {
+      "rms_over_reference_peak": 0.0,
+      "peak_magnitude_relative_error": 0.0,
+      "correlation": 0.9999999999999999,
+      "pass": true
+    },
+    "case_ii_scheduled_displacement": {
+      "rms_over_reference_peak": 0.005387488615493878,
+      "peak_magnitude_relative_error": 0.0036195415773624,
+      "correlation": 0.9994305912307204,
+      "pass": true
+    },
+    "case_ii_held_displacement": {
+      "rms_over_reference_peak": 0.005302900047778499,
+      "peak_magnitude_relative_error": 0.0001741662242443597,
+      "correlation": 0.9995102111474948,
+      "pass": true
+    }
+  },
+  "switch_time": {
+    "reference_s": 6.787109,
+    "python_s": 6.789062,
+    "relative_error": 0.00028775138280530275,
+    "pass": true
+  },
+  "cyclic_signals": {
+    "time_s": {
+      "rms_over_reference_peak": 0.0,
+      "peak_magnitude_relative_error": 0.0,
+      "correlation": 1.0,
+      "pass": true
+    },
+    "displacement_mm": {
+      "rms_over_reference_peak": 0.0,
+      "peak_magnitude_relative_error": 0.0,
+      "correlation": 0.9999999999999999,
+      "pass": true
+    },
+    "force_kn": {
+      "rms_over_reference_peak": 0.0,
+      "peak_magnitude_relative_error": 0.0,
+      "correlation": 1.0,
+      "pass": true
+    },
+    "energy_mm2": {
+      "rms_over_reference_peak": 0.0,
+      "peak_magnitude_relative_error": 0.0,
+      "correlation": 0.9999999999999999,
+      "pass": true
+    }
+  },
+  "overall_pass": true
+}

@@ -1,0 +1,61 @@
+{
+  "page": "manuscript2_journal.html",
+  "version": 159,
+  "saved": "2026-11-02T19:11:10.830Z",
+  "comments": [
+    {
+      "id": "c1793645617963",
+      "section": "3.1.4Adaptive factor update",
+      "quote": "Adaptive factor update",
+      "prefix": " the adaptive factor that it sets.\n3.1.4",
+      "suffix": "\nThe NCF OSI margin indicates whether th",
+      "text": "Adaptive controller update",
+      "created": "2026-11-02T18:53:37.964Z"
+    },
+    {
+      "id": "c1793646304711",
+      "section": "3.1.4Adaptive factor update",
+      "quote": "Table 1",
+      "prefix": "btar is the target NCF margin listed in ",
+      "suffix": ", and a negative error indicates insuffi",
+      "text": "as recommended by .. paper  . also let's dicuss this. are we using th recommended value we aalready stated in our first paper",
+      "created": "2026-11-02T19:05:04.711Z"
+    },
+    {
+      "id": "c1793646383164",
+      "section": "3.1.4Adaptive factor update",
+      "quote": "μκ",
+      "prefix": "rgin error:\nλn+1={λnexp(κen),en<0,λnexp(",
+      "suffix": "en),en≥0,λn+1∈[λmin,1].(40)\nHere κ is th",
+      "text": "we caan use chi_ and chi_ instead of having mu cji !",
+      "created": "2026-11-02T19:06:23.164Z"
+    },
+    {
+      "id": "c1793646571411",
+      "section": "3.1.4Adaptive factor update",
+      "quote": "Here κ is the adaptation gain, and μ is the ratio of the recovery rate to the reduction rate. Each update thus adds κen to logλn, or μκen when the margin is sufficient. The adaptive factor therefore keeps changing until the margin reaches the target or λ reaches a bound. With the values in Table 1, a margin 0.1 below the target reduces λ by about 6% per update. A margin 0.1 above the target raises λ by only about 2%, so recovery is about three times slower than reduction. The adaptive factor stays between the smallest permitted value λmin and one, which corresponds to the full controller output.",
+      "prefix": "n<0,λnexp(μκen),en≥0,λn+1∈[λmin,1].(40)\n",
+      "suffix": "\nThe updated factor λn+1 scales the cont",
+      "text": "this cn be simpler without mentioing table 1 or any specific values",
+      "created": "2026-11-02T19:09:31.411Z"
+    },
+    {
+      "id": "c1793646629777",
+      "section": "3.1.4Adaptive factor update",
+      "quote": "output reduced or restored at this",
+      "prefix": "ate already accounts for the controller ",
+      "suffix": " update.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+      "text": "remove this it can just be accounts for adaptive controller update",
+      "created": "2026-11-02T19:10:29.777Z"
+    },
+    {
+      "id": "c1793646664731",
+      "section": "3.1.4Adaptive factor update",
+      "quote": "Flowchart of one NCF OSI update. The reference u and the measured displacement y provide the spectra for direct identification and output-power inference. The two measured margins are fused bin by bin with the margin from the prior identification of the initial state. The minimum of the fused margin over frequency, bOSI, then updates the adaptive factor λ.",
+      "prefix": "ation (40)\nwid\nwpow\nw0\nbOSI\n\n\nFigure 5. ",
+      "suffix": "\n3.2Calibration\nThe equations of Section",
+      "text": "make this shorter",
+      "created": "2026-11-02T19:11:04.731Z"
+    }
+  ]
+}

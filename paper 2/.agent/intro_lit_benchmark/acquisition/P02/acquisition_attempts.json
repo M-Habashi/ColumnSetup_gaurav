@@ -1,0 +1,61 @@
+[
+  {
+    "label": "official_pdf",
+    "url": "https://www.frontiersin.org/journals/built-environment/articles/10.3389/fbuil.2023.1270996/pdf",
+    "acquired_at_utc": "2026-11-03T08:31:40.416517+00:00",
+    "http_status": 200,
+    "final_url": "https://www.frontiersin.org/journals/built-environment/articles/10.3389/fbuil.2023.1270996/pdf",
+    "content_type": "application/pdf",
+    "bytes": 7809817,
+    "pdf_signature": true,
+    "local_file": "original.pdf",
+    "page_count": 28,
+    "page_char_counts": [
+      16379,
+      27864,
+      27528,
+      14447,
+      11611,
+      11464,
+      26107,
+      9947,
+      6594,
+      16246,
+      19581,
+      6643,
+      29367,
+      14203,
+      3867,
+      19269,
+      34560,
+      32863,
+      13288,
+      14057,
+      21751,
+      27919,
+      6894,
+      6661,
+      7158,
+      48148,
+      24339,
+      26341
+    ],
+    "extracted_chars": 525813,
+    "pdf_metadata": {
+      "/CreationDate": "D:20231123075240+05'30'",
+      "/Creator": "Arbortext Advanced Print Publisher 9.1.510/W Unicode",
+      "/Producer": "Acrobat Distiller 7.0 (Windows)",
+      "/ModDate": "D:20231123075240+05'30'"
+    }
+  },
+  {
+    "label": "crossref",
+    "url": "https://api.crossref.org/works/10.3389/fbuil.2023.1270996",
+    "acquired_at_utc": "2026-11-03T08:31:40.416517+00:00",
+    "http_status": 200,
+    "final_url": "https://api.crossref.org/works/10.3389/fbuil.2023.1270996",
+    "content_type": "application/json",
+    "bytes": 23722,
+    "pdf_signature": false
+  }
+]

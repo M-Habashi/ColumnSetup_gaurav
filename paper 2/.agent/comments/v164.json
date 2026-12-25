@@ -1,0 +1,25 @@
+{
+  "page": "manuscript2_journal.html",
+  "version": 164,
+  "saved": "2026-11-02T19:58:24.847Z",
+  "comments": [
+    {
+      "id": "c1793649459940",
+      "section": "3.2Calibration",
+      "quote": " fix",
+      "prefix": "Calibration\nThe equations of Section 3.1",
+      "suffix": " the structure of the estimator and the ",
+      "text": "fix ?!",
+      "created": "2026-11-02T19:57:39.940Z"
+    },
+    {
+      "id": "c1793649487057",
+      "section": "3.2Calibration",
+      "quote": " Table 1 lists these parameters with their values and roles, and six of them are design values.",
+      "prefix": " leave the values of 14 parameters open.",
+      "suffix": " These design values follow from the tes",
+      "text": "this is vrty wrong technical writing approach let's discuss",
+      "created": "2026-11-02T19:58:07.057Z"
+    }
+  ]
+}

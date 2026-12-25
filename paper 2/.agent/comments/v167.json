@@ -1,0 +1,97 @@
+{
+  "page": "manuscript2_journal.html",
+  "version": 167,
+  "saved": "2026-11-03T00:10:43.902Z",
+  "comments": [
+    {
+      "id": "c1793663995855",
+      "section": "3.2Calibration",
+      "quote": "the ",
+      "prefix": "he estimated margin. These cases assess ",
+      "suffix": "tradeoff between stability and tracking ",
+      "text": "Adaptive controller ability to ..",
+      "created": "2026-11-02T23:59:55.855Z"
+    },
+    {
+      "id": "c1793664035235",
+      "section": "3.2Calibration",
+      "quote": "Role",
+      "prefix": " and the adaptive controller.SymbolValue",
+      "suffix": "fs2048 HzSampling frequencyΔt0.125 sUpda",
+      "text": "Description better than role",
+      "created": "2026-11-03T00:00:35.236Z"
+    },
+    {
+      "id": "c1793664063962",
+      "section": "3.2Calibration",
+      "quote": "linear",
+      "prefix": "δn makes this mixture equivalent to the ",
+      "suffix": " plant (1−δn)H0+δnHd. The true margin is",
+      "text": "Remoce linear",
+      "created": "2026-11-03T00:01:03.962Z"
+    },
+    {
+      "id": "c1793664101311",
+      "section": "3.2Calibration",
+      "quote": "discussed in Section 3.1.2",
+      "prefix": " to δ=0 emulates the stiffness recovery ",
+      "suffix": " and tests whether the recovery update r",
+      "text": "Remove",
+      "created": "2026-11-03T00:01:41.311Z"
+    },
+    {
+      "id": "c1793664132217",
+      "section": "3.2Calibration",
+      "quote": "and",
+      "prefix": "citation covers frequencies up to 10 Hz ",
+      "suffix": " leaves the 35–39 Hz frequencies unexcit",
+      "text": "Only and",
+      "created": "2026-11-03T00:02:12.217Z"
+    },
+    {
+      "id": "c1793664204160",
+      "section": "3.2Calibration",
+      "quote": "Excitation",
+      "prefix": " 2. Calibration cases.CaseDamage history",
+      "suffix": "Adaptive factor1SuddenWideband, 2–80 HzF",
+      "text": "Dont mentiotn the starting 2 hz just mention up to",
+      "created": "2026-11-03T00:03:24.160Z"
+    },
+    {
+      "id": "c1793664475856",
+      "section": "3.2Calibration",
+      "quote": "The roughness is the median absolute second difference of bOSI, multiplied by 1000",
+      "prefix": " the indicator follows the true margin. ",
+      "suffix": ", which measures the scatter between upd",
+      "text": "Mention as equation not just descriptikn",
+      "created": "2026-11-03T00:07:55.857Z"
+    },
+    {
+      "id": "c1793664527854",
+      "section": "3.2Calibration",
+      "quote": "The travel is the total variation of λ, which measures how much the controller output is adjusted. ",
+      "prefix": "tes without penalizing a steady change. ",
+      "suffix": "The unsafe time is the percentage of tim",
+      "text": "Remove this",
+      "created": "2026-11-03T00:08:47.854Z"
+    },
+    {
+      "id": "c1793664565960",
+      "section": "3.2Calibration",
+      "quote": "0.02",
+      "prefix": "s the percentage of time with bNCF<btar−",
+      "suffix": ", so small deviations of a loop held at ",
+      "text": "No need to mention tge -0.02",
+      "created": "2026-11-03T00:09:25.960Z"
+    },
+    {
+      "id": "c1793664610504",
+      "section": "3.2Calibration",
+      "quote": "Table 3. Calibration metrics with btar=0.4.CaseEstimation errorRoughnessTravel of λUnsafe time (%)10.01410.5—34.820.01411.8—25.130.0170.010—34.840.0320.52—25.150.01410.11.441.560.01511.11.380.070.0220.0232.443.680.0370.532.641.0",
+      "prefix": "oop held at the target are not counted.\n",
+      "suffix": "\nWith λ fixed, the estimation error stay",
+      "text": "This table is not necessary\nJust mention the final cost function as the sum of all metrics which we need to minimize",
+      "created": "2026-11-03T00:10:10.504Z"
+    }
+  ]
+}

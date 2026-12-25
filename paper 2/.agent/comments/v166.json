@@ -1,0 +1,70 @@
+{
+  "page": "manuscript2_journal.html",
+  "version": 166,
+  "saved": "2026-11-02T21:25:49.315Z",
+  "comments": [
+    {
+      "id": "c1793654387951",
+      "section": "3.2Calibration",
+      "quote": "damage",
+      "prefix": "dently computed true margin bNCF as the ",
+      "suffix": " changes.\nThe true margin is obtained fr",
+      "text": "Specimen",
+      "created": "2026-11-02T21:19:47.951Z"
+    },
+    {
+      "id": "c1793654483751",
+      "section": "3.2Calibration",
+      "quote": "damage",
+      "prefix": "acy for the chosen parameter set as the ",
+      "suffix": " changes. In the second category, the ad",
+      "text": "Specimen",
+      "created": "2026-11-02T21:21:23.752Z"
+    },
+    {
+      "id": "c1793654535706",
+      "section": "3.2Calibration",
+      "quote": "law",
+      "prefix": "ameters of the NCF OSI and the adaptive ",
+      "suffix": ". The averaging weights follow η=1−exp(−",
+      "text": "This is a general comment any adaptive law should be adaptive controller",
+      "created": "2026-11-02T21:22:15.706Z"
+    },
+    {
+      "id": "c1793654584597",
+      "section": "3.2Calibration",
+      "quote": "averaging weights follow η=1−exp(−Δt/τ) and the recovery factor follows rg=exp(−Δt/τ) from the listed time constant",
+      "prefix": "f the NCF OSI and the adaptive law. The ",
+      "suffix": ".SymbolValueτRoleΔt0.125 s—Update interv",
+      "text": "Remove this",
+      "created": "2026-11-02T21:23:04.598Z"
+    },
+    {
+      "id": "c1793654623080",
+      "section": "3.2Calibration",
+      "quote": "τ",
+      "prefix": "rom the listed time constant.SymbolValue",
+      "suffix": "RoleΔt0.125 s—Update intervalTw, N0.5 s,",
+      "text": "Remove tau column, can be merged with the last one if exists",
+      "created": "2026-11-02T21:23:43.080Z"
+    },
+    {
+      "id": "c1793654670423",
+      "section": "3.2Calibration",
+      "quote": "Tw, N0.5 s, 1024—Window duration and samples per window at fs=2048 Hz",
+      "prefix": "ymbolValueτRoleΔt0.125 s—Update interval",
+      "suffix": "Ω2–80 Hz, 37 bins—Analysis frequencies, ",
+      "text": "Fs is row\nNo need to list N",
+      "created": "2026-11-02T21:24:30.423Z"
+    },
+    {
+      "id": "c1793654712980",
+      "section": "3.2Calibration",
+      "quote": "Ω",
+      "prefix": "ion and samples per window at fs=2048 Hz",
+      "suffix": "2–80 Hz, 37 bins—Analysis frequencies, 5",
+      "text": "No need to mention how many bins no need to mention what is excluded actually lets remove it from the table",
+      "created": "2026-11-02T21:25:12.980Z"
+    }
+  ]
+}

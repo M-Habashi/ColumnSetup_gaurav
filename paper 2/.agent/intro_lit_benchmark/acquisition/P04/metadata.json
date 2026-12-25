@@ -1,0 +1,116 @@
+{
+  "id": "P04",
+  "title": "Real-Time Hybrid Simulation for Infrastructure Degradation Assessment: Conceptual Framework and Illustrative Application",
+  "authors": [
+    "Manuel Salmeron",
+    "Herta Montoya",
+    "Edwin Patino",
+    "Ingrid E. Madera Sierra",
+    "Shirley J. Dyke"
+  ],
+  "year": 2024,
+  "doi": "10.1061/jenmdt.emeng-8390",
+  "dyke_coauthor": true,
+  "version": "arXiv preprint 2404.01575v1, submitted 2024-04-02",
+  "version_doi": "10.48550/arXiv.2404.01575",
+  "source_url": "https://arxiv.org/pdf/2404.01575",
+  "source_record_url": "https://arxiv.org/abs/2404.01575v1",
+  "full_text_status": "complete_pdf_and_extracted_text",
+  "scite_fulltext_status": "unavailable_no_readable_text",
+  "local_original": "original.pdf",
+  "local_text": "fulltext.txt",
+  "editorial_notices": [],
+  "editorial_notices_check": "Scite search_literature: editorialNotices field absent, none reported",
+  "acquisition_date": "2026-11-03",
+  "acquired_at_utc": "2026-11-03T08:31:40.416517+00:00",
+  "page_count": 5,
+  "sha256": "be1be0e4db01993b0b0f2a0c9acd52791845a0044edb41af2215a97d4f2d0a50",
+  "section_coverage": [
+    {
+      "section": "Opening/title/authors/abstract",
+      "pdf_pages": [
+        1,
+        1
+      ],
+      "verified": true
+    },
+    {
+      "section": "1. INTRODUCTION",
+      "pdf_pages": [
+        1,
+        1
+      ],
+      "verified": true
+    },
+    {
+      "section": "2. FRAMEWORK OVERVIEW",
+      "pdf_pages": [
+        1,
+        2
+      ],
+      "verified": true
+    },
+    {
+      "section": "3. APPLICATION",
+      "pdf_pages": [
+        2,
+        4
+      ],
+      "verified": true
+    },
+    {
+      "section": "4. CONCLUSIONS",
+      "pdf_pages": [
+        4,
+        4
+      ],
+      "verified": true
+    },
+    {
+      "section": "REFERENCES",
+      "pdf_pages": [
+        5,
+        5
+      ],
+      "verified": true
+    }
+  ],
+  "scite_details": {
+    "source": null,
+    "contentDenied": true,
+    "total_chars": 0,
+    "message": "No readable text is available for this paper. `link` goes to where the user can read it."
+  },
+  "published_version": {
+    "title": "Real-Time Hybrid Simulation for Degradation Assessment: Conceptual Framework and Illustrative Example",
+    "authors": [
+      "Manuel Salmeron",
+      "Herta Montoya",
+      "Edwin Patino",
+      "Ingrid E. Madera Sierra",
+      "Shirley J. Dyke"
+    ],
+    "year": 2025,
+    "doi": "10.1061/jenmdt.emeng-8390",
+    "journal": "Journal of Engineering Mechanics",
+    "volume": "151",
+    "issue": "8",
+    "article_number": "04025037",
+    "source_url": "https://ascelibrary.org/doi/abs/10.1061/JENMDT.EMENG-8390",
+    "local_original": null,
+    "full_text_status": "not_acquired_http_403"
+  },
+  "notes": [
+    "Author names and order checked against PDF title page and complete Crossref record. Scite search lists only the first three authors.",
+    "Scite search returned no editorialNotices field for this DOI. No notice was reported by this check, which is not a guarantee that none exists.",
+    "Original PDF downloaded directly from official public source without credentials or access-restriction bypass.",
+    "Plain text retains embedded text and figure/table captions. PDF remains authoritative for figures, tables, mathematical layout, and glyph rendering.",
+    "ONE paper record includes the 2025 published work and its 2024 preprint. Stored title and year refer to the acquired preprint. Primary doi identifies the published work. version_doi identifies the acquired preprint.",
+    "Acquired-version complete author names/order verified in arXiv record and title page. The PDF prints Ingrid Madera Sierra and Shirley Dyke without middle initials. The arXiv record expands them to Ingrid E. Madera Sierra and Shirley J. Dyke.",
+    "Official ASCE published PDF and landing page returned HTTP 403. Scite published read_fulltext returned zero characters with contentDenied=true. Official arXiv PDF was therefore used as the lawful fallback.",
+    "Scite arXiv metadata marked the paper OA, but read_fulltext returned zero characters with contentDenied=true and no source field. No abstract or snippets were saved as fulltext.txt.",
+    "arXiv submission history contains v1 only, dated Tue, 2 Apr 2024 02:10:28 UTC. Its 5-page PDF is the complete preprint, not the later journal version.",
+    "Publisher record independently verified through public search result and Crossref. Published title and expanded author names differ slightly from the preprint.",
+    "Although the preprint introduction cites a habitat application, this assigned paper itself concerns structural degradation and rubber seismic isolators."
+  ]
+}

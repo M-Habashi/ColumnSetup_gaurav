@@ -1,0 +1,119 @@
+{
+  "system": "two-column physical substructure",
+  "method": "linear 1 kN FE reference analysis scaled to My = Fy*Sx",
+  "geometry": {
+    "span_mm": 762.0,
+    "height_mm": 641.35,
+    "members": 3,
+    "base_condition": "two pinned bases",
+    "top_joints": "rigid"
+  },
+  "material": {
+    "steel": "ASTM A572 Grade 50",
+    "elastic_modulus_mpa": 200000.0,
+    "nominal_yield_stress_mpa": 345.0
+  },
+  "beam": {
+    "description": "custom welded I-section",
+    "web_plate_mm": [
+      50.0,
+      6.0
+    ],
+    "flange_plate_mm": [
+      38.0,
+      6.0
+    ],
+    "area_mm2": 756.0,
+    "overall_depth_mm": 62.0,
+    "inertia_mm4": 421372.0,
+    "elastic_section_modulus_mm3": 13592.645161290322,
+    "yield_moment_knm": 4.689462580645161
+  },
+  "column": {
+    "designation": "S3x5.7",
+    "bending_axis": "strong axis",
+    "area_in2": 1.67,
+    "inertia_in4": 2.5,
+    "elastic_section_modulus_in3": 1.67,
+    "area_mm2": 1077.4171999999999,
+    "inertia_mm4": 1040578.5639999998,
+    "elastic_section_modulus_mm3": 27366.396879999997,
+    "yield_moment_knm": 9.441406923599999
+  },
+  "reference_analysis": {
+    "force_kn": 1.0,
+    "load_node": "top-right",
+    "load_direction": "+x",
+    "load_point_displacement_mm": 0.5266745119358257,
+    "top_left_displacement_mm": 0.5241574499085258,
+    "element_end_moments": [
+      {
+        "element": "C1",
+        "member_type": "column",
+        "end_i_moment_knm": 2.328306436538696e-16,
+        "end_j_moment_knm": 0.3203213135942021,
+        "maximum_absolute_moment_knm": 0.3203213135942021
+      },
+      {
+        "element": "C2",
+        "member_type": "column",
+        "end_i_moment_knm": 0.0,
+        "end_j_moment_knm": 0.32102868640579774,
+        "maximum_absolute_moment_knm": 0.32102868640579774
+      },
+      {
+        "element": "B1",
+        "member_type": "beam",
+        "end_i_moment_knm": -0.3203213135942021,
+        "end_j_moment_knm": -0.32102868640579785,
+        "maximum_absolute_moment_knm": 0.32102868640579785
+      }
+    ]
+  },
+  "yield_scaling": {
+    "equations": [
+      "My = Fy*Sx",
+      "F_yield = F_ref*(My/M_ref)",
+      "d_yield = d_ref*(F_yield/F_ref)"
+    ],
+    "member_candidates": [
+      {
+        "element": "C1",
+        "member_type": "column",
+        "scale_to_first_yield": 29.474800841884697,
+        "yield_force_kn": 29.474800841884697
+      },
+      {
+        "element": "C2",
+        "member_type": "column",
+        "scale_to_first_yield": 29.409854394337664,
+        "yield_force_kn": 29.409854394337664
+      },
+      {
+        "element": "B1",
+        "member_type": "beam",
+        "scale_to_first_yield": 14.607612276484923,
+        "yield_force_kn": 14.607612276484923
+      }
+    ],
+    "governing_element": "B1",
+    "governing_member": "beam",
+    "yield_force_kn": 14.607612276484923,
+    "yield_displacement_mm": 7.693457066265473
+  },
+  "scope": {
+    "includes": "linear elastic unit-load response and nominal first-fiber section yield",
+    "excludes": [
+      "connection slip",
+      "weld fracture",
+      "local buckling",
+      "residual stress",
+      "material overstrength",
+      "second-order effects"
+    ]
+  },
+  "sources": {
+    "geometry_and_material": "Condori Uribe et al. (2023), Section 3.3 and Figure 7",
+    "column_section_properties": "AISC Shapes Database, S3x5.7"
+  }
+}

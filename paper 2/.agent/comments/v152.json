@@ -1,0 +1,34 @@
+{
+  "page": "manuscript2_journal.html",
+  "version": 152,
+  "saved": "2026-10-31T00:15:36.780Z",
+  "comments": [
+    {
+      "id": "c1793405244964",
+      "section": "3.1.2Output-power inference branch",
+      "quote": "median",
+      "prefix": "reference autospectrum is therefore the ",
+      "suffix": " of three raw autospectra recorded in th",
+      "text": "Is take as ... to redice this fluctuation and rejecting outliers",
+      "created": "2026-10-31T00:07:24.964Z"
+    },
+    {
+      "id": "c1793405518408",
+      "section": "3.1.2Output-power inference branch",
+      "quote": "only",
+      "prefix": "6)\nThe amplification g^n(ω) is reliable ",
+      "suffix": " when the observed power ratio reflects ",
+      "text": "Remove only",
+      "created": "2026-10-31T00:11:58.408Z"
+    },
+    {
+      "id": "c1793405720216",
+      "section": "3.1.2Output-power inference branch",
+      "quote": "there, whereas a false one is not",
+      "prefix": "on is accompanied by an increase of L^n ",
+      "suffix": ". This increase is measured against λnL0",
+      "text": "This highlighted part can be removed",
+      "created": "2026-10-31T00:15:20.217Z"
+    }
+  ]
+}

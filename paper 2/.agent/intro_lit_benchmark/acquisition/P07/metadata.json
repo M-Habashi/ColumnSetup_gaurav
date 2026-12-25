@@ -1,0 +1,19 @@
+{
+  "id": "P07",
+  "title": "Online Stability Analysis for Real-Time Hybrid Simulation Testing",
+  "authors": [
+    "Cristóbal Gálmez",
+    "Gastón Fermandois"
+  ],
+  "year": 2020,
+  "doi": "10.3389/fbuil.2020.00134",
+  "dyke_coauthor": false,
+  "version": "published version of record",
+  "source_url": "https://www.frontiersin.org/journals/built-environment/articles/10.3389/fbuil.2020.00134/pdf",
+  "full_text_status": "complete publisher PDF and text extracted from every page",
+  "scite_fulltext_status": "source=fulltext; contentDenied=false; all pages read (maximum 8000 characters per request)",
+  "local_original": "original.pdf",
+  "local_text": "fulltext.txt",
+  "editorial_notices": [],
+  "notes": "14 pages. Scite search returned no editorialNotices field; no notices reported, not an independent guarantee. PDF text extraction may imperfectly order columns and equations."
+}

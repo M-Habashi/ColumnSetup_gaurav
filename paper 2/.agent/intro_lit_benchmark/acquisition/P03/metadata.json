@@ -1,0 +1,96 @@
+{
+  "id": "P03",
+  "title": "A Reflective Framework for Performance Management (REFORM) of Real-Time Hybrid Simulation",
+  "authors": [
+    "Amin Maghareh",
+    "Yuguang Fu",
+    "Herta Montoya",
+    "Johnny Condori",
+    "Zixin Wang",
+    "Shirley J. Dyke",
+    "Arturo Montoya"
+  ],
+  "year": 2020,
+  "doi": "10.3389/fbuil.2020.568742",
+  "dyke_coauthor": true,
+  "version": "publisher version of record",
+  "version_doi": "10.3389/fbuil.2020.568742",
+  "source_url": "https://www.frontiersin.org/journals/built-environment/articles/10.3389/fbuil.2020.568742/pdf",
+  "source_record_url": "https://doi.org/10.3389/fbuil.2020.568742",
+  "full_text_status": "complete_pdf_and_extracted_text",
+  "scite_fulltext_status": "complete_fulltext",
+  "local_original": "original.pdf",
+  "local_text": "fulltext.txt",
+  "editorial_notices": [],
+  "editorial_notices_check": "Scite search_literature: editorialNotices field absent, none reported",
+  "acquisition_date": "2026-11-03",
+  "acquired_at_utc": "2026-11-03T08:31:40.416517+00:00",
+  "page_count": 13,
+  "sha256": "6e5a70be0efc707a7bf30162eb3b5b88ef9a4aebd387e5b33328ece3b09a0198",
+  "section_coverage": [
+    {
+      "section": "Opening/title/authors/abstract",
+      "pdf_pages": [
+        1,
+        1
+      ],
+      "verified": true
+    },
+    {
+      "section": "INTRODUCTION",
+      "pdf_pages": [
+        1,
+        2
+      ],
+      "verified": true
+    },
+    {
+      "section": "FRAMEWORK DESCRIPTION",
+      "pdf_pages": [
+        2,
+        7
+      ],
+      "verified": true
+    },
+    {
+      "section": "NUMERICAL VALIDATION",
+      "pdf_pages": [
+        7,
+        12
+      ],
+      "verified": true
+    },
+    {
+      "section": "CONCLUSIONS",
+      "pdf_pages": [
+        12,
+        12
+      ],
+      "verified": true
+    },
+    {
+      "section": "REFERENCES",
+      "pdf_pages": [
+        12,
+        13
+      ],
+      "verified": true
+    }
+  ],
+  "scite_details": {
+    "source": "fulltext",
+    "contentDenied": false,
+    "paging_length_max": 8000,
+    "pages": 5,
+    "total_chars": 37464,
+    "hasMore_final": false
+  },
+  "published_version": null,
+  "notes": [
+    "Author names and order checked against PDF title page and complete Crossref record. Scite search lists only the first three authors.",
+    "Scite search returned no editorialNotices field for this DOI. No notice was reported by this check, which is not a guarantee that none exists.",
+    "Original PDF downloaded directly from official public source without credentials or access-restriction bypass.",
+    "Plain text retains embedded text and figure/table captions. PDF remains authoritative for figures, tables, mathematical layout, and glyph rendering.",
+    "Scite full text paged to exhaustion in chunks <=8000 characters. PDF extraction also includes opening metadata, abstract, references, and captions."
+  ]
+}
