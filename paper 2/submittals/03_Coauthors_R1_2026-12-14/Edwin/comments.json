@@ -1,0 +1,1898 @@
+{
+  "master": "submittals/03_Coauthors_R1_2026-12-14/Edwin/Paper2_Manuscript_Edwin_Tracked.docx",
+  "current": "5.12",
+  "awaiting": [
+    "Johnny W. Condori Uribe"
+  ],
+  "authors": [
+    {
+      "name": "Akanshu Sharma",
+      "short": "Akanshu",
+      "source": "../received/Gomaa_StabilityDrivenHS_Manuscript_AS.docx",
+      "origin": "Dec 14 clean manuscript",
+      "items": [
+        {
+          "id": "1.1",
+          "title": "Abstract · \"laboratory facilities or are rather expensive\"",
+          "status": "applied",
+          "decision": "merged (tracked)",
+          "version": "REV2",
+          "changes": [
+            0
+          ]
+        },
+        {
+          "id": "1.2",
+          "title": "Abstract · \"this limitation\" -> \"these limitations\"",
+          "status": "applied",
+          "decision": "merged",
+          "version": "REV2",
+          "changes": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "id": "1.3",
+          "title": "Abstract · \"components of the structural system\"",
+          "status": "applied",
+          "decision": "merged",
+          "version": "REV2",
+          "changes": [
+            5
+          ]
+        },
+        {
+          "id": "1.4",
+          "title": "Abstract · \"..., while having a continuous exchange of information between the experiment and numerical model\"",
+          "status": "applied",
+          "decision": "merged + tracked fix \"the numerical model\"",
+          "version": "REV2",
+          "changes": [
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "id": "1.5",
+          "title": "Abstract · \"anchored to a concrete foundation using post-installed anchors\"",
+          "status": "applied",
+          "decision": "merged",
+          "version": "REV2",
+          "changes": [
+            10
+          ]
+        },
+        {
+          "id": "1.6",
+          "title": "Abstract · \"anchorage damage due to concrete breakout\"",
+          "status": "applied",
+          "decision": "merged",
+          "version": "REV2",
+          "changes": [
+            11
+          ]
+        },
+        {
+          "id": "1.7",
+          "title": "Abstract, comment on \"plant\" · \"Is this the right word used to describe the specimen in HS?\"",
+          "status": "addressed",
+          "decision": "resolved (answer: yes, \"plant\" is the right term)",
+          "version": "REV2",
+          "comment": 9,
+          "anchor": "plant ",
+          "quote": "Is this the right word used to describe the specimen in HS?"
+        },
+        {
+          "id": "1.8",
+          "title": "Keywords · \"column-foundation connection\"",
+          "status": "applied",
+          "decision": "merged",
+          "version": "REV2",
+          "changes": [
+            12
+          ]
+        },
+        {
+          "id": "1.9",
+          "title": "1.2 Scope · \"connected to a concrete foundation using post-installed anchors that gradually loses\"",
+          "status": "applied",
+          "decision": "merged",
+          "version": "REV2",
+          "changes": [
+            13,
+            14
+          ]
+        },
+        {
+          "id": "1.10",
+          "title": "2.1 · \"four typical anchors\" -> \"four post-installed undercut anchors\"",
+          "status": "applied",
+          "decision": "merged",
+          "version": "REV2",
+          "changes": [
+            15,
+            16
+          ]
+        },
+        {
+          "id": "1.11",
+          "title": "2.1 · \"connected to an MTS hydraulic actuator ... to impose lateral displacement time history\"",
+          "status": "applied",
+          "decision": "merged",
+          "version": "REV2",
+          "changes": [
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24
+          ]
+        },
+        {
+          "id": "1.12",
+          "title": "Damage procedure · \"concrete cone breakout initiates and the column base\"",
+          "status": "applied",
+          "decision": "merged",
+          "version": "REV2",
+          "changes": [
+            25,
+            26,
+            27,
+            28
+          ]
+        },
+        {
+          "id": "1.13",
+          "title": "Reference structure · \"moment resisting frame\"",
+          "status": "applied",
+          "decision": "merged",
+          "version": "REV2",
+          "changes": [
+            29
+          ]
+        },
+        {
+          "id": "1.14",
+          "title": "Reference structure · new sentence on post-installed undercut anchors",
+          "status": "applied",
+          "decision": "merged + tracked fix \"to a concrete foundation\"",
+          "version": "REV2",
+          "changes": [
+            30,
+            31,
+            32
+          ]
+        },
+        {
+          "id": "1.15",
+          "title": "Reference structure · \"linear elastic frame model\"",
+          "status": "applied",
+          "decision": "merged",
+          "version": "REV2",
+          "changes": [
+            33
+          ]
+        },
+        {
+          "id": "1.16",
+          "title": "Reference structure · \"at the first, second floor and roof respectively\"",
+          "status": "applied",
+          "decision": "merged + tracked fix \"at the first and second floors and the roof, respectively\"",
+          "version": "REV2",
+          "changes": [
+            34
+          ]
+        }
+      ],
+      "revisions": {
+        "0": {
+          "kind": "ins",
+          "text": " or are rather expensive",
+          "image": false
+        },
+        "1": {
+          "kind": "ins",
+          "text": "e",
+          "image": false
+        },
+        "2": {
+          "kind": "del",
+          "text": "i",
+          "image": false
+        },
+        "3": {
+          "kind": "ins",
+          "text": "e",
+          "image": false
+        },
+        "4": {
+          "kind": "ins",
+          "text": "s",
+          "image": false
+        },
+        "5": {
+          "kind": "ins",
+          "text": " of the structural system",
+          "image": false
+        },
+        "6": {
+          "kind": "ins",
+          "text": ", while ",
+          "image": false
+        },
+        "7": {
+          "kind": "ins",
+          "text": "having a continuous exchange of information between the experiment and",
+          "image": false
+        },
+        "8": {
+          "kind": "ins",
+          "text": " numerical model",
+          "image": false
+        },
+        "10": {
+          "kind": "ins",
+          "text": " using post-installed anchors",
+          "image": false
+        },
+        "11": {
+          "kind": "ins",
+          "text": "due to concrete breakout ",
+          "image": false
+        },
+        "12": {
+          "kind": "ins",
+          "text": ", column-foundation connection",
+          "image": false
+        },
+        "13": {
+          "kind": "ins",
+          "text": "connected to a concrete foundation using post-installed anchors ",
+          "image": false
+        },
+        "14": {
+          "kind": "ins",
+          "text": "gradually ",
+          "image": false
+        },
+        "15": {
+          "kind": "del",
+          "text": "typical ",
+          "image": false
+        },
+        "16": {
+          "kind": "ins",
+          "text": "post-installed undercut ",
+          "image": false
+        },
+        "17": {
+          "kind": "del",
+          "text": "the ",
+          "image": false
+        },
+        "18": {
+          "kind": "ins",
+          "text": "an ",
+          "image": false
+        },
+        "19": {
+          "kind": "del",
+          "text": "actuator. An ",
+          "image": false
+        },
+        "20": {
+          "kind": "ins",
+          "text": "to ",
+          "image": false
+        },
+        "21": {
+          "kind": "del",
+          "text": "s",
+          "image": false
+        },
+        "22": {
+          "kind": "del",
+          "text": "the ",
+          "image": false
+        },
+        "23": {
+          "kind": "ins",
+          "text": "time history",
+          "image": false
+        },
+        "24": {
+          "kind": "del",
+          "text": "at the top of the column",
+          "image": false
+        },
+        "25": {
+          "kind": "ins",
+          "text": "cone breakout initiates ",
+          "image": false
+        },
+        "26": {
+          "kind": "del",
+          "text": "around the anchors ",
+          "image": false
+        },
+        "27": {
+          "kind": "del",
+          "text": "cracks ",
+          "image": false
+        },
+        "28": {
+          "kind": "ins",
+          "text": "column ",
+          "image": false
+        },
+        "29": {
+          "kind": "ins",
+          "text": " resisting",
+          "image": false
+        },
+        "30": {
+          "kind": "ins",
+          "text": "The columns of the structure are ",
+          "image": false
+        },
+        "31": {
+          "kind": "ins",
+          "text": "considered",
+          "image": false
+        },
+        "32": {
+          "kind": "ins",
+          "text": " connected to concrete foundation using post-installed undercut anchors. ",
+          "image": false
+        },
+        "33": {
+          "kind": "ins",
+          "text": "elastic ",
+          "image": false
+        },
+        "34": {
+          "kind": "ins",
+          "text": " at the first, second floor and roof respectively",
+          "image": false
+        }
+      }
+    },
+    {
+      "name": "Gaurav Somnath Chobe",
+      "short": "Gaurav",
+      "source": "../received/Gomaa_StabilityDrivenHS_Manuscript_AS_GC.docx",
+      "origin": "Sharma markup included",
+      "items": [
+        {
+          "id": "2.1",
+          "title": "Author footnote · Gaurav Chobe",
+          "status": "applied",
+          "comment": 0,
+          "anchor": "2",
+          "quote": "Please update to - Postdoctoral Research Assistant",
+          "context": "Only Gaurav needs the new title. His separate footnote keeps the other six authors on note 2. Word will renumber the two professor notes automatically.",
+          "related": [
+            "3.1",
+            "6.1"
+          ],
+          "draft": "drafts/2.1.html",
+          "decision": "Separate footnote 3 with the new title. Tracked in REV3.",
+          "version": "Paper2_Manuscript_REV3.docx",
+          "history": [
+            {
+              "status": "applied",
+              "note": "Separate footnote 3 with the new title. Tracked in REV3.",
+              "master": "Paper2_Manuscript_REV3.docx"
+            }
+          ]
+        },
+        {
+          "id": "2.2",
+          "title": "Section 2.1 · Column-to-foundation connection",
+          "status": "applied",
+          "changes": [
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30
+          ],
+          "original": "drafts/2.2.original.html",
+          "suggestion": "Accept Gaurav’s wording for 2.2 as written. Section 4.1 already specifies how much of the column was tested.",
+          "decision": "Imported Chobe's exact setup wording in Section 2.1.",
+          "version": "Paper2_Manuscript_REV3.docx",
+          "history": [
+            {
+              "status": "applied",
+              "note": "Imported Chobe's exact setup wording in Section 2.1.",
+              "master": "Paper2_Manuscript_REV3.docx"
+            }
+          ]
+        },
+        {
+          "id": "2.3",
+          "title": "Section 2.1 · Actuator rating and setup reference",
+          "status": "applied",
+          "changes": [
+            36,
+            37,
+            38,
+            44,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71
+          ],
+          "original": "drafts/2.3.original.html",
+          "aliases": [
+            "2.4"
+          ],
+          "display": "2.3–2.4",
+          "related": [
+            "2.6",
+            "3.4",
+            "4.7",
+            "6.20"
+          ],
+          "suggestion": "Accept both edits if the actuator is rated at 50 kN. I verified the dissertation citation, but could not confirm the rating independently.",
+          "sourceGroups": {
+            "2.3": [
+              36,
+              37,
+              38
+            ],
+            "2.4": [
+              44,
+              64,
+              65,
+              66,
+              67,
+              68,
+              69,
+              70,
+              71
+            ]
+          },
+          "decision": "Section 2.1 and reference [45], tracked under Chobe in REV3. Rating per reviewer.",
+          "version": "Paper2_Manuscript_REV3.docx",
+          "history": [
+            {
+              "status": "applied",
+              "note": "Section 2.1 and reference [45], tracked under Chobe in REV3. Rating per reviewer.",
+              "master": "Paper2_Manuscript_REV3.docx"
+            }
+          ]
+        },
+        {
+          "id": "2.5",
+          "title": "Figure 1 · Concrete foundation in caption",
+          "status": "applied",
+          "changes": [
+            48,
+            49
+          ],
+          "original": "drafts/2.5.original.html",
+          "suggestion": "Accept as written. “Concrete foundation” matches Section 2.1.",
+          "decision": "Figure 1 caption changed to concrete foundation under Chobe’s name.",
+          "version": "Paper2_Manuscript_REV3.docx",
+          "history": [
+            {
+              "status": "applied",
+              "note": "Figure 1 caption changed to concrete foundation under Chobe’s name.",
+              "master": "Paper2_Manuscript_REV3.docx"
+            }
+          ]
+        },
+        {
+          "id": "2.6",
+          "title": "Figure 1 · Replacement photograph",
+          "status": "applied",
+          "changes": [
+            45,
+            46,
+            47
+          ],
+          "related": [
+            "2.4",
+            "3.4",
+            "4.7",
+            "6.20"
+          ],
+          "context": "Gaurav inserted a paragraph break and replaced the photo with a different view of the setup.",
+          "original": "drafts/2.6.original.html",
+          "direct": true,
+          "suggestion": "Apply the labeled photo. Check photo credit separately under 4.7.",
+          "decision": "Figure 1 replaced with labeled photograph in REV3.",
+          "version": "Paper2_Manuscript_REV3.docx",
+          "history": [
+            {
+              "status": "applied",
+              "note": "Figure 1 replaced with labeled photograph in REV3.",
+              "master": "Paper2_Manuscript_REV3.docx"
+            }
+          ]
+        },
+        {
+          "id": "2.7",
+          "title": "Spelling, text formatting and hyphenation",
+          "status": "applied",
+          "changes": [
+            54,
+            55,
+            56,
+            58
+          ],
+          "original": "drafts/2.7.original.html",
+          "direct": true,
+          "format_note": "“equals” changes from Cambria Math to the body font.",
+          "suggestion": "Apply all three edits. The equations stay unchanged.",
+          "decision": "Verified spelling, body font and hyphenation in REV3.",
+          "version": "Paper2_Manuscript_REV3.docx",
+          "history": [
+            {
+              "status": "applied",
+              "note": "Verified spelling, body font and hyphenation in REV3.",
+              "master": "Paper2_Manuscript_REV3.docx"
+            }
+          ]
+        }
+      ],
+      "revisions": {
+        "16": {
+          "kind": "del",
+          "text": ", ",
+          "image": false
+        },
+        "17": {
+          "kind": "ins",
+          "text": ". The ",
+          "image": false
+        },
+        "18": {
+          "kind": "del",
+          "text": "in which the specimen is a ",
+          "image": false
+        },
+        "19": {
+          "kind": "ins",
+          "text": "-to-",
+          "image": false
+        },
+        "20": {
+          "kind": "del",
+          "text": " ",
+          "image": false
+        },
+        "21": {
+          "kind": "ins",
+          "text": "concrete ",
+          "image": false
+        },
+        "22": {
+          "kind": "ins",
+          "text": "foundation ",
+          "image": false
+        },
+        "23": {
+          "kind": "ins",
+          "text": "connection",
+          "image": false
+        },
+        "24": {
+          "kind": "ins",
+          "text": " ",
+          "image": false
+        },
+        "25": {
+          "kind": "del",
+          "text": "representing ",
+          "image": false
+        },
+        "26": {
+          "kind": "ins",
+          "text": "served as ",
+          "image": false
+        },
+        "27": {
+          "kind": "del",
+          "text": "Its ",
+          "image": false
+        },
+        "28": {
+          "kind": "ins",
+          "text": "The column ",
+          "image": false
+        },
+        "29": {
+          "kind": "del",
+          "text": "a ",
+          "image": false
+        },
+        "30": {
+          "kind": "del",
+          "text": "block ",
+          "image": false
+        },
+        "36": {
+          "kind": "del",
+          "text": "10 ",
+          "image": false
+        },
+        "37": {
+          "kind": "ins",
+          "text": "11 ",
+          "image": false
+        },
+        "38": {
+          "kind": "ins",
+          "text": "(50 kN) ",
+          "image": false
+        },
+        "44": {
+          "kind": "ins",
+          "text": "Additional details regarding the experimental setup are provided in Chobe G. S. [45]. ",
+          "image": false
+        },
+        "45": {
+          "kind": "ins",
+          "text": "",
+          "image": false
+        },
+        "46": {
+          "kind": "del",
+          "text": "",
+          "image": true
+        },
+        "47": {
+          "kind": "ins",
+          "text": "",
+          "image": true
+        },
+        "48": {
+          "kind": "del",
+          "text": "block ",
+          "image": false
+        },
+        "49": {
+          "kind": "ins",
+          "text": "foundation ",
+          "image": false
+        },
+        "54": {
+          "kind": "del",
+          "text": "u",
+          "image": false
+        },
+        "55": {
+          "kind": "rPrChange",
+          "text": "",
+          "image": false
+        },
+        "56": {
+          "kind": "ins",
+          "text": "-",
+          "image": false
+        },
+        "58": {
+          "kind": "del",
+          "text": " ",
+          "image": false
+        },
+        "64": {
+          "kind": "ins",
+          "text": "",
+          "image": false
+        },
+        "65": {
+          "kind": "rPrChange",
+          "text": "",
+          "image": false
+        },
+        "66": {
+          "kind": "ins",
+          "text": "[45]",
+          "image": false
+        },
+        "67": {
+          "kind": "rPrChange",
+          "text": "",
+          "image": false
+        },
+        "68": {
+          "kind": "ins",
+          "text": "",
+          "image": false
+        },
+        "69": {
+          "kind": "rPrChange",
+          "text": "",
+          "image": false
+        },
+        "70": {
+          "kind": "ins",
+          "text": "Chobe, G. S. (2026), “Behavior and design of anchorages under predominant moment loading,” Ph.D. dissertation, Purdue University, West Lafayette, IN. DOI: 10.25394/PGS.31506481",
+          "image": false
+        },
+        "71": {
+          "kind": "rPrChange",
+          "text": "",
+          "image": false
+        }
+      }
+    },
+    {
+      "name": "Julian D. Calonge Florez",
+      "short": "Julian",
+      "source": "../received/email_2026-12-18_1557_Calonge.txt",
+      "origin": "Email on Dec 14 clean manuscript",
+      "items": [
+        {
+          "id": "3.1",
+          "title": "Johnny’s position",
+          "status": "applied",
+          "quote": "Johnny is listed as a doctoral candidate, but he has already graduated. Maybe you could update his position to Lecturer (I'm not sure).",
+          "related": [
+            "2.1",
+            "6.1"
+          ],
+          "direct": true,
+          "suggestion": "Change Johnny W. Condori Uribe² to Johnny W. Condori Uribe⁴.\n\n⁴ Lecturer, Lyles School of Civil and Construction Engineering, Purdue University, West Lafayette, IN 47907.\n\nKeep note 2 for the other doctoral candidates. Word will renumber Dyke to 5 and Sharma to 6.",
+          "evidence": "https://engineering.purdue.edu/Engr/People/ptProfile?resource_id=237226",
+          "decision": "Johnny now has separate Lecturer footnote 4. Checked all author markers on page 1.",
+          "version": "Paper2_Manuscript_REV4.docx",
+          "history": [
+            {
+              "status": "applied",
+              "note": "Johnny now has separate Lecturer footnote 4. Checked all author markers on page 1.",
+              "master": "Paper2_Manuscript_REV4.docx"
+            }
+          ]
+        },
+        {
+          "id": "3.2",
+          "title": "Abstract · Record slowed by ten",
+          "status": "declined",
+          "quote": "I would also mention in the abstract that the earthquake record was slowed by a factor of 10.",
+          "direct": true,
+          "suggestion": "Add “To evaluate this framework, two physical HS tests use an earthquake record slowed by a factor of 10.” Continue with “With the fixed outer controller, …”",
+          "decision": "Mohamed declined adding the time scale factor to the abstract. Section 4 retains it.",
+          "version": "Paper2_Manuscript_REV3.docx",
+          "history": [
+            {
+              "status": "declined",
+              "note": "Mohamed declined adding the time scale factor to the abstract. Section 4 retains it.",
+              "master": "Paper2_Manuscript_REV3.docx"
+            }
+          ]
+        },
+        {
+          "id": "3.3",
+          "title": "Introduction and scope · Length",
+          "status": "declined",
+          "quote": "If you need to reduce the manuscript length, I think some parts of the introduction and scope could be shortened or combined.",
+          "related": [
+            "4.3"
+          ],
+          "direct": false,
+          "suggestion": "Hold off on cuts. Review the introduction with Nicolas’s 4.3 if space is tight.",
+          "decision": "Mohamed confirmed no cuts are needed to the introduction or scope.",
+          "version": "Paper2_Manuscript_REV3.docx",
+          "history": [
+            {
+              "status": "declined",
+              "note": "Mohamed confirmed no cuts are needed to the introduction or scope.",
+              "master": "Paper2_Manuscript_REV3.docx"
+            }
+          ]
+        },
+        {
+          "id": "3.4",
+          "title": "Figure 1 · Labels",
+          "status": "addressed",
+          "quote": "I think adding a few labels to Figure 1 would be helpful to identify the actuator, anchors, and steel column.",
+          "related": [
+            "2.4",
+            "2.6",
+            "4.7",
+            "6.20"
+          ],
+          "context": "The new photo in Chobe revision 47 includes MTS Actuator, Steel Column, Anchorage, Concrete Foundation and Restraint. Check the approved image in the master before closing.",
+          "decision": "Figure 1 on page 9 labels all three requested components after 2.6.",
+          "version": "Paper2_Manuscript_REV3.docx",
+          "history": [
+            {
+              "status": "addressed",
+              "note": "Figure 1 on page 9 labels all three requested components after 2.6.",
+              "master": "Paper2_Manuscript_REV3.docx"
+            }
+          ]
+        },
+        {
+          "id": "3.5",
+          "title": "NCF, PID and LVDT definitions",
+          "status": "applied",
+          "quote": "NCF is defined in the abstract, but I would also define it the first time it appears in the main text. The same goes for PID and LVDT, although most readers are probably familiar with them.",
+          "direct": true,
+          "suggestion": "§1 · “They therefore proposed the normalized coprime factor (NCF) online stability indicator (NCF-OSI).”\n§2.1 · “linear variable differential transformer (LVDT)”\n§2.2 · “proportional–integral–derivative (PID) controller”",
+          "decision": "Defined NCF, LVDT and PID at first body use.",
+          "version": "Paper2_Manuscript_REV5.docx",
+          "history": [
+            {
+              "status": "applied",
+              "note": "Defined NCF, LVDT and PID at first body use.",
+              "master": "Paper2_Manuscript_REV5.docx"
+            }
+          ]
+        },
+        {
+          "id": "3.6",
+          "title": "HS abbreviation",
+          "status": "applied",
+          "quote": "HS is defined in the abstract, but the full term is mostly used in the manuscript. I suggest choosing either the abbreviation or the full term and using it consistently.",
+          "direct": true,
+          "suggestion": "In §3.1.3, use “single-actuator hybrid simulation experiments” to match the rest of the body. Keep HS in the abstract, where it is defined.",
+          "decision": "Spelled out hybrid simulation in 3.1.3. Abstract unchanged.",
+          "version": "Paper2_Manuscript_REV5.docx",
+          "history": [
+            {
+              "status": "applied",
+              "note": "Spelled out hybrid simulation in 3.1.3. Abstract unchanged.",
+              "master": "Paper2_Manuscript_REV5.docx"
+            }
+          ]
+        },
+        {
+          "id": "3.7",
+          "title": "Equation 1 and Figure 3 · Symbols and font",
+          "status": "discussing",
+          "quote": "Some variables are not explicitly defined, such as L(jw) in Eq. (1) and k0 in Figure 3. Also, I suggest using the same mathematical font for the y-axis labels in Figure 3 as for the variables in the text.",
+          "related": [
+            "5.5"
+          ],
+          "direct": true,
+          "suggestion": "Figure 3 only. Use “Initial stiffness, k₀” and “Damaged, 0.75k₀”. Match the mathematical lettering. Keep the caption and the text before Equation (1) unchanged."
+        },
+        {
+          "id": "3.8",
+          "title": "Figures 6 and 7 · Legend overlap",
+          "status": "pending",
+          "quote": "In Figures 6 and 7, I would move the legend so it doesn't overlap the data in the bottom-left subplot.",
+          "related": [
+            "4.12"
+          ],
+          "direct": false,
+          "suggestion": "Allow an exception to your inside-subplot rule. Add space below each figure for a boxed margin legend, one entry per line. Keep λ in Figure 7. Preserve the plot sizes, scales and Command/Measured legends."
+        },
+        {
+          "id": "3.9",
+          "title": "Equation punctuation",
+          "status": "pending",
+          "quote": "Some equations are introduced with a colon and others with a comma. I suggest reviewing the punctuation for consistency.",
+          "direct": true,
+          "suggestion": "Use a colon after a complete lead-in and no punctuation after “is” or “are” when the equation completes the sentence. Keep commas only where the sentence needs them. Leave the math unchanged."
+        }
+      ]
+    },
+    {
+      "name": "Juan Nicolas Villamizar",
+      "short": "Nicolas",
+      "source": "../received/Gomaa_StabilityDrivenHS_Manuscript_AS_GC_NV.docx",
+      "origin": "Sharma and Chobe markup included",
+      "items": [
+        {
+          "id": "4.1",
+          "title": "Actuator-only identification",
+          "status": "pending",
+          "comment": 14,
+          "anchor": "step",
+          "quote": "No specimen? was it just an actuator identification?"
+        },
+        {
+          "id": "4.2",
+          "title": "Transition to benefits of hybrid simulation",
+          "status": "pending",
+          "comment": 15,
+          "anchor": "reduce",
+          "quote": "Perhaps there is a missing sentence indicating that “a significant advantage of employing HS is the reduction of the size of the specimen tested”. The sequence may sound abrupt with respect to the first paragraph"
+        },
+        {
+          "id": "4.3",
+          "title": "Introduction subsections",
+          "status": "pending",
+          "comment": 17,
+          "anchor": "Literature review",
+          "quote": "The previous introduction looks like a literature review already - perhaps it might not be necessary to have 1.1 and 1.2;  just “1. Introduction” ",
+          "related": [
+            "3.3"
+          ]
+        },
+        {
+          "id": "4.4",
+          "title": "Linear or nonlinear specimens",
+          "status": "pending",
+          "comment": 18,
+          "anchor": "identification",
+          "quote": "All these are for linear specimens or nonlinear?"
+        },
+        {
+          "id": "4.5",
+          "title": "Conditional adaptation",
+          "status": "pending",
+          "comment": 19,
+          "anchor": "translation",
+          "quote": "May want to add more info about this paper and how this is relevant for this work or explain a little more (“conditional adaptation”)."
+        },
+        {
+          "id": "4.6",
+          "title": "Forward reference to Section 4.1",
+          "status": "pending",
+          "comment": 27,
+          "anchor": "Experimental",
+          "quote": "The  physical substructure is presented but the numerical substructure is not - because it is in 4.1. Since the entire HS formulation is not presented here - may want to add a reference to the full explanation in 4.1"
+        },
+        {
+          "id": "4.7",
+          "title": "Figure 1 credit",
+          "status": "declined",
+          "comment": 62,
+          "anchor": "actuator",
+          "quote": "If this photo comes from Gaurav’s dissertation, a citation is needed. ",
+          "related": [
+            "2.4",
+            "2.6",
+            "3.4",
+            "6.20"
+          ],
+          "decision": "Mohamed confirmed he took the replacement Figure 1 photo himself. No dissertation photo credit. The setup citation remains.",
+          "version": "Paper2_Manuscript_REV3.docx",
+          "history": [
+            {
+              "status": "declined",
+              "note": "Mohamed confirmed he took the replacement Figure 1 photo himself. No dissertation photo credit. The setup citation remains.",
+              "master": "Paper2_Manuscript_REV3.docx"
+            }
+          ]
+        },
+        {
+          "id": "4.8",
+          "title": "Identification and damage level",
+          "status": "pending",
+          "comment": 67,
+          "anchor": "states",
+          "quote": "Is the level of degradation relevant in the identification? How ductile/brittle the identification should be? Any difference against the initial state? Is the 25% a lower limit?",
+          "related": [
+            "4.9",
+            "4.10"
+          ]
+        },
+        {
+          "id": "4.9",
+          "title": "25% loss and numerical substructure",
+          "status": "pending",
+          "comment": 71,
+          "anchor": "%.",
+          "quote": "So is this fixed to a particular degradation percentage? Is this a lower limit? What is the role of the degradation in the numerical substructure?",
+          "related": [
+            "4.8",
+            "4.10"
+          ]
+        },
+        {
+          "id": "4.10",
+          "title": "Introduce uncertainty earlier",
+          "status": "pending",
+          "comment": 72,
+          "anchor": "so",
+          "quote": "This may need to be mentioned before when presenting the plant identification or the degradation percentage.",
+          "related": [
+            "4.8",
+            "4.9"
+          ]
+        },
+        {
+          "id": "4.11",
+          "title": "Calibration and adaptive factor",
+          "status": "pending",
+          "comment": 76,
+          "anchor": "margins are used",
+          "quote": "Does this mean you need calibrated models with respect to the stiffness degradation to be able to have a safe use of the adaptive factor? ",
+          "related": [
+            "4.13"
+          ]
+        },
+        {
+          "id": "4.12",
+          "title": "Figures 6 and 7 · Legend overlap",
+          "status": "pending",
+          "comment": 77,
+          "anchor": "Figure",
+          "quote": "Legend covering the one of the plots (fig 6 and 7)",
+          "related": [
+            "3.8"
+          ]
+        },
+        {
+          "id": "4.13",
+          "title": "Specimen model calibration",
+          "status": "pending",
+          "comment": 86,
+          "anchor": "numerical model of the specimen is needed",
+          "quote": "Calibrated numerical model based on experimental data?",
+          "related": [
+            "4.11"
+          ]
+        },
+        {
+          "id": "4.14",
+          "title": "Grammar and punctuation",
+          "status": "pending",
+          "changes": [
+            16,
+            20,
+            21,
+            22,
+            23,
+            24,
+            68,
+            69,
+            70,
+            73
+          ]
+        }
+      ],
+      "revisions": {
+        "16": {
+          "kind": "ins",
+          "text": " as",
+          "image": false
+        },
+        "20": {
+          "kind": "del",
+          "text": "nonlinear, because",
+          "image": false
+        },
+        "21": {
+          "kind": "ins",
+          "text": "nonlinear because",
+          "image": false
+        },
+        "22": {
+          "kind": "del",
+          "text": "therefore ",
+          "image": false
+        },
+        "23": {
+          "kind": "ins",
+          "text": " one",
+          "image": false
+        },
+        "24": {
+          "kind": "ins",
+          "text": " one",
+          "image": false
+        },
+        "68": {
+          "kind": "ins",
+          "text": ", respec",
+          "image": false
+        },
+        "69": {
+          "kind": "ins",
+          "text": "tively.",
+          "image": false
+        },
+        "70": {
+          "kind": "del",
+          "text": ".",
+          "image": false
+        },
+        "73": {
+          "kind": "ins",
+          "text": "the ",
+          "image": false
+        }
+      }
+    },
+    {
+      "name": "Edwin Dielmig Patino Reyes",
+      "short": "Edwin",
+      "source": "../received/Gomaa_StabilityDrivenHS_Manuscript_edwin.docx",
+      "origin": "Separate copy without tracked edits",
+      "items": [
+        {
+          "id": "5.1",
+          "title": "Abstract takeaway",
+          "status": "applied",
+          "comment": 0,
+          "anchor": "In contrast, the proposed adaptive outer controller allows the test to be completed safely for the entire earthquake record as the specimen’s tangent stiffness decreases at large displacements and recovers near its initial position.",
+          "quote": "This still reads as a result, maybe add a conclusion about what other people can do with this tool?",
+          "direct": false,
+          "suggestion": "Restore Dyke’s “effectively”. Use “laboratories’ capacities”, remove “the” before “computed displacements” and omit “thereby”.",
+          "context": "252-word reference · 248-word proposal verified in Word",
+          "proposal": "drafts/5.1-safety-248.txt",
+          "reference": "drafts/5.1-reference-252.txt",
+          "decision": "Approved 248-word abstract tracked and verified in Word. Omit the extra takeaway.",
+          "version": "submittals/03_Coauthors_R1_2026-12-14/Edwin/Paper2_Manuscript_Edwin_Tracked.docx",
+          "history": [
+            {
+              "status": "applied",
+              "note": "Approved 248-word abstract tracked and verified in Word. Omit the extra takeaway.",
+              "master": "submittals/03_Coauthors_R1_2026-12-14/Edwin/Paper2_Manuscript_Edwin_Tracked.docx"
+            }
+          ]
+        },
+        {
+          "id": "5.2",
+          "title": "Capitalization of indicator name",
+          "status": "declined",
+          "comment": 1,
+          "anchor": "normalized coprime factor online stability indicator",
+          "quote": "Capitalized? Not sure",
+          "direct": false,
+          "suggestion": "Keep the descriptive term lowercase. Capitalize only NCF and NCF-OSI, consistent with the abstract. Close without an edit.",
+          "context": "Introduction · “normalized coprime factor (NCF) online stability indicator (NCF-OSI)”",
+          "no_change": true,
+          "related": [
+            "3.5"
+          ],
+          "decision": "Keep the descriptive term lowercase and capitalize NCF and NCF-OSI only.",
+          "version": "submittals/03_Coauthors_R1_2026-12-14/Edwin/Paper2_Manuscript_Edwin_Tracked.docx",
+          "history": [
+            {
+              "status": "declined",
+              "note": "Keep the descriptive term lowercase and capitalize NCF and NCF-OSI only.",
+              "master": "submittals/03_Coauthors_R1_2026-12-14/Edwin/Paper2_Manuscript_Edwin_Tracked.docx"
+            }
+          ]
+        },
+        {
+          "id": "5.3",
+          "title": "Other measured stability margins",
+          "status": "declined",
+          "comment": 2,
+          "anchor": "energy error indicator ",
+          "quote": "Are there methods that estimate stability margins from measured data like the NDF does? If so might be useful to mention them.",
+          "context": "Introduction · Energy error indicator [12] and stability warning indicator [20]",
+          "direct": false,
+          "no_change": true,
+          "suggestion": "Keep the existing hybrid simulation references. I found no close match for estimating the outer loop’s stability margin online during specimen degradation.",
+          "decision": "Keep the hybrid simulation literature review focused. No additional references.",
+          "version": "submittals/03_Coauthors_R1_2026-12-14/Edwin/Paper2_Manuscript_Edwin_Tracked.docx",
+          "history": [
+            {
+              "status": "declined",
+              "note": "Keep the hybrid simulation literature review focused. No additional references.",
+              "master": "submittals/03_Coauthors_R1_2026-12-14/Edwin/Paper2_Manuscript_Edwin_Tracked.docx"
+            }
+          ]
+        },
+        {
+          "id": "5.4",
+          "title": "Stiffness loss and amplification",
+          "status": "declined",
+          "comment": 3,
+          "anchor": "verify experimentally that stiffness loss ",
+          "quote": "Do you explain why there is a loop gain after a loss? Or was it explained in you previous paper? If so maybe cite it here or in section 1.",
+          "context": "Introduction · Gomaa et al. [11] and the experimental results near Figure 3",
+          "direct": false,
+          "no_change": true,
+          "suggestion": "Mark as addressed. The Introduction cites [11] and explains why the same control action produces a larger response. The Figure 3 discussion cites [11] again.",
+          "decision": "Section 1 explains gain amplification and cites [11]. Section 2.2 cites it again.",
+          "version": "submittals/03_Coauthors_R1_2026-12-14/Edwin/Paper2_Manuscript_Edwin_Tracked.docx",
+          "history": [
+            {
+              "status": "declined",
+              "note": "Section 1 explains gain amplification and cites [11]. Section 2.2 cites it again.",
+              "master": "submittals/03_Coauthors_R1_2026-12-14/Edwin/Paper2_Manuscript_Edwin_Tracked.docx"
+            }
+          ]
+        },
+        {
+          "id": "5.5",
+          "title": "Figure 3 · Subfigure labels",
+          "status": "declined",
+          "comment": 4,
+          "anchor": "Experimentally identified open-loop frequency response of the outer controller loop and its chordal distance for the initial and damaged systems. Markers show the measured points, lines show the fitted models, blue dots show the NCF margins, and the dotted line shows the 0.4 guideline.",
+          "quote": "I recommend to add (a) (b) © to each subfigure, and describe each of them in the description.",
+          "related": [
+            "3.7"
+          ],
+          "context": "Section 2.2 · Figure 3",
+          "direct": true,
+          "suggestion": "Apply the three labels and the two caption insertions to Julian’s revised figure. Keep the legend and math lettering.",
+          "proposed_html": "drafts/5.5-proposed.html",
+          "decision": "Mohamed declined subplot lettering and the proposed caption. Figure 3 is unchanged.",
+          "version": "submittals/03_Coauthors_R1_2026-12-14/Edwin/Paper2_Manuscript_Edwin_Tracked.docx",
+          "history": [
+            {
+              "status": "declined",
+              "note": "Mohamed declined subplot lettering and the proposed caption. Figure 3 is unchanged.",
+              "master": "submittals/03_Coauthors_R1_2026-12-14/Edwin/Paper2_Manuscript_Edwin_Tracked.docx"
+            }
+          ]
+        },
+        {
+          "id": "5.6",
+          "title": "Equation layout and numbering",
+          "status": "applied",
+          "comment": 5,
+          "anchor": "ρn=argminρ∈Rω∈Ωwid,n2(ω)|Ln(jω)-ρλnL0(jω)|2.# SEQ Equation \\* ARABIC \\* MERGEFORMAT 27",
+          "quote": "No sure these equations are properly formatted. The dotted line box should be containing the equations next to it. Same with equations above and below. Also write the equation number separate from the equation otherwise is not very clear.",
+          "direct": false,
+          "context": "Section 3 · Equation (27) and related sums",
+          "suggestion": "Fix the six empty sum placeholders in (5), (6), (27), (28) and (43). Keep the numbering. Word already prints the numbers separately on the right.",
+          "proposed_html": "drafts/5.6-proposed.html",
+          "decision": "Fixed six Word summation placeholders as tracked changes. All numbering retained and verified.",
+          "version": "submittals/03_Coauthors_R1_2026-12-14/Edwin/Paper2_Manuscript_Edwin_Tracked.docx",
+          "history": [
+            {
+              "status": "applied",
+              "note": "Fixed six Word summation placeholders as tracked changes. All numbering retained and verified.",
+              "master": "submittals/03_Coauthors_R1_2026-12-14/Edwin/Paper2_Manuscript_Edwin_Tracked.docx"
+            }
+          ]
+        },
+        {
+          "id": "5.7",
+          "title": "Movement of the zero-moment point",
+          "status": "applied",
+          "comment": 6,
+          "anchor": "results in zero moment at the interface",
+          "quote": "Not sure if it is acknowledged that zero moment might not hold during the test? Since it moves down? Maybe it is good to state it and calculate the error is possible. ",
+          "related": [
+            "5.8"
+          ],
+          "direct": false,
+          "comment_location": "Section 4.1 · Reference structure and substructuring",
+          "context": "Section 4.1 · Reference structure and substructuring",
+          "suggestion": "Add the new sentence and delete the natural periods sentence.",
+          "proposed_html": "drafts/5.7-final.html",
+          "model_check": {
+            "source": "main/saved_results/fem/fem_5k.mat",
+            "notes": "M, K, horizontal influence vector, numerical stiffness matrix and specimen stiffness match the paper2_bench Bouc–Wen benchmark. Effective mass ratio for M-normalized mode v and uniform horizontal influence r = (v.T M r)^2/(r.T M r) = 0.9058331. Periods 0.485249, 0.133947, 0.064829 s. Added experimental_k to the numerical interface diagonal and statically condensed the interface DOF. The 1st period and roof-normalized floor displacements [0.427556, 0.779605, 1] match the complete linear model. This does not estimate earthquake-response error or predict the direction of a shift.",
+            "inflection_heights": "Recovered the right exterior first-story column end rotations from K_full. The three modal curvature zeros are at 1.0160, 0.75955 and 0.57317 m above the base. These are separate linear mode shapes, not a time history."
+          },
+          "proposals": [
+            {
+              "location": "Section 4.1 · First-mode interface",
+              "paragraph": "Because the frame model retains the rotational degrees of freedom of all joints and considers the rotational stiffness of the column supports, exact symmetric double curvature with a mid-height inflection point does not hold. Since the single actuator imposes only lateral displacement and applies no moment at the specimen top, the substructuring is designed so that the first mode, being the dominant mode, results in zero moment at the interface. This is achieved by adjusting the story height of the numerical substructure. As a result, the story height is selected to be 2.1 m, placing the zero-moment point of the right exterior first-story column directly at the 1 m specimen height. This partitioning aligns the single-actuator boundary condition with the complete frame without requiring rotational actuation. With this geometry, the reference structure has natural periods of 0.485, 0.134 and 0.065 s.",
+              "edits": [
+                [
+                  "without requiring rotational actuation. With this geometry, the reference structure has natural periods of 0.485, 0.134 and 0.065 s.",
+                  "without requiring rotational actuation. Although higher modes and anchorage damage can still shift the zero-moment point during the test, this approach is found to be effective in minimizing their effect on the accuracy of the hybrid simulation."
+                ]
+              ]
+            }
+          ],
+          "decision": "Added the approved sentence and deleted the natural periods sentence in Section 4.1 as tracked changes.",
+          "version": "submittals/03_Coauthors_R1_2026-12-14/Edwin/Paper2_Manuscript_Edwin_Tracked.docx",
+          "history": [
+            {
+              "status": "applied",
+              "note": "Added the approved sentence and deleted the natural periods sentence in Section 4.1 as tracked changes.",
+              "master": "submittals/03_Coauthors_R1_2026-12-14/Edwin/Paper2_Manuscript_Edwin_Tracked.docx"
+            }
+          ]
+        },
+        {
+          "id": "5.8",
+          "title": "Interface rotation",
+          "status": "declined",
+          "comment": 7,
+          "anchor": "rotational actuation. ",
+          "quote": "What about the rotation at the interface during the test? Would it be matched during the test as the zero moemnt point moved downwards?",
+          "related": [
+            "5.7"
+          ],
+          "context": "Section 4.1 · Reference structure and substructuring",
+          "no_change": true,
+          "direct": true,
+          "suggestion": "Mark as already addressed. The rotation is not controlled, and the sentence added in 5.7 covers the shift of the zero-moment point.",
+          "decision": "No separate statement on interface rotation. The sentence added in 5.7 covers the shift.",
+          "version": "submittals/03_Coauthors_R1_2026-12-14/Edwin/Paper2_Manuscript_Edwin_Tracked.docx",
+          "history": [
+            {
+              "status": "declined",
+              "note": "No separate statement on interface rotation. The sentence added in 5.7 covers the shift.",
+              "master": "submittals/03_Coauthors_R1_2026-12-14/Edwin/Paper2_Manuscript_Edwin_Tracked.docx"
+            }
+          ]
+        },
+        {
+          "id": "5.9",
+          "title": "Interpretation of 14% RMS error",
+          "status": "applied",
+          "comment": 8,
+          "anchor": "about 14%",
+          "quote": "Maybe state this is acceptable?",
+          "context": "Section 5 · Conclusions",
+          "related": [
+            "5.10"
+          ],
+          "direct": false,
+          "proposals": [
+            {
+              "location": "Section 5 · Conclusions",
+              "paragraph": "To meet this need, the NCF-OSI framework was experimentally verified in this study for adaptive control in hybrid simulation. The framework estimates the stability margin online from the reference and measured actuator displacements without an online stiffness estimate. Using this margin estimate, the adaptive controller continuously updates λ to scale the outer controller output and drive the margin toward the target. In the hybrid simulation with the fixed outer controller, growing oscillations developed in the desired displacement as the specimen degraded, requiring manual termination. With the adaptive outer controller, λ decreased during softening and recovered as the specimen regained stiffness, allowing the experiment to complete the earthquake record safely. After λ decreased, the measured displacement temporarily lagged the desired displacement and reached smaller peaks. At the frame level, however, the hybrid simulation followed the calibrated nonlinear reference model with normalized RMS displacement errors of about 14%. The completed experiment thus shows that online NCF stability monitoring and continuous adaptation can keep hybrid simulations of degrading specimens stable.",
+              "edits": [
+                [
+                  "with normalized RMS displacement errors",
+                  "with acceptable normalized RMS displacement errors"
+                ]
+              ]
+            }
+          ],
+          "proposed_html": "drafts/5.9-5.10.html",
+          "suggestion": "Add “acceptable” before the error.",
+          "decision": "Added “acceptable” before the RMS errors in the Conclusions.",
+          "version": "submittals/03_Coauthors_R1_2026-12-14/Edwin/Paper2_Manuscript_Edwin_Tracked.docx",
+          "history": [
+            {
+              "status": "applied",
+              "note": "Added “acceptable” before the RMS errors in the Conclusions.",
+              "master": "submittals/03_Coauthors_R1_2026-12-14/Edwin/Paper2_Manuscript_Edwin_Tracked.docx"
+            }
+          ]
+        },
+        {
+          "id": "5.10",
+          "title": "Conclusions · Scope of tested specimen",
+          "status": "applied",
+          "comment": 9,
+          "anchor": "degrading specimens",
+          "quote": "Since you are saying in the next paragraph that you want to expand to other DSs maybe say here that it worked for this degrading specimen so you keep it specific to the application you tested, then the next paragraph is broad.",
+          "context": "Section 5 · Conclusions",
+          "related": [
+            "5.9"
+          ],
+          "direct": false,
+          "proposals": [
+            {
+              "location": "Section 5 · Conclusions",
+              "paragraph": "To meet this need, the NCF-OSI framework was experimentally verified in this study for adaptive control in hybrid simulation. The framework estimates the stability margin online from the reference and measured actuator displacements without an online stiffness estimate. Using this margin estimate, the adaptive controller continuously updates λ to scale the outer controller output and drive the margin toward the target. In the hybrid simulation with the fixed outer controller, growing oscillations developed in the desired displacement as the specimen degraded, requiring manual termination. With the adaptive outer controller, λ decreased during softening and recovered as the specimen regained stiffness, allowing the experiment to complete the earthquake record safely. After λ decreased, the measured displacement temporarily lagged the desired displacement and reached smaller peaks. At the frame level, however, the hybrid simulation followed the calibrated nonlinear reference model with normalized RMS displacement errors of about 14%. The completed experiment thus shows that online NCF stability monitoring and continuous adaptation can keep hybrid simulations of degrading specimens stable.",
+              "edits": [
+                [
+                  "can keep hybrid simulations of degrading specimens stable",
+                  "can keep the hybrid simulation of the tested degrading specimen stable"
+                ]
+              ]
+            }
+          ],
+          "proposed_html": "drafts/5.9-5.10.html",
+          "suggestion": "Limit the closing claim to the tested specimen.",
+          "decision": "Limited the closing claim to the tested degrading specimen.",
+          "version": "submittals/03_Coauthors_R1_2026-12-14/Edwin/Paper2_Manuscript_Edwin_Tracked.docx",
+          "history": [
+            {
+              "status": "applied",
+              "note": "Limited the closing claim to the tested degrading specimen.",
+              "master": "submittals/03_Coauthors_R1_2026-12-14/Edwin/Paper2_Manuscript_Edwin_Tracked.docx"
+            }
+          ]
+        },
+        {
+          "id": "5.11",
+          "title": "Paper 1 publication status",
+          "status": "applied",
+          "comment": 10,
+          "anchor": "submitted author manuscript",
+          "quote": "This is accepted right?",
+          "related": [
+            "5.12"
+          ],
+          "context": "References · [11]",
+          "direct": false,
+          "proposed_html": "drafts/5.11-5.12.html",
+          "suggestion": "Paper 1 is accepted. Name the journal, state the acceptance and remove “Rev1”.",
+          "decision": "Reference [11] now states accepted in Structural Control and Health Monitoring.",
+          "version": "submittals/03_Coauthors_R1_2026-12-14/Edwin/Paper2_Manuscript_Edwin_Tracked.docx",
+          "history": [
+            {
+              "status": "applied",
+              "note": "Reference [11] now states accepted in Structural Control and Health Monitoring.",
+              "master": "submittals/03_Coauthors_R1_2026-12-14/Edwin/Paper2_Manuscript_Edwin_Tracked.docx"
+            }
+          ]
+        },
+        {
+          "id": "5.12",
+          "title": "Paper 1 revision citation follow-up",
+          "status": "applied",
+          "comment": 11,
+          "anchor": "Rev1.",
+          "quote": "Maybe not",
+          "related": [
+            "5.11"
+          ],
+          "context": "References · [11]",
+          "direct": false,
+          "proposed_html": "drafts/5.11-5.12.html",
+          "suggestion": "Paper 1 is accepted. Name the journal, state the acceptance and remove “Rev1”.",
+          "decision": "Removed “Rev1” from reference [11].",
+          "version": "submittals/03_Coauthors_R1_2026-12-14/Edwin/Paper2_Manuscript_Edwin_Tracked.docx",
+          "history": [
+            {
+              "status": "applied",
+              "note": "Removed “Rev1” from reference [11].",
+              "master": "submittals/03_Coauthors_R1_2026-12-14/Edwin/Paper2_Manuscript_Edwin_Tracked.docx"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Motahareh Mirfarah",
+      "short": "Motahareh",
+      "source": "../received/Mirfarah_2026-12-17/Gomaa_StabilityDrivenHS_Manuscript.pdf",
+      "origin": "Corrected Slack PDF, Dec 17. Handwriting grouped by topic. Read the full marked page before deciding each item, including underlines and symbols.",
+      "items": [
+        {
+          "id": "6.1",
+          "title": "Mechanical Engineering affiliation",
+          "status": "applied",
+          "page": 1,
+          "related": [
+            "2.1",
+            "3.1"
+          ],
+          "decision": "Changed only Mirfarah’s school to Mechanical Engineering in automatic footnote 4. Verified all seven notes in Word.",
+          "version": "Paper2_Manuscript_REV5.docx",
+          "history": [
+            {
+              "status": "applied",
+              "note": "Changed only Mirfarah’s school to Mechanical Engineering in automatic footnote 4. Verified all seven notes in Word.",
+              "master": "Paper2_Manuscript_REV5.docx"
+            }
+          ]
+        },
+        {
+          "id": "6.2",
+          "title": "Abstract opener unclear",
+          "status": "pending",
+          "page": 1
+        },
+        {
+          "id": "6.3",
+          "title": "Stiffness loss and connection to preceding text",
+          "status": "pending",
+          "page": 1
+        },
+        {
+          "id": "6.4",
+          "title": "Meaning of marked term",
+          "status": "pending",
+          "page": 1
+        },
+        {
+          "id": "6.5",
+          "title": "Potentially misleading safety claim",
+          "status": "pending",
+          "page": 1
+        },
+        {
+          "id": "6.6",
+          "title": "Clarity of underlined passage",
+          "status": "pending",
+          "page": 2
+        },
+        {
+          "id": "6.7",
+          "title": "State the purpose",
+          "status": "pending",
+          "page": 2
+        },
+        {
+          "id": "6.8",
+          "title": "Inner and outer control functions and repeated wording",
+          "status": "pending",
+          "page": 2
+        },
+        {
+          "id": "6.9",
+          "title": "Referent of circled word",
+          "status": "pending",
+          "page": 3
+        },
+        {
+          "id": "6.10",
+          "title": "Throughout experiment",
+          "status": "pending",
+          "page": 3
+        },
+        {
+          "id": "6.11",
+          "title": "Successful or informative wording",
+          "status": "pending",
+          "page": 4
+        },
+        {
+          "id": "6.12",
+          "title": "Article and hard-to-read passage",
+          "status": "pending",
+          "page": 4
+        },
+        {
+          "id": "6.13",
+          "title": "Virtual simulations and uncertainty",
+          "status": "pending",
+          "page": 5
+        },
+        {
+          "id": "6.14",
+          "title": "Undefined notation in words",
+          "status": "pending",
+          "page": 6
+        },
+        {
+          "id": "6.15",
+          "title": "Real-world uncertainty",
+          "status": "pending",
+          "page": 6
+        },
+        {
+          "id": "6.16",
+          "title": "Distinguish instability from intended specimen degradation",
+          "status": "pending",
+          "page": 7
+        },
+        {
+          "id": "6.17",
+          "title": "Setup introduced before explanation",
+          "status": "pending",
+          "page": 8
+        },
+        {
+          "id": "6.18",
+          "title": "Meaning of underlined phrase",
+          "status": "pending",
+          "page": 8
+        },
+        {
+          "id": "6.19",
+          "title": "Motivation heading",
+          "status": "pending",
+          "page": 8
+        },
+        {
+          "id": "6.20",
+          "title": "Figure 1 labels and motion schematic",
+          "status": "pending",
+          "page": 9,
+          "related": [
+            "2.4",
+            "2.6",
+            "3.4",
+            "4.7"
+          ]
+        },
+        {
+          "id": "6.21",
+          "title": "Introduce Figure 2 and connect it to Figure 1",
+          "status": "pending",
+          "page": 9
+        },
+        {
+          "id": "6.22",
+          "title": "Reason for chosen value",
+          "status": "pending",
+          "page": 10
+        },
+        {
+          "id": "6.23",
+          "title": "Respectively and minor wording",
+          "status": "pending",
+          "page": 10
+        },
+        {
+          "id": "6.24",
+          "title": "How damage is evaluated",
+          "status": "pending",
+          "page": 10
+        },
+        {
+          "id": "6.25",
+          "title": "Remind reader of notation",
+          "status": "pending",
+          "page": 10
+        },
+        {
+          "id": "6.26",
+          "title": "Undefined quantity",
+          "status": "pending",
+          "page": 11
+        },
+        {
+          "id": "6.27",
+          "title": "Explain figure axes in the text",
+          "status": "pending",
+          "page": 11
+        },
+        {
+          "id": "6.28",
+          "title": "Meaning of indicator and guideline",
+          "status": "pending",
+          "page": 11
+        },
+        {
+          "id": "6.29",
+          "title": "Experimental wording and notation",
+          "status": "pending",
+          "page": 11
+        },
+        {
+          "id": "6.30",
+          "title": "Weakening and uncertainty terminology",
+          "status": "pending",
+          "page": 12
+        },
+        {
+          "id": "6.31",
+          "title": "Questioned quantities and requirements",
+          "status": "pending",
+          "page": 12
+        },
+        {
+          "id": "6.32",
+          "title": "Motivation and notation",
+          "status": "pending",
+          "page": 12
+        },
+        {
+          "id": "6.33",
+          "title": "Missing element in Figure 2",
+          "status": "pending",
+          "page": 12
+        },
+        {
+          "id": "6.34",
+          "title": "Start from familiar blocks and highlight additions to Figure 2",
+          "status": "pending",
+          "page": 13
+        },
+        {
+          "id": "6.35",
+          "title": "Indicator output path",
+          "status": "pending",
+          "page": 13
+        },
+        {
+          "id": "6.36",
+          "title": "Definition of underlined variable",
+          "status": "pending",
+          "page": 13
+        },
+        {
+          "id": "6.37",
+          "title": "Visibility in Figure 4",
+          "status": "pending",
+          "page": 14
+        },
+        {
+          "id": "6.38",
+          "title": "Level of detail and possible appendix",
+          "status": "pending",
+          "page": 14
+        },
+        {
+          "id": "6.39",
+          "title": "Questioned underlined term",
+          "status": "pending",
+          "page": 16
+        },
+        {
+          "id": "6.40",
+          "title": "Location of circled operation in Figure 4",
+          "status": "pending",
+          "page": 17
+        },
+        {
+          "id": "6.41",
+          "title": "Questioned term near bottom",
+          "status": "pending",
+          "page": 17
+        },
+        {
+          "id": "6.42",
+          "title": "Symbol overload and schematic",
+          "status": "pending",
+          "page": 20
+        },
+        {
+          "id": "6.43",
+          "title": "Punctuation and underlined symbol",
+          "status": "pending",
+          "page": 20
+        },
+        {
+          "id": "6.44",
+          "title": "Estimator location in Figure 4",
+          "status": "pending",
+          "page": 21
+        },
+        {
+          "id": "6.45",
+          "title": "Questioned symbols or values",
+          "status": "pending",
+          "page": 23
+        },
+        {
+          "id": "6.46",
+          "title": "Table units",
+          "status": "pending",
+          "page": 24
+        },
+        {
+          "id": "6.47",
+          "title": "Performance summary",
+          "status": "pending",
+          "page": 25
+        },
+        {
+          "id": "6.48",
+          "title": "Definitions in Table 1",
+          "status": "pending",
+          "page": 25
+        },
+        {
+          "id": "6.49",
+          "title": "Subplot captions and legends",
+          "status": "pending",
+          "page": 25
+        },
+        {
+          "id": "6.50",
+          "title": "Questioned value and consistency with text",
+          "status": "pending",
+          "page": 26
+        },
+        {
+          "id": "6.51",
+          "title": "Marked cross or multiplication sign",
+          "status": "pending",
+          "page": 27
+        },
+        {
+          "id": "6.52",
+          "title": "Link to experimental setup in Figure 1",
+          "status": "pending",
+          "page": 28
+        },
+        {
+          "id": "6.53",
+          "title": "Figure 1 connection and labels",
+          "status": "pending",
+          "page": 29
+        },
+        {
+          "id": "6.54",
+          "title": "Physical substructure wording",
+          "status": "pending",
+          "page": 29
+        },
+        {
+          "id": "6.55",
+          "title": "Consistent displacement notation and axis labels",
+          "status": "pending",
+          "page": 31
+        },
+        {
+          "id": "6.56",
+          "title": "Mark experiment stop",
+          "status": "pending",
+          "page": 31
+        },
+        {
+          "id": "6.57",
+          "title": "Identical versus similar tests and replicates",
+          "status": "pending",
+          "page": 31
+        },
+        {
+          "id": "6.58",
+          "title": "Large initial amplitudes and specimen state",
+          "status": "pending",
+          "page": 32
+        },
+        {
+          "id": "6.59",
+          "title": "Descriptive legends",
+          "status": "pending",
+          "page": 32
+        },
+        {
+          "id": "6.60",
+          "title": "Identify the test case",
+          "status": "pending",
+          "page": 34
+        },
+        {
+          "id": "6.61",
+          "title": "Parameters and circled comparison",
+          "status": "pending",
+          "page": 35
+        },
+        {
+          "id": "6.62",
+          "title": "Calibrated model label",
+          "status": "pending",
+          "page": 36
+        },
+        {
+          "id": "6.63",
+          "title": "Base terminology",
+          "status": "pending",
+          "page": 37
+        },
+        {
+          "id": "6.64",
+          "title": "Experimental emphasis",
+          "status": "pending",
+          "page": 38
+        },
+        {
+          "id": "6.65",
+          "title": "Scope of NCF-OSI claim and repetition",
+          "status": "pending",
+          "page": 38
+        },
+        {
+          "id": "6.66",
+          "title": "Specific numbers in conclusions",
+          "status": "pending",
+          "page": 39
+        },
+        {
+          "id": "6.67",
+          "title": "Investigated versus implemented",
+          "status": "pending",
+          "page": 39
+        },
+        {
+          "id": "6.68",
+          "title": "Undefined symbol",
+          "status": "pending",
+          "page": 39
+        },
+        {
+          "id": "6.69",
+          "title": "Wording and strength of claim",
+          "status": "pending",
+          "page": 39
+        },
+        {
+          "id": "6.70",
+          "title": "Short final paragraph",
+          "status": "pending",
+          "page": 39
+        }
+      ]
+    }
+  ],
+  "fork": {
+    "author": "Edwin",
+    "base": "submittals/03_Coauthors_R1_2026-12-14/Edwin/archive/Paper2_Manuscript_REV5.docx",
+    "sha256": "62997712f4e2b52401646fd71b5f2af01260807d066a3ffc762a0a7cbf80e2cb",
+    "original_focus": "3.7"
+  }
+}

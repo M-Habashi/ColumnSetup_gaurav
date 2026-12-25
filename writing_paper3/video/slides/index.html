@@ -1,0 +1,196 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lead–Notch Delay Compensation</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: one screen. Header line, a 16:9 video stage that takes the remaining height, then Back · step track · Next. Single dark look to match the video. */
+:root {
+  --bg: #0b0e13;
+  --panel: #131924;
+  --line: #2a3240;
+  --fg: #e7ebf1;
+  --muted: #8b95a7;
+  --accent: #2fa8dc;
+  --accent-ink: #061219;
+  --sans: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  color-scheme: dark;
+}
+html, body { height: 100%; }
+/* Phones: no gray tap flash over the video, no double-tap zoom, no text selection on taps. */
+* { -webkit-tap-highlight-color: transparent; }
+#app { touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+body { background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: 15px; }
+#app {
+  height: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px;
+  padding-block: 12px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  background: var(--bg);
+}
+header { display: flex; align-items: center; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; }
+h1 { margin: 0; font-size: 15px; font-weight: 600; letter-spacing: .01em; text-wrap: balance; }
+.meta { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.where { font-family: var(--mono); font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.where b { color: var(--fg); font-weight: 500; }
+.keys { font-size: 12px; color: var(--muted); }
+.stage { flex: 1; min-height: 0; position: relative; }
+video { width: 100%; height: 100%; object-fit: contain; display: block; background: var(--bg); cursor: pointer; }
+.status {
+  position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%);
+  background: var(--panel); border: 1px solid var(--line); color: var(--muted);
+  padding: 6px 12px; border-radius: 6px; font-size: 13px;
+}
+#mute { position: absolute; top: 8px; right: 8px; opacity: .85; }
+#mute:hover { opacity: 1; }
+.bar { display: flex; align-items: center; gap: 16px; }
+button {
+  font: inherit; color: var(--fg); background: var(--panel); border: 1px solid var(--line);
+  border-radius: 6px; padding: 10px 18px; cursor: pointer; white-space: nowrap;
+}
+button:hover:not(:disabled) { border-color: var(--muted); }
+button:disabled { opacity: .4; cursor: default; }
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
+button.small { padding: 5px 10px; font-size: 13px; }
+.track { flex: 1; min-width: 0; display: flex; gap: 10px; }
+.grp { flex: var(--n) 1 0; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.ticks { display: flex; gap: 3px; }
+.tick { flex: 1; min-width: 0; height: 18px; padding: 0; border: 0; border-radius: 0; background: none; position: relative; }
+.tick::before { content: ""; position: absolute; left: 0; right: 0; top: 7px; height: 4px; border-radius: 2px; background: var(--line); }
+.tick i { position: absolute; left: 0; top: 7px; height: 4px; border-radius: 2px; background: var(--muted); width: var(--f, 0%); }
+.tick.cur i { background: var(--accent); }
+.cname { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.grp.cur .cname { color: var(--fg); }
+@media (max-width: 640px) {
+  .cname, .keys { display: none; }
+  .bar { gap: 10px; }
+  button { padding: 10px 12px; }
+}
+</style>
+
+<div id="app">
+  <header>
+    <h1>Lead–notch delay compensation for degrading specimens</h1>
+    <div class="meta">
+      <span class="where" id="where"><b>Title</b> · 1 / 17</span>
+      <span class="keys">Next: → or Space · Back: ← · Mute: M</span>
+      <button class="small" id="fs">Full screen</button>
+    </div>
+  </header>
+  <div class="stage">
+    <video id="v" src="paper3_lead_notch.mp4" poster="poster.jpg" preload="auto" playsinline></video>
+    <button class="small" id="mute" aria-pressed="false">Mute</button>
+    <div class="status" id="status">Loading video…</div>
+  </div>
+  <nav class="bar" aria-label="Steps">
+    <button id="back">← Back</button>
+    <div class="track" id="track"></div>
+    <button id="next" class="primary">Next →</button>
+  </nav>
+</div>
+
+<script>
+// Each step ends at a time in the video (s) where its animation has settled; Next plays up to it and holds.
+const STEPS = [
+  [4.3, 'Title', 'Lead–notch delay compensation for degrading specimens'],
+  [12.8, 'Setup', 'Two loops: outer controller loop inside the numerical substructure loop'],
+  [20.7, 'Setup', 'The delay compensator is tuned on the initial specimen and kept constant'],
+  [27.3, 'Problem', 'Anchorage damage softens the column specimen'],
+  [33.2, 'Problem', 'Damage amplifies the loop where the lead has its largest gain'],
+  [43.2, 'Consequence', 'Lead alone diverges on the damaged specimen'],
+  [50.2, 'Idea', 'A notch cuts gain where damage amplifies the loop'],
+  [55.7, 'Idea', 'C2 lead re-tuned to keep the same initial delay'],
+  [61.7, 'Compensation', 'Outer loop alone: 81.5 ms delay on the initial specimen'],
+  [65.9, 'Compensation', 'Each side adds its compensator G'],
+  [71.9, 'Compensation', 'G × H_cl: about 31 ms delay on both sides'],
+  [80.7, 'Compensation', 'After damage: lead diverges, lead + notch stays stable'],
+  [88.2, 'Result', 'Lead + notch lowers the damaged peak gain'],
+  [98.2, 'Result', 'Same damaged test: lead + notch stays stable to the end'],
+  [105.2, 'Result', 'Initial specimen: both designs have about 31 ms delay'],
+  [113.2, 'Result', 'After damage, only lead + notch completes the test'],
+  [115.5, 'End', 'End card'],
+];
+const $ = id => document.getElementById(id);
+const v = $('v'), last = STEPS.length - 1;
+let i = 0, playing = false;
+
+// Step track grouped by chapter
+const ticks = [], groups = [];
+STEPS.forEach(([, ch, cap], k) => {
+  let g = groups[groups.length - 1];
+  if (!g || g.ch !== ch) {
+    const el = document.createElement('div'); el.className = 'grp';
+    el.innerHTML = `<div class="ticks"></div><span class="cname">${ch}</span>`;
+    $('track').append(el); g = { ch, el, n: 0 }; groups.push(g);
+  }
+  const b = document.createElement('button');
+  b.className = 'tick'; b.title = `${k + 1}. ${cap}`; b.setAttribute('aria-label', `Step ${k + 1}: ${cap}`);
+  b.innerHTML = '<i></i>'; b.onclick = () => jump(k);
+  g.el.firstChild.append(b); g.n++; g.el.style.setProperty('--n', g.n); ticks.push(b);
+});
+
+function render(frac = 1) {
+  ticks.forEach((b, k) => {
+    b.style.setProperty('--f', (k < i ? 100 : k === i ? 100 * frac : 0) + '%');
+    b.classList.toggle('cur', k === i);
+  });
+  groups.forEach(g => g.el.classList.toggle('cur', g.ch === STEPS[i][1]));
+  $('where').innerHTML = `<b>${STEPS[i][1]}</b> · ${i + 1} / ${STEPS.length}`;
+  $('back').disabled = i === 0 && !playing;
+  $('next').disabled = i === last && !playing;
+}
+
+function hold() { v.pause(); playing = false; v.currentTime = STEPS[i][0]; render(); }
+
+const schedule = v.requestVideoFrameCallback ? () => v.requestVideoFrameCallback(watch) : () => requestAnimationFrame(watch);
+function watch() {
+  if (!playing) return;
+  const end = STEPS[i][0], start = STEPS[i - 1][0];
+  if (v.currentTime >= end - 0.02 || v.ended) return hold();
+  render(Math.max(0, (v.currentTime - start) / (end - start)));
+  schedule();
+}
+
+function next() {
+  if (playing) return hold();                      // second press finishes the step
+  if (i === last) return;
+  if (Math.abs(v.currentTime - STEPS[i][0]) > 0.1) v.currentTime = STEPS[i][0];
+  i++; playing = true; render(0);
+  v.play().then(schedule).catch(() => {             // browser refused sound: retry muted
+    v.muted = true; showMute();
+    v.play().then(schedule).catch(() => { playing = false; i--; render(); });
+  });
+}
+function jump(k) { v.pause(); playing = false; i = Math.max(0, Math.min(last, k)); v.currentTime = STEPS[i][0]; render(); }
+const back = () => jump(i - 1);
+
+function showMute() { $('mute').textContent = v.muted ? 'Unmute' : 'Mute'; $('mute').setAttribute('aria-pressed', v.muted); }
+$('mute').onclick = () => { v.muted = !v.muted; showMute(); };
+$('next').onclick = next;
+$('back').onclick = back;
+v.onclick = e => (e.offsetX < v.clientWidth/2 ? back : next)();  // left half goes back, right half goes next
+if (document.fullscreenEnabled) {
+  $('fs').onclick = () => document.fullscreenElement ? document.exitFullscreen() : $('app').requestFullscreen().catch(() => {});
+  document.addEventListener('fullscreenchange', () => $('fs').textContent = document.fullscreenElement ? 'Exit full screen' : 'Full screen');
+} else $('fs').hidden = true;
+
+document.addEventListener('keydown', e => {
+  if (e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.target.tagName === 'BUTTON' && (e.key === 'Enter' || e.key === ' ')) return;
+  const k = e.key;
+  if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(k)) { e.preventDefault(); next(); }
+  else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(k)) { e.preventDefault(); back(); }
+  else if (k === 'Home') jump(0);
+  else if (k === 'End') jump(last);
+  else if (k === 'm' || k === 'M') $('mute').click();
+  else if ((k === 'f' || k === 'F') && !$('fs').hidden) $('fs').click();
+});
+
+v.addEventListener('loadedmetadata', () => { if (!playing) v.currentTime = STEPS[i][0]; });
+v.addEventListener('canplay', () => $('status').hidden = true, { once: true });
+v.addEventListener('error', () => { $('status').hidden = false; $('status').textContent = 'The video could not load. Reload the page to try again.'; });
+render();
+</script>

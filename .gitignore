@@ -21,3 +21,4 @@ paper 2/.agent/suggest/
 
 # Never commit MATLAB data files
 *.mat
+*.docx

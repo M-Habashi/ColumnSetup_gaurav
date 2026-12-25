@@ -1,0 +1,49 @@
+From: Julian D. Calonge Florez
+Received: 2026-12-18T15:57:21
+Subject: Re: Manuscript for review: A Stability-Driven Hybrid Simulation Framework for Hysteretic Structural Components
+
+Hi Mohamed,
+
+Thanks for sharing the manuscript and for including me as a co-author. I think it's a very good paper. I really liked the literature review because I wasn't very familiar with the study's motivation. I also liked the paper's overall flow. I just have a few minor comments:
+
+
+1.	
+	Johnny is listed as a doctoral candidate, but he has already graduated. Maybe you could update his position to Lecturer (I'm not sure).
+2.	
+	I would also mention in the abstract that the earthquake record was slowed by a factor of 10.
+3.	
+	If you need to reduce the manuscript length, I think some parts of the introduction and scope could be shortened or combined.
+4.	
+	I think adding a few labels to Figure 1 would be helpful to identify the actuator, anchors, and steel column.
+5.	
+	NCF is defined in the abstract, but I would also define it the first time it appears in the main text. The same goes for PID and LVDT, although most readers are probably familiar with them.
+6.	
+	HS is defined in the abstract, but the full term is mostly used in the manuscript. I suggest choosing either the abbreviation or the full term and using it consistently.
+7.	
+	Some variables are not explicitly defined, such as L(jw) in Eq. (1) and k0 in Figure 3. Also, I suggest using the same mathematical font for the y-axis labels in Figure 3 as for the variables in the text.
+8.	
+	In Figures 6 and 7, I would move the legend so it doesn't overlap the data in the bottom-left subplot.
+9.	
+	Some equations are introduced with a colon and others with a comma. I suggest reviewing the punctuation for consistency.
+
+
+Great work, Mohamed! Thanks again, and let me know if there's anything else I can help with.
+Best, Julian
+
+________________________________
+
+From: Mohamed Ali Habash Gomaa <gomaam@purdue.edu>
+Sent: Monday, December 14, 2026 12:39 PM
+To: Gaurav Somnath Chobe <gchobe@purdue.edu>; Julian D. Calonge Florez <jcalonge@purdue.edu>; Edwin Dielmig Patino Reyes <patino7@purdue.edu>; Motahareh Mirfarah <mmirfara@purdue.edu>; Johnny W Condori Uribe <jcondori@purdue.edu>; Juan Nicolas Villamizar <jvillam@purdue.edu>
+Cc: Shirley J Dyke <sdyke@purdue.edu>; Akanshu Sharma <akanshu@purdue.edu>
+Subject: Manuscript for review: A Stability-Driven Hybrid Simulation Framework for Hysteretic Structural Components 
+ 
+
+Dear all,
+
+Please find attached the manuscript titled "A Stability-Driven Hybrid Simulation Framework for Hysteretic Structural Components."
+
+I am planning to submit it to Mechanical Systems and Signal Processing on Monday, December 21. I will be glad to have your thoughts and comments.
+
+Best regards,
+Mohamed Gomaa

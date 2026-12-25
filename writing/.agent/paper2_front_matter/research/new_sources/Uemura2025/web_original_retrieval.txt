@@ -1,4 +1,0 @@
-REQUEST START LINE 0
-Internal Error ()
-citeturn21view0 [wordlim: 200] Source: open({"ref_id":"https://www.tandfonline.com/doi/full/10.1080/15732479.2025.2575024?af=R","lineno":0}); 
-Failed to fetch https://www.tandfonline.com/doi/full/10.1080/15732479.2025.2575024?af=R: (403) Forbidden

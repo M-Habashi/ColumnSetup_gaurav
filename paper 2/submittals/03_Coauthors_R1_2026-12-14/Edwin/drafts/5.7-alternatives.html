@@ -1,0 +1,62 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Co-author review</title><style>
+*{box-sizing:border-box}body{margin:0;color:#454c54;font:13px/1.4 var(--font-sans,system-ui);color-scheme:light dark}
+main{display:grid;gap:11px;padding:4px 0}
+section>div:first-child{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:5px}
+b,span{font-weight:600}span{font-variant-numeric:tabular-nums}small{font-size:inherit;opacity:.65;font-weight:450}
+.track,i{display:block;height:6px;border-radius:8px}.track{background:color-mix(in srgb,currentColor 12%,transparent)}
+article{margin:14px 0}h2{font-size:15px;margin:0}p{margin:6px 0}blockquote{margin:8px 0;padding-left:12px;border-left:2px solid var(--border,#aaa)}
+h3{font-size:13px;margin:18px 0 6px;padding-top:10px;border-top:1px solid var(--border,#aaa)}
+.paper{font:13px/1.55 "STIX Two Text",Cambria,"Times New Roman",serif;overflow-wrap:anywhere;color:#4b535e}
+.location{display:flex;align-items:center;gap:9px;font:600 12px/1.45 var(--font-sans,system-ui);margin:12px 0 6px}
+.location:not(:first-child){margin-top:22px;padding-top:14px;border-top:1px solid color-mix(in srgb,currentColor 28%,transparent)}
+.location small{font-size:10px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;opacity:.82}
+@media(prefers-color-scheme:dark){body{color:#c5c8ce}.paper{color:#b8bdc5}.location{color:#d1d5da}}
+.paper p{margin:8px 0;cursor:pointer}.paper .context{opacity:.85;cursor:default}
+.paper{--ins:#007ca8;--del:#901500}@media(prefers-color-scheme:dark){.paper{--ins:#5cc3e6;--del:#ef7b6a}}
+.paper ins{color:var(--ins);text-decoration:underline;text-underline-offset:2px}.paper del{color:var(--del);text-decoration:line-through}
+.paper .other{opacity:.5}.paper .clean del{display:none}.paper img{display:block;margin:5px auto;max-width:100%;max-height:260px}
+.paper :is(del,ins):has(img){display:block;text-decoration:none;font:600 12px system-ui}
+.paper del:has(img)::before{content:"Removed · Original photo"}
+.paper ins:has(img)::before{content:"Inserted · Replacement photo"}
+.paper .format{color:var(--ins);border-bottom:1px dotted}
+article+article{border-top:2px solid #8886;padding-top:16px}
+.paper del.space{white-space:pre;background:color-mix(in srgb,var(--del) 30%,transparent)}
+.suggestion{margin-top:12px;white-space:pre-line;padding:9px 12px;border-left:3px solid #ed872c;color:#a44706;background:rgba(238,132,29,.09);border-radius:0 6px 6px 0}
+@media(prefers-color-scheme:dark){.suggestion{color:#ffad61}}
+</style><body><main><section><div><b>Authors · Edwin fork</b><span>2 <small>/ 6</small></span></div>
+    <div class="track" role="progressbar" aria-label="Authors · Edwin fork" aria-valuemin="0" aria-valuemax="6" aria-valuenow="2"><i style="width:33.333%;background:var(--chart-2,#0b9488)"></i></div></section><section><div><b>Edwin · Review items</b><span>6 <small>/ 12</small></span></div>
+    <div class="track" role="progressbar" aria-label="Edwin · Review items" aria-valuemin="0" aria-valuemax="12" aria-valuenow="6"><i style="width:50.000%;background:var(--chart-1,#007ca8)"></i></div></section></main><article><h2>5.7 · Movement of the zero-moment point</h2><p>Edwin Dielmig Patino Reyes · discussing</p><p>Section 4.1 · Reference structure and substructuring</p><p>Related items 5.8</p><h3>Edwin’s exact comment</h3><blockquote>Not sure if it is acknowledged that zero moment might not hold during the test? Since it moves down? Maybe it is good to state it and calculate the error is possible. </blockquote><style>.paper .focus{font-weight:400;background:#efbc3930}.paper mark{background:#e8b543ab;color:inherit}.paper i{display:inline;background:transparent}details{margin:7px 0;color:inherit}summary{font:12px system-ui;opacity:.8;cursor:pointer} .paper .context{opacity:.68}.paper button{color:inherit;border:1px solid #8886;padding:5px 8px;cursor:pointer;background:transparent;border-radius:5px;font:12px system-ui}</style>
+<div class="paper"><div class="location">Edwin’s paragraph · His selection is in gold</div><p>Because the frame model retains the rotational degrees of freedom of all joints and considers the rotational stiffness of the column supports, exact symmetric double curvature with a mid-height inflection point does not hold. <span class="focus">Since the single actuator imposes only lateral displacement and applies no moment at the specimen top, the substructuring is designed so that the first mode, being the dominant mode, <mark>results in zero moment at the interface</mark>.</span> This is achieved by adjusting the story height of the numerical substructure. As a result, the story height is selected to be 2.1 m, placing the zero-moment point of the right exterior first-story column directly at the 1 m specimen height. This partitioning aligns the single-actuator boundary condition with the complete frame without requiring rotational actuation. With this geometry, the reference structure has natural periods of 0.485, 0.134 and 0.065 s.</p>
+</div><style>
+.switch57{display:flex;gap:5px;flex-wrap:wrap;margin:9px 0;align-items:center}
+.switch57 button{min-height:32px;min-width:34px;line-height:1.1;font-weight:550;font-size:12px}
+.switch57 button[aria-pressed=true]{color:var(--ins);border-color:var(--ins);background:color-mix(in srgb,var(--ins) 9%,transparent)}
+#view57{margin-left:auto}
+#change57 .opt{font-weight:400}
+#change57.all .opt{display:block;margin:14px 0 0}
+#change57.all .opt::before{content:attr(data-label);display:block;margin-bottom:5px;color:inherit;font:600 12px/1.5 var(--font-sans,system-ui)}
+#change57 .opt[hidden]{display:none!important}
+#change57.all .opt+.opt{border-top:1px solid var(--border,#8885);padding-top:12px}
+#change57 .opt:first-of-type{margin-top:8px}
+.paper .small57{font:12px/1.45 var(--font-sans,system-ui);opacity:.8}
+.paper .focus mark{background:#eab74060}
+#choices57{border-top:1px solid var(--border,#8885);padding-top:13px;margin-top:12px}
+</style><div id="choices57" class="paper">
+<div class="location">Proposed endings · Section 4.1</div><div class="small57">All three replace the same two sentences. Select a number to read one in context.</div>
+<div class="switch57"><button type="button" data-n="0" aria-pressed="true">All</button><button type="button" data-n="1" aria-pressed="false">1</button><button type="button" data-n="2" aria-pressed="false">2</button><button type="button" data-n="3" aria-pressed="false">3</button><button type="button" id="view57">Hide deletions</button></div><details><summary>Preceding paragraph</summary><p class="context">The reference structure is represented by a linear elastic frame model. Each floor has one lateral displacement degree of freedom (<i>x</i><sub>1</sub>, <i>x</i><sub>2</sub> and <i>x</i><sub>3</sub> in Figure 8), carrying floor masses of 20, 20 and 18 t at the first and second floors and the roof, respectively. The model also includes the rotational degrees of freedom of all frame joints (<i>θ</i><sub>1</sub>–<i>θ</i><sub>12</sub> in Figure 8). Its stiffness is formed using Euler–Bernoulli beam-column elements, rigid beam-to-column connections and rotational springs at all column bases representing the anchorage rotational stiffness. Together, the mass and stiffness matrices define Rayleigh damping with a 3% damping ratio in the first two modes. Removing the physical column yields the numerical substructure, which is driven by the measured force <i>f</i><sub>m</sub> and ground acceleration <i>a</i><sub>g</sub>.</p></details>
+<p id="change57" class="all" data-toggle="1">Because the frame model retains the rotational degrees of freedom of all joints and considers the rotational stiffness of the column supports, exact symmetric double curvature with a mid-height inflection point does not hold. Since the single actuator imposes only lateral displacement and applies no moment at the specimen top, the substructuring is designed so that the first mode, being the dominant mode, results in zero moment at the interface. This is achieved by adjusting the story height of the numerical substructure. As a result, the story height is selected to be 2.1 m, placing the zero-moment point of the right exterior first-story column directly at the 1 m specimen height. <del>This partitioning aligns the single-actuator boundary condition with the complete frame without requiring rotational actuation. With this geometry, the reference structure has natural periods of 0.485, 0.134 and 0.065 s.</del><span class="opt" data-n="1" data-label="1  ·  Shortest explanation"><ins>Higher modes or a reduction in base rotational stiffness may shift the zero-moment point in the complete frame. For the dominant first mode, however, the selected height allows the actuator to impose the lateral displacement without transferring a bending moment.</ins></span><span class="opt" data-n="2" data-label="2  ·  Why the first mode   /   Recommended"><ins>In the complete frame, higher modes or a reduction in base rotational stiffness may shift the zero-moment point away from the interface. The design targets the first mode because it accounts for 90.6% of the effective modal mass under horizontal excitation in the linear model. In this mode, no bending moment acts at the selected interface, so lateral actuation alone is sufficient.</ins></span><span class="opt" data-n="3" data-label="3  ·  What the model preserves"><ins>To check this partitioning, the interface moment was released in the linear model, with the specimen represented by its lateral stiffness. The partitioned model reproduced the first natural period and the first-mode floor displacement pattern of the complete frame. Higher modes or a reduction in base rotational stiffness may still shift the zero-moment point in the complete frame.</ins></span></p><details><summary>Following caption</summary><p class="context">Figure 8. Reference structure and its division into numerical and physical models. The black lines form the numerical substructure. The blue line in the dashed box marks the specimen, which forms the physical substructure. The drawing on the right is a three-dimensional model of the actual experimental setup.</p></details><details><summary>How the two model checks were made</summary><p class="small57">The first mode has an effective mass of 53.14 t out of 58.67 t for horizontal ground excitation. The ratio describes modal participation. It cannot predict the percentage error in the test.</p><p class="small57">With only horizontal force transferred, the linear model retains a first period of 0.485 s. With roof displacement set to 1, the first-mode floor displacements are 0.428, 0.780 and 1.000 in both models.</p></details></div>
+<script>
+(()=>{
+const p=document.getElementById("change57"),switcher=document.querySelector(".switch57"),toggle=document.getElementById("view57");
+switcher.querySelectorAll("button[data-n]").forEach(btn=>btn.onclick=()=>{
+ const n=btn.dataset.n;
+ switcher.querySelectorAll("button[data-n]").forEach(b=>b.setAttribute("aria-pressed",String(b===btn)));
+ p.classList.toggle("all",n==="0");
+ p.querySelectorAll(".opt").forEach(s=>s.hidden=n!=="0"&&s.dataset.n!==n);
+});
+toggle.onclick=()=>p.classList.toggle("clean");
+new MutationObserver(()=>toggle.textContent=p.classList.contains("clean")?"Show deletions":"Hide deletions").observe(p,{attributes:true,attributeFilter:["class"]});
+})();
+</script><p class="suggestion"><b>Suggestion</b> · Choose 2. It explains why the first mode guides the design without claiming an optimal partition.</p></article><script>document.querySelectorAll('.paper p[data-toggle]').forEach(p=>p.addEventListener('dblclick',()=>{p.classList.toggle('clean');getSelection().removeAllRanges()}))</script></body></html>

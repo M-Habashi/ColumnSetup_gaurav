@@ -1,0 +1,46 @@
+From: Gaurav Somnath Chobe
+Received: 2026-12-17T13:13:28
+Subject: Re: Manuscript for review: A Stability-Driven Hybrid Simulation Framework for Hysteretic Structural Components
+
+Dear Mohamed,
+
+Thank you very much for sharing the manuscript.
+
+I have made a few edits and attached the updated version here.
+
+Please let me know if I can help with anything else.
+
+Best regards,
+Gaurav Chobe
+________________________________
+
+From: Akanshu Sharma <akanshu@purdue.edu>
+Sent: Monday, December 14, 2026 10:43 PM
+To: Mohamed Ali Habash Gomaa <gomaam@purdue.edu>; Gaurav Somnath Chobe <gchobe@purdue.edu>; Julian D. Calonge Florez <jcalonge@purdue.edu>; Edwin Dielmig Patino Reyes <patino7@purdue.edu>; Motahareh Mirfarah <mmirfara@purdue.edu>; Johnny W Condori Uribe <jcondori@purdue.edu>; Juan Nicolas Villamizar <jvillam@purdue.edu>
+Cc: Shirley J Dyke <sdyke@purdue.edu>
+Subject: Re: Manuscript for review: A Stability-Driven Hybrid Simulation Framework for Hysteretic Structural Components 
+ 
+Hi Mohamed,
+
+Thank you for working so well on this project and the paper.
+I made some small suggestions just on the structural part, which are given in the attached file. I hope you find them useful.
+
+Best,
+Akanshu Sharma
+________________________________
+
+From: Mohamed Ali Habash Gomaa <gomaam@purdue.edu>
+Sent: Monday, December 14, 2026 12:39
+To: Gaurav Somnath Chobe <gchobe@purdue.edu>; Julian D. Calonge Florez <jcalonge@purdue.edu>; Edwin Dielmig Patino Reyes <patino7@purdue.edu>; Motahareh Mirfarah <mmirfara@purdue.edu>; Johnny W Condori Uribe <jcondori@purdue.edu>; Juan Nicolas Villamizar <jvillam@purdue.edu>
+Cc: Shirley J Dyke <sdyke@purdue.edu>; Akanshu Sharma <akanshu@purdue.edu>
+Subject: Manuscript for review: A Stability-Driven Hybrid Simulation Framework for Hysteretic Structural Components 
+ 
+
+Dear all,
+
+Please find attached the manuscript titled "A Stability-Driven Hybrid Simulation Framework for Hysteretic Structural Components."
+
+I am planning to submit it to Mechanical Systems and Signal Processing on Monday, December 21. I will be glad to have your thoughts and comments.
+
+Best regards,
+Mohamed Gomaa

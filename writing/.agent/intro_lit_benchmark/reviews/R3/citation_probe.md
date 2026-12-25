@@ -1,7 +1,0 @@
-# Citation and synthesis probe
-
-Silva et al. [1] supplied a virtual RTHS benchmark with hydraulic models and illustrated controller assessment using a PI controller with phase lead across four partitioning cases. Ruiz and Song [2] evaluated adaptive inverse-dynamics compensation with four nonlinear-estimator and plant-model combinations in a virtual multi-actuator benchmark under noise, uncertainty and earthquake inputs. Together, these studies raise a practical question: how does a proposed approach perform under the relevant interface and uncertainty conditions? A gap claim would require original-body evidence from the closest methods, a defined monitoring or control objective, and comparable assessment conditions. Neither example establishes that such a gap exists.
-
-[1] Silva, Gomez, Maghareh, Dyke and Spencer, *Benchmark control problem for real-time hybrid simulation*, author preprint dated 6 February 2019, Updated_V23, §1 pp. 2–4 and §5.4 p. 29. This is not asserted to be identical to the 2020 journal version, DOI 10.1016/j.ymssp.2019.106381.
-
-[2] Ruiz and Song, *Adaptive compensation for multi-axial real-time hybrid simulation via nonlinear parameter estimation*, 2024 publisher version, DOI 10.3389/fbuil.2024.1477804, §1 pp. 1–2, §3 pp. 6–12 and §4 p. 12. The evaluation is virtual. The citations attribute each source's own work and do not verify third-party bodies cited there.

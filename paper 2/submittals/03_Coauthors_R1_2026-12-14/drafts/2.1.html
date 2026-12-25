@@ -1,0 +1,21 @@
+<style>
+.paper{font:16px/1.42 "Times New Roman",serif;margin:8px 0;cursor:pointer}
+.paper p{margin:8px 0}.paper .ctx{opacity:.66;font-size:14px}
+.paper del{color:#901500;text-decoration:line-through}.paper ins{color:#007ca8;text-decoration:underline;text-underline-offset:2px}
+.paper.clean del{display:none}.paper sup{line-height:0}.paper sup del{margin-right:2px}
+button{border:1px solid var(--border,#aaa);border-radius:6px;color:inherit;background:transparent;font:inherit;padding:3px 9px;cursor:pointer}
+.toolbar{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+@media(prefers-color-scheme:dark){.paper del{color:#ff9991}.paper ins{color:#78d7fa}}
+</style>
+<div class="toolbar"><b>Proposed Word changes</b><button type="button" onclick="toggleView(this)" id="toggle">Hide deletions</button></div>
+<div class="paper" id="passage" ondblclick="toggleView(document.getElementById('toggle'))">
+<p class="ctx">A Stability-Driven Hybrid Simulation Framework for Hysteretic Structural Components</p>
+<p>Mohamed Gomaa<sup>1,2</sup>, Gaurav Chobe<sup><del>2</del><ins>3</ins></sup>, Julian D. Calonge<sup>2</sup>, Edwin D. Patino<sup>2</sup>, Motahareh Mirfarah<sup>2</sup>, Johnny W. Condori Uribe<sup>2</sup>, Juan Nicolas Villamizar<sup>2</sup>, Shirley Dyke<sup><del>3</del><ins>4</ins></sup>, Akanshu Sharma<sup><del>4</del><ins>5</ins></sup></p>
+<p class="ctx">Abstract</p>
+<p class="ctx"><sup>1</sup> Corresponding author (gomaam@purdue.edu).</p>
+<p class="ctx"><sup>2</sup> Doctoral Candidate, Lyles School of Civil and Construction Engineering, Purdue University, West Lafayette, IN 47907.</p>
+<p><ins><sup>3</sup> Postdoctoral Research Assistant, Lyles School of Civil and Construction Engineering, Purdue University, West Lafayette, IN 47907.</ins></p>
+<p class="ctx"><sup><del>3</del><ins>4</ins></sup> Donald and Patricia Coates Professor of Innovation, School of Mechanical Engineering, and Lyles School of Civil and Construction Engineering, Purdue University, West Lafayette, IN 47907.</p>
+<p class="ctx"><sup><del>4</del><ins>5</ins></sup> Professor, Lyles School of Civil and Construction Engineering, Purdue University, West Lafayette, IN 47907.</p>
+</div>
+<script>function toggleView(btn){const clean=document.getElementById('passage').classList.toggle('clean');btn.textContent=clean?'Show deletions':'Hide deletions'}</script>

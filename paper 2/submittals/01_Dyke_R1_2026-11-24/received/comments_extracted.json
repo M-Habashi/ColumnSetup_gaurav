@@ -1,0 +1,299 @@
+[
+ {
+  "id": "13",
+  "author": "Microsoft Office User",
+  "date": "2026-12-12T17:07:00Z",
+  "text": "is the framework limited in some way, for instance, SDOF?",
+  "anchor": "online stability indicator (NCF-OSI) framework ",
+  "section": "Abstract",
+  "paragraph": "Experimental testing is essential to develop reliable structural systems, yet full-scale tests often exceed the capabilities of laboratory facilities. Hybrid simulation (HS) addresses this limitation by testing the components that are difficult to model and computing the rest. In HS, a transfer system imposes the computed displacements on the physical specimen, thereby incorporating the specimen dynamics into the control loop. HS often considers testing to examine damage or failure. Previous studies show that stiffness loss can reduce the stability margin through a mechanism that is equivalent to amplifying the controller open-loop gain. Specimen degradation therefore makes HS susceptible to instability, a safety hazard for personnel and equipment. Because this mechanism has not been verified experimentally, this study first aims to confirm it on a physical specimen. The second aim is to establish a framework that monitors stability online and updates an adaptive PID controller to complete the test safely while keeping maintaining good tracking performance. For the first aim, a plant that includes a steel column anchored to a concrete foundation is identified before and after anchorage damage is introduced. The performed tests show that a 25% stiffness loss multiplies amplifies the loop gain by about a factor of about 2.4. This amplification lowers the normalized coprime factor (NCF) margin from 0.59 to 0.34, below the recommended guideline. For the second aim, an NCF online stability indicator (NCF- OSI) framework is proposed to estimate the margin from the reference and measured actuator displacements. This estimate updates the adaptive controller to keep ensure the margin remains near the predefined target. In a physical HS test with the fixed outer controller, a growing actuator oscillation appears as the specimen degrades, necessitating test termination. In contrast, the proposed adaptive outer controller allows the test to be completed safely for the whole entire earthquake record as the specimen loses and regains stiffness."
+ },
+ {
+  "id": "21",
+  "author": "Microsoft Office User",
+  "date": "2026-12-12T17:09:00Z",
+  "text": "regains stiffness, this is going to cause some confusion. Clarify.",
+  "anchor": "regains ",
+  "section": "Abstract",
+  "paragraph": "Experimental testing is essential to develop reliable structural systems, yet full-scale tests often exceed the capabilities of laboratory facilities. Hybrid simulation (HS) addresses this limitation by testing the components that are difficult to model and computing the rest. In HS, a transfer system imposes the computed displacements on the physical specimen, thereby incorporating the specimen dynamics into the control loop. HS often considers testing to examine damage or failure. Previous studies show that stiffness loss can reduce the stability margin through a mechanism that is equivalent to amplifying the controller open-loop gain. Specimen degradation therefore makes HS susceptible to instability, a safety hazard for personnel and equipment. Because this mechanism has not been verified experimentally, this study first aims to confirm it on a physical specimen. The second aim is to establish a framework that monitors stability online and updates an adaptive PID controller to complete the test safely while keeping maintaining good tracking performance. For the first aim, a plant that includes a steel column anchored to a concrete foundation is identified before and after anchorage damage is introduced. The performed tests show that a 25% stiffness loss multiplies amplifies the loop gain by about a factor of about 2.4. This amplification lowers the normalized coprime factor (NCF) margin from 0.59 to 0.34, below the recommended guideline. For the second aim, an NCF online stability indicator (NCF- OSI) framework is proposed to estimate the margin from the reference and measured actuator displacements. This estimate updates the adaptive controller to keep ensure the margin remains near the predefined target. In a physical HS test with the fixed outer controller, a growing actuator oscillation appears as the specimen degrades, necessitating test termination. In contrast, the proposed adaptive outer controller allows the test to be completed safely for the whole entire earthquake record as the specimen loses and regains stiffness."
+ },
+ {
+  "id": "22",
+  "author": "Microsoft Office User",
+  "date": "2026-12-12T17:10:00Z",
+  "text": "Flip this sentence around....experiments are necessary....",
+  "anchor": "Simplified models reduce confidence in predictions of inelastic seismic response, so experiments remain the most reliable means to evaluate it",
+  "section": "1. Introduction",
+  "paragraph": "Simplified models reduce confidence in predictions of inelastic seismic response, so experiments remain the most reliable means to evaluate it [1]. However, the sWhile shake tables are often used for these experiments impose limits on the size, weight and strength of the tested structure. Such tests are therefore often run at significantly reduced scales. Hybrid simulation addresses this limitation by calculating the dynamic response numerically while actuators, instead of a shake table, load the tested structure. This approach was applied explored as early as 1969, when Hakuno et al. [2] used an analog computer to calculate the dynamic response of a cantilever beam,. This calculation usinged the restoring force measured from the beam for the calculations instead of an assumed hysteresis law. Takanashi et al. [3] then coupled a digital computer on-line to hydraulic actuators in 19XX. At each time step, the actuators imposed the computed displacement, and the measured response returned to the calculation of the next step."
+ },
+ {
+  "id": "29",
+  "author": "Microsoft Office User",
+  "date": "2026-12-12T17:13:00Z",
+  "text": "do you mean seismic?",
+  "anchor": "these experiments ",
+  "section": "1. Introduction",
+  "paragraph": "Simplified models reduce confidence in predictions of inelastic seismic response, so experiments remain the most reliable means to evaluate it [1]. However, the sWhile shake tables are often used for these experiments impose limits on the size, weight and strength of the tested structure. Such tests are therefore often run at significantly reduced scales. Hybrid simulation addresses this limitation by calculating the dynamic response numerically while actuators, instead of a shake table, load the tested structure. This approach was applied explored as early as 1969, when Hakuno et al. [2] used an analog computer to calculate the dynamic response of a cantilever beam,. This calculation usinged the restoring force measured from the beam for the calculations instead of an assumed hysteresis law. Takanashi et al. [3] then coupled a digital computer on-line to hydraulic actuators in 19XX. At each time step, the actuators imposed the computed displacement, and the measured response returned to the calculation of the next step."
+ },
+ {
+  "id": "23",
+  "author": "Microsoft Office User",
+  "date": "2026-12-12T17:14:00Z",
+  "text": "I think you can avoid this start and just start with the advantages of HS with a citation. It just seems repetitve from so many past papers.",
+  "anchor": "While shake tables are often used for these experiments impose limits on the size, weight and strength of the tested structure. Such tests are therefore often run at significantly reduced scales. ",
+  "section": "1. Introduction",
+  "paragraph": "Simplified models reduce confidence in predictions of inelastic seismic response, so experiments remain the most reliable means to evaluate it [1]. However, the sWhile shake tables are often used for these experiments impose limits on the size, weight and strength of the tested structure. Such tests are therefore often run at significantly reduced scales. Hybrid simulation addresses this limitation by calculating the dynamic response numerically while actuators, instead of a shake table, load the tested structure. This approach was applied explored as early as 1969, when Hakuno et al. [2] used an analog computer to calculate the dynamic response of a cantilever beam,. This calculation usinged the restoring force measured from the beam for the calculations instead of an assumed hysteresis law. Takanashi et al. [3] then coupled a digital computer on-line to hydraulic actuators in 19XX. At each time step, the actuators imposed the computed displacement, and the measured response returned to the calculation of the next step."
+ },
+ {
+  "id": "50",
+  "author": "Microsoft Office User",
+  "date": "2026-12-12T17:22:00Z",
+  "text": "are we sure that this was the actuator response? not the communication delay? If so, let's be sure to call it a time lag due to actuator dynamics.",
+  "anchor": "actuator response ",
+  "section": "1. Introduction",
+  "paragraph": "To reduce the size of the physical test, Dermitzakis and Mahin [4] later developed substructuring for on-line tests. Only the part of the structure with less reliable models, such as a shear wall, is then tested. This tested part is the specimen, which forms the physical substructure, while the rest of the structure is computed as the numerical substructure. The loading rate, however, remained a limitation. Shing and Mahin [5] had observed that these initial on-line tests load the specimen much more slowly than an earthquake does, so they may miss disregard strain-rate effects. To load the specimen at the actual rate, Nakashima et al. [6] developed a real-time form of these tests with a dynamic actuator and digital servo-mechanism. This form is now called real-time hybrid simulation. Yet Horiuchi et al. [7] showed that, in such real-time tests, a delay in the actuator response acts as negative damping in the system. The dynamics of the actuator that imposes the computed displacement must therefore be accounted for in displacement controlthe model of the plant."
+ },
+ {
+  "id": "72",
+  "author": "Microsoft Office User",
+  "date": "2026-12-12T17:35:00Z",
+  "text": "you can adjust. It just seems like one acronym this way.",
+  "anchor": "NCF-OSI",
+  "section": "1. Introduction",
+  "paragraph": "Specimen degradation changes the plant dynamics and may reduce the effectiveness of the a given controller tuning, leading to instability [11]. If the experimental substructure has been damaged, either as part of the test profile or due to the unintentional instability, repeating thea hybrid simulation can be costly [12]. Gomaa et al. [11] numerically demonstrated numerically onea possible mechanism by which degradation makes the outer controller loop more susceptible to instability. As the specimen loses stiffness, the same control action produces a larger response, which amplifies the loop gain and reduces its robustness. In their example, however, the delay margin of the loop did not indicate this low robustness against gain amplification. They therefore proposed the normalized coprime factor online stability indicator (NCF- OSI). This indicator evaluates the NCF margin, a robustness margin that keeps the plant and controller separate. To compute this margin as the specimen degrades, they updated a parametric plant model with an online stiffness estimate. The resulting margin guided switching from a high-performance to a high-robustness controller in virtual hybrid simulations."
+ },
+ {
+  "id": "75",
+  "author": "Microsoft Office User",
+  "date": "2026-12-12T17:42:00Z",
+  "text": "for some this is the numerical substructure loop. So clarify your assumed architecture somehow.",
+  "anchor": "outer controller loop ",
+  "section": "1.1 Literature review",
+  "paragraph": "One step toward a stable experiment is to predict whether the chosen configuration will be stable. Toward this goal, Wallace et al. [13] modeled delayed force feedback with delay differential equations to determine critical delays and assessed compensation experimentally. To relate that critical delay to the properties of the partitioned structure, Maghareh et al. [14] developed numerically and physically verified stability-boundary conditions. Maghareh et al. [15] then extended this predictive stability assessment to linear systems with multiple degrees of freedom. For such systems, Gao and You [16] proposed a hybrid-system equation of motion that accounts for both amplitude and delay errors. Beyond linear systems, Huang et al. [17] performed a delay-margin stability analysis of hybrid simulation under coupled actuator delay and nonlinear behavior. Across these studies, the transfer system dynamics were represented by a lumped pure time delay. However, Tang et al. [18] showed that this pure-delay assumption has a low-frequency validity limit and presented a gain-margin predictor for high-order servo-hydraulic transfer systems. Pairing critical gain with critical delay, Zhou et al. [19] defined a relative stability indicator validated by numerical and physical single-degree-of-freedom tests. Both methods still rely on a pre-identified loop model without online updates, even though specimen parameters are not constant during an experiment. Because all these analyses assess the numerical substructure loop, the outer controller loop remains unaddressed as the specimen stiffness degrades."
+ },
+ {
+  "id": "76",
+  "author": "Microsoft Office User",
+  "date": "2026-12-12T17:46:00Z",
+  "text": "which paper is this in?",
+  "anchor": "In linear virtual studies",
+  "section": "1.1 Literature review",
+  "paragraph": "As the specimen response evolves, online indicators can be used to monitor its dynamics. Ahmadizadeh and Mosqueda [12] introduced an energy error indicator that combines measured specimen work with numerical energy terms. They evaluated this indicator in nonlinear virtual studies and using records from physical tests. A similar energy comparison underlies the stability warning indicator proposed by Gálmez and Fermandois [20]. This indicator compares the work of the feedback force with the energy dissipated by the numerical substructure. Both indicators are evaluated online from the measured force and displacement signals. In linear virtual studies, the stability warning indicator issued warnings before large displacements developed. These displacements resulted from instability caused by delay, whereas however instability arising from gain amplification was not examined. In addition, the role of warnings was limited to informing the decision to stop the test instead of updating the controller."
+ },
+ {
+  "id": "86",
+  "author": "Microsoft Office User",
+  "date": "2026-12-12T17:57:00Z",
+  "text": "maybe \"gaps\" which are what you disucss above",
+  "anchor": "objectives",
+  "section": "1.2 Scope and objectives",
+  "paragraph": "To address these objectives, this study investigates degradation-induced instability experimentally using a steel column specimen that loses lateral stiffness through anchorage damage. The paper makes three main contributions:"
+ },
+ {
+  "id": "87",
+  "author": "Microsoft Office User",
+  "date": "2026-12-12T17:58:00Z",
+  "text": "verification",
+  "anchor": "implementation ",
+  "section": "1.2 Scope and objectives",
+  "paragraph": "2. Experimental implementation of the NCF OSI. An online estimation framework is developed to evaluate the NCF OSI during physical hybrid simulation, addressing practical experimental challenges such as limited excitation bandwidth, measurement noise, and evolving specimen dynamics without relying on an online stiffness estimate."
+ },
+ {
+  "id": "96",
+  "author": "Microsoft Office User",
+  "date": "2026-12-12T18:03:00Z",
+  "text": "this is the experimental setup, are there tests?",
+  "anchor": "tests of this section",
+  "section": "2.1 Experimental setup",
+  "paragraph": "No numerical substructure is involved in the tests of this section, and the measured force is therefore not fed back. The reference  is a prescribed displacement, so only the outer controller loop is closed. As Figure 1 shows, the outer controller  acts on the tracking error  and sends the command  to the plant . The measured displacement  is then fed back to the controller, which closes the loop with unity feedback."
+ },
+ {
+  "id": "97",
+  "author": "Microsoft Office User",
+  "date": "2026-12-12T18:05:00Z",
+  "text": "Find a way to define this before you use it",
+  "anchor": "outer controller loop is closed",
+  "section": "2.1 Experimental setup",
+  "paragraph": "No numerical substructure is involved in the tests of this section, and the measured force is therefore not fed back. The reference  is a prescribed displacement, so only the outer controller loop is closed. As Figure 1 shows, the outer controller  acts on the tracking error  and sends the command  to the plant . The measured displacement  is then fed back to the controller, which closes the loop with unity feedback."
+ },
+ {
+  "id": "98",
+  "author": "Microsoft Office User",
+  "date": "2026-12-12T18:05:00Z",
+  "text": "and explain what the \"inner\" controller is too",
+  "anchor": "outer ",
+  "section": "2.1 Experimental setup",
+  "paragraph": "No numerical substructure is involved in the tests of this section, and the measured force is therefore not fed back. The reference  is a prescribed displacement, so only the outer controller loop is closed. As Figure 1 shows, the outer controller  acts on the tracking error  and sends the command  to the plant . The measured displacement  is then fed back to the controller, which closes the loop with unity feedback."
+ },
+ {
+  "id": "99",
+  "author": "Microsoft Office User",
+  "date": "2026-12-12T18:06:00Z",
+  "text": "I suggest you move this to the top of this section, and then provide Figure 1",
+  "anchor": "Figure 2 shows the experimental setup",
+  "section": "2.1 Experimental setup",
+  "paragraph": "Figure 2 shows the experimental setup, in which the specimen is a steel column representing the physical substructure. Its base is anchored to a concrete block with four Hilti anchors, and its top is connected to the actuator. An MTS hydraulic actuator with a capacity of 10 kip imposes the lateral displacement at the top of the column. The internal LVDT of the actuator measures this displacement, which serves as the feedback signal of the outer controller loop. A Speedgoat real-time target runs the outer controller and sends the command to the actuator at 2048 Hz."
+ },
+ {
+  "id": "112",
+  "author": "Microsoft Office User",
+  "date": "2026-12-12T18:18:00Z",
+  "text": "usually this is a \"frame\" and the Hanning is a window which is a function.",
+  "anchor": "window ",
+  "section": "3.1.1 Direct identification branch, ",
+  "paragraph": "At each update , separated by the interval , a moving window of duration  collects  samples of the reference  and measured displacement  at sampling frequency . Using a moving window keeps the spectral estimates local in time as the specimen evolves. With sample index  within each window, the Hann-windowed discrete Fourier transforms  and  are"
+ },
+ {
+  "id": "113",
+  "author": "Microsoft Office User",
+  "date": "2026-12-12T18:18:00Z",
+  "text": "frame",
+  "anchor": "window",
+  "section": "3.1.1 Direct identification branch, ",
+  "paragraph": "At each update , separated by the interval , a moving window of duration  collects  samples of the reference  and measured displacement  at sampling frequency . Using a moving window keeps the spectral estimates local in time as the specimen evolves. With sample index  within each window, the Hann-windowed discrete Fourier transforms  and  are"
+ },
+ {
+  "id": "114",
+  "author": "Microsoft Office User",
+  "date": "2026-12-12T18:17:00Z",
+  "text": "or Hanning?",
+  "anchor": "Hann",
+  "section": "3.1.1 Direct identification branch, ",
+  "paragraph": "At each update , separated by the interval , a moving window of duration  collects  samples of the reference  and measured displacement  at sampling frequency . Using a moving window keeps the spectral estimates local in time as the specimen evolves. With sample index  within each window, the Hann-windowed discrete Fourier transforms  and  are"
+ },
+ {
+  "id": "118",
+  "author": "Microsoft Office User",
+  "date": "2026-12-12T18:19:00Z",
+  "text": "frame",
+  "anchor": "window ",
+  "section": "3.1.1 Direct identification branch, ",
+  "paragraph": "where  denotes the complex conjugate, and the subscript  marks the raw estimate of window . Because the specimen degrades during the experiment, recent windows should carry more weight than earlier ones. The raw spectra are therefore smoothed with the geometric moving average proposed by Roberts [38], initialized by the first complete window. At each subsequent update,  weights the new spectrum and  weights the previous average to produce the averaged spectra ,  and ,"
+ },
+ {
+  "id": "119",
+  "author": "Microsoft Office User",
+  "date": "2026-12-12T18:19:00Z",
+  "text": "frames",
+  "anchor": "windows ",
+  "section": "3.1.1 Direct identification branch, ",
+  "paragraph": "where  denotes the complex conjugate, and the subscript  marks the raw estimate of window . Because the specimen degrades during the experiment, recent windows should carry more weight than earlier ones. The raw spectra are therefore smoothed with the geometric moving average proposed by Roberts [38], initialized by the first complete window. At each subsequent update,  weights the new spectrum and  weights the previous average to produce the averaged spectra ,  and ,"
+ },
+ {
+  "id": "131",
+  "author": "Microsoft Office User",
+  "date": "2026-12-12T18:36:00Z",
+  "text": "not a complete sentence. Is this small \"w\"?",
+  "anchor": "With ",
+  "section": "3.1.2 Output-power inference branch",
+  "paragraph": "With full confirmation (), , whereas for an unchanged specimen (), a false reading of  is reduced to ."
+ },
+ {
+  "id": "132",
+  "author": "Microsoft Office User",
+  "date": "2026-12-12T18:38:00Z",
+  "text": "good. I was going to ask for this.",
+  "anchor": "Figure 5 summarizes ",
+  "section": "3.1.3 Per-frequency fusion and reported indicator",
+  "paragraph": "The NCF OSI margin  is the only quantity that the adaptive controller of Section 3.1.4 receives from the estimator. Figure 5 summarizes one complete update, from the measured signals to this margin and the adaptive factor that it sets."
+ },
+ {
+  "id": "133",
+  "author": "Microsoft Office User",
+  "date": "2026-12-12T18:39:00Z",
+  "text": "The reviewer will ask how you know this is all general enough to apply to various experiments, or if you can clarify when this is applicable and when it does not work.",
+  "anchor": "sets",
+  "section": "3.1.3 Per-frequency fusion and reported indicator",
+  "paragraph": "The NCF OSI margin  is the only quantity that the adaptive controller of Section 3.1.4 receives from the estimator. Figure 5 summarizes one complete update, from the measured signals to this margin and the adaptive factor that it sets."
+ },
+ {
+  "id": "137",
+  "author": "Microsoft Office User",
+  "date": "2026-12-12T18:43:00Z",
+  "text": "are there units for this value?",
+  "anchor": "r of 0.001.",
+  "section": "3.2 Calibration",
+  "paragraph": "where  is the mean of  across all eight cases and  is the mean of  across the active cases 5–8 (cases 1–4 are excluded because their unsafe time does not depend on the parameters). The factor 1000 weights 1% of unsafe time equally with an estimation error of 0.001."
+ },
+ {
+  "id": "138",
+  "author": "Microsoft Office User",
+  "date": "2026-12-12T18:47:00Z",
+  "text": "do you want to add that this is a limitation of the hydraulics? they will ask if you can do all of this calculation in real time. Maybe you will say something about that.",
+  "anchor": "slowed by a time scale factor of 10",
+  "section": "4.1 Reference structure and substructuring",
+  "paragraph": "Both tests apply the north–south component of the 1940 El Centro ground motion analyzed by Neumann [42], slowed by a time scale factor of 10. All test plots report experiment time measured from the start of this ground acceleration. At each step, the desired displacement  is passed directly as the reference  to the PID outer controller  of Section 3.1. The NCF OSI runs online in both tests with a predefined target margin of , while  is held at one in Test 1 and updated continuously in Test 2."
+ },
+ {
+  "id": "139",
+  "author": "Microsoft Office User",
+  "date": "2026-12-12T18:50:00Z",
+  "text": "to some this 15mm will seem small so perhaps share something when you describe the building about the expected deformation? can you provide a zoon to the right of the large amplitude region?",
+  "anchor": "black ",
+  "section": "4.2 Test 1: Using the fixed outer controller",
+  "paragraph": "The displacements and this margin estimate are plotted in Figure 9 against time from the start of the earthquake. The top subplot compares the desired displacement  computed by the numerical substructure (black dashed line) with the measured displacement  (blue line). Until about 4.3 s,  follows  closely, with both displacements well below 1 mm. During this interval, the margin estimate in the bottom subplot (red dash-dot line) fluctuates around 0.6, above the target margin of 0.4. However, from about 4.3 s, an oscillation grows in . Shortly after the oscillation begins, the margin estimate falls sharply, crossing the target margin (gray dashed line) at about 4.39 s. It reaches about 0.06 at 4.47 s, when  peaks at about 1.5 mm. This peak matches the displacement at which the specimen stiffness begins to degrade in Test 2, as shown by the hysteresis in Figure 12. After this peak, the test was stopped manually at about 4.7 s, so the experiment could not be completed with the initial tuning."
+ },
+ {
+  "id": "140",
+  "author": "Microsoft Office User",
+  "date": "2026-12-12T18:51:00Z",
+  "text": "either anchor cracks or anchor's cracks?",
+  "anchor": "anchor’s",
+  "section": "4.3 Test 2: Using the adaptive outer controller",
+  "paragraph": "This test applies the same ground motion to a new identical specimen with the adaptive outer controller active. The specimen is again expected to degrade as the concrete around the anchor’s cracks. When the NCF OSI estimates a margin below the target, the adaptive controller should reduce  to restore the margin and raise  again when the margin recovers."
+ },
+ {
+  "id": "147",
+  "author": "Microsoft Office User",
+  "date": "2026-12-12T18:53:00Z",
+  "text": "good",
+  "anchor": "zoomed ",
+  "section": "4.3 Test 2: Using the adaptive outer controller",
+  "paragraph": "To examine the margin drop near 87 s in detail, Figure 11 plots a zoomed view of Figure 10 from 85 s to 92 s. Between 85 s and 86.7 s,  stays near 0.8 and  tracks  closely. However, near 86.2 s,  reaches about −3.7 mm, entering the softened region beyond ±1.5 mm in the hysteresis of Figure 12, where the tangent stiffness drops. Because of this lower tangent stiffness, the margin estimate falls to 0.27 near 87 s, and the adaptive controller steps  down toward 0.3 to restore the margin above 0.4. This reduction in  shows the tradeoff required for stability. After  drops,  lags  and reaches a smaller peak near 90.6 s, trading tracking accuracy to prevent growing oscillations."
+ },
+ {
+  "id": "148",
+  "author": "Microsoft Office User",
+  "date": "2026-12-12T18:55:00Z",
+  "text": "consider this. Maybe it is not a good way",
+  "anchor": "some of the original ",
+  "section": "4.3 Test 2: Using the adaptive outer controller",
+  "paragraph": "Figure 12 shows the measured force  against the measured displacement  of the specimen in this test. The specimen stiffness is about 3.4 kN/mm for displacements within ±1 mm and softens beyond ±1.5 mm, decreasing to about 1.4 kN/mm. This decrease in stiffness significantly changes the dynamics of the outer controller loop during the test. However, the specimen regains some of the original stiffness when it returns near its initial position. This stiffness recovery shows the importance of the recovery update in Equation (32), which releases the remembered amplification so that  can rise again."
+ },
+ {
+  "id": "153",
+  "author": "Microsoft Office User",
+  "date": "2026-12-12T18:55:00Z",
+  "text": "he dots in the above equation seem faint to me?",
+  "anchor": "displacement ",
+  "section": "4.4 Comparison with the reference structure",
+  "paragraph": "where  is the displacement at the control point due to the base rotation,  is the initial stiffness of the spring, and  is the ratio of the post-yield to the initial stiffness. The parameters  and  determine the shape of the hysteresis loop, and  controls the sharpness of the transition between the initial and post-yield stiffness."
+ },
+ {
+  "id": "157",
+  "author": "Microsoft Office User",
+  "date": "2026-12-12T18:57:00Z",
+  "text": "is this right?",
+  "anchor": "model",
+  "section": "4.4 Comparison with the reference structure",
+  "paragraph": "In the reference structure model, the Bouc–Wen spring replaces the rotational spring at the base of the specimen column, with the base moment  and the base rotation . The identified mass and damping act at the actuator control point, and the other members and base springs remain as in Section 4.1. The complete frame is driven by the same ground motion, and its floor displacements are compared with those from the hybrid simulation."
+ },
+ {
+  "id": "169",
+  "author": "Microsoft Office User",
+  "date": "2026-12-12T19:01:00Z",
+  "text": "Consider posting it in Design-safe when the paper is published. Of course, Guarav will need to be involved in that decision and have his papers submitted.",
+  "anchor": "author upon reasonable request.",
+  "section": "Data Availability Statement",
+  "paragraph": "The experimental and numerical data that support the findings of this study are available from the corresponding author upon reasonable request."
+ },
+ {
+  "id": "170",
+  "author": "Microsoft Office User",
+  "date": "2026-12-12T19:03:00Z",
+  "text": "I suggest that you post this submitted version in ARXIV if Guarav agrees so that it is available and that you get credit. The other paper took a long time to get reviewed.",
+  "anchor": "program ",
+  "section": "Funding",
+  "paragraph": "This work was supported by the U.S. National Science Foundation (NSF), Cyber-Physical Systems (CPS) program (Award No. CNS-2229136)."
+ }
+]

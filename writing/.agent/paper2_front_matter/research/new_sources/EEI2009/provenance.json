@@ -1,9 +1,0 @@
-{
-  "requested": "https://api.elsevier.com/content/article/pii/S0141029609001096?httpAccept=text/xml",
-  "resolved": "https://api.elsevier.com/content/article/pii/S0141029609001096?httpAccept=text/xml",
-  "status": 200,
-  "content_type": "text/xml;charset=UTF-8",
-  "bytes": 1872,
-  "sha256": "07072ccf44ceeef721f111794e5f65abd4114aae1fd6381bf9a342ccd1547ea0",
-  "accessed": "2026-11-03"
-}

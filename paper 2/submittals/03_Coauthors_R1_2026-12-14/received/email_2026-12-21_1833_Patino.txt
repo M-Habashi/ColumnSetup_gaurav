@@ -1,0 +1,30 @@
+From: Edwin Dielmig Patino Reyes
+Received: 2026-12-21T18:33:13
+Subject: Re: Manuscript for review: A Stability-Driven Hybrid Simulation Framework for Hysteretic Structural Components
+
+Hi Mohamed,
+
+Sorry for the delay! Good job on this paper it was really thorough.
+Please find attached a few comments.
+Please let me know if you have any questions about it.
+
+Regards,
+Edwin
+ 
+________________________________
+
+From: Mohamed Ali Habash Gomaa <gomaam@purdue.edu>
+Sent: Monday, December 14, 2026 12:39 PM
+To: Gaurav Somnath Chobe <gchobe@purdue.edu>; Julian D. Calonge Florez <jcalonge@purdue.edu>; Edwin Dielmig Patino Reyes <patino7@purdue.edu>; Motahareh Mirfarah <mmirfara@purdue.edu>; Johnny W Condori Uribe <jcondori@purdue.edu>; Juan Nicolas Villamizar <jvillam@purdue.edu>
+Cc: Shirley J Dyke <sdyke@purdue.edu>; Akanshu Sharma <akanshu@purdue.edu>
+Subject: Manuscript for review: A Stability-Driven Hybrid Simulation Framework for Hysteretic Structural Components 
+ 
+
+Dear all,
+
+Please find attached the manuscript titled "A Stability-Driven Hybrid Simulation Framework for Hysteretic Structural Components."
+
+I am planning to submit it to Mechanical Systems and Signal Processing on Monday, December 21. I will be glad to have your thoughts and comments.
+
+Best regards,
+Mohamed Gomaa
