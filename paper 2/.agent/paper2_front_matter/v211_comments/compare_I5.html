@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Paragraph 5 comparison</title>
+<style>
+  html, body { margin: 0; color: var(--foreground); }
+  body { padding: 16px 20px 32px; }
+  .paper { font-family: "STIX Two Text", Cambria, "Times New Roman", serif; font-size: 10pt; line-height: 1.45; max-width: 42em; }
+  .paper p { margin: 0 0 6pt; text-align: justify; hyphens: auto; }
+  .paper p.context { color: var(--muted-foreground); }
+  .tag { font: 600 9pt var(--font-sans, system-ui, sans-serif); color: var(--foreground); margin: 14pt 0 4pt; }
+  .tag span { font-weight: 400; color: var(--muted-foreground); }
+  .note { font: 9pt/1.4 var(--font-sans, system-ui, sans-serif); color: var(--muted-foreground); margin: 2pt 0 0; }
+</style>
+</head>
+<body>
+<div class="paper">
+<p class="tag">Context: end of paragraph 4</p>
+<p class="context">… The resulting margin guided switching from a high-performance to a high-robustness controller. These results were obtained in virtual hybrid simulations, in which a numerical model represents the degrading specimen.</p>
+
+<p class="tag">A. Opus pipeline <span>(drafter + independent checker, 95 words)</span></p>
+<p>In a physical hybrid simulation, however, no numerical model prescribes the degradation of the specimen. The effect of this degradation on the outer controller loop is therefore highly uncertain during the experiment. Under this uncertainty, the first need is to ensure safety by keeping the loop stable based on the response measured as the test proceeds. The second need is to allow more complex, highly nonlinear and degrading specimens to be tested by keeping this stability without ending the planned loading. The following review examines what existing analyses, indicators and controllers provide toward these needs.</p>
+<p class="note">Enters on the virtual→physical contrast, gives the reason (uncertainty) before the needs, and names both needs explicitly.</p>
+
+<p class="tag">B. Sol 6.2 <span>(no pipeline, 70 words)</span></p>
+<p>When the degrading specimen is physical, the stability concerns identified in virtual simulations become a matter of laboratory safety. Maintaining stability as the specimen response evolves helps protect both the specimen and laboratory equipment during loading. The ability to sustain stable loading under these conditions would also enable more complex experiments involving highly nonlinear specimen behavior. The following review examines what existing analyses, indicators and controllers provide toward these needs.</p>
+<p class="note">Highest level and shortest. Makes safety the frame, but says nothing about what must be done online, and sentences 1 and 2 partly restate paragraph 4's first sentence.</p>
+
+<p class="tag">C. Astra 6.2 <span>(no pipeline, 72 words)</span></p>
+<p>In a physical test, the loss of robustness observed in virtual simulations could put the specimen and laboratory equipment at risk. Protecting both requires detecting a decline in robustness during loading and adjusting the controller before the loop becomes unstable. Maintaining stability while the planned loading continues would allow more complex experiments to capture highly nonlinear specimen behavior as damage progresses. The following review examines what existing analyses, indicators and controllers provide toward these needs.</p>
+<p class="note">Most concrete: the safety need is "detect, then adjust before instability", which sets up the review's four groups well. Its sentence 1 also repeats paragraph 4's damage risk.</p>
+
+<p class="tag">Context: start of Section 1.1</p>
+<p class="context">Analyses performed before loading predict whether a chosen configuration is stable. …</p>
+</div>
+</body>
+</html>

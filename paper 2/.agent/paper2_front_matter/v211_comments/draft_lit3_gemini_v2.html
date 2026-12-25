@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Comment draft — Paper 2 Section 1.1 paragraph 3</title>
+<style>
+  :root { --ins: #007ca8; --del: #901500; --paper-ink: var(--foreground); }
+  @media (prefers-color-scheme: dark) { :root { --ins: #5cc3e6; --del: #ef7b6a; } }
+  html, body { margin: 0; color: var(--foreground); }
+  body { padding: 8px 0 20px; }
+  .paper { font-family: "STIX Two Text", Cambria, "Times New Roman", serif; font-size: 10pt; line-height: 1.45; max-width: 42em; color: var(--paper-ink); }
+  .paper p { margin: 0 0 6pt; text-align: justify; hyphens: auto; }
+  .paper p[data-toggle] { cursor: pointer; }
+  .paper p.context { color: var(--muted-foreground); }
+  .paper h2 { font-size: 11pt; font-weight: 700; margin: 14pt 0 6pt; color: var(--foreground); }
+  .paper .tag { font: 8pt var(--font-sans, system-ui, sans-serif); color: var(--muted-foreground); margin: 10pt 0 2pt; }
+  .paper .meta { font: 9pt/1.4 var(--font-sans, system-ui, sans-serif); color: var(--muted-foreground); margin-bottom: 14px; text-align: left; }
+  .paper ins { color: var(--ins); text-decoration: underline; text-decoration-thickness: 1px; }
+  .paper del { color: var(--del); text-decoration: line-through; }
+  .paper .clean del { display: none; }
+  button { font: 14px var(--font-sans, system-ui, sans-serif); margin-bottom: 12px; padding: 6px 10px; color: var(--foreground); background: var(--secondary, #eee); border: 1px solid var(--border, #ccc); border-radius: var(--radius, 6px); cursor: pointer; }
+</style>
+</head>
+<body>
+<button type="button" onclick="document.querySelectorAll('.paper p[data-toggle]').forEach(p=>p.classList.toggle('clean'))">Toggle all: tracked / clean</button>
+<div class="paper">
+<p class="meta">Section 1.1 paragraph 3: revised first, ninth, and last sentences, tracked against the approved Draft B with council fixes. Double-click the changed paragraph to toggle. Grey paragraphs are unchanged context.</p>
+
+<h2>1.1 Literature review</h2>
+<p class="tag">Context: paragraph 2 (v214)</p>
+<p class="context">As the specimen response evolves, online indicators can be used to monitor the experiment. Ahmadizadeh and Mosqueda [11] introduced an energy error indicator that combines measured specimen work with numerical energy terms. They evaluated this indicator in nonlinear virtual studies and using records from physical tests. A similar energy comparison underlies the stability warning indicator proposed by Gálmez and Fermandois [17]. This indicator compares the work of the feedback force with the energy dissipated by the numerical substructure. Both indicators rely on measured signals and can be evaluated without the complete-structure response. In linear virtual studies, the stability warning indicator issued warnings before large displacements developed. These displacements resulted from instability caused by delay, whereas instability arising from gain amplification was not examined. In the reported demonstrations, the role of warnings was limited to informing the decision to stop the test instead of updating the controller.</p>
+
+<p class="tag">Changed: paragraph 3 (against approved Draft B)</p>
+<p data-toggle>Updating the controller from measured signals is instead the focus of adaptive compensation<del>, which mainly targets tracking</del>. For example, Chae et al. [18] developed an adaptive time-series compensator that updates the coefficients of the system transfer function during the test. Calayir et al. [19] updated discrete feedforward coefficients by online least squares. Ning et al. [20], by contrast, used a Kalman filter for discrete plant coefficients. Extended and unscented forms of this filter were combined with inverse-dynamics compensation by Ruiz and Song [21]. Tsokanas et al. [22] adapted a model-predictive controller through online plant identification. Because measurement noise can disturb these online estimates, Aguila et al. [23] restricted the updates when the noise-to-signal ratio is high. This restriction applies the conditional adaptation proposed by Palacio-Betancur and Gutierrez Soto [24] to coupled translation and rotation. Most of these <del>formulations</del><ins>methods</ins> were evaluated virtually, but Chen et al. [25] demonstrated adaptive compensation in physical hybrid tests with a full-scale magnetorheological damper. <del>In the formulations examined here, however, the updates do not</del><ins>However, none of these approaches monitors the stability margin or adapts to</ins> regulate <del>an online estimate of the margin of the outer controller loop</del><ins>it online</ins>.</p>
+
+<p class="tag">Context: paragraph 4 (unchanged)</p>
+<p class="context">Frameworks that intervene on the stability of the test itself come closer to such regulation. Maghareh et al. [26] proposed a self-tuning robust control system for nonlinear hybrid simulation. Maghareh et al. [27] combined such control with particle-filter updating of the specimen model in the reflective framework for performance management (REFORM). …</p>
+</div>
+<script>
+document.querySelectorAll('.paper p[data-toggle]').forEach(p => p.addEventListener('dblclick', () => {
+  p.classList.toggle('clean');
+  window.getSelection().removeAllRanges();
+}));
+</script>
+</body>
+</html>

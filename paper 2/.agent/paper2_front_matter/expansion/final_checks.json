@@ -1,0 +1,28 @@
+{
+  "version": 179,
+  "intro_distinct_references": 22,
+  "full_manuscript_references": 31,
+  "intro_words": 1190,
+  "word_method": "Words in rendered prose with headings and citation numbers excluded, inline math one token and hyphenated compounds one token.",
+  "abstract_unchanged": true,
+  "existing_sections_preserved": true,
+  "equations": 51,
+  "references_numbered_by_first_appearance": true,
+  "broken_citation_targets": 0,
+  "instruction_sha256_unchanged": true,
+  "instruction_sha256": "fc0ec5c0572f2d81b660edab8cfb1c3de532584c2ba8bdac3e6fc593df64b036",
+  "context_review": "Ready. No required revisions. Both optional evidence clarifications accepted.",
+  "EEI2009": "Full original supplied by author, read and cited directly.",
+  "remaining_issue": "Existing chordal/separate-factor NCF definition mismatch remains outside the literature refinement.",
+  "browser_version": 179,
+  "browser_intro_references": 22,
+  "browser_full_references": 31,
+  "browser_broken_citation_targets": 0,
+  "browser_horizontal_overflow": false,
+  "browser_inline_math": [
+    "H∞",
+    "u",
+    "y",
+    "λ"
+  ]
+}

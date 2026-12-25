@@ -1,0 +1,104 @@
+{
+  "method": "Introduction prose through next main section, including integrated literature review and objectives. Abstract, bibliography, headings, captions/tables, headers/footers and parenthetical citation markers excluded. Words approximate, hyphenated compounds one token. Counts are distinct cited sources, not repeated citation mentions or whole bibliographies.",
+  "exceptions": {
+    "P01": "29 in prose, or32 including introduction-associated Table1. Whole bibliography56 entries.",
+    "P02": "Approx60 sources: includes institutional web/agenda references and ambiguous Xu2019 author-year labels, checked against bibliography.",
+    "P04": "Five-page short preprint, not comparable full-length journal introduction.",
+    "P08": "2019 author preprint of2020 journal work.",
+    "P09": "Counts introduction only, not the full state-of-art review body. Whole bibliography153 entries.",
+    "Paper2": "Version179:22 introduction sources and31 full-manuscript references. Version178 baseline had9 and19."
+  },
+  "rows": [
+    {
+      "id": "Paper2",
+      "label": "Paper 2 · v179",
+      "words": 1190,
+      "cited_sources": 22,
+      "approx_citation_count": false
+    },
+    {
+      "id": "Paper2_v178",
+      "label": "Paper 2 · v178",
+      "words": 1128,
+      "cited_sources": 9,
+      "approx_citation_count": false
+    },
+    {
+      "id": "P01",
+      "label": "Paper 1",
+      "words": 1619,
+      "cited_sources": 29,
+      "approx_citation_count": false
+    },
+    {
+      "id": "P02",
+      "label": "Condori Uribe et al. 2023",
+      "words": 1208,
+      "cited_sources": 60,
+      "approx_citation_count": true
+    },
+    {
+      "id": "P03",
+      "label": "Maghareh et al. · REFORM",
+      "words": 735,
+      "cited_sources": 22,
+      "approx_citation_count": false
+    },
+    {
+      "id": "P04",
+      "label": "Salmeron et al. · short preprint",
+      "words": 162,
+      "cited_sources": 5,
+      "approx_citation_count": false
+    },
+    {
+      "id": "P05",
+      "label": "Aguila et al. 2024",
+      "words": 846,
+      "cited_sources": 19,
+      "approx_citation_count": false
+    },
+    {
+      "id": "P06",
+      "label": "Quiroz et al. 2024",
+      "words": 968,
+      "cited_sources": 22,
+      "approx_citation_count": false
+    },
+    {
+      "id": "P07",
+      "label": "Gálmez & Fermandois 2020",
+      "words": 972,
+      "cited_sources": 24,
+      "approx_citation_count": false
+    },
+    {
+      "id": "P08",
+      "label": "Silva et al. · benchmark",
+      "words": 788,
+      "cited_sources": 60,
+      "approx_citation_count": false
+    },
+    {
+      "id": "P09",
+      "label": "Najafi et al. · review introduction",
+      "words": 772,
+      "cited_sources": 25,
+      "approx_citation_count": false
+    },
+    {
+      "id": "P10",
+      "label": "Ou et al. · supplementary HS",
+      "words": 934,
+      "cited_sources": 17,
+      "approx_citation_count": false
+    },
+    {
+      "id": "P11",
+      "label": "Ruiz & Song 2024",
+      "words": 797,
+      "cited_sources": 32,
+      "approx_citation_count": false
+    }
+  ]
+}

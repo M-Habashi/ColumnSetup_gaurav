@@ -1,0 +1,38 @@
+[
+  {
+    "id": "Ning2020",
+    "title": "Ning, Wang and Wu2020, Kalman Filter-Based Adaptive Delay Compensation for Benchmark Problem in Real-Time Hybrid Simulation",
+    "doi": "10.3390/app10207101",
+    "version": "Publisher PDF,13Oct2020",
+    "source_url": "https://mdpi-res.com/d_attachment/applsci/applsci-10-07101/article_deploy/applsci-10-07101.pdf",
+    "path": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\.agent\\intro_lit_benchmark\\source_library\\retest_bank\\Ning2020.pdf",
+    "text_path": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\.agent\\intro_lit_benchmark\\source_library\\retest_bank\\Ning2020.txt",
+    "sha256": "22561327a1ce454fc92c63253b0fd4924fe3aecc309503d23be5944180003a00",
+    "pages": 19,
+    "copied_raw_original_from": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\.agent\\intro_lit_benchmark\\runs\\P11\\parent_checks\\Ning2020.pdf"
+  },
+  {
+    "id": "Tsokanas2022",
+    "title": "Tsokanas, Pastorino and Stojadinovic2022, Adaptive model predictive control for actuation dynamics compensation in real-time hybrid simulation",
+    "doi": "10.1016/j.mechmachtheory.2022.104817",
+    "version": "Publisher article with ETH repository cover, online14Mar2022",
+    "source_url": "https://www.research-collection.ethz.ch/bitstreams/44ced751-181d-4cd5-88db-89a95c275965/download",
+    "path": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\.agent\\intro_lit_benchmark\\source_library\\retest_bank\\Tsokanas2022.pdf",
+    "text_path": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\.agent\\intro_lit_benchmark\\source_library\\retest_bank\\Tsokanas2022.txt",
+    "sha256": "a2c6fa262e17d4e0b24fd2c519242adc04c97d51c660fa11f123da374e390c92",
+    "pages": 16,
+    "copied_raw_original_from": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\.agent\\intro_lit_benchmark\\runs\\P11\\A\\evidence\\Tsokanas2022.pdf"
+  },
+  {
+    "id": "NCREE2013",
+    "title": "Chen and Tsai, A Study of Experimental Control Methods for Real-time Hybrid Simulation, printedpp125-128 /PDFpp130-133 in2013 NCREE Research Programs and Accomplishments",
+    "doi": null,
+    "version": "Original report contribution in complete carrier, collection2013, PDFcreated22Aug2014, exact issue date unknown",
+    "source_url": "https://www.ncree.niar.org.tw/assets/file/102E4.pdf",
+    "path": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\.agent\\intro_lit_benchmark\\source_library\\retest_bank\\NCREE2013.pdf",
+    "text_path": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\.agent\\intro_lit_benchmark\\source_library\\retest_bank\\NCREE2013.txt",
+    "sha256": "41e7e855e8a254896594ba83e2bfba486c1ce209310e744b7d7fb9a15e539fe3",
+    "pages": 142,
+    "copied_raw_original_from": "C:\\Users\\Victus\\Desktop\\folder_working\\a purdue\\aa reasearch\\Gaurav Setup\\ColumnSetup_gaurav\\writing\\.agent\\intro_lit_benchmark\\runs\\P11\\C\\NCREE2013_report.pdf"
+  }
+]

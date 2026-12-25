@@ -1,0 +1,3358 @@
+
+=== PDF PAGE 1 ===
+Hybrid simulation with multiple actuators:
+1
+a state-of-the-art review
+2
+Amirali Najafia, Gaston A. Fermandoisb,*, Shirley J. Dykec, and Billie F. Spencer, Jr.d
+3
+aCenter for Advanced Infrastructure and Transportation, Rutgers University, Piscataway, NJ, USA
+4
+bDepartamento de Obras Civiles, Universidad T´ecnica Federico Santa Mar´ıa, Santiago, Chile
+5
+cSchool of Mechanical Engineering, Purdue University, West Lafayette, IN, USA
+6
+dDepartment of Civil and Environmental Engineering, University of Illinois at Urbana-Champaign,
+7
+Urbana, IL, USA
+8
+*Correspondence: gaston.fermandois@usm.cl
+9
+Abstract
+10
+This paper reviews the conceptual and technical advances in multi-actuator dynamic loading
+11
+in modern structural testing. In particular, a focus is given to the developments and chal-
+12
+lenges in multi-axial hybrid simulation (maHS) and multi-axial real-time hybrid simulation
+13
+(maRTHS), where a specimen is subjected to multi-directional dynamic loading by interact-
+14
+ing with a numerical simulation of its surrounding structural subsystems and components.
+15
+This review introduces the general framework for maHS and maRTHS, describing substruc-
+16
+turing techniques, loading equipment, and nonlinear kinematics. In particular, the process
+17
+of dynamic compensation for multi-actuator loading assemblies in maRTHS is explored.
+18
+Different compensation architectures in the task (Cartesian) and joint (actuator) spaces are
+19
+covered, and each alternative is assessed on its own merits for dynamic synchronization of
+20
+multi-actuator loading platforms. Finally, current challenges in maHS and maRTHS testing
+21
+are identified, with recommendations for future research endeavors for the scientific commu-
+22
+nity.
+23
+24
+Keywords: Hybrid simulation; structural testing; substructuring; multiple actuators; non-
+25
+linear kinematics; specimen-actuator interaction; dynamic compensation.
+26
+1
+
+
+=== PDF PAGE 2 ===
+Contents
+27
+1
+Introduction
+3
+28
+2
+General framework for multi-actuator loading
+5
+29
+2.1
+Substructuring for hybrid testing . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+5
+30
+2.2
+Tracking algorithms in multi-actuator hybrid simulation . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+11
+31
+2.3
+Kinematics of multi-actuator loading assemblies . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+13
+32
+3
+Structural testing with multi-actuator devices
+16
+33
+3.1
+Shake tables . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+16
+34
+3.2
+Boundary condition devices . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+17
+35
+3.3
+Shell element testers . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+18
+36
+3.4
+Individually attached actuators . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+18
+37
+4
+Multi-axial hybrid simulation (maHS)
+19
+38
+4.1
+Multi-actuator applications
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+19
+39
+4.2
+Multi-axial applications
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+20
+40
+5
+Multi-axial real-time hybrid simulation (maRTHS)
+21
+41
+5.1
+Multi-actuator applications
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+21
+42
+5.2
+Multi-axial applications
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+23
+43
+5.3
+Multi-axial real-time testing in other engineering disciplines . . . . . . . . . . . . . . . . . . . . . . . . . . .
+24
+44
+6
+Current challenges and opportunities
+25
+45
+6.1
+Robustness of multi-actuator closed-loop systems . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+25
+46
+6.2
+Mechanical design of multi-actuator loading assemblies . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+26
+47
+6.3
+Time constraints and computational efforts
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+27
+48
+6.4
+Validation of multi-actuator RTHS . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+27
+49
+6.5
+Other applications regarding multi-axial testing . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+28
+50
+7
+Concluding remarks
+28
+51
+Terminology
+52
+Boundary conditions physical interfaces between experimental and numerical substructures
+53
+enforced by actuators.
+54
+Actuator compensation algorithm intended to minimize the synchronization error between
+55
+target and measurement signals from an actuator.
+56
+Coupled compensation every actuator’s control signal is determined by feedback from all
+57
+other actuators. Also known as centralized or multi-input multi-output (MIMO) compen-
+58
+sation.
+59
+2
+
+
+=== PDF PAGE 3 ===
+Decoupled compensation every actuator’s control signal is determined by feedback from
+60
+itself. Also known as decentralized or single-input single-output (SISO) compensation.
+61
+Parallel manipulator actuated system where the ends of all actuators are connected to a
+62
+rigid platform, creating a kinematic loop.
+63
+Substructuring process of simulating the dynamics of a mechanical system by means of ana-
+64
+lyzing the sum of its constituents.
+65
+1
+Introduction
+66
+Experimental testing is a fundamental step in the development of innovative, sustainable, and
+67
+reliable materials and structural systems. The predominant structural test methods employed
+68
+have been: (1) quasi-static testing, where a cyclic trajectory often with increasing amplitude
+69
+is imposed at slow (i.e., near static) speeds on a physical specimen to identify the nonlinear
+70
+hysteretic behaviors under load reversals; (2) shake table testing, for identifying the behavior
+71
+of a complete structure through the application of base motion; and (3) hybrid simulation (also
+72
+called pseudo-dynamic testing, dynamic virtualization, and hardware-in-the-loop testing), where
+73
+the behavior of a complete structure is simulated via the interaction of numerical modeling and
+74
+experimental testing [1, 2].
+75
+The response of a structural component is a function of the loading history it has experienced
+76
+and the boundary conditions with the greater structural system. Thus, hybrid simulation (HS)
+77
+was proposed as an alternative to quasi-static testing, which is capable of incorporating system-
+78
+level interactions with realistic excitations [3, 4, 5, 6].
+HS is a versatile methodology that
+79
+addresses many of the limitations with other test methods. For example, quasi-static testing
+80
+often employs simplistic cyclic trajectories which are not entirely representative of the behaviors
+81
+experienced by a structural element under environmental loading. Also, shake table testing is
+82
+limited by the equipment available to test an entire floor plan with a base excitation. Shake
+83
+tables have size and payload limitations, and often the consequence is testing of scaled structures.
+84
+With HS, only the structural elements of interest are experimentally tested and the excitation
+85
+can be applied with more flexibility through different actuator configurations. Although size
+86
+and capacity limitations continue to exist with HS, a wider range of experiments are possible
+87
+in a wider range of labs.
+88
+3
+
+
+=== PDF PAGE 4 ===
+Real-time hybrid simulation (RTHS) is a variation of hybrid simulation, where the sim-
+89
+ulation has real-time constraints, thus enabling the study of physical specimens with rate-
+90
+dependent behaviors [7]. Whether or not real-time testing is possible depends on the avail-
+91
+ability of dynamically-rated actuators and real-time computational resources. Servo-hydraulic
+92
+actuators saw vast growth due to the need to simulate realistic flight conditions with the onset
+93
+of the space age in the 1950s and 1960s [8]. At that time, dynamic structural testing became
+94
+possible due to improvements in servo-valve technology, higher flow capacity, resonant load
+95
+stabilization, and static compensation for structural compliance [9]. The exponential growth
+96
+in computational capabilities combined with the diminishing costs also played a critical role in
+97
+realizing the first RTHS tests in the 90s and various more sophisticated implementations since
+98
+[10].
+99
+The choice between slow speed and real-time tests also depends on the rate-dependence of
+100
+the materials and structures under consideration, the natural frequency of the structure, and
+101
+the characteristics of the structural loading. For instance, a stiff structure (i.e, having large
+102
+natural frequencies) and an excitation with a high frequency content may experience strain-rate
+103
+induced increases in capacity. Some studies have explored the dependence of common building
+104
+materials (e.g., steel and concrete) to the rate of loading [11, 12, 13]. Many studies have reported
+105
+negligible rate-dependent findings in common structural materials [14, 15, 16]. The discussion
+106
+on the need for real-time testing of common building materials is not settled. Nonetheless,
+107
+dampers, isolation systems, and many modern materials are rate-dependent [17, 18].
+108
+Other external factors may influence the consideration between HS and RTHS. In the hybrid
+109
+fire test conducted by [19], strain rate is not high but the rate of temperature increase is quite
+110
+rapid. Therefore, the experiment had to be conducted in real-time to ensure the temperature
+111
+gradient in the physical specimen is realistic.
+112
+Hybrid simulation researchers have considered many extensions to the original technique,
+113
+including the use of multiple actuators in conjunction for higher loading capacity and to pre-
+114
+scribe displacements over a physical specimen at more than one degree-of-freedom (DOF). The
+115
+authors have identified several literature reviews pertaining to these expansions which discuss
+116
+the general framework of slow speed and real-time methodologies and the variants of the dy-
+117
+namic substructuring concept [20, 21, 22, 23, 24, 25]. However, a review of the developments
+118
+with multiple actuators coupled through a continuum body was not identified.
+119
+This review article provides an updated perspective on the various contributions in HS and
+120
+4
+
+
+=== PDF PAGE 5 ===
+RTHS with multi-actuator loading. In Section 2, a general framework for multi-actuator hybrid
+121
+simulation is described including developments made in actuator compensation and kinematic
+122
+transformations. In Section 3, noteworthy classes of multi-actuator devices for structural testing
+123
+are listed, including shake tables, boundary condition devices, and shell element testers. Section
+124
+4 and 5 are devoted to developments in multi-axial hybrid simulation (maHS) and multi-axial
+125
+real-time hybrid simulation (maRTHS), respectively. Section 5 describes multi-actuator RTHS
+126
+developments which operate in single-axis configurations. Lastly, Section 6 highlights many
+127
+of the current challenges with multi-actuator loading and suggests research avenues for the
+128
+maHS/maRTHS community to explore.
+129
+2
+General framework for multi-actuator loading
+130
+In this section, the general framework and technical prerequisites for multi-actuator HS and
+131
+RTHS are discussed, and the two variations are distinguished from one another. The procedure
+132
+for maHS and maRTHS can be simplified into four tasks: (1) simulation of the numerical
+133
+substructure subject to external loading (e.g., ground motion); (2) imposition of displacements
+134
+and forces at the boundary interface between the numerical and experimental substructures
+135
+through a multi-actuator loading assembly; (3) direct measurement of experimental substructure
+136
+response; and (4) feedback of measured experimental responses to the numerical substructure to
+137
+close the hybrid simulation loop. The framework discussed herein is the foundation upon which
+138
+many of the developments in multi-actuator hybrid simulation rest, and will help in explaining
+139
+many of the references discussed in this review.
+140
+2.1
+Substructuring for hybrid testing
+141
+Consider a system of second-order differential equations (i.e., equation of motion, EOM) used
+142
+to represent the dynamics of a reference structure in a domain Ω:
+143
+Ω:
+M¨x(t) + C˙x(t) + R(x, ˙x) = p(t)
+(1)
+where the vectors x(t) ∈Rn, ˙x(t) ∈Rn, and ¨x(t) ∈Rn represent the displacement, velocity,
+144
+and acceleration vectors relative to the ground floor, respectively. M ∈Rn×n and C ∈Rn×n
+145
+are the mass and damping matrices, respectively. The damping matrix is representative of the
+146
+various frictional and dissipative mechanisms that exist in structures. Because damping is a
+147
+5
+
+
+=== PDF PAGE 6 ===
+Figure 1: Substructuring of dynamical system
+difficult phenomenon to model, it is customary to assume the damping matrix as proportional
+148
+to the mass and stiffness matrices [26]. R(x, ˙x) ∈Rn is the vector of restoring forces, which is
+149
+as a function of states {x, ˙x}. Finally, p(t) ∈Rn is the total load vector. Note that the time t
+150
+is the load time, while the hybrid testing process may actually occur on an extended time scale.
+151
+Instead of solving the equations pertaining to the entire reference structure, a process known
+152
+as substructuring is performed to subdivide it into smaller substructures, shown in Fig.
+1.
+153
+These equations can be solved independently, provided that the coupling between components
+154
+is enforced by means of compatibility and equilibrium conditions at their boundary conditions
+155
+[20, 27]. Then, a reference structure can be defined as the union of the two smaller substructures,
+156
+Ω= ΩN ∪ΩE, where ΩN and ΩE are the domains of numerical and experimental substructures,
+157
+respectively. Each substructure has its own DOFs and boundaries. Let the displacement vector
+158
+of the associated numerical and experimental substructures be defined as:
+159
+xN =
+
+
+
+
+
+xN
+i
+xN
+b
+
+
+
+
+
+,
+xE =
+
+
+
+
+
+xE
+i
+xE
+b
+
+
+
+
+
+(2)
+where the superscripts N and E refer to the numerical and experimental substructures, respec-
+160
+tively; and subscripts i and b refer to the interior and boundary DOFs, respectively, as shown
+161
+in Fig. 2.
+162
+Then, the coupled EOM for both numerical and experimental substructures are expressed
+163
+as follows:
+164
+6
+
+
+=== PDF PAGE 7 ===
+Figure 2: Degrees-of-freedom (DOF) of numerical (ΩN) and experimental (ΩE) substructures
+ΩN :
+MN ¨xN + CN ˙xN + RN(xN, ˙xN) = pN + gN
+(3)
+ΩE :
+ME¨xE + CE ˙xE + RE(xE, ˙xE) = pE + gE
+(4)
+and the coupling force vector applied over each substructure is defined by:
+165
+gN =
+
+
+
+
+
+gN
+i
+gN
+b
+
+
+
+
+
+,
+gE =
+
+
+
+
+
+gE
+i
+gE
+b
+
+
+
+
+
+(5)
+The main assumption in this formulation is that the substructures are only coupled through
+166
+the boundary Γb. Therefore, the coupling forces at interior DOFs for each substructure should
+167
+be equal to zero:
+168
+gN
+i = 0N
+i ,
+gE
+i = 0E
+i
+(6)
+To solve this coupled problem, both displacement compatibility and force equilibrium con-
+169
+ditions must be satisfied:
+170
+(Displacement compatibility):
+xN
+b = xE
+b
+(7)
+(Force equilibrium):
+gN
+b + gE
+b = 0b
+(8)
+Therefore, by substituting (8) and (5) into (3), the following “coupled” numerical substruc-
+171
+ture EOM is obtained:
+172
+7
+
+
+=== PDF PAGE 8 ===
+MN ¨xN + CN ˙xN + RN = pN +
+
+
+
+
+
+0N
+i
+−gE
+b
+
+
+
+
+
+(9)
+where gE
+b is the coupling force vector from the experimental component, which includes all the
+173
+effects associated with nonlinear restoring forces, nonlinear damping, and inertial forces, along
+174
+with any external excitation that can be induced directly to the experimental substructure. In
+175
+slow speed experiments, rate-dependent damping and inertial forces are ignored. The result is:
+176
+gE =
+
+
+
+
+
+0E
+i
+gE
+b
+
+
+
+
+
+= ME¨xE + CE ˙xE + RE −pE
+(10)
+while noting that the coupling vector gE
+b is a function of displacement vector xN
+b to satisfy (7):
+177
+xE =
+
+
+
+
+
+xE
+i
+xE
+b = xN
+b
+
+
+
+
+
+(11)
+To obtain an admissible solution, compatibility and equilibrium must be satisfied for all
+178
+boundary DOFs at all times. Therefore, an algorithm should be considered to prescribe dis-
+179
+placements and/or forces at the boundary Γb for the solution of the dynamical system. Three
+180
+different classes of algorithms are found in the literature:
+181
+Displacement-based After solving the EOM (9) of the numerical substructure ΩN through
+182
+a time-stepping integration algorithm, the output xN
+b is commanded to the experimental
+183
+substructure ΩE for execution by actuator(s) to satisfy displacement compatibility at the
+184
+boundary Γb. Displacement transducer(s) ensure that the command is achieved. Then,
+185
+the coupling force gE
+b is measured directly from the test specimen after displacement-
+186
+controlled loading, using load cell sensors in a laboratory facility, and this measured output
+187
+is inserted back into the numerical substructure ΩN, to satisfy the equilibrium condition
+188
+at the boundary Γb. This “hybrid loop” procedure is repeated until the simulation reaches
+189
+the final simulation time.
+190
+Force-based Similar to displacement-based, the EOM of the numerical substructure ΩN is
+191
+solved, but now the coupling force gN
+b is calculated and commanded to the experimental
+192
+substructure ΩE for execution by actuator(s). Load cell(s) ensure that the desired coupling
+193
+force is achieved. Then, the displacement xE
+b is measured directly from the test specimen
+194
+8
+
+
+=== PDF PAGE 9 ===
+after force-controlled loading, and is fed back into the numerical substructure ΩN, to
+195
+satisfy displacement compatibility at the boundary condition Γb.
+196
+Mixed-mode Also called displacement-force control, this approach consists of calculating a
+197
+set of displacements xN
+b
+and coupling forces gN
+b
+from the numerical substructure to be
+198
+enforced on the experimental substructure simultaneously, satisfying compatibility and
+199
+equilibrium over the boundary Γb.
+200
+In the context of hybrid simulation, a structural component of interest is usually selected
+201
+from the reference structure to become the experimental substructure (i.e., physical specimen),
+202
+as illustrated in Fig.
+3.
+The choice for the experimental substructure can vary based on
+203
+the research problem under consideration.
+But generally, the experimental substructure is
+204
+comprised of elements with large uncertainty, or are expected to show a nonlinear response, for
+205
+which appropriate models are not available, or for designs and materials that are perhaps new
+206
+technologies and require further study.
+207
+As an illustrative example, consider a typical n-story shear building subjected to arbitrary
+208
+excitation in the form of external forces F(t), and ground excitation ¨xg(t).
+This reference
+209
+structure may have any number of DOFs for added complexity and realism, but for the sake
+210
+of establishing the abstract concepts for substructuring of an EOM, only the lateral DOFs are
+211
+shown. In this case, the total load vector p(t) is defined as:
+212
+p(t) = −Mι¨xg(t) + F(t)
+(12)
+where ι ∈Rn is an inertial influence vector.
+213
+Here, the numerical substructure is assumed to behave elastically for simplicity, with a
+214
+stiffness matrix KN, and restoring force RN(xN) = KNxN. The boundary point between the
+215
+numerical and experimental substructure is indicated at the locations of the mass m1. Following
+216
+a displacement-based algorithm, the boundary condition between the numerical and experimen-
+217
+tal substructures is indicated with the DOFs xN
+1 (t) and xE
+1 (t), respectively. In an ideal world,
+218
+the boundary condition calculated through integration of the numerical substructure would be
+219
+perfectly executed via actuators located at the boundary with the experimental substructure
+220
+with xN
+1 (t) = xE
+1 (t) (displacement compatibility). Actuation of the physical specimen in the
+221
+experimental substructure results in the generation of forces, measured by load cells. These
+222
+coupling forces are returned to the numerical substructure as feedback forces, as illustrated in
+223
+9
+
+
+=== PDF PAGE 10 ===
+Figure 3.
+224
+Figure 3: Conventional (slow-speed) hybrid simulation
+In conventional (i.e., slow speed) hybrid simulation (HS) applications, the boundary condi-
+225
+tions are imposed on the physical specimen over an extended time scale. As a result, velocity-
+226
+and acceleration-dependent forces (i.e., damping and inertia) of the physical specimen are not
+227
+acquired experimentally and must instead be modeled numerically. The feedback forces mea-
+228
+sured in conventional HS, R(xE
+1 ), are therefore only comprised of experimental restoring forces.
+229
+Meanwhile, in RTHS applications, dynamic effects are included because the boundary condi-
+230
+tions are imposed on the physical specimen at the real time according to the input excitation.
+231
+Therefore, specimen inertial and damping forces are automatically incorporated into the feed-
+232
+back forces. The inertial component of the experimental specimen must be removed from the
+233
+numerical structure, as shown in Fig. 4.
+234
+Figure 4: Real-time hybrid simulation
+10
+
+
+=== PDF PAGE 11 ===
+It is worth mentioning that other substructuring techniques have been used for hybrid
+235
+simulation testing, such as overlapping methods [28], where the substructures are overlapping
+236
+by more than the boundary nodes and can also share redundant elements. This overlapping
+237
+technique is conceived for the main purpose of alleviating the requirements on the number of
+238
+actuators at the boundary of experimental subassemblies. Similarly, [29] developed a weakly-
+239
+coupled HS where two DOFs of the physical specimen are measured experimental and one
+240
+DOF is obtained numerically.Also, switch control [30, 31] has been developed to command
+241
+forces in addition to displacements over the experimental substructure. The UT-SIM [32] is a
+242
+generalized distributed data exchange and communication protocol framework that integrates
+243
+numerous numerical analysis software and experimental testing equipment.
+244
+Certain multi-actuator devices have been developed for properly imposing the boundary
+245
+conditions to perform more complex hybrid simulations. These devices can be classified as (i)
+246
+multi-axial boundary devices, and (ii) individually attached actuators to a common physical
+247
+specimen, as illustrated in Fig. 5. In nearly all actuator setups, actuator dynamics will affect
+248
+trajectory tracking and stability of the hybrid simulation. In addition, actuators linked through
+249
+a stiff continuum (e.g., test specimen and/or loading fixtures) tend to be mechanically coupled
+250
+with forces in one actuator resulting forces in all other actuators.
+Control algorithms are
+251
+typically required in multi-actuator HS to satisfy synchronization between substructures, and
+252
+in multi-actuator RTHS to stabilize and tackle the dynamics inherent to actuators, as well as the
+253
+mechanical coupling between the actuators [33]. Successful operation of multi-actuator devices
+254
+also requires a mathematical understanding of the geometry of the motions, also commonly
+255
+known as the kinematics. Kinematic transformation algorithms capture the mapping needed
+256
+between each actuator and a Cartesian frames of reference.
+257
+2.2
+Tracking algorithms in multi-actuator hybrid simulation
+258
+Tracking algorithms are mathematical formulations that help an actuator execute a command
+259
+displacement in a stable and timely manner. Studies have indicated addition of delays to the
+260
+closed-loop system in experiments where stiffness is dominant [34, 35], and addition of leads
+261
+where inertial forces are dominant [36]. The dynamics of actuators are considerably different
+262
+between slow speed and real-time hybrid tests, and so are the tasks of compensating.
+263
+In (conventional) HS, actuator displacements are typically applied in a repeated pattern
+264
+of slow ramp loading and pausing. A target displacement is first calculated by the numerical
+265
+11
+
+
+=== PDF PAGE 12 ===
+(a) Multi-axial boundary device
+(b) Individually attached actuators
+Figure 5: Multi-actuator configurations
+substructure. Next, a controller generates a ramp-shaped command signal for the actuators to
+266
+execute the target. The actuator is paused once the target trajectory is achieved and restoring
+267
+forces are measured.
+This process is repeated for all other time steps [37, 38, 39, 40, 41].
+268
+Ramp-hold algorithms may be insufficient however for compensating strong actuator coupling
+269
+in multi-actuator platforms.
+270
+Displacement- and force-control are two types of commonly employed compensators in multi-
+271
+actuator HS. Displacement-control is more appropriate for DOFs requiring a large actuator
+272
+stroke and small specimen stiffness [42, 43, 44, 45]. DOFs with high stiffness (i.e., large force
+273
+and small displacement variations) are best compensated with force-control [46]. Mixed-control
+274
+is the combined use of both control methodologies.
+In mixed-control, the translations and
+275
+rotations for lateral DOFs are compensated using displacement-control, and highly stiff axial
+276
+DOFs are compensated using force-control [47, 30, 48, 49, 50, 51].
+277
+For an RTHS, response inaccuracies and instabilities will result, unless appropriate steps are
+278
+taken toward compensating for the coupling between the actuators and dynamics of the multi-
+279
+actuator device. The open-loop behavior of a servo-hydraulic actuator is inherently unstable.
+280
+For the purpose of stabilization, the dynamics of a servo-hydraulic actuator is typically first
+281
+stabilized using a proportional-integral-derivative (PID) compensator, known as an inner-loop
+282
+[52].
+Additional compensation techniques then take the form of outer-loops, which aim to
+283
+achieve accurate target tracking.
+In the context of the RTHS example in Fig.
+4, accurate
+284
+tracking means xE
+1 (t) →xN
+1 (t) in a finite time, where xN
+1 (t) is the target boundary condition
+285
+calculated from the numerical substructure, and xE
+1 (t) is the experimental realization (i.e.,
+286
+measurements) of the boundary condition.
+287
+12
+
+
+=== PDF PAGE 13 ===
+The majority of compensation algorithms used in RTHS today are based on displacement-
+288
+control. Decoupled and coupled control are the two types of real-time control used for multi-
+289
+actuator devices. Decoupled control refers to the case when individual actuators are treated as
+290
+single-input, single-output (SISO) systems, and are compensated for independently. Decoupled
+291
+controllers are easier to design, optimize, and have been widely used throughout the literature
+292
+[53, 54, 55, 56, 57, 58, 59, 60]. Such controllers may have limitations in experiments where the
+293
+coupling between the actuators is large, possibly due to presence of a very stiff physical spec-
+294
+imen. Coupled controllers treat actuators as multi-input, multi-output (MIMO) systems, and
+295
+compensate for the system-wide actuator dynamics [61, 62, 63]. These controllers are challeng-
+296
+ing to optimize for ideal stability and tracking behavior, due to the large number of parameters
+297
+that require tuning. Other forms of RTHS compensation are summarized as: mixed-control
+298
+[17], and acceleration-control [64, 65, 66]. The stiffness of the physical continuum that con-
+299
+nects the actuators largely determines the extent of the mechanical coupling in multi-actuator
+300
+devices. The literature listed have tackled application-specific coupling challenges. However, a
+301
+generalizable solution for realistic RTHS performance and stability does not exist to-date. [67]
+302
+developed a predictive indicator focused on assessing the stability of MDOF RTHS to use as a
+303
+design tool. [68] provided a sufficient condition for stability of RTHS with multiple actuators,
+304
+by employing the small gain theorem [69]. [70] found that analytical stability indicators are
+305
+not accurate for discrete systems.[71] investigates the critical time delay in multi-DOF RTHS
+306
+systems using the root locus technique. Usefulness of analysis models for predicting stability
+307
+and performance in experimental RTHS are highlighted.
+308
+2.3
+Kinematics of multi-actuator loading assemblies
+309
+Kinematics refers to the mathematical operations that describe the geometry of motion and
+310
+forces in robotic assemblies with respect to time.
+The kinematic transformation of multi-
+311
+actuator systems must be well-understood for successful use of these devices in hybrid simula-
+312
+tion. There are two types of kinematic transforms: Forward and Inverse. Forward kinematic
+313
+transform considers the strokes in each individual actuator and sensing device (e.g., displace-
+314
+ment transducer) for deriving the position and orientation of the Cartesian boundary conditions
+315
+and forces. Inverse kinematic transformation uses the available information about the desired
+316
+positions of the boundary conditions to calculate what the strokes of individual actuators must
+317
+be.
+318
+13
+
+
+=== PDF PAGE 14 ===
+Kinematic relationships are mathematically expressible via nonlinear equations. Solutions to
+319
+the kinematic equations can be approximated for a finite range of motion, solved iteratively, or
+320
+solved directly. [42] introduces a kinematic transformation matrix for performing a bi-directional
+321
+HS. [43], [47], and [72] extend the prior development for handling of the geometric nonlinearities
+322
+of a planer actuator setup. [44] presents two non-iterative kinematic transformation algorithms:
+323
+linearized transformation for approximations, and nonlinear transformation which yield exact
+324
+results.
+These approaches can be applied to real-time problems.
+[73] introduces an online
+325
+iterative kinematic scheme for ensuring multi-actuator systems achieve a desired Cartesian
+326
+motion. For real-time tests, iterative solutions however are not applicable. [63] and [60] present
+327
+real-time kinematic transform methods based on direct and linearized approximations of the
+328
+kinematic equations of motion.
+329
+A brief mathematical summary of kinematic transformations are provided next for the con-
+330
+venience of the reader. A typical multi-actuator boundary device is comprised of several servo-
+331
+hydraulic prismatic actuators moving a single highly stiff platform. These devices are known as
+332
+parallel manipulators, and possess large load-carrying capacities due to the load sharing ability
+333
+of the actuators. This quality is attractive in structural testing applications due to the large
+334
+forces desired. A schematic of a generalized parallel manipulator is presented in Fig. 6.
+335
+Figure 6: n-DOF parallel manipulator
+A kinematic analysis of a parallel manipulator requires evaluation of the actuator environ-
+336
+ment as a vector space. A Cartesian fixed frame of reference is typically selected in an arbitrary
+337
+position, and a moving frame of reference is selected on the moving platform. In many ex-
+338
+periments, the location of choice for the moving frame can be the centroid of the attachment
+339
+14
+
+
+=== PDF PAGE 15 ===
+with the physical specimen. The linear strokes of the prismatic limbs (e.g., actuators) result in
+340
+displacements and rotations of the moving platform.
+341
+With the frames of reference and parallel manipulator components visualized, the focus
+342
+will next shift to kinematic transforms. Following the simulation of numerical substructures, to
+343
+obtain the target Cartesian motion, an inverse kinematic transform calculates the stroke of each
+344
+actuator. The vectors ai, bi, si and v ∈R3, describe the position of the fixed and moving frames
+345
+of reference, vector stroke of the actuators, and total translational vector, respectively. [52]
+346
+introduces a sensitivity-based calibration method for multi-actuator devices based on external
+347
+measurements. Incorporating a rotational matrix A ∈R3×3, the three-dimensional forward
+348
+kinematics of the actuated assemblies are:
+349
+si = v + Abi −ai
+(13)
+350
+|si| = f(ω)
+(14)
+where |si| is the absolute length of actuator i for some target Cartesian motion of a moving
+351
+frame of reference ω = (x, y, z, θx, θy, θz)T . The above derivations are based on an assumption
+352
+that the load transfer elements (e.g., fixed and moving platforms) are rigid.
+353
+Actuator and sensor coordinate measurements are converted to Cartesian coordinates via the
+354
+forward kinematic transform. In parallel manipulators, the forward transform is a challenging
+355
+task that involves solving several implicit nonlinear equations per Eq. 15. Solutions to these
+356
+equations can be achieved iteratively for HS or approximated using Taylor expansion around
+357
+an stationary operation point for RTHS.
+358
+ω = f−1(|s|)
+(15)
+Regardless, compliance and slippage of multi-actuator connectors can induce wrong esti-
+359
+mates of true Cartesian coordinates of the moving platform. Thus, some studies have proposed
+360
+solutions to forward kinematics including these undesired effects. [74] proposed an online correc-
+361
+tion method that adjusts Cartesian displacement commands by minimizing Cartesian displace-
+362
+ment errors through optimization methods. [75] proposes a model-based adaptive kinematic
+363
+method where the elastic deformations of connectors are included in a system model which is
+364
+employed to compensate for estimation errors of Cartesian coordinates from actuator coordinate
+365
+15
+
+
+=== PDF PAGE 16 ===
+measurements.
+366
+Finally, the kinematic transformation procedures described herein are generalizable for
+367
+multi-actuator setups with individually attached actuators per Fig. 5(b).
+368
+3
+Structural testing with multi-actuator devices
+369
+This section explores many of the multi-actuator devices around the world dedicated to struc-
+370
+tural testing and hybrid simulation. There are three main reasons to consider the use of a
+371
+multi-actuator layouts in structural testing: (i) to increase loading capacity over a stiff and
+372
+high capacity physical specimen, (ii) to apply realistic 3D loading over specimens with multi-
+373
+axial boundary conditions, and (iii) for applications involving loading at multiple boundary
+374
+devices. Some of the commonly used multi-actuator devices include shake tables, boundary
+375
+condition devices, and shell element testers. The objective here is to introduce the available
+376
+capabilities and functionalities of these testing systems to the reader.
+377
+3.1
+Shake tables
+378
+Shake tables are a class of actuated assemblies, where a moving platform is used to excite an
+379
+onboard structure. These devices are used to acquire the global nonlinear dynamical behaviors
+380
+of complete structures. Many large shake tables have been built around to world to test large and
+381
+full-scale structures. The E-Defense (6-DOF full-scale earthquake testing facility) is the world’s
+382
+largest shake table, with a dimension of 20 m ×15 m, a payload capacity of 12 MN, horizontal
+383
+motion of 1 m at > 9 m/s2, and vertical motion of 0.5 m at > 15 m/s2 [76, 77].
+Tianjin
+384
+University is currently constructing an even larger shake table with underwater capabilities
+385
+[78]. The NHERI@UCSD shake table, shown in Fig. 7(a) has a 7.6 m ×12.2 m platform, a
+386
+payload capacity of 20 MN [79], and was recently upgraded with additional actuators and servo-
+387
+hydraulics to have 6-DOF capabilities, with X-direction motion of 0.89 m at 5.9 g, Y-direction
+388
+motion of 0.38 m at 4.6 g, and Z-direction (vertical) motion of 0.127 m at 4.7 g [80]. In other
+389
+shake table facilities, size has been traded for flexible physically distributed testing capabilities.
+390
+Shake table arrays like those at the University of Nevada – Reno, and Tongji University, can
+391
+test long-span structures with multiple independent base excitations [81, 82]. Underwater shake
+392
+tables tests allow for experimentally attained hydrodynamic pressures for studying structural
+393
+behavior under seismic maritime environments [83, 84, 85]. Examples of shake table use in HS
+394
+16
+
+
+=== PDF PAGE 17 ===
+and RTHS are provided in Sections 4.2 and 5.1.
+395
+3.2
+Boundary condition devices
+396
+Boundary condition devices are mechanical manipulators made from several prismatic servo-
+397
+hydraulic actuators connected by swivel joints.
+The number of servo-hydraulic actuators is
+398
+typically equal to or higher than the number of DOFs expected from the boundary condition
+399
+device [47]. For instance, a 6-DOF boundary condition device has six actuators or more. Actua-
+400
+tors are pinned to a fixed based at one end, and a (stiff) moving platform at the other end. The
+401
+fixed base is typically attached to a rigid reaction wall, and the moving platform is attached to
+402
+the experimental substructure. Multi-axial boundary condition devices overcome the payload
+403
+limitations in shake tables and are advantageous in their flexibility for testing structures with
+404
+various configurations and experimental costs.
+405
+The Load and Boundary Condition Boxes (LBCBs) at the University of Illinois at Urbana-
+406
+Champaign are 6-DOF devices with force and position control capabilities, and X-direction
+407
+stroke and force capacities of 0.254 m and 2, 402 kN, respectively. These capacities are 0.127
+408
+m and 1, 201 kN in the Y-direction, and 0.127m and 3, 603 kN in the Z-direction. The LBCBs,
+409
+shown in Fig. 7(b), are attached to highly stiff strong-wall and strong-floor reaction frames,
+410
+which allow flexibility in testing configurations [86]. Similar LBCB devices are also available in
+411
+smaller scales at the University of Illinois, the University of Southern California [87], and the
+412
+Institute of Engineering Mechanics, China Earthquake Administration in Beijing.
+413
+The Multi-Axial Subassemblage Testing (MAST) system is another type of boundary con-
+414
+dition device, first built at the University of Minnesota. The MAST is comprised of a highly
+415
+stiff moving platform (i.e., crosshead) that imposes boundary conditions and forces to the top
+416
+of the experimental substructure. The MAST has horizontal stroke and load capacities of 0.4 m
+417
+and 3, 910 kN, and vertical capacity of 0.25 m and 5, 870 kN, respectively [88]. Two new MAST
+418
+facilities were built recently at the Swinburne University of Technology and at the ETH Z¨urich
+419
+[89, 90].
+420
+The multi-use structural testing (HNU-MUST) system at MOE Key Laboratory of Building
+421
+Safety and Energy Efficiency at the Hunan University (HNU) is similar in design to the MAST,
+422
+with two horizontal and four vertical actuators with loading capacities of 4, 000 kN and 20, 000
+423
+kN, respectively. The stroke capabilities are 0.35m in the horizontal direction and 0.5 m in the
+424
+vertical direction [91]. The multi-directional hybrid testing system at the Structural Engineering
+425
+17
+
+
+=== PDF PAGE 18 ===
+Laboratory of Polytechnique Montreal is a similar design to the MAST and has four horizontal
+426
+and four vertical actuators [92].
+The Taiwan National Centre for Research on Earthquake
+427
+Engineering (NCREE) multi-axial testing system (MATS) is a self-reacting loading frame with
+428
+more than 15 actuators, which combine to enable 6-DOF boundary condition operation. MATS
+429
+was designed such that experimental substructure would be fixed from the top and excited from
+430
+the base [93].
+431
+3.3
+Shell element testers
+432
+Shell element testers are experimental assemblies, composed of a large number of actuators,
+433
+that impose load combinations on four sides of shell elements. These devices are largely used
+434
+for testing of reinforced concrete (RC) shell elements and have led to important breakthroughs
+435
+in the field of mechanics of RC, including Compression Field Theory [94]. At the University of
+436
+Toronto, the Shear Panel Tester was developed in 1979 for in-plane tests, and the Shell Element
+437
+Tester was developed in 1984 for in-plane and out-of-plane tests and was upgraded to have 60
+438
+servo-hydraulic actuators. The UT10 Simulator is an augmentation to the Shell Element Tester
+439
+that allows hybrid testing of up to 10 elements simultaneously [95, 96]. Other shell element
+440
+testers are the Universal Element Tester at the University of Houston with 60 actuators [97],
+441
+and the Large Universal Shell Element Tester (LUSET) at the ETH Z¨urich with 100 actuators
+442
+illustrated in Fig. 7(c) [98]. HS and RTHS have not been implemented using shell element
+443
+testers to-date.
+444
+3.4
+Individually attached actuators
+445
+As discussed in Section 2.1, individual actuators can be combined to realize a customized multi-
+446
+actuator boundary condition. Testing of frame structures with translational DOFs for instance
+447
+requires individually attached actuators to each story. The damped braced frame setup at the
+448
+Lehigh University real-time multi-directional (RTMD) large-scale testing facility, illustrated in
+449
+Fig. 7(d), is an example. In the testbed shown here, two stiff braced frames are attached to the
+450
+faces of the test frame to prevent out-of-plane motions [59, 99]. In other developments, actuators
+451
+were used for simulating both translational and rotational behaviors in the frame structures
+452
+[100, 53, 54, 101]. Many applications using individually attached actuators are discussed in
+453
+sections 5.1 and 6.1.
+454
+18
+
+
+=== PDF PAGE 19 ===
+(a) Shake table, NHERI@UCSD
+(b) LBCB, UIUC
+(c) LUSET, ETH Zurich
+(d) Damped Braced Frame, Lehigh RTMD
+Figure 7: Types of multi-actuator devices
+4
+Multi-axial hybrid simulation (maHS)
+455
+The widespread use of (conventional) HS since the 1980s can be attributed to major advances
+456
+in control and measurement techniques, substructuring formulations, test-pausing ability, and
+457
+reliability in reproducing dynamic behaviors. This section provides a chronological summary of
+458
+various illustrative maHS applications with LBCBs, MASTs, and other multi-actuator setups.
+459
+4.1
+Multi-actuator applications
+460
+From the earliest days, developments in multi-actuator HS were driven by the need to simulate
+461
+realistic seismic performances of structures in laboratory environments. The first multi-actuator
+462
+19
+
+
+=== PDF PAGE 20 ===
+SSHS studies were on multi-story frame structures subject to uni-axial ground motions, where
+463
+actuators were attached to the each story to simulate floor translations [102, 103, 104]. Frame
+464
+structures with 6 and 8 actuator configurations were studied in [105] and [106], respectively.
+465
+[107] presents a a bi-directional two-actuator test setup for evaluating a bi-axial ground motion
+466
+on a frame.
+467
+4.2
+Multi-axial applications
+468
+Only planer hybrid simulation were considered up until the mid-1990s, as the dynamics of
+469
+planar structures are more easily verifiable on a shake table. The limitations of the planar
+470
+frameworks are that multi-component excitations and 3D strength envelopes of structures are
+471
+not incorporated into the hybrid test. Extensions of the HS method into the multi-axial setting
+472
+requires tackling of the geometric nonlinearities resulting from the actuator kinematics, and
+473
+compensation for the mechanical coupling introduced when a stiff physical specimen is shared
+474
+among multiple actuators. The work in the multi-axial domain began with planar (i.e., 3-DOF)
+475
+developments [42, 43, 72, 100, 44].
+476
+In the early 2000s, great emphasis was placed on earthquake engineering and hybrid simula-
+477
+tion research through the Network for Earthquake Engineering Simulation (NEES) program [22].
+478
+The MUST-SIM facility at the University of Illinois was influential in advancing multi-axial HS
+479
+methods to enable research. [86] outlines the use of full-scale and 1/5th-scale LBCBs at MUST-
+480
+SIM for vertical accelerations assessment on shear capacity and demand of RC bridge piers in a
+481
+geographically distributed HS between University of Illinois at Urbana-Champaign and Lehigh
+482
+University. [108] presents a mixed-mode control strategy for HS of a skewed RC bridge. [109]
+483
+concludes from a vulnerability study of RC bridge piers that without consideration of vertical
+484
+accelerations, the severity of earthquake-induced damages can be widely underestimated. [110]
+485
+conducts a multi-axial test on RC slender walls using two LBCBs connected over a rigid link,
+486
+to achieve the necessary vertical loads and overturning moments. Multiple LBCBs were used in
+487
+a four-span bridge test, where the piers were physical and the deck was numerically evaluated
+488
+[111, 112]. The results from this study were compared to analytical simulations for verification.
+489
+[45] studies moment frames where two LBCBs test a full-scale beam-column connection, while
+490
+the rest of the assembly is modeled numerically. [113] performs multi-axial simulation on an
+491
+RC frame structure under pulse-type ground motion and evaluates shear failures in pre-1970
+492
+structures. Despite immediate failure of the columns, the 10-story building structure did not
+493
+20
+
+
+=== PDF PAGE 21 ===
+under go collapse.
+494
+The MAST facilities at the University of Minnesota and the Swinburne University of Sci-
+495
+ence and Technology enable a broad scope of SSHS experiments. [88] and [114] discuss the
+496
+possibilities for hybrid simulation using the MAST systems. [115] uses the MAST system to
+497
+generate collapse fragility curves of an RC column using quasi-static testing and SSHS. The
+498
+probability of collapse is discovered to be less when column is SSHS tested and the realistic
+499
+boundary conditions are imposed. Building on this research, [116] also evaluates the effective-
+500
+ness of carbon fiber reinforcement polymer repairs in restoring earthquake-damaged columns to
+501
+their original performances. [117] implements a 6-DOF seismic hybrid simulation of RC bridge
+502
+piers including excitation in the vertical direction.
+503
+A vast body of literature is designated to multi-axial and multi-actuator HS frameworks.
+504
+Because of the iterative algorithms embedded in these frameworks, they are, however, unable
+505
+to produce real-time results. The next section will explore the various developments in RTHS.
+506
+5
+Multi-axial real-time hybrid simulation (maRTHS)
+507
+Although RTHS and SSHS are similar in architecture, successful implementation of each method
+508
+requires solving different challenges. Sensors, computers, and actuators used in real-time tests
+509
+must acquire, process, and execute at higher speeds. A complete RTHS loop: numerical integra-
+510
+tion, kinematic transformation, actuator compensation, physical execution, and measurement
+511
+of feedback forces, must be completed in a very small time increment. In addition, the fast
+512
+loading speeds required to perform RTHS create frequency-dependent actuator dynamics and
+513
+often reveal nonlinearities. Fast operation also impacts the interactions between an actuator
+514
+setup and the physical structure, in what is known as control-structure interaction [33]. This
+515
+section presents literature in RTHS and is divided in two subsections on multi-actuator and
+516
+multi-axial testing, respectively.
+517
+5.1
+Multi-actuator applications
+518
+The earliest multi-actuator RTHS targeted a simple portal frame [53, 54], where a column with
+519
+a 2-DOF boundary condition at the top is experimentally substructured. Two-actuator setup
+520
+is connected to a highly stiff loading bracket, which deforms the experimental column through
+521
+translation and rotation. The oscillating instabilities that resulted from actuator coupling were
+522
+21
+
+
+=== PDF PAGE 22 ===
+solved using a delay compensation algorithm.
+523
+The next set of multi-actuator RTHS experiments focused on dynamic substructuring of
+524
+mass-dashpot-spring (MDS) systems arranged in a series configuration. [55] explores a triple
+525
+MDS system, while [56] studies two systems of four and five MDSs, respectively. The boundary
+526
+condition between the substructures are realized by connecting actuators to the experimental
+527
+springs on either side of the middle mass. MDS systems allow for dynamic coupling studies by
+528
+varying the stiffness of the spring elements. These systems are typically limited to only two
+529
+actuators.
+530
+Shake tables are useful for testing of multi-story structures, and have been used in RTHS
+531
+studies. [118] introduces a shake table RTHS for a two-story structure, with an experimental
+532
+first story, and a numerical second story. A shake table and an actuator excite the base and
+533
+mass of the first story, respectively. [119] studied a three-story structure where the second story
+534
+was experimentally tested. Applied accelerations for the base and mass are first converted to
+535
+displacement commands.
+[120] reviews various RTHS tests with shake tables.
+Most of the
+536
+tests discussed are however limited to 1-DOF actuation. [121] studied full-scale rolling bearings
+537
+used as floor isolation systems using multi-axial RTHS shake table tests in the Natural Hazards
+538
+Engineering Research Infrastructure (NHERI) Experimental Facility at Lehigh University.
+539
+Several RTHS studies are dedicated to multi-story frame structures. [61] conducts a nu-
+540
+merical RTHS of a three-story steel frame structure with a magnetorheological (MR) damper
+541
+installed at the first story. The author proposes a coupled model-based controller for the three-
+542
+actuators exciting the frame in simulation. [62] evaluates a two-story steel moment resisting
+543
+frame (MRF) with a first-story MR damper in three different RTHS configurations: fully nu-
+544
+merical, experimental MR damper with a numerical frame, and fully experimental frame with
+545
+numerical mass. [59], [99], and [122] explore the passive and semi-active use of MR dampers for
+546
+vibration mitigation in a three-story MRF. Three actuators excite a damped brace frame con-
+547
+taining three MR dampers as part of the experimental substructure, and the MRF is modeled
+548
+numerically. [123] studies the behavior of a two-story steel frame structure with an experimen-
+549
+tal first story column. A setup of three actuators (i.e., two vertical and one lateral) drive the
+550
+boundary conditions for the column. A nonlinear finite element analysis program for hybrid
+551
+testing is also discussed which shortens the computational time.
+552
+22
+
+
+=== PDF PAGE 23 ===
+5.2
+Multi-axial applications
+553
+Multi-axial RTHS is challenging due to the need for fast experimental hardware, high levels
+554
+of actuator coupling, and accuracy of the kinematic calculations.
+The boundary condition
+555
+devices used for multi-axial RTHS require different algorithms for kinematic transformations
+556
+and actuator compensations than those listed in section 4. Iterative solutions developed for slow
+557
+speed testing must be replaced with rapid solutions, to generate stable and accurate trajectories
+558
+in one or few discrete time steps.
+559
+Two classes multi-axial real-time hybrid simulation (maRTHS) frameworks have been pro-
+560
+posed in the recent years for boundary condition devices such as the LBCB and the MAST.
+561
+The difference between these approaches is in how actuator compensation is conducted. [63]
+562
+proposes a coupled compensation, while [60] and [124] propose a decoupled compensation.
+563
+The general architecture of both frameworks involves directing target displacements and
+564
+rotations obtained from the numerical substructure through an outer-loop controller, to compute
+565
+control signals for boundary condition device execution. Model-based outer-loop controllers
+566
+are proposed in these frameworks, for addressing the dynamic coupling that exists between
+567
+the actuators in the boundary condition devices. Individual hydraulic actuators are identified
+568
+with a transfer function model Gi(s), where i is the actuator index.
+Next, the kinematic
+569
+relationships for the boundary condition devices are acquired, including Jacobian matrices from
+570
+the linearization of Eq.(15). In [63], the Jacobian and the diagonal transfer function matrix
+571
+of the actuators are combined to create a MIMO transfer system representing the nominal
+572
+boundary condition device dynamics in Cartesian coordinates:
+573
+ˆ
+G(s) =
+
+
+ˆG11(s)
+ˆG12(s)
+. . .
+...
+...
+ˆGn1(s)
+ˆGnn(s)
+
+
+= J−1
+
+
+G1(s)
+...
+Gn(s)
+
+
+J
+(16)
+where n is the total number of hydraulic actuators used in the boundary condition device. Next,
+574
+feedforward and feedback controllers are designed as coupled systems according to the model-
+575
+based architecture proposed in [61]. Lastly, feedback forces from the experiment coordinate
+576
+transformed and returned to the controller responsible for carrying out the computation for the
+577
+next time step, thus closing the maRTHS loop.
+578
+Studies on the rotational DOFs were found to cause oscillating instabilities, due to the lack
+579
+of sufficient control authority provided by the coupled controller in this study. Tuning and
+580
+23
+
+
+=== PDF PAGE 24 ===
+optimization are a challenging task, due to the numerous parameters in these compensators.
+581
+To minimize the role that dynamic coupling plays in the compensation task, [60] proposed
+582
+an maRTHS framework with the compensation taking place in the actuator frame of reference
+583
+as opposed to Cartesian coordinates where coupling is substantial.
+Cartesian signals (e.g.,
+584
+target and measured) are first converted to actuator signals via kinematic transformation. SISO
+585
+controllers are designed for each individual actuator following the system identification and
+586
+acquisition of the diagonal transfer matrix G(s). The decoupled maRTHS framework has also
+587
+been extended for studies where use of more than one boundary condition device is desired
+588
+[124].
+589
+5.3
+Multi-axial real-time testing in other engineering disciplines
+590
+Due to the listed challenges, applications of maRTHS are rare and few in the field of Civil Engi-
+591
+neering. Methodologies similar to RTHS have been implemented in other engineering disciplines
+592
+and are commonly referred to as Hardware-in-the-loop (HIL) tests. The HIL uses of serial and
+593
+parallel robotics common in Aerospace and Mechanical applications involving aircraft, automo-
+594
+biles, and spacecrafts. The first uses of multi-axial robots for vibration based applications were
+595
+by V. E. Gough for tire testing, K. L. Cappel and D. Stewart for flight simulators [125, 126].
+596
+These replicas of aircraft cockpits installed on parallel manipulators are simulating the flight
+597
+environment for pilot training and other in-flight studies. In the automotive industry HIL is
+598
+used for rapid prototyping. HIL constitutes a synergy between various physical components
+599
+(e.g., powertrain, axles, and chassis) and virtual models (e.g., environment conditions, driver
+600
+commands, and road profile) [127, 128]. [129] and [130] introduced an HIL test rig for mecha-
+601
+tronic vehicle axles. A hexapod manipulator with six hydraulic actuators imposes multi-axial
+602
+forces and torques. In the space industry, spacecrafts are often multi-axial vibration tested for
+603
+system identification, verification of mathematical models, and simulation of in-flight shocks
+604
+and vibrations. The Mechanical Vibrations Facility (MVF) at the Glenn Research Center con-
+605
+tains a vibration table with 16 vertical and 4 horizontal actuators, used for modal testing [131].
+606
+Other commercial products, such as the MTS Multi-axial Simulation Tables [132], have been
+607
+used for various multi-axial dynamic tests.
+608
+24
+
+
+=== PDF PAGE 25 ===
+6
+Current challenges and opportunities
+609
+Hybrid simulation with multiple actuators is an active topic of research and has proven to be an
+610
+effective tool for various investigations and applications. However, a great deal more research
+611
+is needed to establish generalizable theories and build the capacity needed to truly exploit
+612
+hybrid simulation, and especially RTHS, to study complex structural engineering problems.
+613
+This section sheds light on some of the remaining challenges and unanswered questions in this
+614
+domain. In doing so, the aim is to share research insights, and to direct the attention of the
+615
+research community to existing research gaps and future research directions.
+616
+6.1
+Robustness of multi-actuator closed-loop systems
+617
+Design of an RTHS test determines the quality of the tracking behavior achieved at the boundary
+618
+conditions and the closed-loop robustness to uncertainty.
+When stability and performance
+619
+are critical in validation studies, emphasis is typically placed on compensation design, and
+620
+when easier compensation design is desired, emphasis is on the choice for the RTHS partition
+621
+[67].
+For multi-actuator setups, the operational challenge is increased due to the dynamic
+622
+coupling that exists between actuators. Coupled compensation may be a more rational approach
+623
+for developing multivariate models. For instance, multivariate robust control approaches take
+624
+into account all the coupling effects as uncertainties.
+Decoupled compensation is easier to
+625
+program, and allows for adaptive control developments in actuator space. However, the effects
+626
+of stiff specimen on Cartesian performance need to be studied. Use of adaptive and robust
+627
+compensation methods should be explored for improving the robustness of RTHS experiments.
+628
+Most applications in the maRTHS domain have used displacement-based compensation al-
+629
+gorithms. Displacement compensation is not suitable for testing highly stiff physical specimen,
+630
+as the smallest actuator motion result in sharp increases in reaction forces from the physical
+631
+specimen [46]. Another challenge with testing a stiff physical specimen is in the accurate mea-
+632
+surement of small multi-DOF deformations. Force compensation allows for a more stable and
+633
+accurate control of highly stiff DOFs. Displacement compensation also does not allow for main-
+634
+taining a prescribed force level (e.g., gravity forces) over a physical specimen. Gravity forces
+635
+result in application of axial forces which can alter with the failure mode and capacity of phys-
+636
+ical specimen [133]. The MTS control software is a generic kinematic transformation tool that
+637
+provides a layer of force control loop is included for over constrained systems when the number
+638
+25
+
+
+=== PDF PAGE 26 ===
+of actuators exceeds the number of controlled DOFs [134]. Therefore, incorporation of force and
+639
+displacement compensations into maRTHS can combine the benefits of both approaches and
+640
+improve the realism of this experimental framework.
+641
+A key aspect of hybrid simulation is the black-box and reference-free nature of the experi-
+642
+mental substructures. Quantifying the uncertainty associated with the experimental substruc-
+643
+turing, and exploiting this information for the design of a suitable controller and updating
+644
+of the numerical substructure are critical to the accuracy and confident generalization of this
+645
+method [135, 136]. [137] presents foundational ideas for uncertainty quantification via a modular
+646
+framework that divides RTHS into smaller units on multi-rate coordination, actuator control,
+647
+state estimation and model updating, stability and performance indicators, and real-time deci-
+648
+sion making. Multivariate representation of uncertainty for a multi-actuator system remains a
+649
+major challenge.
+650
+6.2
+Mechanical design of multi-actuator loading assemblies
+651
+The choice for the closed-kinematic chain architecture of multi-actuator loading assemblies will
+652
+dictate the success of the kinematic planning.
+Consider the linearization of Eq.(15), which
+653
+generates a Jacobian matrix J. Certain arrangements of the actuators over the test specimen
+654
+or loading platform may result in formulation of a singular J matrix [138]. When designing
+655
+multi-actuator assemblies, the presence of singularities must be explored over a given trajectory
+656
+workspace.
+In addition, loading platform must be designed to have optimal coupling, stiff-
+657
+ness, and capacity. This challenge exists for individually attached non-modular multi-actuator
+658
+configurations too.
+659
+The next challenge is with multi-actuator hardware requirements.
+RTHS with multiple
+660
+actuators require large hydraulic capabilities (e.g., accumulators for flow demands, manifolds
+661
+with additional accumulators for fast transient response) [139].
+For instance, [140] provide
+662
+details of the hydraulic power system for the NHERI@UCSD outdoor shake table, with a model
+663
+of the hydraulic accumulators.
+664
+Other mechanical design challenges include interactions among the various fixtures including
+665
+actuator friction, bearing slippage, moving platform inertia, and flexibility of the loading and
+666
+support assemblies. These phenomena create erroneous load cell and displacement transducer
+667
+measurements, which result in inaccurate simulations [92]. Therefore, the contribution of these
+668
+phenomena must be minimized through measurement and compensation. For example, [73]
+669
+26
+
+
+=== PDF PAGE 27 ===
+provide an online positioning correction algorithm for multi-actuator loading platforms with
+670
+flexible fixtures (i.e., reaction wall and floor). Also, adaptive kinematic transformations were
+671
+proposed by [75] to compensate the errors associated to fixture compliance in multi-axial hybrid
+672
+simulation at slow speeds. Future developments should focus on strategies to circumvent fixture
+673
+properties on the accuracy of multi-axial real-time testing.
+674
+6.3
+Time constraints and computational efforts
+675
+Real-time solutions to the numerical substructure, model updating, actuator compensation, and
+676
+coordinate transformation constitute most of the computational efforts in RTHS. With more
+677
+actuators and increased degree of actuator coupling, the computational efforts grow further.
+678
+Most computational platforms however cannot execute real-time simulations at the rapid rates
+679
+typically used in RTHS testing (e.g., 2048 Hz or higher).
+Parallel computing is an afford-
+680
+able way of overcoming computational constraints while meeting the increased computational
+681
+demands for real-time multi-actuator applications. [141] introduces a platform for parallel com-
+682
+puting of complex numerical substructures on standard off-the-shelf multi-core computers. Field
+683
+programmable gate arrays (FPGAs) are also affordable means to speed up the computational
+684
+capabilities [142].
+685
+Efficient computational programs (e.g., codes) for the numerical substructures are rarely
+686
+available. OpenSees finds it challenging to meet the efficiency requirements for real-time testing.
+687
+Instead, researchers often resort to the Bouc-Wen simulation code [143]. [144] developed an
+688
+efficient Timoshenko hysteretic beam model with nonlinear behavior. [145] developed a state-
+689
+space formulation for structural analysis with plastic and geometric nonlinearities.
+690
+6.4
+Validation of multi-actuator RTHS
+691
+Another challenge with multi-actuator HS and RTHS applications is validation. In many appli-
+692
+cations, RTHS results are validated against numerical analysis results. This approach is however
+693
+difficult when the nonlinearity and physics of the experimental substructure are unknown. The
+694
+need for validation grows stronger as RTHS methods grow more complicated.
+695
+New benchmark problems are needed for advancing new technologies in maHS and maRTHS.
+696
+[146] presented an RTHS benchmark control problem which offered challenges of unmodeled
+697
+dynamics and uncertainty. A nonlinear RTHS benchmark control problem is currently in the
+698
+works.
+699
+27
+
+
+=== PDF PAGE 28 ===
+6.5
+Other applications regarding multi-axial testing
+700
+Other hybrid testing applications pertain to the multi-physics problems, which refers to si-
+701
+multaneous presence and coupling of physical phenomena in a single system or simulation.
+702
+Multi-physics problems involving fluid-solid interaction have been studied in recent years. Some
+703
+examples of hybrid simulation with wind-structure behavior as the focus of the study are: off-
+704
+shore monopile wind turbines [147], semi-submersible floating wind turbines [148], aeroelastic
+705
+base-pivoting building model [36], and wind-tunnel model for flexible bridges [149]. For multi-
+706
+physics seismic research, underwater shake tables are useful for realizing hydrodynamic pressures
+707
+[83, 84, 85]. Coupling of structural and thermal loads have also been explored [150, 151, 19].
+708
+Multi-physics cyber-physical testing to examine complex systems involving thermal and struc-
+709
+tural coupling is also being developed [152, 153]. Traditional multi-actuator approaches dis-
+710
+cussed in this review paper may not be suitable for multi-physics problems. Hence, new gener-
+711
+alizable approaches should be explored.
+712
+7
+Concluding remarks
+713
+Multi-actuator hybrid simulation is the process of emulating the dynamical behavior of a struc-
+714
+tural system through closed-loop simulation of its constituent substructures (i.e., numerical and
+715
+experimental) via multiple actuators. This methodology serves as a middle ground between
+716
+pure numerical simulation, which offers rapidness, and full experimental testing, which offers
+717
+realism and means for validation. In addition, multi-actuator hybrid simulation offers flexibility
+718
+which addresses a broad range of experimental configurations.
+719
+This review paper highlights the historical roots, evolution and key enablers of HS and RTHS
+720
+methods. A greater emphasis has been placed on multi-actuator and multi-axial test setups,
+721
+as single-actuator HS and RTHS have already been discussed in other review literature. The
+722
+general framework for the methodology are outlined, starting with the concepts of substructur-
+723
+ing, compensation, and kinematic transformation, and the fundamental differences between HS
+724
+and RTHS are highlighted. Capabilities of several experimental facilities around the world are
+725
+presented and their significance to HS and RTHS are discussed. A thorough review of multi-
+726
+actuator and multi-axial HS and RTHS are next provided. Finally, several insights are provided
+727
+on current challenges and future research directions.
+728
+28
+
+
+=== PDF PAGE 29 ===
+Acknowledgements
+729
+The author’s gratefully acknowledges the Research Coordination Network in Hybrid Simulation
+730
+for Multi-hazard Engineering, supported by the National Science Foundation grant No. 1661621.
+731
+References
+732
+[1] M. S. Williams and A. Blakeborough. Laboratory testing of structures under dynamic
+733
+loads: An introductory review. Philosophical Transactions of the Royal Society A: Mathe-
+734
+matical, Physical and Engineering Sciences, 359(1786):1651–1669, 2001. ISSN 1364503X.
+735
+doi: 10.1098/rsta.2001.0860.
+736
+[2] Narutoshi Nakata, Shirley J. Dyke, Jian Zhang, Gilberto Mosqueda, Xiaoyun Shao,
+737
+Hussam Mahmoud, Monique H. Head, Michael Erwin Bletzinger, Gemez A. Marshall,
+738
+Ge Ou, and Cheng Song.
+Hybrid simulation primer and dictionary, 2014.
+URL
+739
+https://mechs.designsafe-ci.org/media/cms_page_media/965/Primer.pdf.
+740
+[3] Motohiko Hakuno, Masatoshi Shidawara, and Tsukasa Hara. Dynamic destructive test of
+741
+a cantilever beam, controlled by an analog-computer. Proceedings of the Japan Society
+742
+of Civil Engineers, 1969(171):1–9, 1969. ISSN 1884-4936. doi: 10.2208/jscej1969.1969.
+743
+171{\ }1. URL http://ci.nii.ac.jp/naid/130003978834/http://joi.jlc.jst.go.
+744
+jp/JST.Journalarchive/jscej1969/1969.171_1?from=CrossRef.
+745
+[4] Koichi Takanashi, Kuniaki Udagawa, Matsutaro Seki, Tsuneo Okada, and Hisashi Tanaka.
+746
+Nonlinear Earthquake Response Analysis of Structures by a Computer-Actuator On-Line
+747
+System. Bulletin of Earthquake Resistant Structure Research Center, (8):1–17, 1975. doi:
+748
+10.3130/aijsaxx.229.0.
+749
+[5] Robert D Hanson and N Harris McClamroch. Pseudo dynamic test method for inelastic
+750
+building response. In Proceedings of the 8th World Conference on Earthquake Engineering,
+751
+pages 123–134, San Francisco, 1984.
+752
+[6] Stephen A Mahin and Pui-shum B Shing. Pseudodynamic method for seismic testing.
+753
+Journal of Structural Engineering, 111(7):1482–1503, 1985.
+754
+[7] Masayoshi Nakashima, Hiroto Kato, and Eiji Takaoka. Development of real-time pseudo
+755
+dynamic testing. Earthquake Engineering and Structural Dynamics, 21(1):79–92, 1992.
+756
+29
+
+
+=== PDF PAGE 30 ===
+[8] Andrew Plummer.
+Electrohydraulic servovalves - past, present, and future.
+In 10th
+757
+International Fluid Power Conference, pages 405–424, Dresden, 2016.
+758
+[9] R. H. Maskrey and W. J Thayer.
+A brief history of electrohydraulic servomecha-
+759
+nisms.
+Journal of Dynamic Systems Measurement and Control, 1978.
+URL http:
+760
+//www.mylesgroupcompanies.com/moog_pdfs/MoogBriefHistoryofServovalves.pdf.
+761
+[10] Hans Moravec. Robot: Mere Machine to Transcendent Mind. Oxford University Press,
+762
+2000. ISBN 0195136306.
+763
+[11] L. Javier Malvar and C. Allen Ross. Review of Strain Rate Effects for Concrete in Tension.
+764
+ACI Materials Journal, 95:735–739, 1998.
+765
+[12] Matthew P. Murray, Stephen P. Rowell, and Trace A. Thornton. Effects of High Strain
+766
+Rates on ASTM A992 and A572 Grade 50 Steel. Technical report, 2014.
+767
+[13] Yunbyeong Chae, Minseok Park, Chul-young Kim, and Young Suk. Experimental study
+768
+on the rate-dependency of reinforced concrete structures using slow and real-time hybrid
+769
+simulations. Engineering Structures, 132:648–658, 2017. ISSN 0141-0296. doi: 10.1016/j.
+770
+engstruct.2016.11.065. URL http://dx.doi.org/10.1016/j.engstruct.2016.11.065.
+771
+[14] W. Ghannoum, V. Saouma, G. Haussmann, K. Polkinghorne, M. Eck, and D.-H Kang.
+772
+Experimental Investigations of Loading Rate Effects in Reinforced Concrete Columns.
+773
+Journal of Structural Engineering, 138(8):1032–1041, 2012.
+doi: 10.1061/(ASCE)ST.
+774
+1943-541X.0000540.
+775
+[15] Min Li and Hongnan Li. Effects of Loading Rate on Reinforced Concrete Beams. In 17th
+776
+World Conference on Earthquake Engineering, Lisbon, 2012.
+777
+[16] Guoxi Fan, Yupu Song, and Licheng Wang. Experimental study on the seismic behavior of
+778
+reinforced concrete beam-column joints under various strain rates. Journal of Reinforced
+779
+Plastics & Composites, 33(7):601–618, 2014. doi: 10.1177/0731684413512706.
+780
+[17] Narutoshi Nakata, Richard Erb, and Matthew Stehman. Mixed force and displacement
+781
+control for testing base-isolated bearings in real-time hybrid simulation. Journal of Earth-
+782
+quake Engineering, 23(6):1055–1071, 2019. doi: 10.1080/13632469.2017.1342296.
+783
+30
+
+
+=== PDF PAGE 31 ===
+[18] Sarah Tell, Andreas Andersson, Amirali Najafi, Bill F. Spencer Jr., and Raid Karoumi.
+784
+Real-time hybrid testing for efficiency assessment of magnetorheological dampers to mit-
+785
+igate train-induced vibrations in bridges. International Journal of Rail Transportation, 0
+786
+(0):1–20, 2021. doi: 10.1080/23248378.2021.1954560.
+787
+[19] Xuguang Wang, Robin E. Kim, Oh-Sung Kwon, In-Hwan Yeo, and Jae-Kwon Ahn. Con-
+788
+tinuous real-time hybrid simulation method for structures subject to fire. Journal of Struc-
+789
+tural Engineering, 145(12):04019152, 2019. doi: 10.1061/(ASCE)ST.1943-541X.0002436.
+790
+[20] D de Klerk, D J Rixen, and S N Voormeeren. General Framework for Dynamic Sub-
+791
+structuring: History, Review and Classification of Techniques.
+AIAA Journal, 46(5):
+792
+1169–1181, 5 2008. ISSN 0001-1452. doi: 10.2514/1.33274. URL https://arc.aiaa.
+793
+org/doi/pdfplus/10.2514/1.33274http://arc.aiaa.org/doi/10.2514/1.33274.
+794
+[21] Masayoshi Nakashima, J. McCormick, and T. Wang. Hybrid Simulation: A historical
+795
+perspective. In Victor Saouma and Mettupalayam Sivaselvan, editors, Hybrid Simula-
+796
+tion: Theory, Implementation, and Applications, chapter 1, page 3–12. Taylor & Francis,
+797
+2008. URL https://books.google.com/books?hl=en&lr=&id=fJzmEkGuzWQC&oi=fnd&
+798
+pg=PA3&ots=QOessMEFmL&sig=lr3JCp9svu8NnDJiXK9ygUJgw2Q.
+799
+[22] Daniel Gomez, Shirley J. Dyke, and Amin Maghareh. Enabling role of hybrid simulation
+800
+across NEES in advancing earthquake engineering. Smart Structures and Systems, 15(3):
+801
+913–929, 2015. ISSN 17381991. doi: 10.12989/sss.2015.15.3.913.
+802
+[23] D P McCrum and M S Williams. An overview of seismic hybrid testing of engineering
+803
+structures. Engineering Structures, 118:240–261, 2016. ISSN 01410296. doi: 10.1016/j.
+804
+engstruct.2016.03.039.
+805
+[24] Masayoshi Nakashima. Hybrid simulation: An early history. Earthquake Engineering &
+806
+Structural Dynamics, (March):1–14, 4 2020. ISSN 00988847. doi: 10.1002/eqe.3274. URL
+807
+http://doi.wiley.com/10.1002/eqe.3274.
+808
+[25] Stathis N Bousias. Seismic Hybrid Simulation of Stiff Structures: Overview and Current
+809
+Advances. Journal of Structures, 2014:1–8, 2014. ISSN 2356-766X. doi: 10.1155/2014/
+810
+825692. URL http://www.hindawi.com/archive/2014/825692/.
+811
+31
+
+
+=== PDF PAGE 32 ===
+[26] Anil K Chopra. Dynamics of Structures: Theory and Applications to Earthquake Engi-
+812
+neering. Prentice Hall, fourth edi edition, 2012. ISBN 978-0-13-285803-8.
+813
+[27] Xu Huang and Oh-Sung Kwon. An integrated simulation method for coupled dynamic
+814
+systems. Computer-Aided Civil and Infrastructure Engineering, 35(10):1115–1131, 2020.
+815
+doi:
+https://doi.org/10.1111/mice.12556.
+URL https://onlinelibrary.wiley.com/
+816
+doi/abs/10.1111/mice.12556.
+817
+[28] Javad Hashemi and Gilberto Mosqueda. Innovative substructuring technique for hybrid
+818
+simulation of multistory buildings through collapse. Earthquake Engineering & Structural
+819
+Dynamics, 43:2059–2074, 2014.
+820
+[29] Georgios Giotis, Oh-Sung Kwon, and Shamim A. Sheikh. Weakly coupled hybrid sim-
+821
+ulation method for structural testing:
+Theoretical framework and numerical verifica-
+822
+tion. Journal of Structural Engineering, 146(2):04019196, 2020. doi: 10.1061/(ASCE)
+823
+ST.1943-541X.0002492.
+824
+[30] Peng Pan, Masayoshi Nakashima, and Hiroshi Tomofuji. Online test using displacement-
+825
+force mixed control. Earthquake Engineering and Structural Dynamics, 34(8):869–888,
+826
+2005. ISSN 00988847. doi: 10.1002/eqe.457.
+827
+[31] T. Y. Yang, Dorian P. Tung, Yuanjie Li, Jian Yuan Lin, Kang Li, and Wei Guo. Theory
+828
+and implementation of switch-based hybrid simulation technology for earthquake engineer-
+829
+ing applications. Earthquake Engineering and Structural Dynamics, 46(14):2603–2617,
+830
+2017. ISSN 10969845. doi: 10.1002/eqe.2920.
+831
+[32] Xu Huang and Oh-Sung Kwon.
+A Generalized Numerical/Experimental Distributed
+832
+Simulation Framework. Journal of Earthquake Engineering, 24(4):682–703, 2020. doi:
+833
+10.1080/13632469.2018.1423585.
+834
+[33] S. J. Dyke, Billie F. Spencer, Jr., P. Quast, and M. K. Sain. Role of Control-Structure In-
+835
+teraction in Protective System Design. Journal of Engineering Mechanics, 121(2):322–338,
+836
+1995. ISSN 0733-9399. doi: 10.1061/(ASCE)0733-9399(1995)121:2(322). URL http://
+837
+ascelibrary.org/doi/10.1061/%28ASCE%290733-9399%281995%29121%3A2%28322%29.
+838
+[34] Pui-shum B Shing and Stephen A Mahin. Cumulative experimental errors in pseudo-
+839
+32
+
+
+=== PDF PAGE 33 ===
+dynamic tests. Earthquake Engineering and Structural Dynamics, 15(4):409–424, 1987.
+840
+ISSN 10969845. doi: 10.1002/eqe.4290150402.
+841
+[35] Pui-shum B. Shing and Stephen A. Mahin. Experimental Error Effects in Pseudodynamic
+842
+Testing. Journal of Engineering Mechanics, 116(4):805–821, 1990. ISSN 0733-9399. doi:
+843
+10.1061/(asce)0733-9399(1990)116:4(805).
+844
+[36] Moniruzzaman Moni, Youchan Hwang, Oh-Sung Kwon, Ho-Kyung Kim, and Un Yong
+845
+Jeong. Real-time aeroelastic hybrid simulation of a base-pivoting building model in a wind
+846
+tunnel. Frontiers in Built Environment, 6, 2020. ISSN 2297-3362. doi: 10.3389/fbuil.2020.
+847
+560672. URL https://www.frontiersin.org/article/10.3389/fbuil.2020.560672.
+848
+[37] Koichi Takanashi and K. Ohi. Earthquake response analysis of steel structures by rapid
+849
+computer-actuator on-line system. Bulletin of Earthquake Engineering, 16:103–109, 1983.
+850
+[38] R. Peek and W. H. Yi.
+Error analysis for pseudodynamic test method: 1. Analysis.
+851
+Journal of Engineering Mechanics, 116:1618–1637, 1990.
+852
+[39] Georges Magonette.
+Development and application of large-scale continuous pseudo-
+853
+dynamic testing techniques. Philosophical Transactions of the Royal Society A Mathe-
+854
+matical, Physical and Engineering Sciences, 359(1786):1771–1799, 2001.
+855
+[40] Gilberto Mosqueda, Bozidar Stojadinovic, and Stephan A. Mahin. Geographically dis-
+856
+tributed continuous hybrid simulation. In 13th World Conference on Earthquake Engi-
+857
+neering, number 0959, Vancouver, 2004.
+858
+[41] Oh-Sung Kwon. Multi-platform Hybrid (Experiment-Analysis) Simulations. In Dynamic
+859
+Response of Infrastructure to Environmentally Induced Loads, pages 37–63. Springer, 2017.
+860
+doi: https://doi.org/10.1007/978-3-319-56136-3{\ }3.
+861
+[42] Christopher R. Thewalt and Stephen A. Mahin.
+Non-planar pseudodynamic testing.
+862
+Earthquake Engineering & Structural Dynamics, 24(5):733–746, 1995. ISSN 10969845.
+863
+doi: 10.1002/eqe.4290240509.
+864
+[43] F. Javier Molina, G. Verzeletti, G. Magonette, Ph Buchet, and M. G´eradin.
+Bi-
+865
+directional pseudodynamic test of a full-size three-storey building.
+Earthquake En-
+866
+gineering and Structural Dynamics, 28(12):1541–1566, 1999.
+ISSN 00988847.
+doi:
+867
+10.1002/(SICI)1096-9845(199912)28:12⟨1541::AID-EQE880⟩3.0.CO;2-R.
+868
+33
+
+
+=== PDF PAGE 34 ===
+[44] Oya Mercan, James M. Ricles, Richard Sause, and Thomas Marullo. Kinematic transfor-
+869
+mations for planar multi-directional pseudodynamic testing. Earthquake Engineering &
+870
+Structural Dynamics, 38:1093–1119, 2009. doi: 10.1002/eqe.886.
+871
+[45] Hussam N Mahmoud,
+Amr S Elnashai,
+Billie F Spencer,
+Jr.,
+Oh-Sung Kwon,
+872
+and
+David
+J
+Bennier.
+Hybrid
+Simulation
+for
+Earthquake
+Response
+of
+Semi-
+873
+rigid Partial-Strength Steel Frames.
+Journal of Structural Engineering,
+139(7):
+874
+1134–1148, 7 2013.
+ISSN 0733-9445.
+doi:
+10.1061/(ASCE)ST.1943-541X.0000721.
+875
+URL
+http://ascelibrary.org/doi/10.1061/(ASCE)ST.1943-541X.0000721http://
+876
+ascelibrary.org/doi/10.1061/%28ASCE%29ST.1943-541X.0000721.
+877
+[46] Narutoshi Nakata, Erin Krug, and Aaron King. Experimental implementation and verifi-
+878
+cation of mDOF effective force testing. Earthquake Engineering & Structural Dynamics,
+879
+43:413–428, 2014.
+880
+[47] Lung-Wen Tsai.
+Robot Analysis: The Mechanics of Serial and Parallel Manipulators.
+881
+Wiley-Interscience, 1999.
+882
+[48] Tao Wang, Chun Cheng, and Xun Guo. Model-based predicting and correcting algorithms
+883
+for substructure online hybrid tests. Earthquake Engineering & Structural Dynamics, 41:
+884
+2331–2349, 2012. doi: 10.1002/eqe.2190.
+885
+[49] Peng Pan, Gang Zhao, Xinzheng Lu, and Kailai Deng. Force–displacement mixed control
+886
+for collapse tests of multistory buildings using quasi-static loading systems. Earthquake
+887
+Engineering & Structural Dynamics, 43:287–300, 2014.
+888
+[50] Guoshan Xu, Zhen Wang, Bin Wu, Oreste S. Bursi, Xiaojing Tan, Qingbo Yang, and
+889
+Long Wen. Seismic performance of precast shear wall with sleeves connection based on
+890
+experimental and numerical studies. Engineering Structures, 150:346–358, 2017. ISSN
+891
+18737323. doi: 10.1016/j.engstruct.2017.06.026. URL http://dx.doi.org/10.1016/j.
+892
+engstruct.2017.06.026.
+893
+[51] Huimeng Zhou, Tao Wang, Chunbo Du, and Cheng Chen. Multi-degree-of-freedom force-
+894
+displacement mixed control strategy for structural testing.
+Earthquake Engineering &
+895
+Structural Dynamics, (July):eqe.3334, 8 2020. ISSN 0098-8847. doi: 10.1002/eqe.3334.
+896
+URL https://onlinelibrary.wiley.com/doi/abs/10.1002/eqe.3334.
+897
+34
+
+
+=== PDF PAGE 35 ===
+[52] Narutoshi Nakata, Billie F Spencer, Jr., and Amr S Elnashai. Sensitivity-Based External
+898
+Calibration of Multiaxial Loading System. Journal of Engineering Mechanics, 136(2):
+899
+189–198, 2010.
+ISSN 0733-9399.
+doi:
+10.1061/(ASCE)0733-9399(2010)136:2(189).
+900
+URL
+http://dx.doi.org/10.1061/(ASCE)0733-9399(2010)136:2(189)http:
+901
+//ascelibrary.org.proxy2.library.illinois.edu/doi/abs/10.1061/(ASCE)
+902
+0733-9399(2010)136:2(189)http://ascelibrary.org.proxy2.library.illinois.
+903
+edu/doi/pdf/10.1061/(ASCE)0733-9399(2010)136:2(189).
+904
+[53] A Blakeborough, M S Williams, A P Darby, and D M Williams.
+The develop-
+905
+ment of real–time substructure testing.
+Philosophical Transactions of the Royal
+906
+Society of London A: Mathematical, Physical and Engineering Sciences, 359(1786):
+907
+1869–1891,
+9 2001.
+ISSN 1364-503X, 1471-2962.
+doi:
+10.1098/rsta.2001.0877.
+908
+URL
+http://rsta.royalsocietypublishing.org/content/359/1786/1869http:
+909
+//rsta.royalsocietypublishing.org/content/roypta/359/1786/1869.full.pdf.
+910
+[54] A P Darby, M S Williams, and A Blakeborough. Stability and delay compensation for
+911
+real-time substructure testing.
+Journal of Engineering Mechanics, 128(12):1276–1284,
+912
+2002. ISSN 0733-9399. doi: 10.1061/(ASCE)0733-9399(2002)128:12(1276). URL http:
+913
+//opus.bath.ac.uk/742/.
+914
+[55] M I Wallace, D J Wagg, and S A Neild.
+An adaptive polynomial based forward
+915
+prediction algorithm for multi-actuator real-time dynamic substructuring.
+Pro-
+916
+ceedings of the Royal Society A: Mathematical, Physical and Engineering Sciences,
+917
+461(2064):3807–3826,
+12 2005.
+ISSN 1364-5021.
+doi:
+10.1098/rspa.2005.1532.
+918
+URL
+http://rspa.royalsocietypublishing.org/content/461/2064/3807http:
+919
+//rspa.royalsocietypublishing.org/content/461/2064/3807.full.pdfhttp:
+920
+//rspa.royalsocietypublishing.org/cgi/doi/10.1098/rspa.2005.1532.
+921
+[56] Paul A Bonnet,
+C N Lim,
+M S Williams,
+A Blakeborough,
+S A Neild,
+D P
+922
+Stoten, and C A Taylor.
+Real-time hybrid experiments with Newmark integration,
+923
+MCSmd outer-loop control and multi-tasking strategies.
+Earthquake Engineering &
+924
+Structural Dynamics, 36(1):119–141, 1 2007.
+ISSN 00988847.
+doi:
+10.1002/eqe.
+925
+628.
+URL http://onlinelibrary.wiley.com/doi/10.1002/eqe.628/abstracthttp:
+926
+//doi.wiley.com/10.1002/eqe.628.
+927
+35
+
+
+=== PDF PAGE 36 ===
+[57] Rae-young Jung, P Benson Shing, Eric Stauffer, and Bradford Thoen. Performance of a
+928
+real-time pseudodynamic test system considering nonlinear structural response. Earth-
+929
+quake Engineering and Structural Dynamics, 36(12):1785–1809, 2007. doi: 10.1002/eqe.
+930
+[58] Cheng Chen, James M Ricles, Ian C Hodgson, and Richard Sause. Real-Time Multi-
+931
+Directional Hybrid Simulation of Building Piping Systems. In The 14th World Conference
+932
+on Earthquake Engineering, pages Beijing, China, 2008.
+933
+[59] Yunbyeong
+Chae,
+James
+M
+Ricles,
+and
+Richard
+Sause.
+Large-scale
+real-
+934
+time
+hybrid
+simulation
+of
+a
+three-story
+steel
+frame
+building
+with
+magneto-
+935
+rheological
+dampers.
+Earthquake
+Engineering
+&
+Structural
+Dynamics,
+139
+936
+(7):1215–1226,
+4
+2014.
+ISSN
+1096-9845.
+doi:
+10.1002/eqe.2429.
+URL
+937
+http://onlinelibrary.wiley.com/doi/10.1002/eqe.2429/abstracthttp:
+938
+//onlinelibrary.wiley.com/doi/10.1002/eqe.2429/abstract?campaign=woletoc.
+939
+[60] Amirali Najafi, Gaston A Fermandois, and Billie F Spencer.
+Decoupled model-
+940
+based real-time hybrid simulation with multi-axial load and boundary condition boxes.
+941
+Engineering Structures, 219(October 2019):110868, 9 2020.
+ISSN 01410296.
+doi:
+942
+10.1016/j.engstruct.2020.110868. URL https://linkinghub.elsevier.com/retrieve/
+943
+pii/S0141029619344219.
+944
+[61] Brian M Phillips and Billie F Spencer, Jr.
+Model-Based Multiactuator Control
+945
+for Real-Time Hybrid Simulation.
+Journal of Engineering Mechanics, 139(2):219–
+946
+228, 2013.
+ISSN 0733-9399.
+doi:
+10.1061/(ASCE)EM.1943-7889.0000493.
+URL
+947
+http://dx.doi.org/10.1061/(ASCE)EM.1943-7889.0000493http://ascelibrary.
+948
+org/doi/abs/10.1061/(ASCE)EM.1943-7889.0000493http://ascelibrary.org/doi/
+949
+pdf/10.1061/(ASCE)EM.1943-7889.0000493.
+950
+[62] Xiuyu Gao, Nestor Castaneda, and Shirley J Dyke.
+Experimental Validation of a
+951
+Generalized Procedure for MDOF Real-Time Hybrid Simulation.
+Journal of Engi-
+952
+neering Mechanics, 140(4):4013006, 4 2014.
+ISSN 0733-9399.
+doi:
+10.1061/(ASCE)
+953
+EM.1943-7889.0000696. URL http://ascelibrary.org/doi/10.1061/%28ASCE%29EM.
+954
+1943-7889.0000696.
+955
+[63] Gaston A Fermandois and Billie F Spencer. Model-based framework for multi-axial real-
+956
+time hybrid simulation testing. Earthquake Engineering and Engineering Vibration, 16
+957
+36
+
+
+=== PDF PAGE 37 ===
+(4):671–691, 10 2017.
+ISSN 1671-3664.
+doi: 10.1007/s11803-017-0407-8.
+URL http:
+958
+//link.springer.com/10.1007/s11803-017-0407-8.
+959
+[64] Narutoshi Nakata.
+Acceleration trajectory tracking control for earthquake sim-
+960
+ulators.
+Engineering Structures, 32(8):2229–2236, 8 2010.
+ISSN 01410296.
+doi:
+961
+10.1016/j.engstruct.2010.03.025.
+URL
+http://www.sciencedirect.com/science/
+962
+article/pii/S0141029610001203https://linkinghub.elsevier.com/retrieve/
+963
+pii/S0141029610001203.
+964
+[65] Ruiyang Zhang, Brian M Phillips, Shun Taniguchi, Masahiro Ikenaga, and Kohju Ik-
+965
+ago. Shake table real-time hybrid simulation techniques for the performance evaluation
+966
+of buildings with inter-story isolation. Structural Control and Health Monitoring, 24(10):
+967
+1–19, 2017. ISSN 15452263. doi: 10.1002/stc.1971.
+968
+[66] Amirali Najafi and Billie F Spencer, Jr. Validation of Model-Based Real-Time Hybrid
+969
+Simulation for Lightly-Damped and Highly-Nonlinear Structural System. Journal of Ap-
+970
+plied and Computational Mechanics, 2020.
+971
+[67] Amin Maghareh, Shirley Dyke, Siamak Rabieniaharatbar, and Arun Prakash. Predictive
+972
+stability indicator: a novel approach to configuring a real-time hybrid simulation. Earth-
+973
+quake Engineering & Structural Dynamics, 46(1):95–116, 2017. doi: https://doi.org/10.
+974
+1002/eqe.2775. URL https://onlinelibrary.wiley.com/doi/abs/10.1002/eqe.2775.
+975
+[68] Rui M. Botelho, Xiuyu Gao, Muammer Avci, and Richard Christenson. A robust stability
+976
+and performance analysis method for multi-actuator real-time hybrid simulation. Struc-
+977
+tural Control and Health Monitoring, page e3017, 2022. doi: https://doi.org/10.1002/stc.
+978
+3017. URL https://onlinelibrary.wiley.com/doi/abs/10.1002/stc.3017.
+979
+[69] Geir E. Dullerud and Fernando Paganini. A Course in Robust Control Theory - A Convex
+980
+Approach. Springer, 2000. ISBN 9781475732900.
+981
+[70] Ning Li, Zihao Zhou, and Zhong-Xian Li.
+Stability prediction for real-time hybrid
+982
+simulation with different physical and numerical substructure discretization using asyn-
+983
+chronous multirate simulation. Journal of Engineering Mechanics, 147(11), 2021. doi:
+984
+10.1061/(ASCE)EM.1943-7889.0001992.
+985
+37
+
+
+=== PDF PAGE 38 ===
+[71] L Liqiao, W Jinting, D Hao, and Z Fei. Theoretical and experimental studies on crit-
+986
+ical time delay of multi-DOF real-time hybrid simulation. Earthquake Engineering and
+987
+Engineering Vibration, 21:117–134, 2022. doi: 10.1007/s11803-021-2073-0.
+988
+[72] G.Y. Liu and S.Y. Chang.
+Bi-axial pseudodynamic testing.
+Proceedings, 12th World
+989
+Conference on Earthquake Engineering, New Zealand, (1):1–8, 2000. URL http://www.
+990
+iitk.ac.in/nicee/wcee/article/0151.pdf.
+991
+[73] Chia Ming Chang, Thomas M. Frankie, Billie F. Spencer, and Daniel A. Kuchma. Multiple
+992
+degrees of freedom positioning correction for hybrid simulation. Journal of Earthquake
+993
+Engineering, 19(2):277–296, 2014. ISSN 13632469. doi: 10.1080/13632469.2014.962670.
+994
+URL http://dx.doi.org/10.1080/13632469.2014.962670.
+995
+[74] Chia-Ming Chang, Thomas M. Frankie, Billie F. Spencer, and Daniel A. Kuchma. Multi-
+996
+ple Degrees of Freedom Positioning Correction for Hybrid Simulation. Journal of Earth-
+997
+quake Engineering, 19(2):277–296, feb 2015. ISSN 1363-2469. doi: 10.1080/13632469.
+998
+2014.962670. URL http://www.tandfonline.com/doi/full/10.1080/13632469.2014.
+999
+962670.
+1000
+[75] Jamin Park, Raymond Ma, and Oh-Sung Kwon. Model-based adaptive kinematic trans-
+1001
+formation method for accurate control of multi-DOF boundary conditions in conven-
+1002
+tional tests and hybrid simulations.
+Earthquake Engineering & Structural Dynamics,
+1003
+51(5):1076–1095, apr 2022.
+ISSN 0098-8847.
+doi:
+10.1002/eqe.3605.
+URL https:
+1004
+//onlinelibrary.wiley.com/doi/10.1002/eqe.3605.
+1005
+[76] Nobuyuki Ogawa, Keiichi Ohtani, Tsuneo Katayama, and Heki Shibata. Construction
+1006
+of a three-dimensional , large-scale shaking table and development of core technology.
+1007
+Philosophical Transactions of the Royal Society A Mathematical, Physical and Engineering
+1008
+Sciences, 359:1725–1751, 2001.
+1009
+[77] Keiichi Ohtani, Nobuyuki Ogawa, Tsuneo Katayama, and Heki Shibata. Construction
+1010
+of E-Defense (3-D Full-scale Earthquake Testing Facility). In 13th World Conference on
+1011
+Earthquake Engineering, page Paper No. 1989, Vancouver, 2004.
+1012
+[78] Liao Shouqin. ianjin university to take lead in building world’s largest earthquake en-
+1013
+gineering simulation research facility.
+http://www.tju.edu.cn/english/info/1012/
+1014
+1122.htm, 2022. Accessed: 2020-05-19.
+1015
+38
+
+
+=== PDF PAGE 39 ===
+[79] J E Luco, O Ozcelik, and J P Conte. Acceleration Tracking Performance of the UCSD-
+1016
+NEES. Journal of Structural Engineering, (May):481–490, 2010.
+1017
+[80] Lelli Van Den Einde, Joel P Conte, Jos´e I Restrepo, Ricardo Bustamante, Marty Halvor-
+1018
+son, Tara C Hutchinson, Chin Ta Lai, Koorosh Lotfizadeh, J Enrique Luco, Machel L
+1019
+Morrison, Gilberto Mosqueda, Mike Nemeth, Ozgur Ozcelik, Sebastian Restrepo, Andr´es
+1020
+Rodriguez, P Benson Shing, Brad Thoen, and Georgios Tsampras.
+NHERI@UC San
+1021
+Diego 6-DOF Large High-Performance Outdoor Shake Table Facility. Frontiers in Built
+1022
+Environment, 6(January):1–21, 2021. ISSN 22973362. doi: 10.3389/fbuil.2020.580333.
+1023
+[81] Siavash Soroushian, E Maragakis, Arash E Zaghi, Esmaeel Rahmanishamsi, Ahmad M
+1024
+Itani, and Gokhan Pekcan. Response of a 2-story test-bed structure for the seismic eval-
+1025
+uation of nonstructural systems. Earthquake Engineering and Engineering Vibration, 15
+1026
+(1):19–29, 2016. ISSN 1993503X. doi: 10.1007/s11803-016-0302-8.
+1027
+[82] Xiao Yan, Juyun Yuan, Haitao Yu, Antonio Bobet, and Yong Yuan. Multi-point shaking
+1028
+table test design for long tunnels under non-uniform seismic loading.
+Tunnelling and
+1029
+Underground Space Technology, 59:114–126, 2016. ISSN 08867798. doi: 10.1016/j.tust.
+1030
+2016.07.002. URL http://dx.doi.org/10.1016/j.tust.2016.07.002.
+1031
+[83] Bo Song, Fei Zheng, and Yue Li. Study on a simplified calculation method for hydrody-
+1032
+namic pressure to slender structures under earthquakes. Journal of Earthquake Engineer-
+1033
+ing, 17(5):720–735, 2013. ISSN 13632469. doi: 10.1080/13632469.2013.771592.
+1034
+[84] Yang Ding, Rui Ma, Yun Dong Shi, and Zhong Xian Li. Underwater shaking table tests
+1035
+on bridge pier under combined earthquake and wave-current action. Marine Structures,
+1036
+58(September 2017):301–320, 2018. ISSN 09518339. doi: 10.1016/j.marstruc.2017.12.004.
+1037
+URL https://doi.org/10.1016/j.marstruc.2017.12.004.
+1038
+[85] Liao Shouqin. Tianjin University, 2016. URL http://www.tju.edu.cn/english/info/
+1039
+1009/1463.htm.
+1040
+[86] Amr S Elnashai, Billie F Spencer, Jr., Daniel A Kuchma, Guangqiang Yang, Juan E
+1041
+Carrion, Quan Gan, and Sung Jig Kim.
+The Multi-Axial Full-scale Sub-structured
+1042
+Testing and Simulation (MUST-SIM) Facility at the University of Illinois at Urbana-
+1043
+Champaign. In Advances in Earthquake Engineering for Urban Risk Reduction, pages
+1044
+39
+
+
+=== PDF PAGE 40 ===
+245–260. Kluwer Academic Publishers, 2006. doi: 10.1007/1-4020-4571-9{\ }16. URL
+1045
+http://link.springer.com/10.1007/1-4020-4571-9_16.
+1046
+[87] Bora Gencturk and Farshid Hosseini. Evaluation of reinforced concrete and reinforced
+1047
+engineered cementitious composite (ECC) members and structures using small-scale test-
+1048
+ing. Canadian Journal of Civil Engineering, 42(3):164–177, 2015. ISSN 12086029. doi:
+1049
+10.1139/cjce-2013-0445.
+1050
+[88] Catherine W French, Arturo E Schultz, Jerome F Hajjar, Carol K Shield, Douglas W
+1051
+Ernie, Robert J Dexter, David H.-C. Du, Steven A Olson, Drew J Daugherty, and Chen P
+1052
+Wan. Multi-axial subassemblage testing (MAST) system: description and capabilities. In
+1053
+13th World Conference on Earthquake Engineering, number August, Vancouver, 2004.
+1054
+[89] M J Hashemi, J Wilson, and G Burnett. Mixed-Mode Hybrid Simulation of Large-Scale
+1055
+Structures through Multi-Axis Substructure Testing ( MAST ) System. In Proceedings
+1056
+of the Tenth Pacific Conference on Earthquake Engineering, number November, Sydney,
+1057
+2015.
+1058
+[90] Giuseppe Abbiati, Catherine A Whyte, Vasilis Dertimanis, and Bozidar Stojadinovic.
+1059
+Hybrid simulation of large-scale structures at ETH Zurich: the new 8-actuator multi-
+1060
+axial subassemblage testing (MAST) setup.
+In 16th World Conference on Earthquake
+1061
+Engineering, number January, page 712, Santiago, 2017. ISBN 1462715524.
+1062
+[91] Y. Xiao. Experimental Methods for Seismic Simulation of Structural Columns: State-of-
+1063
+the-Art Review and Introduction of New Multiuse Structural Testing System. Journal of
+1064
+Structural Engineering, 145(3):1–11, 2019. doi: 10.1061/(ASCE)ST.1943-541X.0002269.
+1065
+[92] Ali Imanpour, Robert Tremblay, Martin Leclerc, Romain Siguier, Guillaume Toutant,
+1066
+Yasaman Balazadeh Minouei, and Shawn You. Development and application of multi-axis
+1067
+hybrid simulation for seismic stability of steel braced frames. Engineering Structures, 252
+1068
+(September 2021):113646, feb 2022. ISSN 01410296. doi: 10.1016/j.engstruct.2021.113646.
+1069
+URL https://linkinghub.elsevier.com/retrieve/pii/S0141029621017351.
+1070
+[93] Kung-Juin Wang, Ming-Chieh Chuang, Keh-Chyuan Tsai, Chao-Hsien Li, Pu-Yuan Chin,
+1071
+and Shen-Yuo Chueh. Hybrid testing with model updating on steel panel damper sub-
+1072
+structures using a multi-axial testing system.
+Earthquake Engineering and Structural
+1073
+Dynamics, 48:347–365, 2019. doi: 10.1002/eqe.3139.
+1074
+40
+
+
+=== PDF PAGE 41 ===
+[94] Evan C Bentz, Frank J Vecchio, and Michael P Collins. Simplified modified compression
+1075
+field theory for calculating shear strength of reinforced concrete elements. ACI Structural
+1076
+Journal, 103(4):614–624, 2006. ISSN 08893241. doi: 10.14359/16438.
+1077
+[95] Saeid Mojiri, Oh Sung Kwon, and Constantin Christopoulos.
+Development of a ten-
+1078
+element hybrid simulation platform and an adjustable yielding brace for performance
+1079
+evaluation of multi-story braced frames subjected to earthquakes. Earthquake Engineering
+1080
+and Structural Dynamics, 48(7):749–771, 2019. ISSN 10969845. doi: 10.1002/eqe.3155.
+1081
+[96] Saeid Mojiri, Pedram Mortazavi, Oh-Sung Kwon, and Constantin Christopoulos. Seis-
+1082
+mic response evaluation of a five-story buckling-restrained braced frame using multi-
+1083
+element pseudo-dynamic hybrid simulations. Earthquake Engineering & Structural Dy-
+1084
+namics, 50(12):3243–3265, 2021. doi: https://doi.org/10.1002/eqe.3508. URL https:
+1085
+//onlinelibrary.wiley.com/doi/abs/10.1002/eqe.3508.
+1086
+[97] Thomas T C Hsu, Abdeldjelil Belarbi, and Xiaobo Pang.
+A Universal Panel Tester.
+1087
+Journal of Testing and Evaluation, 23(1):41–49, 1995. ISSN 00903973. doi: 10.1520/
+1088
+jte10397j.
+1089
+[98] Walter Kaufmann, Alexander Beck, Demis Karagiannis, and Dominik Werne. The Large
+1090
+Universal Shell Element Test LUSET. Technical report, 2009. URL https://doi.org/
+1091
+10.3929/ethz-a-010025751.
+1092
+[99] Anthony J Friedman, Shirley J Dyke, Brian M Phillips, Ryan Ahn, Baiping Dong, Yun-
+1093
+byeong Chae, Nestor Castaneda, Zhaoshuo Jiang, Jianqiu Zhang, Young-Jin Cha, Ali Ir-
+1094
+mak Ozdagli, Billie F Spencer, James Ricles, Richard E Christenson, Anil Agrawal,
+1095
+and Richard Sause.
+Large-Scale Real-Time Hybrid Simulation for Evaluation of Ad-
+1096
+vanced Damping System Performance. Journal of Structural Engineering, 141(6):4014150,
+1097
+6 2015.
+ISSN 0733-9445.
+doi:
+10.1061/(ASCE)ST.1943-541X.0001093.
+URL http:
+1098
+//ascelibrary.org/doi/10.1061/%28ASCE%29ST.1943-541X.0001093.
+1099
+[100] Keh-Chyuan Tsai, Hong-Yuan Wang, Chih-Hong Chen, Gee-Yu Liu, and Kung-Juin
+1100
+Wang. Substructure Pseudo Dynamic Performance of Hybrid Steel Shear Panels. Steel
+1101
+structures, 1:95–103, 2001.
+1102
+[101] Jamin Park, Elias Strepelias, Nikos Stathas, Oh-Sung Kwon, and Stathis Bousias. Appli-
+1103
+cation of hybrid simulation method for seismic performance evaluation of rc coupling
+1104
+41
+
+
+=== PDF PAGE 42 ===
+beams subjected to realistic boundary condition.
+Earthquake Engineering & Struc-
+1105
+tural Dynamics, 50(2):375–393, 2021.
+doi:
+https://doi.org/10.1002/eqe.3335.
+URL
+1106
+https://onlinelibrary.wiley.com/doi/abs/10.1002/eqe.3335.
+1107
+[102] M. Seki, M. Teshigawara, and T. Okada.
+Simulation of Earthquake Response of Re-
+1108
+inforced Concrete Building Frame by Computer-Actuator On-Line System.
+In G. A.
+1109
+Keramidas and C. A. Brebbia, editors, Proceedings of the International Conference, pages
+1110
+317–328, Washington D.C., 1982. Springer, Berlin, Heidelberg. doi: https://doi.org/10.
+1111
+1007/978-3-662-11353-0.
+1112
+[103] Pui-shum B Shing and Stephen A. Mahin. Experimental error propagation in pseudody-
+1113
+namic testing. Technical Report UCB/EERC-83/12, UC Berkeley, Berkeley, 1983.
+1114
+[104] S. N. Dermitzakis and Stephen A. Mahin. Development of substructuring techniques for
+1115
+on-line computer controlled seismic performance testing. Technical report, UC Berkeley,
+1116
+Berkeley, 1985.
+1117
+[105] Douglas A. Foutch, Subhash C. Goel, and Charles W. Roeder. Preliminary report on
+1118
+seismic testing of a full-scale six-story steel building.
+Technical report, University of
+1119
+Illinois at Urbana-Champaign, 1987.
+1120
+[106] A. Igarashi, F. Seible, and G. A. Hegemier. Testing of full scale shear wall structures
+1121
+under seismic load. In 10th World Conference on Earthquake Engineering, pages 2653–
+1122
+2658, Rotterdom, 1992.
+1123
+[107] Koichi Takanashi, Hidetake Taniguchi, and Hisashi Tanaka. Inelastic response of H shaped
+1124
+columns to two dimensional earthquake motions. Bulletin of Earthquake Resistant Struc-
+1125
+ture Research Center, 13:15–28, 1980.
+1126
+[108] Narutoshi Nakata, Billie F. Spencer, and Amr S. Elnashai. Multi-Dimensional Hybrid
+1127
+Simulation Using A Six-Actuator Self-Reaction Loading System. In 14th World Conference
+1128
+on Earthquake Engineering, number January, Beijing, 2008.
+1129
+[109] Sung Jig Kim, Curtis J Holub, and Amr S Elnashai.
+Experimental investigation
+1130
+of the behavior of RC bridge piers subjected to horizontal and vertical earthquake
+1131
+motion.
+Engineering Structures, 33(7):2221–2235, 7 2011.
+ISSN 01410296.
+doi:
+1132
+10.1016/j.engstruct.2011.03.013.
+URL http://linkinghub.elsevier.com/retrieve/
+1133
+42
+
+
+=== PDF PAGE 43 ===
+pii/S0141029611001453https://www.sciencedirect.com/science/article/pii/
+1134
+S0141029611001453.
+1135
+[110] Laura N Lowes, Dawn E Lehman, Anna C Birely, Daniel A Kuchma, Kenneth P Marley,
+1136
+and Christopher R Hart.
+Earthquake response of slender planar concrete walls with
+1137
+modern detailing. Engineering Structures, 43:31–47, 10 2012. ISSN 01410296. doi: 10.
+1138
+1016/j.engstruct.2012.04.040.
+URL http://dx.doi.org/10.1016/j.engstruct.2012.
+1139
+04.040https://linkinghub.elsevier.com/retrieve/pii/S0141029612002350.
+1140
+[111] Thomas M Frankie, Adel E Abdelnaby, Pedro Silva, David Sanders, Amr S El-
+1141
+nashai, Billie F Spencer, Jr., Daniel Kuchma, and Chia-Ming Chang.
+Hybrid Simu-
+1142
+lation of Curved Four-Span Bridge: Comparison of Numerical and Hybrid Experimen-
+1143
+tal/Analytical Results and Methods of Numerical Model Calibration. In ASCE Struc-
+1144
+tures Congress 2013, pages 721–732, Reston, VA, 4 2013.
+ISBN 978-0-7844-1284-8.
+1145
+doi: 10.1061/9780784412848.064.
+URL http://ascelibrary.org/doi/abs/10.1061/
+1146
+9780784412848.064.
+1147
+[112] Adel E Abdelnaby, Thomas M Frankie, Amr S Elnashai, Billie F Spencer, Daniel A
+1148
+Kuchma, Pedro Silva, and Chia-Ming Chang.
+Numerical and hybrid analysis of a
+1149
+curved bridge and methods of numerical model calibration.
+Engineering Structures,
+1150
+70:234–245, 7 2014.
+ISSN 01410296.
+doi:
+10.1016/j.engstruct.2014.04.009.
+URL
+1151
+http://www.sciencedirect.com/science/article/pii/S0141029614002223http:
+1152
+//www.sciencedirect.com/science/article/pii/S0141029614002223/pdfft?
+1153
+md5=e2d71a4bfd092d7e6a4cff945d1fff35&pid=1-s2.0-S0141029614002223-main.
+1154
+pdfhttp://linkinghub.elsevier.com/retrieve/.
+1155
+[113] Justin A Murray and Mehrdad Sasani. Near-collapse response of existing RC building
+1156
+under severe pulse-type ground motion using hybrid simulation. Earthquake Engineering
+1157
+& Structural Dynamics, 45(7):1109–1127, 2016. doi: 10.1002/eqe.
+1158
+[114] Riadh
+Al-Mahaidi,
+M
+Javad
+Hashemi,
+Robin
+Kalfat,
+Graeme
+Burnett,
+and
+1159
+John
+Wilson.
+Multi-axis
+Substructure
+Testing
+System
+for
+Hybrid
+Simulation.
+1160
+SpringerBriefs
+in
+Applied
+Sciences
+and
+Technology.
+Springer
+Singapore,
+Singa-
+1161
+pore,
+2018.
+ISBN 978-981-10-5866-0.
+doi:
+10.1007/978-981-10-5867-7.
+URL
+1162
+43
+
+
+=== PDF PAGE 44 ===
+https://link.springer.com/content/pdf/10.1007/978-981-10-5867-7.pdfhttp:
+1163
+//link.springer.com/10.1007/978-981-10-5867-7.
+1164
+[115] M Javad Hashemi, Hing-Ho Tsang, Yassamin Al-Ogaidi, John L Wilson, and Riadh
+1165
+Al-Mahaidi.
+Collapse Assessment of Reinforced Concrete Building Columns through
+1166
+Multi-Axis Hybrid Simulation. ACI Structural Journal, 114(2):437–449, 3 2017. ISSN
+1167
+0889-3241. doi: 10.14359/51689438. URL http://www.concrete.org/Publications/
+1168
+InternationalConcreteAbstractsPortal.aspx?m=details&i=51689438.
+1169
+[116] M. Javad Hashemi, Yassamin Al-Ogaidi, Riadh Al-Mahaidi, Robin Kalfat, Hing-Ho Tsang,
+1170
+and John L. Wilson. Application of Hybrid Simulation for Collapse Assessment of Post-
+1171
+Earthquake CFRP-Repaired RC Columns.
+Journal of Structural Engineering, 143(1),
+1172
+2017. doi: 10.1061/(ASCE)ST.1943-541X.0001629.
+1173
+[117] Ali Y Al-Attraqchi, M Javad Hashemi, and Riadh Al-Mahaidi.
+Hybrid simulation of
+1174
+bridges constructed with concrete-filled steel tube columns subjected to horizontal and
+1175
+vertical ground motions. Bulletin of Earthquake Engineering, 18(9):4453–4480, 7 2020.
+1176
+ISSN 1570-761X. doi: 10.1007/s10518-020-00871-7. URL https://doi.org/10.1007/
+1177
+s10518-020-00871-7http://link.springer.com/10.1007/s10518-020-00871-7.
+1178
+[118] Andrei M Reinhorn, Mettupalayam V Sivaselvan, and Z Liang. Large scale real time
+1179
+dynamic hybrid testing technique – shake tables substructure testing. In Yoshito Itoh and
+1180
+Tetsuhiko Aoki, editors, The First International Conference on Advances in Experimental
+1181
+Structural Engineering, Nagoya, Japan, 2005. URL http://civil.eng.buffalo.edu/
+1182
+$˜$reinhorn/PUBLICATIONS/05-08-19-AESE-Hybridtesting.pdf.
+1183
+[119] Xiaoyun Shao, Andrei M Reinhorn, and Mettupalayam V Sivaselvan.
+Real-Time
+1184
+Hybrid Simulation Using Shake Tables and Dynamic Actuators.
+Journal of Struc-
+1185
+tural Engineering, 137(7):748–760, 7 2011.
+ISSN 0733-9445.
+doi:
+10.1061/(ASCE)
+1186
+ST.1943-541X.0000314.
+URL http://ascelibrary.org/doi/10.1061/%28ASCE%29ST.
+1187
+1943-541X.0000314.
+1188
+[120] Yingpeng Tian, Xiaoyun Shao, Huimeng Zhou, and Tao Wang. Advances in Real-Time
+1189
+Hybrid Testing Technology for Shaking Table Substructure Testing. Frontiers in Built
+1190
+Environment, 6(August), 2020. ISSN 22973362. doi: 10.3389/fbuil.2020.00123.
+1191
+44
+
+
+=== PDF PAGE 45 ===
+[121] Esteban Villalobos Vega, P S Harvey Jr, J M Ricles, L Cao, and Daleen M Torres Bur-
+1192
+gos. Multi-Directional Real-Time Hybrid Simulation Study of Rolling Pendulum Isolation
+1193
+Systems for Seismic Risk Mitigation of Critical Building Contents. In Proceedings of the
+1194
+2022 International Modal Analysis Conference XL, 2022.
+1195
+[122] Baiping Dong, Richard Sause, and James M Ricles. Accurate real-time hybrid earthquake
+1196
+simulations on large-scale MDOF steel structure with nonlinear viscous dampers. Earth-
+1197
+quake Engineering & Structural Dynamics, 44(12):2035–2055, 9 2015. ISSN 00988847.
+1198
+doi: 10.1002/eqe.2572. URL http://doi.wiley.com/10.1002/eqe.2572.
+1199
+[123] O Na, S Kim, and S Kim. Multi-Directional Structural Dynamic Test using Optimized
+1200
+Real-time Hybrid Control System. Experimental Techniques, pages 1–12, 2 2014. ISSN
+1201
+07328818. doi: 10.1111/ext.12080. URL http://doi.wiley.com/10.1111/ext.12080.
+1202
+[124] Amirali Najafi and Billie F. Spencer, Jr. Multi-Axial Real-Time Hybrid Simulation for
+1203
+Substructuring with Multiple Boundary Points. In press, 2021.
+1204
+[125] J. P. Merlet. Parallel manipulators: state of the art and perspectives. Advanced Robotics,
+1205
+8(6):589–596, 1993. ISSN 15685535. doi: 10.1163/156855394X00275.
+1206
+[126] E. F. Fichter, D. R. Kerr, and J. Rees-Jones.
+The Gough-Stewart platform parallel
+1207
+manipulator: A retrospective appreciation. Proceedings of the Institution of Mechanical
+1208
+Engineers, Part C: Journal of Mechanical Engineering Science, 223(1):243–281, 2009.
+1209
+ISSN 09544062. doi: 10.1243/09544062JMES1137.
+1210
+[127] Hosam K. Fathy, Zoran S. Filipi, Jonathan Hagena, and Jeffrey L. Stein.
+Review of
+1211
+hardware-in-the-loop simulation and its prospects in the automotive area. Modeling and
+1212
+Simulation for Military Applications, 6228E, 2006.
+ISSN 0277786X.
+doi: 10.1117/12.
+1213
+667794.
+1214
+[128] R. Isermann, J. Schaffnit, and S. Sinsel. Hardware-in-the-loop simulation for the design
+1215
+and testing of engine-control systems. Control Engineering Practice, 7(5):643–653, 1999.
+1216
+ISSN 09670661. doi: 10.1016/S0967-0661(98)00205-6.
+1217
+[129] S. Olma, A. Kohlstedt, P. Traph¨oner, K. P. J¨aker, and A. Tr¨achtler.
+Substructuring
+1218
+and Control Strategies for Hardware-in-the-Loop Simulations of Multiaxial Suspension
+1219
+45
+
+
+=== PDF PAGE 46 ===
+Test Rigs. International Federation of Automatic Control, 49(21):141–148, 2016. ISSN
+1220
+24058963. doi: 10.1016/j.ifacol.2016.10.533.
+1221
+[130] Andreas Kohlstedt, Phillip Traph¨oner, Simon Olma, Karl Peter J¨aker, and Ansgar
+1222
+Tr¨achtler.
+Fast hybrid position / force control of a parallel kinematic load simulator
+1223
+for 6-DOF Hardware-in-the-Loop axle tests. IEEE/ASME International Conference on
+1224
+Advanced Intelligent Mechatronics, AIM, pages 694–699, 2017. doi: 10.1109/AIM.2017.
+1225
+8014098.
+1226
+[131] Kim
+D.
+Otten,
+Dzu
+K.
+Le,
+James
+C.
+Akers,
+and
+Vicente
+J.
+Suarez.
+Sta-
+1227
+tus
+and
+Design
+Features
+of
+the
+new
+NASA
+GRC
+Mechanical
+Vibration
+Fa-
+1228
+cility (MVF), 2010.
+URL http://www.teamcorporation.com/images/technical_
+1229
+documents/Presentations/NASA_2010_SCLV_MVF.pdf.
+1230
+[132] MTS Systems Corporation. MAST (Multi-axial Simulation Table) Systems, 2018. URL
+1231
+https://www.mts.com/cs/groups/public/documents/library/dev_002251.pdf.
+1232
+[133] C J Holub. Interaction of variable axial load and shear effects in RC bridges. Technical
+1233
+report, 2005.
+1234
+[134] B Theon. Generic kinematic transforms package. MTS Systems Corporation, 2013.
+1235
+[135] C H Ligeikis. Exploring uncertainty in real-time hybrid substructuring. Technical report,
+1236
+University of Connecticut, 2019.
+1237
+[136] N Tsokanas. Real-time and stochastic hybrid simulation. Technical report, ETH Zurich,
+1238
+2021.
+1239
+[137] Amin Maghareh, Yuguang Fu, Herta Montoya, Johnny Condori, Zixin Wang, Shirley J.
+1240
+Dyke, and Arturo Montoya. A reflective framework for performance management (reform)
+1241
+of real-time hybrid simulation. Frontiers in Built Environment, 6, 2020. doi: 10.3389/
+1242
+fbuil.2020.568742.
+1243
+[138] Jean-Pierre Merlet and Cl´ement Gosselin. Parallel Mechanisms and Robots. In Bruno
+1244
+Siciliano and Oussama Khatib, editors, Springer Handbook of Robotics, chapter 12, pages
+1245
+269–285. Springer Berlin Heidelberg, Berlin, Heidelberg, 2008. ISBN 978-3-540-30301-5.
+1246
+46
+
+
+=== PDF PAGE 47 ===
+[139] A. R. Plummer.
+A Detailed Dynamic Model of a Six-Axis Shaking Table.
+Jour-
+1247
+nal of Earthquake Engineering, 12(4):631–662, may 2008.
+ISSN 1363-2469.
+doi:
+1248
+10.1080/13632460701457264. URL http://www.tandfonline.com/doi/full/10.1080/
+1249
+13632460701457264.
+1250
+[140] Ozgur Ozcelik, Joel P. Conte, and J. Enrique Luco.
+Comprehensive mechanics-based
+1251
+virtual model of NHERI@UCSD shake table—Uniaxial configuration and bare table con-
+1252
+dition. Earthquake Engineering & Structural Dynamics, 50(12):3288–3310, oct 2021. ISSN
+1253
+0098-8847. doi: 10.1002/eqe.3510. URL https://onlinelibrary.wiley.com/doi/10.
+1254
+1002/eqe.3510.
+1255
+[141] J Condori, A Maghareh, and J Orr. Exploiting Parallel Computing to Control Uncertain
+1256
+Nonlinear Systems in Real-Time. Experimental techniques, 44:735–749, 2020. doi: 10.
+1257
+1007/s40799-020-00373-w.
+1258
+[142] Y Duan, J Tao, H Zhang, Wang S, and C Yum. Real-time hybrid simulation based on
+1259
+vector form intrinsic finite element and field programmable gate array. Structural Control
+1260
+and Health Monitoring, 26, 2017. doi: 10.1002/stc.2277.
+1261
+[143] Mohammed Islmail, Faycal Ikhouane, and Jose Rodellar. The hysteresis bouc-wen model,
+1262
+a survey.
+Archives of Computational Methods in Engineering, 16:161–188, 2009.
+doi:
+1263
+10.1007/s11831-009-9031-8.
+1264
+[144] M. Amir, K.G. Papakonstantinou, and G.P. Warn. A consistent timoshenko hysteretic
+1265
+beam finite element model. International Journal of Non-Linear Mechanics, 119:103218,
+1266
+2020.
+ISSN 0020-7462.
+doi: https://doi.org/10.1016/j.ijnonlinmec.2019.07.003.
+URL
+1267
+https://www.sciencedirect.com/science/article/pii/S0020746219300836.
+1268
+[145] M. Amir, K. G. Papakonstantinou, and G. P. Warn. State-space formulation for struc-
+1269
+tural analysis with coupled degradation-plasticity and geometric nonlinearity. Journal of
+1270
+Structural Engineering, 148(4):04022016, 2022.
+1271
+[146] Christian E. Silva, Daniel Gomez, Amin Maghareh, Shirley J. Dyke, and Billie F. Spencer.
+1272
+Benchmark control problem for real-time hybrid simulation.
+Mechanical Systems and
+1273
+Signal Processing, 135:106381, 2020.
+ISSN 0888-3270.
+doi: https://doi.org/10.1016/
+1274
+j.ymssp.2019.106381.
+URL https://www.sciencedirect.com/science/article/pii/
+1275
+S0888327019306028.
+1276
+47
+
+
+=== PDF PAGE 48 ===
+[147] W Song, C Sun, Y Zuo, V Jahangiri, Y Lu, and Q Han. Conceptual Study of a Real-Time
+1277
+Hybrid Simulation Framework for Monopile Offshore Wind Turbines Under Wind and
+1278
+Wave Loads. Frontiers in Built Environment, 6(129), 2020.
+1279
+[148] M Thys, V Chabaud, T Sauder, L Eliassen, L O Saether, and O B Magnussen. Real-time
+1280
+hybrid model testing of a semi-submersible 10mw floating wind turbine and advances in
+1281
+the test method). In Proceedings of the IOWTC 2018 1st International Offshore Wind
+1282
+Technical Conference, page Paper No. 1081, San Francisco, 2018.
+1283
+[149] Teng Wu, Shaopeng Li, and Mettupalayam Sivaselvan. Real-time aerodynamics hybrid
+1284
+simulation: A novel wind-tunnel model for flexible bridges. Journal of Engineering Me-
+1285
+chanics, 145(9):04019061, 2019. doi: 10.1061/(ASCE)EM.1943-7889.0001649.
+1286
+[150] Catherine A. Whyte, Kevin R. Mackie, and Bozidar Stojadinovic.
+Hybrid simulation
+1287
+of thermomechanical structural response.
+Journal of Structural Engineering, 142(2):
+1288
+04015107, 2016. doi: 10.1061/(ASCE)ST.1943-541X.0001346.
+1289
+[151] G Abbiati, O S Bursi, B Stojadinovic, N Tondini, and C Whyte.
+Hybrid simulation
+1290
+of heat transfer problems in structural applications). In VI International Conference on
+1291
+Computational Methods for Coupled Problems in Science and Engineering, pages 254–265,
+1292
+Sitges, 2015.
+1293
+[152] S J Dyke, K Marais, I Bilionis, J Werfel, and R Malla. Strategies for the design and oper-
+1294
+ation of resilient extraterrestrial habitats. Proc. SPIE Smart Structures + Nondestructive
+1295
+Evaluation Conference, 2021.
+1296
+[153] A Maghareh, A Lenjani, M Krishnan, S J Dyke, and I Bilionis. Role of Cyber-Physical
+1297
+Testing in Developing Resilient Extraterrestrial Habitats. Proceedings of the ASCE Earth
+1298
+and Space Conference, 2021.
+1299
+48

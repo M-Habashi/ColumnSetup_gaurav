@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Draft — Paper 2 Section 1.1 paragraph 5 (Gomaa-style novelty & experimental verification, against v216)</title>
+<style>
+  :root { --ins: #007ca8; --del: #901500; --paper-ink: var(--foreground); }
+  @media (prefers-color-scheme: dark) { :root { --ins: #5cc3e6; --del: #ef7b6a; } }
+  html, body { margin: 0; color: var(--foreground); }
+  body { padding: 8px 0 20px; }
+  .paper { font-family: "STIX Two Text", Cambria, "Times New Roman", serif; font-size: 10pt; line-height: 1.45; max-width: 42em; color: var(--paper-ink); }
+  .paper p { margin: 0 0 6pt; text-align: justify; hyphens: auto; }
+  .paper p[data-toggle] { cursor: pointer; }
+  .paper p.context { color: var(--muted-foreground); }
+  .paper h2 { font-size: 11pt; font-weight: 700; margin: 14pt 0 6pt; color: var(--foreground); }
+  .paper .tag { font: 8pt var(--font-sans, system-ui, sans-serif); color: var(--muted-foreground); margin: 10pt 0 2pt; }
+  .paper .meta { font: 9pt/1.4 var(--font-sans, system-ui, sans-serif); color: var(--muted-foreground); margin-bottom: 14px; text-align: left; }
+  .paper ins { color: var(--ins); text-decoration: underline; text-decoration-thickness: 1px; }
+  .paper del { color: var(--del); text-decoration: line-through; }
+  .paper .clean del { display: none; }
+  button { font: 14px var(--font-sans, system-ui, sans-serif); margin-bottom: 12px; padding: 6px 10px; color: var(--foreground); background: var(--secondary, #eee); border: 1px solid var(--border, #ccc); border-radius: var(--radius, 6px); cursor: pointer; }
+</style>
+</head>
+<body>
+<button type="button" onclick="document.querySelectorAll('.paper p[data-toggle]').forEach(p=>p.classList.toggle('clean'))">Toggle all: tracked / clean</button>
+<div class="paper">
+<p class="meta">Section 1.1 paragraph 5 against v216 (no pipeline): modeled after Gomaa et al. [12] on why the online NCF margin is distinct (unmodeled dynamics and unexpected events) and focusing on experimental verification. Double-click the changed paragraph to toggle. Grey paragraphs are unchanged context.</p>
+
+<h2>1.1 Literature review</h2>
+<p class="tag">Context: paragraph 4 (v216)</p>
+<p class="context">Methods that intervene on the stability of the hybrid simulation itself come closer to such regulation. For instance, Maghareh et al. [26] proposed a self-tuning robust control system combining a nonlinear sliding-mode robustness layer with an online adaptation layer. Building on sliding-mode control, Li et al. [27] combined least-squares plant estimation with online updates of the controller gain and boundary-layer thickness. These updates acted on plant parameters and tracking error in virtual hybrid simulations with a 90% loss of specimen stiffness and damping. Turning to power-based stabilization, Peiris et al. [28] added variable virtual damping to the numerical substructure, alongside adaptive feedforward filtering for synchronization. This damping dissipated spurious power detected from the measured force and displacement-derived velocity, maintaining stability in physical tests with a stiffening specimen. With power-flow supervision, Bartl et al. [29] adjusted the adaptive feedforward filters themselves. This supervision stabilized physical tests with a nonlinear spring while the adaptation continued. Chen et al. [30], in contrast, designed a fixed <i>H</i><sub>∞</sub> controller offline from frequency-domain delay and amplitude criteria. This controller was then tested physically with nonlinear viscous dampers. The physical tests in these three studies, however, did not include a degrading specimen.</p>
+
+<p class="tag">Changed: paragraph 5 (against v216)</p>
+<p data-toggle><del>Among</del><ins>Across</ins> the reviewed studies, <del>predictive</del><ins>pretest</ins> analyses act before loading, <ins>whereas </ins>online indicators <del>warn without</del><ins>inform stopping rather than</ins> updating the controller<del> and adaptive compensation targets tracking. Even the</del><ins>. Existing adaptive and</ins> stability-directed <del>interventions respond to quantities other than the margin</del><ins>methods likewise do not regulate an online stability margin</ins> of the outer controller loop <del>or were not tested with a degrading physical specimen. Online estimation of this margin coupled to controller adaptation has therefore not been verified experimentally while a physical specimen loses stiffness. Because</del><ins>during physical specimen degradation. To address these limitations,</ins> Gomaa et al. [12] proposed the NCF OSI <del>and showed</del><ins>to monitor the internal stability of the outer controller loop online. Because it quantifies robustness against simultaneous gain and phase perturbations, this NCF margin does not rely solely on prior knowledge of the system dynamics. It can also detect instabilities arising from unmodeled dynamics or unexpected events during the experiment, providing lead time for proactive controller intervention. However, that study evaluated</ins> the gain-amplification mechanism<ins> and NCF-guided control</ins> in virtual hybrid simulations, <del>two experimental questions remain</del><ins>leaving two questions for experimental verification</ins>. First, does the stiffness loss of a physical specimen amplify the gain of the outer controller loop as <del>the virtual tests</del><ins>those simulations</ins> predicted? Second, can the NCF margin be estimated online from measured signals to adapt the outer controller, so that the test completes safely with good tracking?</p>
+
+<h2>1.2 Scope and objectives</h2>
+<p class="tag">Context: Section 1.2 opening (v216, unchanged)</p>
+<p class="context">This study answers both questions experimentally with a steel column specimen that loses stiffness through anchorage damage. The answers rest on three contributions, one for the first question and two for the second, extending the virtual results of Gomaa et al. [12].</p>
+</div>
+<script>
+document.querySelectorAll('.paper p[data-toggle]').forEach(p => p.addEventListener('dblclick', () => {
+  p.classList.toggle('clean');
+  window.getSelection().removeAllRanges();
+}));
+</script>
+</body>
+</html>

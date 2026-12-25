@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Comment draft — Paper 2 v213</title>
+<style>
+  :root { --ins: #007ca8; --del: #901500; --paper-ink: var(--foreground); }
+  @media (prefers-color-scheme: dark) { :root { --ins: #5cc3e6; --del: #ef7b6a; } }
+  html, body { margin: 0; color: var(--foreground); }
+  body { padding: 16px 20px 32px; }
+  .paper { font-family: "STIX Two Text", Cambria, "Times New Roman", serif; font-size: 10pt; line-height: 1.45; max-width: 42em; color: var(--paper-ink); }
+  .paper p { margin: 0 0 6pt; text-align: justify; hyphens: auto; }
+  .paper p[data-toggle] { cursor: pointer; }
+  .paper .context { color: var(--muted-foreground); }
+  .paper h2 { font-size: 11pt; font-weight: 700; margin: 14pt 0 6pt; color: var(--foreground); }
+  .paper .tag { font: 8pt var(--font-sans, system-ui, sans-serif); color: var(--muted-foreground); margin: 10pt 0 2pt; }
+  .paper .meta { font: 9pt/1.4 var(--font-sans, system-ui, sans-serif); color: var(--muted-foreground); margin-bottom: 14px; text-align: left; }
+  .paper ins { color: var(--ins); text-decoration: underline; text-decoration-thickness: 1px; }
+  .paper del { color: var(--del); text-decoration: line-through; }
+  .paper .clean del { display: none; }
+  button { font: 14px var(--font-sans, system-ui, sans-serif); margin-bottom: 12px; padding: 6px 10px; color: var(--foreground); background: var(--secondary, #eee); border: 1px solid var(--border, #ccc); border-radius: var(--radius, 6px); }
+</style>
+</head>
+<body>
+<button type="button" onclick="document.querySelectorAll('.paper p[data-toggle]').forEach(p=>p.classList.toggle('clean'))">Toggle all: tracked / clean</button>
+<div class="paper">
+<p class="meta">Section 1.2 opening against v217: removes the repetition of the end of Section 1.1 (pipeline: Opus drafter, independent Opus checker, manager review). Double-click the changed paragraph to toggle. Grey text is unchanged context.</p>
+
+<p class="tag">Context: end of literature paragraph 5 (v217)</p>
+<p class="context">… The NCF OSI proposed by Gomaa et al. [12] addresses this gap because the NCF margin does not rely only on knowledge of system dynamics. This indicator can therefore detect instabilities from unmodeled dynamics or unexpected events early, providing lead time for controller intervention instead of termination. Yet their study demonstrated it only in virtual hybrid simulations, noting that experimental validation was in progress. This paper therefore verifies these virtual findings in physical hybrid simulation by addressing two questions. First, does the stiffness loss of a physical specimen amplify the gain of the outer controller loop as the virtual tests predicted? Second, can the NCF margin be estimated online from measured signals to adapt the outer controller, so that the test completes safely with good tracking?</p>
+
+<h2>1.2 Scope and objectives</h2>
+<p class="tag">Changed: opening</p>
+<p data-toggle><del>This</del><ins>To answer these questions, this</ins> study <del>answers both questions experimentally with</del><ins>tests</ins> a steel column specimen that loses <ins>lateral </ins>stiffness <del>through</del><ins>as its</ins> anchorage <del>damage.</del><ins>to a concrete block is damaged.</ins> The answers rest on three contributions, one for the first question and two for the <del>second,</del><ins>second.</ins> <del>extending</del><ins>These two contributions depart from</ins> the virtual <del>results</del><ins>implementation</ins> <del>of</del><ins>presented by</ins> Gomaa et al. [12].</p>
+
+<p class="tag">Context: contribution list (unchanged)</p>
+<ol class="context" style="margin:0 0 6pt;padding-left:1.4em"><li><b>Physical verification of gain amplification.</b> The loop change is measured rather than modeled, by identifying the plant before and after anchorage damage with the same outer controller.</li><li><b>NCF OSI estimated from measured displacements.</b> Instead of updating a parametric plant model with an online stiffness estimate, the indicator estimates the NCF margin from the reference and measured actuator displacements.</li><li><b>Continuous adaptive controller.</b> Instead of switching between two controllers, the indicator drives the adaptive factor λ. This factor scales the outer controller output continuously to keep the margin near a target while retaining as much tracking performance as possible.</li></ol>
+</div>
+<script>
+document.querySelectorAll('.paper p[data-toggle]').forEach(p => p.addEventListener('dblclick', () => {
+  p.classList.toggle('clean');
+  window.getSelection().removeAllRanges();
+}));
+</script>
+</body>
+</html>

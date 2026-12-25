@@ -1,0 +1,20 @@
+{
+  "url": "https://peer.berkeley.edu/sites/default/files/webpeer-2011-07-proceedings_of_a_u.s.-iran-turkey_seismic_workshop_december_14-16_2010_istanbul_turkey_.pdf",
+  "sha256": "8ac9a0a2c18457281f9aa03549795896da0599e94b6c6d14c93f2bc03d6360ca",
+  "pages": 434,
+  "matching_pdf_pages": [
+    12,
+    16,
+    293,
+    295,
+    296,
+    297,
+    298,
+    299,
+    300,
+    301,
+    303,
+    305
+  ],
+  "acquisition_stage": "parent after P07/B, not supplied to active arms"
+}

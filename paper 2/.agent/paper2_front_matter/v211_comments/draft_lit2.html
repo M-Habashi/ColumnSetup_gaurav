@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Comment draft — Paper 2 v213</title>
+<style>
+  :root { --ins: #007ca8; --del: #901500; --paper-ink: var(--foreground); }
+  @media (prefers-color-scheme: dark) { :root { --ins: #5cc3e6; --del: #ef7b6a; } }
+  html, body { margin: 0; color: var(--foreground); }
+  body { padding: 16px 20px 32px; }
+  .paper { font-family: "STIX Two Text", Cambria, "Times New Roman", serif; font-size: 10pt; line-height: 1.45; max-width: 42em; color: var(--paper-ink); }
+  .paper p { margin: 0 0 6pt; text-align: justify; hyphens: auto; }
+  .paper p[data-toggle] { cursor: pointer; }
+  .paper p.context { color: var(--muted-foreground); }
+  .paper h2 { font-size: 11pt; font-weight: 700; margin: 14pt 0 6pt; color: var(--foreground); }
+  .paper .tag { font: 8pt var(--font-sans, system-ui, sans-serif); color: var(--muted-foreground); margin: 10pt 0 2pt; }
+  .paper .meta { font: 9pt/1.4 var(--font-sans, system-ui, sans-serif); color: var(--muted-foreground); margin-bottom: 14px; text-align: left; }
+  .paper ins { color: var(--ins); text-decoration: underline; text-decoration-thickness: 1px; }
+  .paper del { color: var(--del); text-decoration: line-through; }
+  .paper .clean del { display: none; }
+  button { font: 14px var(--font-sans, system-ui, sans-serif); margin-bottom: 12px; padding: 6px 10px; color: var(--foreground); background: var(--secondary, #eee); border: 1px solid var(--border, #ccc); border-radius: var(--radius, 6px); }
+</style>
+</head>
+<body>
+<button type="button" onclick="document.querySelectorAll('.paper p[data-toggle]').forEach(p=>p.classList.toggle('clean'))">Toggle all: tracked / clean</button>
+<div class="paper">
+<p class="meta">Sol 6.2 suggestion (no pipeline), Section 1.1 paragraph 2, against v213. Paragraph 1 includes the pending delay-sentence fix. Double-click a changed paragraph to toggle. Grey paragraphs are unchanged context.</p>
+
+<h2>1.1 Literature review</h2>
+<p class="tag">Changed: paragraph 1 (delay fix, pending)</p>
+<p data-toggle>One step toward stable loading is to predict whether the chosen configuration will be stable before the experiment begins. Wallace et al. [13] modeled delayed force feedback with delay differential equations to determine critical delays and assessed compensation experimentally. Maghareh et al. [14] used numerically and physically verified stability-boundary diagrams to relate the critical delay to the properties of the partitioned structure. Maghareh et al. [15] extended predictive stability assessment to linear systems with multiple degrees of freedom. For such systems, Gao and You [16] proposed a hybrid-system equation of motion that accounts for both amplitude and delay errors. <del>Across these studies, the transfer system dynamics were represented by a lumped pure time delay, with an additional amplitude error in Gao and You’s model.</del><ins>The stability analyses in [13, 14] lumped the transfer system dynamics into a constant delay of the feedback force.</ins> These analyses guide the selection of a stable configuration primarily through its critical delay. The online stability margin of the outer controller loop as the specimen response evolves remains outside the scope of these pretest predictions.</p>
+
+<p class="tag">Changed: paragraph 2 (Sol 6.2)</p>
+<p data-toggle><del>Indicators evaluated online during the experiment follow the running test instead.</del><ins>As the specimen response evolves, online indicators can be used to monitor the experiment.</ins> Ahmadizadeh and Mosqueda [11] introduced an energy error indicator that combines measured specimen work with numerical energy terms. They evaluated <del>it</del><ins>this indicator</ins> in nonlinear virtual studies and <del>in</del><ins>using records from</ins> physical test<del> records</del><ins>s</ins>. <del>Gálmez and Fermandois [17] based a stability warning indicator on a similar energy comparison. It</del><ins>A similar energy comparison underlies the stability warning indicator proposed by Gálmez and Fermandois [17]. This indicator</ins> compares the work of the feedback force with the energy dissipated by the numerical substructure. <del>Their linear virtual studies showed warnings before large displacements developed. These indicators rely on measured signals and need no complete-structure response.</del><ins>Both indicators rely on measured signals and can be evaluated without the complete-structure response. In linear virtual studies, the stability warning indicator issued warnings before large displacements developed.</ins> In the<del>ir</del><ins> reported</ins> demonstrations, <del>however, a warning informs</del><ins>the role of warnings was limited to informing</ins> the decision to stop the test<del> instead of updating the controller</del>.</p>
+
+<p class="tag">Context: paragraph 3 (unchanged)</p>
+<p class="context">Updates driven by measured signals are the focus of adaptive compensation, which mainly targets tracking. Chae et al. [18] developed an adaptive time-series compensator that updates the coefficients of the system transfer function during the test. Calayir et al. [19] updated discrete feedforward coefficients by online least squares, whereas Ning et al. [20] used a Kalman filter for discrete plant coefficients. …</p>
+</div>
+<script>
+document.querySelectorAll('.paper p[data-toggle]').forEach(p => p.addEventListener('dblclick', () => {
+  p.classList.toggle('clean');
+  window.getSelection().removeAllRanges();
+}));
+</script>
+</body>
+</html>

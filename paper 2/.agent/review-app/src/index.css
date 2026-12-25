@@ -1,0 +1,139 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --font-heading: var(--font-sans);
+    --font-sans: 'Geist Variable', sans-serif;
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-chart-5: var(--chart-5);
+    --color-chart-4: var(--chart-4);
+    --color-chart-3: var(--chart-3);
+    --color-chart-2: var(--chart-2);
+    --color-chart-1: var(--chart-1);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+    /* Reading room: a warm stone desk, an ivory sheet, warm ink, one Copperwood accent. */
+    --background: oklch(0.955 0.009 80);
+    --foreground: oklch(0.24 0.018 60);
+    --card: oklch(0.993 0.005 90);
+    --card-foreground: oklch(0.24 0.018 60);
+    --paper-ink: oklch(0.36 0.014 60);
+    --popover: oklch(0.993 0.005 90);
+    --popover-foreground: oklch(0.24 0.018 60);
+    --primary: oklch(0.56 0.12 55);
+    --primary-foreground: oklch(0.99 0.005 90);
+    --secondary: oklch(0.93 0.014 80);
+    --secondary-foreground: oklch(0.3 0.02 60);
+    --muted: oklch(0.935 0.011 80);
+    --muted-foreground: oklch(0.52 0.02 70);
+    --accent: oklch(0.925 0.03 65);
+    --accent-foreground: oklch(0.36 0.07 55);
+    --destructive: oklch(0.5 0.16 30);
+    --border: oklch(0.88 0.013 80);
+    --input: oklch(0.87 0.014 80);
+    --ring: oklch(0.56 0.12 55 / 55%);
+    --chart-1: oklch(0.56 0.12 55);
+    --chart-2: oklch(0.55 0.1 225);
+    --chart-3: oklch(0.45 0.12 320);
+    --chart-4: oklch(0.7 0.14 150);
+    --chart-5: oklch(0.42 0.14 30);
+    --radius: 0.75rem;
+    --desk: radial-gradient(1200px 700px at 50% -10%, oklch(0.985 0.01 85), transparent 70%);
+    --sidebar: oklch(0.975 0.007 85);
+    --sidebar-foreground: oklch(0.24 0.018 60);
+    --sidebar-primary: oklch(0.56 0.12 55);
+    --sidebar-primary-foreground: oklch(0.99 0.005 90);
+    --sidebar-accent: oklch(0.925 0.03 65);
+    --sidebar-accent-foreground: oklch(0.36 0.07 55);
+    --sidebar-border: oklch(0.88 0.013 80);
+    --sidebar-ring: oklch(0.56 0.12 55 / 55%);
+}
+
+.dark {
+    /* Night desk: deep blue slate instead of flat black, warm paper-white ink, lighter copper. */
+    --background: oklch(0.2 0.024 252);
+    --foreground: oklch(0.93 0.014 85);
+    --card: oklch(0.13 0.008 255);
+    --card-foreground: oklch(0.93 0.014 85);
+    --paper-ink: oklch(0.8 0.01 85);
+    --popover: oklch(0.265 0.026 252);
+    --popover-foreground: oklch(0.93 0.014 85);
+    --primary: oklch(0.74 0.11 62);
+    --primary-foreground: oklch(0.2 0.024 252);
+    --secondary: oklch(0.29 0.028 252);
+    --secondary-foreground: oklch(0.93 0.014 85);
+    --muted: oklch(0.28 0.026 252);
+    --muted-foreground: oklch(0.73 0.02 250);
+    --accent: oklch(0.32 0.04 60 / 55%);
+    --accent-foreground: oklch(0.86 0.08 65);
+    --destructive: oklch(0.7 0.16 28);
+    --border: oklch(0.36 0.03 252);
+    --input: oklch(0.38 0.03 252);
+    --ring: oklch(0.74 0.11 62 / 55%);
+    --chart-1: oklch(0.74 0.11 62);
+    --chart-2: oklch(0.72 0.1 225);
+    --chart-3: oklch(0.7 0.12 320);
+    --chart-4: oklch(0.78 0.14 150);
+    --chart-5: oklch(0.7 0.16 28);
+    --desk: radial-gradient(1200px 700px at 50% -10%, oklch(0.26 0.03 252), transparent 70%);
+    --sidebar: oklch(0.23 0.024 252);
+    --sidebar-foreground: oklch(0.93 0.014 85);
+    --sidebar-primary: oklch(0.74 0.11 62);
+    --sidebar-primary-foreground: oklch(0.2 0.024 252);
+    --sidebar-accent: oklch(0.32 0.04 60 / 55%);
+    --sidebar-accent-foreground: oklch(0.86 0.08 65);
+    --sidebar-border: oklch(0.36 0.03 252);
+    --sidebar-ring: oklch(0.74 0.11 62 / 55%);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    }
+  body {
+    @apply bg-background text-foreground;
+    background-image: var(--desk);
+    }
+  html {
+    @apply font-sans;
+    }
+}
+/* Serif for the manuscript title, matching the page typography. */
+.font-title { font-family: "STIX Two Text", Cambria, "Times New Roman", serif; letter-spacing: 0.005em; }
